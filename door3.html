@@ -9,17 +9,16 @@
 <style>
 :root{
   --red:#bf1532;
-  --dark:#17191b;
-  --metal:#353a3d;
-  --yellow:#f4cf43;
   --green:#42df91;
+  --yellow:#f4cf43;
+  --dark:#15191b;
 }
 
 *{box-sizing:border-box}
 
 body{
   margin:0;
-  background:#f7f6f3;
+  background:#f4f3ef;
   color:#242424;
   font-family:Arial,Helvetica,sans-serif;
   overflow-x:hidden;
@@ -58,6 +57,8 @@ header img{
   font-size:11px;
   letter-spacing:2px;
 }
+
+/* INTRO */
 
 .intro{
   position:fixed;
@@ -105,6 +106,8 @@ header img{
   to{opacity:0;visibility:hidden;pointer-events:none}
 }
 
+/* CONTENT */
+
 main{
   max-width:1450px;
   margin:auto;
@@ -119,7 +122,6 @@ main{
   border:1px solid #ded5c0;
   border-left:7px solid #bca77d;
   box-shadow:0 5px 15px #0000000c;
-  position:relative;
   animation:bookOpen .9s ease both;
 }
 
@@ -161,6 +163,144 @@ main{
   font-size:13px;
   margin:0;
 }
+
+/* LIGHT BULB */
+
+.bulb-area{
+  width:100%;
+  max-width:1150px;
+  margin:0 auto 12px;
+  min-height:130px;
+  background:linear-gradient(180deg,#e7e5df,#f4f3ef);
+  border:1px solid #d5d2c9;
+  border-radius:8px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  transition:background 1s ease,box-shadow 1s ease;
+}
+
+.bulb-area.powered{
+  background:radial-gradient(ellipse at center,#fff4bd 0%,#f8eab3 30%,#e9e4d3 75%);
+  box-shadow:0 0 35px #f4cf4380,inset 0 0 30px #fff4bd;
+}
+
+.bulb-wire{
+  position:absolute;
+  top:0;
+  width:3px;
+  height:30px;
+  background:#555;
+}
+
+.bulb{
+  width:65px;
+  height:65px;
+  position:relative;
+  margin-top:17px;
+  z-index:2;
+  transition:filter .5s ease;
+}
+
+.bulb-glass{
+  position:absolute;
+  top:0;
+  left:9px;
+  width:47px;
+  height:48px;
+  border-radius:50% 50% 45% 45%;
+  background:linear-gradient(135deg,#d9d9d3,#aaa9a1);
+  border:2px solid #77776f;
+  box-shadow:inset -5px -5px 9px #7775;
+  transition:all .5s ease;
+}
+
+.bulb-glass:before{
+  content:"";
+  position:absolute;
+  width:5px;
+  height:18px;
+  left:11px;
+  top:6px;
+  border-radius:50%;
+  background:#ffffff55;
+  transform:rotate(-25deg);
+}
+
+.bulb-base{
+  position:absolute;
+  bottom:0;
+  left:22px;
+  width:21px;
+  height:18px;
+  background:repeating-linear-gradient(0deg,#777 0,#777 3px,#aaa 3px,#aaa 5px);
+  border:1px solid #555;
+  border-radius:0 0 4px 4px;
+}
+
+.filament{
+  position:absolute;
+  left:22px;
+  top:18px;
+  width:21px;
+  height:18px;
+  border-bottom:3px solid #777;
+  border-left:2px solid #777;
+  border-right:2px solid #777;
+  opacity:.7;
+  transition:all .5s ease;
+}
+
+.bulb-area.powered .bulb-glass{
+  background:radial-gradient(circle at 35% 30%,#fffde0,#ffe77d 50%,#e9b72b);
+  border-color:#d6a52a;
+  box-shadow:0 0 18px #ffdb4d,0 0 45px #ffd94c,0 0 90px #ffcf38;
+}
+
+.bulb-area.powered .filament{
+  border-color:#fff9bd;
+  filter:drop-shadow(0 0 5px #fff);
+  opacity:1;
+}
+
+.bulb-area.powered .bulb{
+  filter:drop-shadow(0 0 25px #ffdc53);
+}
+
+.bulb-area.flicker .bulb-glass{
+  background:#fff2a1;
+  box-shadow:0 0 25px #ffe46b;
+}
+
+.bulb-caption{
+  position:absolute;
+  bottom:10px;
+  color:#777;
+  font-size:9px;
+  letter-spacing:3px;
+  font-weight:bold;
+  transition:color .5s;
+}
+
+.bulb-area.powered .bulb-caption{
+  color:#856313;
+}
+
+.light-rays{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  background:radial-gradient(ellipse at center,#fff5c8a8 0%,transparent 60%);
+  transition:opacity .8s;
+}
+
+.bulb-area.powered .light-rays{
+  opacity:1;
+}
+
+/* CABINET */
 
 .cabinet-wrap{
   width:100%;
@@ -253,7 +393,7 @@ main{
   letter-spacing:2px;
 }
 
-.hatch-inside .cable-end{
+.cable-end{
   width:27px;
   height:27px;
   border-radius:50%;
@@ -265,7 +405,7 @@ main{
   z-index:5;
 }
 
-.hatch-inside .cable-end:after{
+.cable-end:after{
   content:"";
   position:absolute;
   inset:3px;
@@ -290,10 +430,9 @@ main{
   z-index:4;
   transform-origin:left center;
   transition:transform .65s cubic-bezier(.2,.8,.2,1);
-  background:
-    linear-gradient(135deg,#777f81,#43494b 45%,#2d3234);
+  background:linear-gradient(135deg,#777f81,#43494b 45%,#2d3234);
   border:2px solid #858c8d;
-  box-shadow:inset 0 0 0 4px #343a3c, inset 0 0 15px #0009;
+  box-shadow:inset 0 0 0 4px #343a3c,inset 0 0 15px #0009;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -381,16 +520,9 @@ main{
   text-shadow:0 2px 5px black;
 }
 
-.special-hatch.open .hatch-door{
-  transform:perspective(600px) rotateY(-112deg);
-}
-
-.special-hatch{
-  border-color:#8c2525;
-}
-
 .special-hatch .hatch-door{
   background:linear-gradient(135deg,#6b2525,#301010);
+  border-color:#8c2525;
 }
 
 .special-hatch .hatch-number{
@@ -413,6 +545,8 @@ main{
   border:2px solid #596163;
   border-radius:50%;
 }
+
+/* SOCKETS */
 
 .right-panel{
   background:linear-gradient(145deg,#454c4e,#222729);
@@ -551,6 +685,8 @@ main{
   box-shadow:0 0 12px #f2c344;
 }
 
+/* CABLES */
+
 #cableSvg{
   position:absolute;
   inset:0;
@@ -569,19 +705,7 @@ main{
   filter:drop-shadow(0 3px 2px #0009);
 }
 
-.cable-path.red{stroke:#d92d39}
-.cable-path.blue{stroke:#2b8fe5}
-.cable-path.yellow{stroke:#edc83d}
-.cable-path.green{stroke:#35c77c}
-.cable-path.white{stroke:#e8e8e8}
-
-.drag-cable{
-  position:fixed;
-  width:0;
-  height:0;
-  pointer-events:none;
-  z-index:200;
-}
+/* STATUS */
 
 .status-line{
   max-width:1150px;
@@ -613,6 +737,8 @@ main{
   background:#39c77c;
   box-shadow:0 0 8px #39c77c;
 }
+
+/* SUCCESS */
 
 .success-overlay{
   position:fixed;
@@ -664,7 +790,15 @@ main{
   padding:15px 35px;
   font-weight:bold;
   letter-spacing:2px;
+  transition:background .2s,transform .2s;
 }
+
+.success-card button:hover{
+  background:#941027;
+  transform:translateY(-2px);
+}
+
+/* MOBILE */
 
 @media(max-width:760px){
   header{height:58px;padding:0 12px}
@@ -733,6 +867,18 @@ main{
     <p>Ein altes System. Viele Klappen. Ein ziemlich merkwürdiger Stromkasten.</p>
   </div>
 
+  <!-- DIE GLÜHBIRNE -->
+  <div class="bulb-area" id="bulbArea">
+    <div class="light-rays"></div>
+    <div class="bulb-wire"></div>
+    <div class="bulb">
+      <div class="bulb-glass"></div>
+      <div class="filament"></div>
+      <div class="bulb-base"></div>
+    </div>
+    <div class="bulb-caption" id="bulbCaption">KEINE STROMVERSORGUNG</div>
+  </div>
+
   <div class="cabinet-wrap" id="cabinet">
 
     <div class="cabinet-top">
@@ -747,7 +893,6 @@ main{
 
         <div class="hatches">
 
-          <!-- KLAPPE A -->
           <div class="hatch" id="hatchA">
             <div class="hatch-inside">
               <div class="inside-label">KABEL A</div>
@@ -759,7 +904,6 @@ main{
             </div>
           </div>
 
-          <!-- KLAPPE B -->
           <div class="hatch" id="hatchB">
             <div class="hatch-inside">
               <div class="inside-label">KABEL B</div>
@@ -771,7 +915,7 @@ main{
             </div>
           </div>
 
-          <!-- KLAPPE C -->
+          <!-- MARIAH-CAREY-ÜBERRASCHUNG -->
           <div class="hatch special-hatch" id="hatchC">
             <div class="mariah-inside">
               <img src="mariah_carey_in_santa_claus_costume_png_image_by_ongpng_dgo9kl8-pre.jpg" alt="Mariah Carey">
@@ -784,7 +928,6 @@ main{
             </div>
           </div>
 
-          <!-- KLAPPE D -->
           <div class="hatch" id="hatchD">
             <div class="hatch-inside">
               <div class="inside-label">KABEL D</div>
@@ -796,7 +939,6 @@ main{
             </div>
           </div>
 
-          <!-- KLAPPE E -->
           <div class="hatch" id="hatchE">
             <div class="hatch-inside">
               <div class="inside-label">KABEL E</div>
@@ -808,7 +950,6 @@ main{
             </div>
           </div>
 
-          <!-- KLAPPE F -->
           <div class="hatch" id="hatchF">
             <div class="hatch-inside">
               <div class="empty-inside">LEER</div>
@@ -819,7 +960,6 @@ main{
             </div>
           </div>
 
-          <!-- KLAPPE G -->
           <div class="hatch" id="hatchG">
             <div class="hatch-inside">
               <div class="inside-label">KABEL G</div>
@@ -831,7 +971,6 @@ main{
             </div>
           </div>
 
-          <!-- KLAPPE H -->
           <div class="hatch" id="hatchH">
             <div class="hatch-inside">
               <div class="empty-inside">LEER</div>
@@ -915,6 +1054,7 @@ main{
     <h2>STROM WIEDERHERGESTELLT</h2>
     <p>
       Die Kontrollleuchten springen an.
+      Die Glühbirne erhellt den Raum.
       Das alte System beginnt wieder zu arbeiten.
       Irgendwo im Stromkasten entriegelt sich ein Mechanismus.
     </p>
@@ -923,29 +1063,20 @@ main{
 </div>
 
 <audio id="backgroundMusic" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop></audio>
-<audio id="mariahMusic" src="Mariah Carey - It's Time!!!! (2026)-trim.mp3"></audio>
+<audio id="mariahMusic" src="Mariah Carey - It's Time!!!! (2026)-trim(4).mp3"></audio>
 
 <script>
-const backgroundMusic = document.getElementById("backgroundMusic");
-const mariahMusic = document.getElementById("mariahMusic");
+const backgroundMusic=document.getElementById("backgroundMusic");
+const mariahMusic=document.getElementById("mariahMusic");
 
-backgroundMusic.volume = 0.35;
-mariahMusic.volume = 1;
+backgroundMusic.volume=0.35;
+mariahMusic.volume=1;
 
-let openedHatches = new Set();
-let connected = new Set();
-let activeCable = null;
-let cablePaths = {};
-let mariahTimer = null;
-let gameFinished = false;
-
-const correctConnections = {
-  A:"red",
-  B:"blue",
-  D:"yellow",
-  E:"green",
-  G:"white"
-};
+let openedHatches=new Set();
+let connected=new Set();
+let activeCable=null;
+let mariahTimer=null;
+let gameFinished=false;
 
 function startBackgroundMusic(){
   if(mariahMusic.paused){
@@ -963,6 +1094,8 @@ window.addEventListener("load",()=>{
   },3800);
 });
 
+/* KLAPPEN */
+
 function openHatch(id){
   if(gameFinished)return;
 
@@ -977,6 +1110,8 @@ function openHatch(id){
   }
 }
 
+/* MARIAH CAREY */
+
 function playMariahSurprise(){
   clearTimeout(mariahTimer);
 
@@ -985,10 +1120,12 @@ function playMariahSurprise(){
   mariahMusic.pause();
   mariahMusic.currentTime=0;
 
-  // Die Überraschungsmusik beginnt direkt beim Öffnen.
-  mariahMusic.play().catch(()=>{});
+  // Musik startet direkt beim Öffnen der Klappe.
+  mariahMusic.play().catch(error=>{
+    console.warn("Mariah-Audio konnte nicht gestartet werden:",error);
+  });
 
-  // Nach kurzer Zeit fällt die Klappe zu.
+  // Die Klappe fällt nach 6,5 Sekunden zu.
   mariahTimer=setTimeout(()=>{
     closeMariahHatch();
   },6500);
@@ -1000,12 +1137,14 @@ function closeMariahHatch(){
 
   hatch.classList.remove("open");
 
-  // Kein Fade-out: Die Musik wird sofort gestoppt.
+  // Musik wird sofort abgebrochen.
   mariahMusic.pause();
   mariahMusic.currentTime=0;
 
   backgroundMusic.play().catch(()=>{});
 }
+
+/* KABEL */
 
 document.querySelectorAll(".cable-end").forEach(end=>{
   end.addEventListener("pointerdown",startCableDrag);
@@ -1020,11 +1159,7 @@ function startCableDrag(event){
 
   event.preventDefault();
 
-  activeCable={
-    id,
-    color,
-    element
-  };
+  activeCable={id,color,element};
 
   element.setPointerCapture(event.pointerId);
   updateCableDrag(event.clientX,event.clientY);
@@ -1046,8 +1181,7 @@ function updateCableDrag(x,y){
 
   svg.setAttribute("viewBox",`0 0 ${rect.width} ${rect.height}`);
 
-  const element=activeCable.element;
-  const start=element.getBoundingClientRect();
+  const start=activeCable.element.getBoundingClientRect();
 
   const x1=start.left+start.width/2-rect.left;
   const y1=start.top+start.height/2-rect.top;
@@ -1066,6 +1200,7 @@ function endCable(event){
   if(!activeCable)return;
 
   const element=activeCable.element;
+
   element.removeEventListener("pointermove",moveCable);
   element.removeEventListener("pointerup",endCable);
   element.removeEventListener("pointercancel",endCable);
@@ -1095,7 +1230,6 @@ function connectCable(id,socket){
 
   const cable=document.querySelector(`.cable-end[data-id="${id}"]`);
   cable.classList.add("connected");
-
   cable.style.pointerEvents="none";
 
   document.getElementById("cableSvg").innerHTML="";
@@ -1107,6 +1241,8 @@ function connectCable(id,socket){
     setTimeout(restorePower,900);
   }
 }
+
+/* VERBUNDENE KABEL ZEICHNEN */
 
 function drawConnectedCables(){
   const svg=document.getElementById("cableSvg");
@@ -1145,6 +1281,8 @@ function drawConnectedCables(){
   svg.innerHTML=paths;
 }
 
+/* STATUS */
+
 function updateStatus(){
   document.getElementById("connectionCount").textContent=
     connected.size+" / 5 VERBINDUNGEN";
@@ -1155,11 +1293,28 @@ function updateStatus(){
   }
 }
 
+/* STROM WIEDERHERSTELLEN */
+
 function restorePower(){
   gameFinished=true;
 
-  document.querySelectorAll(".power-light").forEach(light=>{
-    light.classList.add("on");
+  const bulbArea=document.getElementById("bulbArea");
+  const bulbCaption=document.getElementById("bulbCaption");
+
+  // Kurzes Flackern vor dem Einschalten.
+  bulbArea.classList.add("flicker");
+  bulbCaption.textContent="STROMKEHR";
+
+  setTimeout(()=>{
+    bulbArea.classList.remove("flicker");
+    bulbArea.classList.add("powered");
+    bulbCaption.textContent="STROMVERSORGUNG AKTIV";
+  },350);
+
+  document.querySelectorAll(".power-light").forEach((light,index)=>{
+    setTimeout(()=>{
+      light.classList.add("on");
+    },index*180);
   });
 
   document.getElementById("powerLabel").textContent="SYSTEM AKTIV";
@@ -1169,7 +1324,9 @@ function restorePower(){
 
   document.getElementById("statusIndicator").classList.add("active");
 
-  document.getElementById("successOverlay").classList.add("show");
+  setTimeout(()=>{
+    document.getElementById("successOverlay").classList.add("show");
+  },1400);
 }
 
 function continueGame(){
