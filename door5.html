@@ -1,0 +1,1190 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 5</title>
+
+<style>
+:root{
+  --red:#bf1532;
+  --gold:#d4b66e;
+  --blue:#172b40;
+  --paper:#f4efdf;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#e8e8e5;
+  color:#292a2b;
+  font-family:Georgia,serif;
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+
+header{
+  height:65px;
+  background:white;
+  border-bottom:2px solid var(--red);
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+  gap:12px;
+  position:relative;
+  z-index:20;
+  font-family:Arial,sans-serif;
+}
+header img{width:43px;height:43px;object-fit:contain}
+.header-title{
+  color:var(--red);
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:19px;
+}
+.header-right{
+  margin-left:auto;
+  color:#777;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+/* INTRO */
+
+.intro{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:#f7f6f3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:introFade 1s ease 2.7s forwards;
+}
+.intro img{
+  width:110px;
+  height:110px;
+  object-fit:contain;
+  animation:logoZoom 2.6s ease forwards;
+}
+.intro-number{
+  color:#f4cf43;
+  font-size:150px;
+  font-weight:1000;
+  line-height:1;
+  font-family:Arial,sans-serif;
+  text-shadow:5px 5px 0 #d9b32e;
+  animation:numberZoom 2.5s ease forwards;
+}
+@keyframes logoZoom{
+  0%{transform:scale(.3);opacity:0}
+  35%{transform:scale(1.15);opacity:1}
+  65%{transform:scale(1);opacity:1}
+  100%{transform:scale(.8);opacity:0}
+}
+@keyframes numberZoom{
+  0%{transform:scale(.2);opacity:0}
+  30%{transform:scale(1.2);opacity:1}
+  65%{transform:scale(1);opacity:1}
+  100%{transform:scale(1.4);opacity:0}
+}
+@keyframes introFade{
+  to{opacity:0;visibility:hidden;pointer-events:none}
+}
+
+/* AUFBAU */
+
+main{
+  max-width:1250px;
+  margin:auto;
+  padding:24px 16px 55px;
+}
+.book{
+  max-width:950px;
+  margin:0 auto 25px;
+  background:#fffdf6;
+  padding:22px 26px;
+  border:1px solid #d6cbb3;
+  border-left:7px solid #aa956e;
+  box-shadow:0 5px 16px #00000012;
+  animation:bookOpen .8s ease both;
+}
+@keyframes bookOpen{
+  from{opacity:0;transform:perspective(800px) rotateX(-15deg) translateY(20px)}
+  to{opacity:1;transform:none}
+}
+.book-label{
+  color:#a28b62;
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.book p{
+  margin:0;
+  line-height:1.7;
+  font-size:16px;
+  color:#494033;
+}
+.heading{
+  text-align:center;
+  margin:25px 0 22px;
+}
+.heading h1{
+  color:var(--red);
+  font-family:Arial,sans-serif;
+  letter-spacing:3px;
+  font-size:clamp(24px,4vw,37px);
+  margin:0 0 7px;
+}
+.heading p{
+  color:#777;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  letter-spacing:1px;
+  margin:0;
+}
+
+/* OBSERVATORIUM */
+
+.observatory{
+  position:relative;
+  background:
+    radial-gradient(ellipse at 50% 0%,#314b64 0%,transparent 55%),
+    linear-gradient(135deg,#101d2a,#1b2b3a 48%,#101923);
+  border:9px solid #17202a;
+  padding:20px;
+  box-shadow:inset 0 0 60px #000b,0 15px 35px #0003;
+}
+.room-sign{
+  color:#d5c7a8;
+  text-align:center;
+  font-family:Arial,sans-serif;
+  letter-spacing:4px;
+  font-size:12px;
+  padding:8px;
+  border-bottom:1px solid #65788b;
+  margin-bottom:20px;
+}
+.room-layout{
+  display:grid;
+  grid-template-columns:1fr 280px;
+  gap:20px;
+}
+.archive{
+  background:linear-gradient(145deg,#34485a,#1d2c3b);
+  border:7px solid #111d28;
+  padding:14px;
+  box-shadow:inset 0 0 20px #0009;
+}
+.archive-heading{
+  color:#d6c4a0;
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+  text-align:center;
+  padding-bottom:12px;
+  border-bottom:1px solid #718398;
+  margin-bottom:13px;
+}
+.file-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+}
+.file{
+  min-height:170px;
+  position:relative;
+  background:linear-gradient(145deg,#63778a,#35495b);
+  border:4px solid #192734;
+  box-shadow:inset 0 0 12px #0009,0 3px 4px #0005;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:10px;
+  transition:filter .3s,transform .2s;
+  cursor:pointer;
+}
+.file:hover{
+  filter:brightness(1.2);
+  transform:translateY(-2px);
+}
+.file.opened{
+  background:linear-gradient(145deg,#333d46,#17212a);
+  border-color:#101820;
+}
+.file-number{
+  color:#e4d4b5;
+  font-family:Arial,sans-serif;
+  font-size:25px;
+  font-weight:bold;
+}
+.file-label{
+  color:#e4d4b5;
+  font-family:Arial,sans-serif;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.file-handle{
+  width:45px;
+  height:8px;
+  border-radius:4px;
+  background:linear-gradient(#e0c58c,#8b6a36);
+  border:1px solid #493719;
+}
+.file-status{
+  color:#b5c5d1;
+  font-family:Arial,sans-serif;
+  font-size:9px;
+  letter-spacing:2px;
+}
+.file.opened .file-status{color:#9bcba7}
+
+/* STEUERKONSOLE */
+
+.console{
+  background:linear-gradient(145deg,#34495a,#172632);
+  border:6px solid #111d28;
+  padding:16px;
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:inset 0 0 25px #0009;
+}
+.console-label{
+  color:#d4c09a;
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:20px;
+  text-align:center;
+}
+.control-panel{
+  width:100%;
+  max-width:240px;
+  aspect-ratio:1/1;
+  background:linear-gradient(135deg,#687b88,#303d47 45%,#202b33);
+  border:8px solid #111a20;
+  border-radius:5px;
+  box-shadow:inset 0 0 20px #000b,0 10px 20px #0008;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  cursor:pointer;
+  transition:filter .2s,transform .2s;
+}
+.control-panel:hover{
+  filter:brightness(1.15);
+  transform:translateY(-2px);
+}
+.control-panel:before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:2px solid #aab8bf;
+  pointer-events:none;
+}
+.panel-title{
+  color:#e0d4ae;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
+  margin-bottom:20px;
+}
+.panel-display{
+  width:105px;
+  height:60px;
+  background:#111c21;
+  border:4px solid #9a8b61;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#d9c47c;
+  font-family:Arial,sans-serif;
+  font-size:24px;
+  letter-spacing:4px;
+  box-shadow:inset 0 0 10px #000;
+}
+.panel-dial{
+  width:45px;
+  height:45px;
+  border:7px solid #a7b2b1;
+  border-radius:50%;
+  margin-top:17px;
+  box-shadow:inset 0 0 7px #000,0 0 5px #000;
+}
+.panel-dial:after{
+  content:"";
+  display:block;
+  width:10px;
+  height:10px;
+  background:#c2b47d;
+  border-radius:50%;
+  margin:9px auto;
+}
+.panel-caption{
+  color:#d2c3a2;
+  font-family:Arial,sans-serif;
+  font-size:9px;
+  letter-spacing:2px;
+  text-align:center;
+  margin-top:18px;
+}
+.console-status{
+  color:#d2c3a2;
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:18px;
+  text-align:center;
+}
+.console-status span{color:#9bca9f}
+
+/* DOKUMENTE */
+
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:300;
+  background:#101923dd;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+.modal.show{display:flex}
+.modal-card{
+  width:100%;
+  max-width:720px;
+  max-height:90vh;
+  overflow-y:auto;
+  background:var(--paper);
+  border:1px solid #c9b991;
+  box-shadow:0 20px 60px #0009;
+  animation:modalIn .35s ease;
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(25px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+.modal-top{
+  background:#24384a;
+  color:#e3d5b6;
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-family:Arial,sans-serif;
+}
+.modal-top strong{
+  font-size:12px;
+  letter-spacing:2px;
+}
+.close-modal{
+  background:transparent;
+  border:1px solid #a99a7c;
+  color:#eee0c2;
+  width:32px;
+  height:32px;
+  font-size:18px;
+}
+.document{
+  padding:25px;
+  color:#393329;
+  line-height:1.65;
+}
+.document-heading{
+  text-align:center;
+  border-bottom:2px solid #a89a7d;
+  padding-bottom:15px;
+  margin-bottom:20px;
+}
+.document-heading small{
+  display:block;
+  color:#88795e;
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:8px;
+}
+.document-heading h2{
+  margin:0;
+  font-size:23px;
+  letter-spacing:1px;
+}
+.document p{font-size:15px}
+.document-note{
+  background:#e9dfc9;
+  border-left:4px solid #aa956e;
+  padding:12px 15px;
+  margin:17px 0;
+  font-size:14px;
+}
+.document-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:15px 0;
+  font-size:14px;
+}
+.document-table td,.document-table th{
+  padding:9px 10px;
+  border-bottom:1px solid #cfc3aa;
+  text-align:left;
+}
+.document-table th{
+  color:#78694f;
+  font-family:Arial,sans-serif;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.star-mark{
+  display:inline-block;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  vertical-align:middle;
+  margin-left:5px;
+}
+.star-mark.dark{
+  background:#202a33;
+  border:1px solid #101820;
+  box-shadow:0 0 2px #0005;
+}
+.star-mark.silver{
+  background:#d3d5d4;
+  border:2px solid #777f84;
+  box-shadow:0 0 2px #0005;
+}
+.cipher{
+  background:#e8dfcb;
+  padding:20px;
+  text-align:center;
+  font-family:monospace;
+  font-size:30px;
+  letter-spacing:10px;
+  font-weight:bold;
+  border:1px dashed #9f8c67;
+  margin:20px 0;
+}
+.statement{
+  border-bottom:1px solid #cfc3aa;
+  padding:12px 0;
+}
+.statement strong{color:#8d1d2e}
+.signal-box{
+  background:#e8dfcb;
+  border:1px solid #bcae8e;
+  padding:20px 10px;
+  margin:20px 0;
+  text-align:center;
+}
+.signal-line{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.signal{
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  border:3px solid #6f6a5e;
+  box-shadow:inset 0 0 5px #0005,0 1px 3px #0003;
+}
+.signal.red{background:#a62b32}
+.signal.blue{background:#315c87}
+.signal-caption{
+  color:#71664f;
+  font-size:12px;
+  text-align:center;
+  margin-top:12px;
+}
+.document-footer{
+  border-top:1px solid #c8b99a;
+  padding-top:12px;
+  color:#8a7b61;
+  font-size:11px;
+  text-align:right;
+  font-style:italic;
+}
+
+/* ZAHLENSCHLOSS */
+
+.lock-card{
+  padding:28px 25px;
+  text-align:center;
+}
+.lock-card h2{
+  color:var(--red);
+  font-family:Arial,sans-serif;
+  letter-spacing:3px;
+  font-size:22px;
+}
+.lock-card p{
+  color:#655b49;
+  line-height:1.6;
+}
+.lock-display{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin:25px 0;
+}
+.lock-digit{
+  width:54px;
+  height:67px;
+  background:#242521;
+  color:#e6d49c;
+  border:3px solid #9e8957;
+  font-family:Arial,sans-serif;
+  font-size:30px;
+  text-align:center;
+  outline:none;
+  border-radius:3px;
+  box-shadow:inset 0 0 10px #000;
+}
+.lock-digit:focus{border-color:var(--red)}
+.keypad{
+  display:grid;
+  grid-template-columns:repeat(3,65px);
+  justify-content:center;
+  gap:8px;
+  margin:15px auto;
+}
+.keypad button{
+  height:48px;
+  border:1px solid #9f8d69;
+  background:linear-gradient(#fdf8e9,#e2d7bd);
+  color:#393329;
+  font-family:Arial,sans-serif;
+  font-size:19px;
+  font-weight:bold;
+  box-shadow:0 2px 3px #0002;
+}
+.keypad button:active{transform:translateY(2px)}
+.lock-actions{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+.action-button{
+  background:var(--red);
+  color:white;
+  border:0;
+  padding:13px 22px;
+  font-family:Arial,sans-serif;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+.action-button.secondary{background:#5a5346}
+.lock-message{
+  min-height:22px;
+  color:var(--red);
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  margin-top:12px;
+}
+
+/* FINALE */
+
+.success-overlay{
+  position:fixed;
+  inset:0;
+  z-index:500;
+  background:#101923ee;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.success-overlay.show{display:flex}
+.success-card{
+  max-width:520px;
+  width:100%;
+  background:#f7f3e8;
+  padding:38px 28px;
+  text-align:center;
+  border-top:8px solid var(--gold);
+  box-shadow:0 20px 60px #0009;
+  animation:modalIn .5s ease;
+}
+.success-card h2{
+  color:var(--red);
+  font-family:Arial,sans-serif;
+  letter-spacing:2px;
+}
+.success-card p{
+  line-height:1.7;
+  color:#554b3b;
+}
+.success-card button{
+  background:var(--red);
+  color:white;
+  border:0;
+  padding:15px 38px;
+  margin-top:15px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+@media(max-width:850px){
+  .room-layout{grid-template-columns:1fr}
+  .console{min-height:320px}
+  .control-panel{max-width:180px}
+}
+@media(max-width:500px){
+  header{height:58px;padding:0 12px}
+  .header-title{font-size:15px}
+  .header-right{font-size:9px}
+  main{padding:14px 8px 35px}
+  .book{padding:16px}
+  .book p{font-size:14px}
+  .observatory{padding:9px;border-width:5px}
+  .file{min-height:140px}
+  .document{padding:17px}
+  .document p{font-size:14px}
+  .lock-digit{width:48px;height:60px}
+  .keypad{grid-template-columns:repeat(3,58px)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="images.png" alt="LOCKEDDOORS">
+  <div class="header-title">LOCKEDDOORS</div>
+  <div class="header-right">TÜR 05</div>
+</header>
+
+<div class="intro" id="intro">
+  <img src="images.png" alt="">
+  <div class="intro-number">5</div>
+</div>
+
+<main>
+
+  <section class="book">
+    <div class="book-label">LOCKEDDOORS · TÜR 05</div>
+    <p>
+      Hoch oben, weit entfernt von den Lichtern der Stadt,
+      steht ein altes Observatorium. Seit Jahren ist es verlassen.
+      Doch in der vergangenen Nacht wurde dort ein Signal empfangen.
+      Vier Aufzeichnungen sind geblieben. Jede enthält eine Ziffer.
+      Die Reihenfolge der Akten ist entscheidend.
+    </p>
+  </section>
+
+  <div class="heading">
+    <h1>DAS OBSERVATORIUM</h1>
+    <p>ASTRONOMISCHE FORSCHUNGSSTATION · NACHTARCHIV</p>
+  </div>
+
+  <section class="observatory">
+    <div class="room-sign">
+      OBSERVATORIUM · SEKTION 05 · ZUGANG BESCHRÄNKT
+    </div>
+
+    <div class="room-layout">
+
+      <div class="archive">
+        <div class="archive-heading">
+          STERNENKARTEN · FUNKPROTOKOLLE · AUFZEICHNUNGEN
+        </div>
+
+        <div class="file-grid">
+
+          <div class="file" id="file1" onclick="openDocument(1)">
+            <div class="file-number">01</div>
+            <div class="file-label">STERNENKARTE</div>
+            <div class="file-handle"></div>
+            <div class="file-status" id="status1">VERSCHLOSSENE AKTE</div>
+          </div>
+
+          <div class="file" id="file2" onclick="openDocument(2)">
+            <div class="file-number">02</div>
+            <div class="file-label">FUNKSPRUCH</div>
+            <div class="file-handle"></div>
+            <div class="file-status" id="status2">VERSCHLOSSENE AKTE</div>
+          </div>
+
+          <div class="file" id="file3" onclick="openDocument(3)">
+            <div class="file-number">03</div>
+            <div class="file-label">PERSONALLOG</div>
+            <div class="file-handle"></div>
+            <div class="file-status" id="status3">VERSCHLOSSENE AKTE</div>
+          </div>
+
+          <div class="file" id="file4" onclick="openDocument(4)">
+            <div class="file-number">04</div>
+            <div class="file-label">SIGNALARCHIV</div>
+            <div class="file-handle"></div>
+            <div class="file-status" id="status4">VERSCHLOSSENE AKTE</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="console">
+        <div class="console-label">ZENTRALE STEUERKONSOLE</div>
+
+        <div class="control-panel" onclick="openLock()">
+          <div class="panel-title">STATION 05</div>
+          <div class="panel-display">----</div>
+          <div class="panel-dial"></div>
+          <div class="panel-caption">SICHERHEITSSCHLOSS</div>
+        </div>
+
+        <div class="console-status" id="consoleStatus">
+          SYSTEM: <span>GESPERRT</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- DOKUMENTFENSTER -->
+
+<div class="modal" id="documentModal">
+  <div class="modal-card">
+    <div class="modal-top">
+      <strong id="documentTopTitle">ARCHIVDOKUMENT</strong>
+      <button class="close-modal" onclick="closeDocument()">×</button>
+    </div>
+    <div class="document" id="documentContent"></div>
+  </div>
+</div>
+
+<!-- ZAHLENSCHLOSS -->
+
+<div class="modal" id="lockModal">
+  <div class="modal-card" style="max-width:460px">
+    <div class="modal-top">
+      <strong>STATION 05 · SICHERHEITSSCHLOSS</strong>
+      <button class="close-modal" onclick="closeLock()">×</button>
+    </div>
+
+    <div class="lock-card">
+      <h2>CODE EINGEBEN</h2>
+      <p>Vier Stellen. Eine Kombination.</p>
+
+      <div class="lock-display">
+        <input class="lock-digit" id="digit0" inputmode="numeric" maxlength="1" autocomplete="off">
+        <input class="lock-digit" id="digit1" inputmode="numeric" maxlength="1" autocomplete="off">
+        <input class="lock-digit" id="digit2" inputmode="numeric" maxlength="1" autocomplete="off">
+        <input class="lock-digit" id="digit3" inputmode="numeric" maxlength="1" autocomplete="off">
+      </div>
+
+      <div class="keypad">
+        <button onclick="keyPress('1')">1</button>
+        <button onclick="keyPress('2')">2</button>
+        <button onclick="keyPress('3')">3</button>
+        <button onclick="keyPress('4')">4</button>
+        <button onclick="keyPress('5')">5</button>
+        <button onclick="keyPress('6')">6</button>
+        <button onclick="keyPress('7')">7</button>
+        <button onclick="keyPress('8')">8</button>
+        <button onclick="keyPress('9')">9</button>
+        <button onclick="clearDigits()">C</button>
+        <button onclick="keyPress('0')">0</button>
+        <button onclick="deleteDigit()">←</button>
+      </div>
+
+      <div class="lock-actions">
+        <button class="action-button" onclick="checkCode()">BESTÄTIGEN</button>
+        <button class="action-button secondary" onclick="closeLock()">ZURÜCK</button>
+      </div>
+
+      <div class="lock-message" id="lockMessage"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ERFOLG -->
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <h2>SIGNAL WIEDERHERGESTELLT</h2>
+    <p>
+      Die Steuerkonsole erwacht zum Leben.
+      Ein altes Teleskop beginnt sich langsam zu bewegen.
+      Auf dem Bildschirm erscheint eine letzte Nachricht:
+      <br><br>
+      <strong>„Das Universum ist größer, als ihr denkt. Und dies war erst der Anfang.“</strong>
+    </p>
+    <button onclick="continueGame()">WEITER</button>
+  </div>
+</div>
+
+<audio id="backgroundMusic"
+src="hitslab-magic-fantasy-fairy-tale-644605.mp3"
+loop></audio>
+
+<script>
+const backgroundMusic=document.getElementById("backgroundMusic");
+backgroundMusic.volume=0.3;
+
+window.addEventListener("load",()=>{
+  backgroundMusic.play().catch(()=>{});
+  setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+  },3800);
+});
+
+window.addEventListener("pointerdown",()=>{
+  backgroundMusic.play().catch(()=>{});
+},{once:true});
+
+/*
+  INTERNE LÖSUNGSLOGIK:
+
+  AKTE 01:
+  6 dunkle Markierungen = erste Ziffer 6.
+  3 silberne Ringe = Verschiebung für Akte 02.
+
+  AKTE 02:
+  QHXQ rückwärts um 3 Buchstaben = NEUN.
+  Zweite Ziffer 9.
+
+  AKTE 03:
+  4 von 5 Aussagen sind wahr.
+  Dritte Ziffer 4.
+
+  AKTE 04:
+  Das Signal wechselt 3-mal die Farbe.
+  Vierte Ziffer 3.
+
+  RICHTIGER CODE: 6943
+*/
+
+const documents={
+
+1:`
+<div class="document-heading">
+  <small>OBSERVATORIUM · DOKUMENT 01</small>
+  <h2>STERNENKARTE</h2>
+  <small>HIMMELSAUFNAHME · 18. NOVEMBER</small>
+</div>
+
+<p>
+  Während der letzten Beobachtungsnacht wurden mehrere
+  Himmelskörper auf einer Karte markiert.
+  Der zuständige Astronom hinterließ folgende Abschrift
+  für die nächste Schicht.
+</p>
+
+<table class="document-table">
+<tr><th>OBJEKT</th><th>BEOBACHTUNG</th></tr>
+<tr><td>Alnitak</td><td><span class="star-mark dark"></span></td></tr>
+<tr><td>Bellatrix</td><td><span class="star-mark silver"></span></td></tr>
+<tr><td>Capella</td><td><span class="star-mark dark"></span></td></tr>
+<tr><td>Deneb</td><td><span class="star-mark dark"></span></td></tr>
+<tr><td>Electra</td><td><span class="star-mark silver"></span></td></tr>
+<tr><td>Fomalhaut</td><td><span class="star-mark dark"></span></td></tr>
+<tr><td>Gienah</td><td><span class="star-mark dark"></span></td></tr>
+<tr><td>Hamal</td><td><span class="star-mark silver"></span></td></tr>
+<tr><td>Izar</td><td><span class="star-mark dark"></span></td></tr>
+</table>
+
+<div class="document-note">
+  Handschriftlicher Vermerk:<br>
+  „Die dunklen Markierungen gehören zum ersten Siegel.
+  Die silbernen Ringe bestimmen die Verschiebung der
+  verschlüsselten Nachricht.“
+</div>
+
+<p>
+  Die Zeichen wurden absichtlich nicht entfernt.
+</p>
+
+<div class="document-footer">
+  Beobachtungsleitung · Station 05
+</div>
+`,
+
+2:`
+<div class="document-heading">
+  <small>OBSERVATORIUM · DOKUMENT 02</small>
+  <h2>UNBEKANNTER FUNKSPRUCH</h2>
+  <small>EMPFANGEN UM 02:17 UHR</small>
+</div>
+
+<p>
+  Das Signal wurde nur wenige Sekunden lang empfangen.
+  Die automatische Übersetzung konnte den Inhalt nicht erkennen.
+  Gespeichert wurde lediglich die folgende Zeichenfolge:
+</p>
+
+<div class="cipher">QHXQ</div>
+
+<div class="document-note">
+  Notiz des Funktechnikers:<br><br>
+  „Die Buchstaben wurden im Alphabet nach vorne verschoben.
+  Um die Nachricht zu lesen, muss man sie rückwärts bewegen.
+  Die richtige Anzahl der Schritte befindet sich in der
+  Sternenkarte.“
+</div>
+
+<p>
+  Das Alphabet beginnt bei A und endet bei Z.
+  Nach A wird beim Rückwärtszählen wieder bei Z begonnen.
+</p>
+
+<p>
+  Der empfangene Text besteht aus einem einzigen Wort.
+</p>
+
+<div class="document-footer">
+  Funkprotokoll · Empfang 02:17
+</div>
+`,
+
+3:`
+<div class="document-heading">
+  <small>OBSERVATORIUM · DOKUMENT 03</small>
+  <h2>PERSONALPROTOKOLL</h2>
+  <small>BEFRAGUNG NACH DEM SIGNALAUSFALL</small>
+</div>
+
+<p>
+  In der Nacht des Vorfalls befanden sich vier Personen
+  in der Forschungsstation. Fünf Aussagen wurden
+  anschließend zu Protokoll genommen.
+</p>
+
+<div class="statement">
+  <strong>MARA:</strong><br>
+  „Ich traf vor Leon in der Station ein.“
+</div>
+
+<div class="statement">
+  <strong>LEON:</strong><br>
+  „Ich kam vor dem Direktor an.“
+</div>
+
+<div class="statement">
+  <strong>VOSS:</strong><br>
+  „Der Direktor traf nach Leon ein.“
+</div>
+
+<div class="statement">
+  <strong>NERI:</strong><br>
+  „Ich war die letzte Person im Gebäude.“
+</div>
+
+<div class="statement">
+  <strong>UNTERZEICHNETE NOTIZ:</strong><br>
+  „Neri traf vor Mara ein.“
+</div>
+
+<div class="document-note">
+  Vermerk der Untersuchungsleitung:<br>
+  „Nicht jede Aussage ist wahr. Die Anzahl der Aussagen,
+  die mit dem tatsächlichen Zeitprotokoll übereinstimmen,
+  ist entscheidend.“
+</div>
+
+<p>
+  Die tatsächlichen Ankunftszeiten befinden sich
+  im nächsten Dokument.
+</p>
+
+<div class="document-footer">
+  Personalabteilung · Protokoll 03
+</div>
+`,
+
+4:`
+<div class="document-heading">
+  <small>OBSERVATORIUM · DOKUMENT 04</small>
+  <h2>ZEITPROTOKOLL & SIGNALARCHIV</h2>
+  <small>AUFZEICHNUNG DER NACHTSCHICHT</small>
+</div>
+
+<p><strong>Teil A – Tatsächliche Ankunftszeiten</strong></p>
+
+<table class="document-table">
+<tr><th>PERSON</th><th>UHRZEIT</th></tr>
+<tr><td>Mara</td><td>20:10 Uhr</td></tr>
+<tr><td>Leon</td><td>20:25 Uhr</td></tr>
+<tr><td>Direktor Voss</td><td>20:40 Uhr</td></tr>
+<tr><td>Neri</td><td>21:05 Uhr</td></tr>
+</table>
+
+<div class="document-note">
+  Die Zeitangaben wurden durch das automatische
+  Eingangssystem bestätigt.
+</div>
+
+<p><strong>Teil B – Aufgezeichnete Signalfolge</strong></p>
+
+<p>
+  Während des Signalempfangs wurden die folgenden
+  Farbsignale nacheinander registriert.
+</p>
+
+<div class="signal-box">
+  <div class="signal-line">
+    <span class="signal red"></span>
+    <span class="signal red"></span>
+    <span class="signal blue"></span>
+    <span class="signal blue"></span>
+    <span class="signal red"></span>
+    <span class="signal red"></span>
+    <span class="signal blue"></span>
+    <span class="signal blue"></span>
+    <span class="signal blue"></span>
+  </div>
+  <div class="signal-caption">
+    Originalaufzeichnung · Reihenfolge von links nach rechts
+  </div>
+</div>
+
+<div class="document-note">
+  Letzter Vermerk des Funktechnikers:<br>
+  „Nicht die Anzahl der einzelnen Lichtsignale ist wichtig.
+  Zählt nur, wie oft das Signal seine Farbe wechselt.“
+</div>
+
+<div class="document-footer">
+  Signalarchiv · Aufzeichnung 04
+</div>
+`
+};
+
+/* AKTEN ÖFFNEN */
+
+function openDocument(number){
+  document.getElementById("file"+number).classList.add("opened");
+  document.getElementById("status"+number).textContent="AKTE GEÖFFNET";
+  document.getElementById("documentTopTitle").textContent=
+    "AKTE 0"+number+" · OBSERVATORIUM";
+  document.getElementById("documentContent").innerHTML=documents[number];
+  document.getElementById("documentModal").classList.add("show");
+}
+
+function closeDocument(){
+  document.getElementById("documentModal").classList.remove("show");
+}
+
+/* ZAHLENSCHLOSS */
+
+function openLock(){
+  document.getElementById("lockModal").classList.add("show");
+  document.getElementById("lockMessage").textContent="";
+}
+
+function closeLock(){
+  document.getElementById("lockModal").classList.remove("show");
+}
+
+function getDigits(){
+  return [0,1,2,3].map(i=>
+    document.getElementById("digit"+i).value
+  );
+}
+
+function keyPress(number){
+  const inputs=[0,1,2,3].map(i=>
+    document.getElementById("digit"+i)
+  );
+
+  let index=inputs.findIndex(input=>input.value==="");
+  if(index===-1)return;
+
+  inputs[index].value=number;
+
+  if(index<3){
+    inputs[index+1].focus();
+  }
+}
+
+function clearDigits(){
+  for(let i=0;i<4;i++){
+    document.getElementById("digit"+i).value="";
+  }
+  document.getElementById("digit0").focus();
+}
+
+function deleteDigit(){
+  const inputs=[0,1,2,3].map(i=>
+    document.getElementById("digit"+i)
+  );
+
+  let index=inputs.findIndex(input=>input.value==="");
+
+  if(index===-1)index=3;
+  else index=Math.max(0,index-1);
+
+  inputs[index].value="";
+  inputs[index].focus();
+}
+
+document.querySelectorAll(".lock-digit").forEach((input,index,all)=>{
+  input.addEventListener("input",()=>{
+    input.value=input.value.replace(/[^0-9]/g,"").slice(0,1);
+
+    if(input.value&&index<3){
+      all[index+1].focus();
+    }
+  });
+
+  input.addEventListener("keydown",event=>{
+    if(event.key==="Backspace"&&!input.value&&index>0){
+      all[index-1].focus();
+    }
+
+    if(event.key==="Enter"){
+      checkCode();
+    }
+  });
+});
+
+function checkCode(){
+  const code=getDigits().join("");
+
+  if(code.length!==4){
+    document.getElementById("lockMessage").textContent=
+      "Bitte alle vier Stellen eingeben.";
+    return;
+  }
+
+  if(code==="6943"){
+    closeLock();
+
+    document.getElementById("consoleStatus").innerHTML=
+      'SYSTEM: <span>SIGNAL WIEDERHERGESTELLT</span>';
+
+    document.getElementById("successOverlay").classList.add("show");
+    backgroundMusic.volume=0.18;
+
+  }else{
+    window.location.href="Wrong.html?return=door5.html";
+  }
+}
+
+/* WEITER */
+
+function continueGame(){
+  window.location.href="door6.html";
+}
+</script>
+
+</body>
+</html>
