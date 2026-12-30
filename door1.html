@@ -400,6 +400,18 @@ footer{
 <body>
 
 <!-- =================================
+     HINTERGRUNDMUSIK
+================================= -->
+
+<audio
+ id="backgroundMusic"
+ src="hitslab-magic-fantasy-fairy-tale-644605.mp3"
+ loop
+ preload="auto">
+</audio>
+
+
+<!-- =================================
      AUTOMATISCHER TÜR-EINSTIEG
 ================================= -->
 
@@ -512,6 +524,36 @@ footer{
 
 
 <script>
+
+/* =================================
+   HINTERGRUNDMUSIK
+================================= */
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+
+backgroundMusic.volume = 0.35;
+
+function startBackgroundMusic(){
+
+ if(!backgroundMusic.paused){
+  return;
+ }
+
+ backgroundMusic.play().catch(function(){
+  // Autoplay kann vom Browser blockiert werden.
+ });
+
+}
+
+// Erster automatischer Startversuch
+window.addEventListener("load",function(){
+ startBackgroundMusic();
+});
+
+// Ersatzstart nach einer Benutzerinteraktion
+document.addEventListener("pointerdown",startBackgroundMusic);
+document.addEventListener("keydown",startBackgroundMusic);
+
 
 /* =================================
    AUTOMATISCHER ZOOM
