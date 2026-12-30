@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Falsche Antwort</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #333;
+}
+
+.card {
+    width: 100%;
+    max-width: 470px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+    padding: 45px 30px 30px;
+    text-align: center;
+    box-shadow: 0 12px 45px rgba(0,0,0,0.09);
+    animation: cardAppear 0.7s ease both;
+}
+
+.error-icon {
+    width: 145px;
+    height: 145px;
+    margin: 0 auto 30px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.error-icon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 5px solid #bf1532;
+    border-radius: 50%;
+    opacity: 0.12;
+    animation: circlePulse 2s ease-in-out infinite;
+}
+
+.x-mark {
+    color: #bf1532;
+    font-size: 145px;
+    font-weight: 300;
+    line-height: 1;
+    animation: xAppear 0.8s cubic-bezier(.2,.8,.2,1) both,
+               xPulse 2.5s ease-in-out 0.8s infinite;
+}
+
+.message {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 38px;
+    color: #bf1532;
+}
+
+.confirm-button {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 17px 20px;
+    background: #bf1532;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.confirm-button:hover {
+    background: #991027;
+    transform: translateY(-2px);
+}
+
+.confirm-button:active {
+    transform: scale(0.98);
+}
+
+@keyframes xAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-90deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.15) rotate(8deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes xPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes circlePulse {
+    0%, 100% {
+        transform: scale(0.9);
+        opacity: 0.08;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: 0.2;
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 35px 22px 24px;
+    }
+
+    .message {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="error-icon">
+        <div class="x-mark">×</div>
+    </div>
+
+    <div class="message">
+        Leider war deine Angabe nicht richtig.
+    </div>
+
+    <button class="confirm-button" onclick="goBackToPuzzle()">
+        VERSTANDEN
+    </button>
+
+</main>
+
+<script>
+function goBackToPuzzle() {
+    const params = new URLSearchParams(window.location.search);
+    const returnPage = params.get("return");
+
+    // Nur lokale HTML-Seiten zulassen.
+    // Verhindert, dass die Fehlerseite auf fremde Webseiten weiterleitet.
+    if (
+        returnPage &&
+        /^[a-zA-Z0-9_-]+\.html$/.test(returnPage)
+    ) {
+        window.location.href = returnPage;
+    } else {
+        window.location.href = "index.html";
+    }
+}
+</script>
+
+</body>
+</html>
