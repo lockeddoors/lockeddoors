@@ -243,6 +243,42 @@ main{
  margin:0;
 }
 
+/* EXPERIENCE TIP */
+
+.experience-tip{
+ display:flex;
+ align-items:center;
+ gap:18px;
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:16px;
+ margin:35px 0 25px;
+ text-align:left;
+ box-shadow:0 4px 14px rgba(40,30,50,.05);
+}
+
+.experience-tip img{
+ width:105px;
+ height:105px;
+ object-fit:cover;
+ border-radius:8px;
+ flex-shrink:0;
+}
+
+.experience-tip h3{
+ color:var(--wine);
+ font-size:14px;
+ margin:0 0 8px;
+}
+
+.experience-tip p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+ margin:0;
+}
+
 /* END */
 
 .end-section{
@@ -276,6 +312,7 @@ main{
  letter-spacing:1px;
  text-decoration:none;
  transition:.2s;
+ margin:5px;
 }
 
 .back-button:hover{
@@ -349,6 +386,31 @@ footer{
   padding:21px;
  }
 
+ .experience-tip{
+  gap:12px;
+  padding:12px;
+ }
+
+ .experience-tip img{
+  width:85px;
+  height:85px;
+ }
+
+}
+
+@media(max-width:380px){
+
+ .experience-tip{
+  flex-direction:column;
+  align-items:flex-start;
+ }
+
+ .experience-tip img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+ }
+
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -387,7 +449,7 @@ footer{
    UNLOCK THE UNKNOWN
   </div>
 
-  <h1>SPIELERKLÄRUNG</h1>
+  <h1>SPIELERERKLÄRUNG</h1>
 
   <p>
    Willkommen bei LOCKEDDOORS. Hier erfährst du,
@@ -572,8 +634,34 @@ footer{
    Rätsel zu lösen und Tür für Tür weiterzukommen.
   </p>
 
+  <!-- AUDIO-EMPFEHLUNG -->
+
+  <div class="experience-tip">
+
+   <img src="IMG_0322.jpeg" alt="Empfehlung für das Spielerlebnis">
+
+   <div>
+    <h3>Empfehlung für die maximale Experience</h3>
+
+    <p>
+     Für das bestmögliche Spielerlebnis empfehlen wir,
+     eine Musikbox oder einen Lautsprecher mit deinem
+     Gerät zu verbinden. So kannst du alle Geräusche
+     hören und die passende Stimmung zur jeweiligen
+     Situation erleben.
+    </p>
+   </div>
+
+  </div>
+
+  <!-- BUTTONS -->
+
   <a class="back-button" href="index.html">
    ZURÜCK ZUR STARTSEITE
+  </a>
+
+  <a class="back-button" href="door1.html">
+   SPIEL STARTEN
   </a>
 
  </section>
