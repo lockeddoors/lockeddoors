@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+
+<title>LOCKEDDOORS – DOOR 1</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=EB+Garamond:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap');
+
+:root{
+ --wine:#bf1532;
+ --yellow:#E9B92E;
+ --text:#292438;
+ --muted:#858093;
+ --border:#EAE6F0;
+}
+
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ background:#fff;
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+ height:70px;
+ padding:0 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#fff;
+ border-bottom:1px solid #F3E9EB;
+ box-shadow:0 3px 15px rgba(100,30,45,.06);
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ color:var(--wine);
+ font-family:'Orbitron',sans-serif;
+ font-weight:800;
+ font-size:17px;
+ letter-spacing:2px;
+}
+
+.logo img{
+ width:36px;
+ height:36px;
+ object-fit:contain;
+}
+
+.header-label{
+ color:var(--wine);
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:2px;
+}
+
+/* MAIN */
+
+main{
+ width:100%;
+ margin:auto;
+}
+
+/* OLD BOOK */
+
+.book-area{
+ padding:45px 20px 30px;
+ display:flex;
+ justify-content:center;
+}
+
+.old-book{
+ position:relative;
+ width:min(780px,100%);
+ padding:35px 42px;
+ background:
+ linear-gradient(90deg,rgba(115,79,38,.06),transparent 8%,transparent 92%,rgba(115,79,38,.05)),
+ #F8F1DF;
+ border:1px solid #E5D6B8;
+ box-shadow:
+ 0 7px 22px rgba(75,55,30,.12),
+ inset 0 0 25px rgba(135,99,48,.07);
+ transform:rotate(-.3deg);
+}
+
+.old-book::before{
+ content:"";
+ position:absolute;
+ left:12px;
+ top:12px;
+ bottom:12px;
+ width:2px;
+ background:rgba(143,104,57,.16);
+}
+
+.book-text{
+ font-family:'EB Garamond',serif;
+ font-size:clamp(19px,3vw,24px);
+ line-height:1.75;
+ color:#493A28;
+ text-align:center;
+}
+
+.book-text p{
+ margin:0;
+}
+
+.book-decoration{
+ height:1px;
+ width:65px;
+ background:#B69B6D;
+ margin:0 auto 20px;
+}
+
+/* MAIN IMAGE */
+
+.image-area{
+ width:100%;
+ background:#fff;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:10px 0 25px;
+}
+
+.main-image{
+ display:block;
+ width:100%;
+ max-width:1600px;
+ height:auto;
+ object-fit:contain;
+}
+
+/* SOLUTION AREA */
+
+.solution-area{
+ width:min(620px,90%);
+ margin:25px auto 70px;
+ text-align:center;
+}
+
+.solution-title{
+ font-family:'Orbitron',sans-serif;
+ color:var(--wine);
+ font-size:clamp(19px,4vw,25px);
+ margin:0 0 12px;
+}
+
+.solution-description{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+ margin:0 0 22px;
+}
+
+.solution-form{
+ display:flex;
+ flex-direction:column;
+ gap:13px;
+}
+
+.solution-input{
+ width:100%;
+ padding:17px 18px;
+ border:1px solid #DED9E3;
+ border-radius:9px;
+ outline:none;
+ background:#fff;
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ font-size:15px;
+ text-align:center;
+ transition:.2s;
+}
+
+.solution-input:focus{
+ border-color:var(--wine);
+ box-shadow:0 0 0 3px rgba(191,21,50,.08);
+}
+
+.solution-input::placeholder{
+ color:#AAA5B1;
+}
+
+.submit-button{
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:9px;
+ background:var(--wine);
+ color:white;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:2px;
+ transition:.2s;
+}
+
+.submit-button:hover{
+ background:#9E1028;
+ transform:translateY(-2px);
+}
+
+.submit-button:active{
+ transform:scale(.98);
+}
+
+/* FOOTER */
+
+footer{
+ border-top:1px solid var(--border);
+ padding:23px 15px;
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+ header{
+  height:62px;
+  padding:0 4%;
+ }
+
+ .logo{
+  font-size:14px;
+  gap:7px;
+  letter-spacing:1px;
+ }
+
+ .logo img{
+  width:31px;
+  height:31px;
+ }
+
+ .header-label{
+  font-size:9px;
+  letter-spacing:1px;
+ }
+
+ .book-area{
+  padding:25px 12px 20px;
+ }
+
+ .old-book{
+  padding:27px 24px;
+ }
+
+ .book-text{
+  font-size:19px;
+  line-height:1.65;
+ }
+
+ .image-area{
+  padding:5px 0 15px;
+ }
+
+ .solution-area{
+  margin-top:20px;
+  margin-bottom:45px;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,
+ *::before,
+ *::after{
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">
+  <img src="images.png" alt="LOCKEDDOORS">
+  LOCKEDDOORS
+ </div>
+
+ <div class="header-label">
+  DOOR 1
+ </div>
+
+</header>
+
+<main>
+
+ <!-- ALTES BUCH -->
+
+ <section class="book-area">
+
+  <div class="old-book">
+
+   <div class="book-decoration"></div>
+
+   <div class="book-text">
+    <p>
+     Oh, wer hat sich denn da wieder auf die Reise gemacht,
+     wollt ihr etwa auch zum zweithöchsten Berg der Welt?
+     Diese Reise haben nicht viele angetreten, doch wer
+     genau schaut, wird verstehen: Als Zweiter wird es
+     weitergehen. Doch das Lösungswort ist so leicht:
+     Nimm all das Zweite und hau raus, von links nach rechts,
+     du hast es! Applaus!
+    </p>
+   </div>
+
+  </div>
+
+ </section>
+
+ <!-- WEGWEISER-BILD -->
+
+ <section class="image-area">
+
+  <img
+   class="main-image"
+   src="Handgemachter%20Wegweiser%20mit%20Wanderern.png"
+   alt="Zwei Wanderer vor einem Wegweiser mit verschiedenen Richtungen"
+  >
+
+ </section>
+
+ <!-- LÖSUNGSWORT -->
+
+ <section class="solution-area">
+
+  <h1 class="solution-title">
+   LÖSUNGSWORT
+  </h1>
+
+  <p class="solution-description">
+   Gib das gesuchte Lösungswort ein, um deinen Weg fortzusetzen.
+  </p>
+
+  <form class="solution-form" id="solutionForm">
+
+   <input
+    class="solution-input"
+    type="text"
+    id="solutionInput"
+    placeholder="Lösungswort eintragen ..."
+    autocomplete="off"
+    autocapitalize="off"
+    spellcheck="false"
+    required
+   >
+
+   <button class="submit-button" type="submit">
+    BESTÄTIGEN
+   </button>
+
+  </form>
+
+ </section>
+
+</main>
+
+<footer>
+ LOCKEDDOORS © 2027 · UNLOCK THE UNKNOWN.
+</footer>
+
+<script>
+
+const solutionForm = document.getElementById("solutionForm");
+const solutionInput = document.getElementById("solutionInput");
+
+solutionForm.addEventListener("submit", function(event){
+
+ event.preventDefault();
+
+ const answer = solutionInput.value
+  .trim()
+  .toLocaleLowerCase("de-DE");
+
+ if(answer === "brunnen"){
+
+  window.location.href = "door2.html";
+
+ }else{
+
+  window.location.href = "Wrong.html";
+
+ }
+
+});
+
+</script>
+
+</body>
+</html>
