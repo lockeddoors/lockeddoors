@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 9</title>
+<style>
+:root{
+  --red:#bf1532;
+  --gold:#f2c94c;
+  --dark:#101116;
+  --panel:#1b1d25;
+  --muted:#a9aab3;
+  --line:rgba(255,255,255,.13);
+  --green:#58d69a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:#101116;color:#f5f4f0;
+  font-family:Arial,Helvetica,sans-serif;min-height:100vh;
+  overflow-x:hidden;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+  height:68px;background:#fff;color:#24242a;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;position:relative;z-index:5;
+  box-shadow:0 3px 18px #0005;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.brand img{width:42px;height:42px;object-fit:contain}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#777;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:20px;font-size:12px;color:#777}
+.door-number{
+  color:var(--gold);font-size:43px;font-weight:900;line-height:1;
+  text-shadow:0 0 15px #f2c94c66;animation:numberPulse 2.4s infinite ease-in-out;
+}
+@keyframes numberPulse{
+  0%,100%{transform:scale(1);text-shadow:0 0 10px #f2c94c44}
+  50%{transform:scale(1.09);text-shadow:0 0 25px #f2c94caa}
+}
+main{width:min(1250px,94%);margin:28px auto 60px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.eyebrow{color:var(--gold);text-transform:uppercase;font-size:10px;letter-spacing:3px;font-weight:bold}
+h1{font-family:Georgia,serif;font-size:clamp(28px,5vw,46px);font-weight:normal;margin:7px 0}
+.subtitle{color:var(--muted);font-size:13px}
+.progress-wrap{width:220px;max-width:35%}
+.progress-label{display:flex;justify-content:space-between;font-size:10px;color:#aaa;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.progress-track{height:5px;background:#33343b;border-radius:5px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--gold);transition:width .5s}
+.room{
+  position:relative;min-height:570px;overflow:hidden;
+  border:1px solid #ffffff20;border-radius:12px;
+  background:
+    radial-gradient(ellipse at 50% 15%,#46404a 0%,transparent 55%),
+    linear-gradient(145deg,#27232b,#111218 75%);
+  box-shadow:0 20px 70px #0008;
+}
+.room::before{
+  content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;
+  background-image:
+  radial-gradient(1px 1px at 10% 20%,white 100%,transparent),
+  radial-gradient(2px 2px at 70% 15%,white 100%,transparent),
+  radial-gradient(1px 1px at 35% 45%,white 100%,transparent),
+  radial-gradient(1px 1px at 85% 70%,white 100%,transparent);
+  background-size:190px 160px,250px 210px,170px 190px,230px 170px;
+}
+.room-content{position:relative;z-index:1;padding:24px}
+.room-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.room-heading h2{font-family:Georgia,serif;font-size:25px;font-weight:normal;margin:0}
+.room-tag{border:1px solid #ffffff30;padding:7px 11px;border-radius:4px;color:#c6c4bd;font-size:10px;letter-spacing:1px}
+.section{display:none;animation:appear .5s ease}
+.section.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.panel{background:#191a22eF;border:1px solid var(--line);border-radius:9px;padding:20px;box-shadow:0 10px 30px #0003}
+.panel-title{color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+button.action{
+  background:var(--red);color:white;border:0;border-radius:5px;
+  padding:12px 19px;font-weight:bold;transition:.2s;
+}
+button.action:hover{filter:brightness(1.18);transform:translateY(-1px)}
+button.secondary{background:#343640;color:#eee;border:1px solid #ffffff20;border-radius:5px;padding:10px 15px}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+.feedback{min-height:22px;margin-top:13px;font-size:12px;color:#e7c56b}
+.success-text{color:var(--green)!important}
+.danger-text{color:#f18a8a!important}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.divider{height:1px;background:var(--line);margin:18px 0}
+input[type=text],input[type=number],select{
+  background:#101116;border:1px solid #555761;color:#fff;
+  border-radius:5px;padding:11px;width:100%;outline:none;
+}
+input:focus,select:focus{border-color:var(--gold)}
+.notice{
+  border-left:3px solid var(--gold);background:#f2c94c12;
+  padding:12px 15px;color:#ded6c2;font-size:12px;line-height:1.7;margin:14px 0;
+}
+.book-overlay{
+  position:fixed;inset:0;background:#08090def;z-index:20;
+  display:flex;justify-content:center;align-items:center;padding:20px;
+}
+.book{
+  width:min(640px,100%);background:#e9dfc5;color:#28231c;
+  padding:34px;border-radius:5px;box-shadow:0 25px 100px #000;
+  border:8px solid #79664a;
+}
+.book h2{font-family:Georgia,serif;text-align:center;font-size:29px;margin:0 0 20px;color:#493b2a}
+.book p{font-family:Georgia,serif;font-size:16px;line-height:1.75}
+.book-foot{text-align:center;margin-top:22px}
+.book button{background:#493b2a;color:#fff;border:0;padding:12px 24px;border-radius:3px}
+.scene{
+  min-height:280px;border:1px solid #ffffff20;border-radius:8px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#36303a,#17151b 75%);
+}
+.museum-hall{
+  display:flex;align-items:flex-end;justify-content:space-around;
+  padding:28px 15px 20px;min-height:280px;
+  background:radial-gradient(ellipse at 50% 20%,#66564255,transparent 65%),linear-gradient(#29242b,#15151a);
+}
+.pedestal{
+  width:24%;height:100px;background:linear-gradient(90deg,#544638,#8a7658,#4b3b2e);
+  position:relative;border:2px solid #a48a62;border-bottom:10px solid #352b23;
+  display:flex;align-items:center;justify-content:center;
+}
+.artifact{
+  position:absolute;bottom:100%;margin-bottom:8px;
+  font-family:Georgia,serif;font-size:38px;color:#dfc48a;
+  text-shadow:0 0 15px #e6ca8c66;
+}
+.pedestal small{position:absolute;bottom:-27px;font-size:9px;letter-spacing:1px;color:#d4c6a9;white-space:nowrap}
+.artifact-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.artifact-card{
+  background:#11131a;border:1px solid #ffffff25;border-radius:7px;
+  padding:13px 8px;text-align:center;min-height:112px;
+}
+.artifact-card .symbol{font-size:28px;color:#d5bb84;margin-bottom:8px}
+.artifact-card strong{display:block;font-size:11px;letter-spacing:1px}
+.artifact-card span{display:block;color:#a9aab3;font-size:10px;margin-top:6px}
+.order-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.order-grid label{font-size:10px;color:#bbb;display:block;margin-bottom:6px}
+.order-grid select{font-size:12px;padding:9px}
+.archive-shelves{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;
+}
+.shelf{
+  min-height:170px;background:linear-gradient(90deg,#483729,#755b40,#483729);
+  border:5px solid #34271e;border-bottom:12px solid #241b16;
+  display:flex;align-items:flex-end;justify-content:center;padding:12px;
+  position:relative;
+}
+.shelf::before{
+  content:"";position:absolute;left:8px;right:8px;top:18px;height:5px;background:#2c2119;
+}
+.shelf button{
+  width:100%;background:#c9b58e;color:#292116;border:0;
+  padding:10px 4px;font-weight:bold;font-size:11px;
+}
+.shelf.found{background:linear-gradient(90deg,#29483b,#47775b,#29483b)}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;
+  padding:9px;background:#11131a;border:1px solid #ffffff18;border-radius:5px;
+}
+.match-row strong{font-size:12px}
+.match-row select{font-size:11px;padding:8px}
+.clock-panel{
+  min-height:300px;display:flex;justify-content:center;align-items:center;
+  background:radial-gradient(circle,#3c3530,#17151a 72%);
+  border:1px solid #ffffff20;border-radius:8px;
+}
+.clock{
+  width:230px;height:230px;border-radius:50%;
+  background:radial-gradient(circle,#e7dfc9 0%,#bdb39b 75%,#746a59 100%);
+  border:10px solid #65513c;box-shadow:0 0 0 5px #29231d,0 12px 30px #0009;
+  position:relative;
+}
+.clock::before{content:"";position:absolute;inset:12px;border:1px solid #887b64;border-radius:50%}
+.clock-number{position:absolute;color:#32291f;font-family:Georgia,serif;font-weight:bold;font-size:18px;transform:translate(-50%,-50%)}
+.clock-center{width:12px;height:12px;border-radius:50%;background:#3a3025;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3}
+.hand{position:absolute;left:50%;top:50%;transform-origin:bottom center;background:#342b21;border-radius:4px;z-index:2}
+.hand.hour{width:6px;height:55px;margin-left:-3px;margin-top:-55px;transform:rotate(0deg)}
+.hand.minute{width:3px;height:82px;margin-left:-1.5px;margin-top:-82px;transform:rotate(0deg)}
+.gear-box{display:flex;justify-content:center;gap:12px;align-items:center;margin:15px 0}
+.gear{
+  width:74px;height:74px;border-radius:50%;border:7px dashed #b49b6a;
+  background:radial-gradient(circle,#3b3024 0 18%,#92764a 20% 27%,#2a2520 29%);
+  box-shadow:0 0 18px #d4b77a22;transition:transform .35s;
+}
+.gear:nth-child(2){width:94px;height:94px;border-color:#c5a873}
+.gear.turn{transform:rotate(45deg)}
+.final-machine{
+  min-height:240px;background:linear-gradient(#24242b,#111218);
+  border:1px solid #ffffff22;border-radius:8px;padding:20px;position:relative;
+}
+.drawer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
+.drawer{
+  height:65px;background:linear-gradient(#6c5943,#392e24);
+  border:2px solid #9a805a;border-radius:4px;color:#e4d4b7;
+  font-family:Georgia,serif;font-size:17px;
+}
+.drawer.selected{outline:3px solid var(--gold);background:#765b36}
+.drawer small{display:block;font:9px Arial;margin-top:3px}
+.modal{
+  display:none;position:fixed;inset:0;background:#050609e8;z-index:30;
+  justify-content:center;align-items:center;padding:18px;
+}
+.modal.show{display:flex}
+.modal-card{
+  width:min(480px,100%);background:#1b1d25;border:1px solid #ffffff25;
+  border-radius:10px;padding:28px;box-shadow:0 20px 70px #000;text-align:center;
+}
+.modal-card h2{font-family:Georgia,serif;font-weight:normal;font-size:29px}
+.modal-card p{color:#bbb;line-height:1.7;font-size:13px}
+#toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+  background:#242630;border:1px solid #ffffff25;padding:12px 18px;
+  border-radius:6px;color:#eee;z-index:50;opacity:0;pointer-events:none;
+  transition:.3s;font-size:12px;box-shadow:0 8px 30px #0008;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+  header{padding:0 13px;height:62px}
+  .header-right{gap:9px}
+  .brand{font-size:13px;letter-spacing:1px}
+  .brand img{width:34px;height:34px}
+  .door-number{font-size:35px}
+  main{width:94%;margin-top:20px}
+  .topline{align-items:flex-start}
+  .progress-wrap{width:120px}
+  .room-content{padding:15px}
+  .grid-two{grid-template-columns:1fr}
+  .grid-three{grid-template-columns:1fr}
+  .artifact-cards{grid-template-columns:repeat(2,1fr)}
+  .order-grid{grid-template-columns:repeat(2,1fr)}
+  .archive-shelves{grid-template-columns:repeat(2,1fr)}
+  .match-grid{grid-template-columns:1fr}
+  .drawer-grid{grid-template-columns:repeat(5,1fr);gap:4px}
+  .drawer{font-size:13px;height:58px}
+  .book{padding:25px 22px}
+}
+@media(max-width:420px){
+  .header-right span:first-child{display:none}
+  .progress-wrap{max-width:40%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images.png" alt="LOCKEDDOORS">
+    <div>LOCKEDDOORS<small>ONLINE ESCAPE EXPERIENCE</small></div>
+  </div>
+  <div class="header-right">
+    <span>DAS MUSEUM DER VERSCHWUNDENEN ZEIT</span>
+    <div class="door-number">9</div>
+  </div>
+</header>
+
+<main>
+  <div class="topline">
+    <div>
+      <div class="eyebrow">Tür 09 · Das Zeitmuseum</div>
+      <h1>Das Museum der verschwundenen Zeit</h1>
+      <div class="subtitle">Nicht jedes Ausstellungsstück gehört in dieselbe Zeit.</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Fortschritt</span><span id="progressText">0 / 4</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="room">
+    <div class="room-content">
+
+    <!-- STUFE 1 -->
+    <section class="section active" id="stage1">
+      <div class="room-heading">
+        <h2>Die Galerie der Epochen</h2>
+        <div class="room-tag">BEREICH 01 / ZEITORDNUNG</div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel">
+          <div class="panel-title">Die vier Exponate</div>
+          <p class="muted">
+            Vier Gegenstände stehen auf den Sockeln. Die kleinen
+            Beschriftungen sind teilweise abgefallen. Im Besucherbuch
+            steht eine Notiz über ihre Geschichte.
+          </p>
+          <div class="notice">
+            „Der Kompass wurde vor allen anderen Dingen aufgenommen.
+            Die Taschenuhr kam nach dem Kompass, aber vor der Maske.
+            Der Schlüssel wurde zuletzt in die Sammlung aufgenommen.
+            Die Maske kam unmittelbar vor dem Schlüssel.“
+          </div>
+          <p class="muted">
+            Ordne die vier Gegenstände nach dem Zeitpunkt ihrer Aufnahme
+            in die Sammlung – vom ältesten Eintrag bis zum neuesten.
+          </p>
+          <div class="order-grid">
+            <div><label>Platz 1</label><select id="order1"><option value="">Exponat</option><option value="compass">Kompass</option><option value="watch">Taschenuhr</option><option value="mask">Maske</option><option value="key">Schlüssel</option></select></div>
+            <div><label>Platz 2</label><select id="order2"><option value="">Exponat</option><option value="compass">Kompass</option><option value="watch">Taschenuhr</option><option value="mask">Maske</option><option value="key">Schlüssel</option></select></div>
+            <div><label>Platz 3</label><select id="order3"><option value="">Exponat</option><option value="compass">Kompass</option><option value="watch">Taschenuhr</option><option value="mask">Maske</option><option value="key">Schlüssel</option></select></div>
+            <div><label>Platz 4</label><select id="order4"><option value="">Exponat</option><option value="compass">Kompass</option><option value="watch">Taschenuhr</option><option value="mask">Maske</option><option value="key">Schlüssel</option></select></div>
+          </div>
+          <div class="feedback" id="orderFeedback"></div>
+          <button class="action" onclick="checkOrder()">Reihenfolge prüfen</button>
+        </div>
+
+        <div>
+          <div class="scene museum-hall">
+            <div class="pedestal"><div class="artifact">⌖</div><small>EXponat A</small></div>
+            <div class="pedestal"><div class="artifact">◷</div><small>EXponat B</small></div>
+            <div class="pedestal"><div class="artifact">◇</div><small>EXponat C</small></div>
+            <div class="pedestal"><div class="artifact">⚿</div><small>EXponat D</small></div>
+          </div>
+          <div class="artifact-cards">
+            <div class="artifact-card"><div class="symbol">⌖</div><strong>KOMPASS</strong><span>Inventarzeichen A</span></div>
+            <div class="artifact-card"><div class="symbol">◷</div><strong>TASCHENUHR</strong><span>Inventarzeichen B</span></div>
+            <div class="artifact-card"><div class="symbol">◇</div><strong>MASKE</strong><span>Inventarzeichen C</span></div>
+            <div class="artifact-card"><div class="symbol">⚿</div><strong>SCHLÜSSEL</strong><span>Inventarzeichen D</span></div>
+          </div>
+          <div class="notice">
+            Auf der Rückseite des Besucherbuchs steht:
+            „Die Zahl des dritten Platzes öffnet den nächsten Raum.“
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUFE 2 -->
+    <section class="section" id="stage2">
+      <div class="room-heading">
+        <h2>Das Archiv der Erinnerungen</h2>
+        <div class="room-tag">BEREICH 02 / ZUORDNUNG</div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel">
+          <div class="panel-title">Die vier Archivschubladen</div>
+          <p class="muted">
+            In diesem Raum liegen vier alte Beschreibungen. Jedes Exponat
+            gehört zu genau einer Beschreibung. Die Archivarin hat die
+            Beschriftungen vertauscht.
+          </p>
+          <div class="notice">
+            A: „Ich zeige Norden, auch wenn kein Weg mehr existiert.“
+            <br><br>
+            B: „Ich messe etwas, das niemand festhalten kann.“
+            <br><br>
+            C: „Ich verberge ein Gesicht, statt eines zu zeigen.“
+            <br><br>
+            D: „Ich öffne etwas, das sonst verschlossen bleibt.“
+          </div>
+          <p class="muted">
+            Ordne jeder Beschreibung das passende Exponat zu.
+            Jedes Exponat darf nur einmal verwendet werden.
+          </p>
+          <div class="match-grid">
+            <div class="match-row"><strong>A</strong><select id="matchA"><option value="">Zuordnung</option><option value="compass">Kompass</option><option value="watch">Taschenuhr</option><option value="mask">Maske</option><option value="key">Schlüssel</option></select></div>
+            <div class="match-row"><strong>B</strong><select id="matchB"><option value="">Zuordnung</option><option value="compass">Kompass</option><option value="watch">Taschenuhr</option><option value="mask">Maske</option><option value="key">Schlüssel</option></select></div>
+            <div class="match-row"><strong>C</strong><select id="matchC"><option value="">Zuordnung</option><option value="compass">Kompass</option><option value="watch">Taschenuhr</option><option value="mask">Maske</option><option value="key">Schlüssel</option></select></div>
+            <div class="match-row"><strong>D</strong><select id="matchD"><option value="">Zuordnung</option><option value="compass">Kompass</option><option value="watch">Taschenuhr</option><option value="mask">Maske</option><option value="key">Schlüssel</option></select></div>
+          </div>
+          <div class="feedback" id="matchFeedback"></div>
+          <button class="action" onclick="checkMatches()">Archiv zuordnen</button>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="panel-title">Das Archivregister</div>
+            <div class="archive-shelves">
+              <div class="shelf" id="shelfA"><button onclick="openDrawer('A')">SCHUBLADE A</button></div>
+              <div class="shelf" id="shelfB"><button onclick="openDrawer('B')">SCHUBLADE B</button></div>
+              <div class="shelf" id="shelfC"><button onclick="openDrawer('C')">SCHUBLADE C</button></div>
+              <div class="shelf" id="shelfD"><button onclick="openDrawer('D')">SCHUBLADE D</button></div>
+            </div>
+            <p class="muted" id="drawerText">
+              Die Schubladen sind verriegelt. Ihre Nummern sind nur sichtbar,
+              wenn die Zuordnung stimmt.
+            </p>
+          </div>
+          <div class="notice">
+            Die Archivarin notierte:
+            „Vier Beschreibungen, vier richtige Gegenstände.
+            Die Anzahl der korrekt gefüllten Schubladen ist die nächste Zahl.“
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUFE 3 -->
+    <section class="section" id="stage3">
+      <div class="room-heading">
+        <h2>Die mechanische Zeitkammer</h2>
+        <div class="room-tag">BEREICH 03 / MECHANIK</div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel">
+          <div class="panel-title">Die Uhr ohne Zeiger</div>
+          <p class="muted">
+            Eine schwere Uhr ist in mehrere Zahnräder zerlegt.
+            Daneben liegt eine Anleitung, die offenbar von jemandem
+            geschrieben wurde, der die Uhr sehr genau kannte.
+          </p>
+          <div class="notice">
+            „Die Stunde liegt zwischen sechs und acht.
+            Der Minutenzeiger steht auf der Sieben.
+            Die Stunde ist ungerade.
+            Die Minuten sind fünfunddreißig.“
+          </div>
+          <p class="muted">
+            Stelle die Zeit ein. Beachte, dass die Uhr im 24-Stunden-Format
+            eingestellt werden muss.
+          </p>
+          <div class="grid-two">
+            <div>
+              <label class="muted">Stunde</label>
+              <input type="number" id="timeHour" min="0" max="23" placeholder="HH">
+            </div>
+            <div>
+              <label class="muted">Minute</label>
+              <input type="number" id="timeMinute" min="0" max="59" placeholder="MM">
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="panel-title">Die Zahnräder</div>
+          <p class="muted">
+            Die Uhr braucht außerdem drei Zahnräder in der richtigen
+            Reihenfolge. Ihre Größen sind auf den Metallringen markiert:
+            klein, mittel, groß.
+          </p>
+          <div class="grid-three">
+            <div><label class="muted">Rad 1</label><select id="gear1"><option value="">Größe</option><option value="small">Klein</option><option value="medium">Mittel</option><option value="large">Groß</option></select></div>
+            <div><label class="muted">Rad 2</label><select id="gear2"><option value="">Größe</option><option value="small">Klein</option><option value="medium">Mittel</option><option value="large">Groß</option></select></div>
+            <div><label class="muted">Rad 3</label><select id="gear3"><option value="">Größe</option><option value="small">Klein</option><option value="medium">Mittel</option><option value="large">Groß</option></select></div>
+          </div>
+          <div class="feedback" id="clockFeedback"></div>
+          <button class="action" onclick="checkClock()">Zeitkammer starten</button>
+        </div>
+
+        <div>
+          <div class="clock-panel">
+            <div class="clock">
+              <span class="clock-number" style="left:50%;top:10%">12</span>
+              <span class="clock-number" style="left:70%;top:15%">1</span>
+              <span class="clock-number" style="left:85%;top:30%">2</span>
+              <span class="clock-number" style="left:90%;top:50%">3</span>
+              <span class="clock-number" style="left:85%;top:70%">4</span>
+              <span class="clock-number" style="left:70%;top:85%">5</span>
+              <span class="clock-number" style="left:50%;top:90%">6</span>
+              <span class="clock-number" style="left:30%;top:85%">7</span>
+              <span class="clock-number" style="left:15%;top:70%">8</span>
+              <span class="clock-number" style="left:10%;top:50%">9</span>
+              <span class="clock-number" style="left:15%;top:30%">10</span>
+              <span class="clock-number" style="left:30%;top:15%">11</span>
+              <div class="hand hour" id="hourHand"></div>
+              <div class="hand minute" id="minuteHand"></div>
+              <div class="clock-center"></div>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:15px">
+            <div class="panel-title">Mechanischer Antrieb</div>
+            <div class="gear-box">
+              <div class="gear" id="gearVisual1"></div>
+              <div class="gear" id="gearVisual2"></div>
+              <div class="gear" id="gearVisual3"></div>
+            </div>
+            <p class="muted" style="text-align:center">
+              Die Zahnräder müssen ineinandergreifen, bevor die Uhr wieder
+              anlaufen kann.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUFE 4 -->
+    <section class="section" id="stage4">
+      <div class="room-heading">
+        <h2>Das Kabinett der letzten Erinnerung</h2>
+        <div class="room-tag">BEREICH 04 / FINALE</div>
+      </div>
+
+      <div class="grid-two">
+        <div class="panel">
+          <div class="panel-title">Die verschlossene Vitrine</div>
+          <p class="muted">
+            Im letzten Raum steht eine Vitrine mit fünf nummerierten
+            Schubladen. Nur eine davon enthält den Schlüssel zum Ausgang.
+            Auf dem Glas steht eine letzte Nachricht.
+          </p>
+          <div class="notice">
+            „Die richtige Schublade liegt genau in der Mitte.
+            Sie ist größer als zwei und kleiner als zehn.
+            Sie ist gerade.
+            Ihre Nummer ist die letzte Zahl des Codes.“
+          </div>
+          <p class="muted">
+            Wähle die richtige Schublade. Danach musst du die vier Zahlen,
+            die du in den bisherigen Räumen entdeckt hast, in der richtigen
+            Reihenfolge eingeben.
+          </p>
+          <div class="drawer-grid">
+            <button class="drawer" onclick="selectDrawer(1)" id="drawer1">1<small>VITRINE</small></button>
+            <button class="drawer" onclick="selectDrawer(2)" id="drawer2">2<small>VITRINE</small></button>
+            <button class="drawer" onclick="selectDrawer(3)" id="drawer3">3<small>VITRINE</small></button>
+            <button class="drawer" onclick="selectDrawer(4)" id="drawer4">4<small>VITRINE</small></button>
+            <button class="drawer" onclick="selectDrawer(5)" id="drawer5">5<small>VITRINE</small></button>
+          </div>
+          <div class="feedback" id="drawerFeedback"></div>
+          <div class="divider"></div>
+          <div class="panel-title">Der letzte Zahlencode</div>
+          <input type="text" id="finalCode" maxlength="4" inputmode="numeric" placeholder="Vierstelliger Code">
+          <div class="feedback" id="finalFeedback"></div>
+          <button class="action" onclick="checkFinal()">Vitrine öffnen</button>
+        </div>
+
+        <div>
+          <div class="final-machine">
+            <div class="panel-title">Das letzte Ausstellungsstück</div>
+            <div style="font-family:Georgia,serif;font-size:58px;text-align:center;color:#d8c18d;margin:28px 0">⌛</div>
+            <p class="muted" style="text-align:center">
+              Eine Sanduhr, deren Sand sich nicht nach unten bewegt.
+              Er steigt langsam nach oben.
+            </p>
+            <div class="divider"></div>
+            <p class="muted" style="text-align:center">
+              INVENTARNUMMER: 09–0001<br>
+              STATUS: NICHT ABGESCHLOSSEN
+            </p>
+          </div>
+          <div class="notice">
+            Die Reihenfolge der ersten drei Codezahlen entspricht der
+            Reihenfolge der Räume. Die letzte Zahl stammt aus dieser Vitrine.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div>
+  </div>
+</main>
+
+<div class="book-overlay" id="bookOverlay">
+  <div class="book">
+    <h2>Das Museum der verschwundenen Zeit</h2>
+    <p>
+      Du betrittst ein Museum, das seit Jahrzehnten geschlossen sein soll.
+      Trotzdem brennt Licht hinter den Fenstern. Die Eingangstür fällt
+      hinter dir ins Schloss.
+    </p>
+    <p>
+      In den Ausstellungshallen stehen Gegenstände aus verschiedenen
+      Jahrhunderten. Einige scheinen sich verändert zu haben.
+      Eine Uhr tickt, obwohl ihre Zeiger fehlen.
+    </p>
+    <p>
+      Vier Bereiche sind noch zugänglich. Die Hinweise liegen in den
+      Ausstellungen, im Archiv und in den alten Maschinen.
+    </p>
+    <p>
+      Rekonstruiere die Ordnung der Sammlung, bringe die Zeitkammer
+      wieder in Gang und öffne die letzte Vitrine.
+    </p>
+    <div class="book-foot">
+      <button onclick="startGame()">Museum betreten</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="successModal">
+  <div class="modal-card">
+    <div class="eyebrow">AUSSTELLUNG ABGESCHLOSSEN</div>
+    <h2>Die Zeit ist zurück.</h2>
+    <p>
+      Die Sanduhr dreht sich ein letztes Mal. Das Ticken verstummt.
+      Hinter der Vitrine öffnet sich eine schmale Tür.
+      Auf der Wand erscheint eine neue Nummer.
+    </p>
+    <p class="success-text">TÜR 9 ERFOLGREICH GEÖFFNET</p>
+    <button class="action" onclick="location.href='door10.html'">Weiter zu Tür 10</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<audio id="backgroundMusic" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop preload="auto"></audio>
+<audio id="horrorSound" src="jonasblakewood-horror-intro-654080.mp3" preload="auto"></audio>
+
+<script>
+const music=document.getElementById("backgroundMusic");
+const horrorSound=document.getElementById("horrorSound");
+music.volume=.32;
+horrorSound.volume=.45;
+
+let completed=[false,false,false,false];
+let gameStarted=false;
+let horrorPlayed=false;
+let selectedDrawer=0;
+let stageChanging=false;
+
+function startGame(){
+  document.getElementById("bookOverlay").style.display="none";
+  gameStarted=true;
+  music.play().catch(()=>{});
+  playHorror();
+}
+function tryMusic(){
+  if(gameStarted&&music.paused)music.play().catch(()=>{});
+}
+document.addEventListener("pointerdown",tryMusic);
+document.addEventListener("keydown",tryMusic);
+
+function playHorror(){
+  if(horrorPlayed)return;
+  horrorPlayed=true;
+  horrorSound.currentTime=0;
+  horrorSound.play().catch(()=>{});
+}
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"),2600);
+}
+function updateProgress(){
+  const count=completed.filter(Boolean).length;
+  document.getElementById("progressText").textContent=count+" / 4";
+  document.getElementById("progressFill").style.width=(count/4*100)+"%";
+}
+function showStage(number){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("stage"+number).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function completeStage(number){
+  if(completed[number-1])return;
+  completed[number-1]=true;
+  updateProgress();
+  if(number<4){
+    toast("Bereich abgeschlossen. Der nächste Raum öffnet sich.");
+    if(stageChanging)return;
+    stageChanging=true;
+    setTimeout(()=>{
+      showStage(number+1);
+      stageChanging=false;
+    },1100);
+  }
+}
+function setFeedback(id,message,good=false){
+  const el=document.getElementById(id);
+  el.textContent=message;
+  el.className="feedback "+(good?"success-text":"danger-text");
+}
+
+/* BEREICH 1 */
+function checkOrder(){
+  const values=[1,2,3,4].map(n=>document.getElementById("order"+n).value);
+  if(values.some(v=>!v)){
+    setFeedback("orderFeedback","Bitte fülle alle vier Plätze aus.");
+    return;
+  }
+  if(new Set(values).size!==4){
+    setFeedback("orderFeedback","Jedes Exponat darf nur einmal vorkommen.");
+    return;
+  }
+  const correct=["compass","watch","mask","key"];
+  if(values.every((v,i)=>v===correct[i])){
+    setFeedback("orderFeedback","Die Sammlung ist chronologisch geordnet. Der dritte Platz ergibt die erste Zahl: 3.",true);
+    completeStage(1);
+  }else{
+    setFeedback("orderFeedback","Die Reihenfolge stimmt noch nicht. Prüfe besonders die Hinweise mit „vor“ und „unmittelbar“.");
+  }
+}
+
+/* BEREICH 2 */
+function checkMatches(){
+  const values=["A","B","C","D"].map(l=>document.getElementById("match"+l).value);
+  if(values.some(v=>!v)){
+    setFeedback("matchFeedback","Alle vier Beschreibungen brauchen eine Zuordnung.");
+    return;
+  }
+  if(new Set(values).size!==4){
+    setFeedback("matchFeedback","Ein Gegenstand wurde mehrfach zugeordnet.");
+    return;
+  }
+  const correct=["compass","watch","mask","key"];
+  if(values.every((v,i)=>v===correct[i])){
+    setFeedback("matchFeedback","Alle vier Schubladen sind korrekt. Die zweite Zahl lautet 4.",true);
+    ["A","B","C","D"].forEach(l=>document.getElementById("shelf"+l).classList.add("found"));
+    document.getElementById("drawerText").textContent="Das Archiv ist geöffnet. In jeder Schublade liegt ein korrekt zugeordnetes Register.";
+    completeStage(2);
+  }else{
+    setFeedback("matchFeedback","Mindestens eine Beschreibung passt noch nicht. Lies die vier Texte genau.");
+  }
+}
+function openDrawer(letter){
+  if(!completed[1]){
+    toast("Die Schubladen sind noch verriegelt.");
+    return;
+  }
+  const descriptions={
+    A:"Der Kompass weist nach Norden.",
+    B:"Die Taschenuhr misst Zeit.",
+    C:"Die Maske verbirgt ein Gesicht.",
+    D:"Der Schlüssel öffnet ein Schloss."
+  };
+  document.getElementById("drawerText").textContent=descriptions[letter];
+}
+
+/* BEREICH 3 */
+function updateClockVisual(){
+  const h=Number(document.getElementById("timeHour").value);
+  const m=Number(document.getElementById("timeMinute").value);
+  if(Number.isFinite(h)&&Number.isFinite(m)&&h>=0&&h<=23&&m>=0&&m<=59){
+    document.getElementById("hourHand").style.transform="rotate("+(h%12*30+m*.5)+"deg)";
+    document.getElementById("minuteHand").style.transform="rotate("+(m*6)+"deg)";
+  }
+}
+document.getElementById("timeHour").addEventListener("input",updateClockVisual);
+document.getElementById("timeMinute").addEventListener("input",updateClockVisual);
+
+["gear1","gear2","gear3"].forEach((id,index)=>{
+  document.getElementById(id).addEventListener("change",()=>{
+    const el=document.getElementById("gearVisual"+(index+1));
+    el.classList.toggle("turn",!!document.getElementById(id).value);
+  });
+});
+
+function checkClock(){
+  const h=document.getElementById("timeHour").value;
+  const m=document.getElementById("timeMinute").value;
+  const gears=[
+    document.getElementById("gear1").value,
+    document.getElementById("gear2").value,
+    document.getElementById("gear3").value
+  ];
+  if(h===""||m===""||gears.some(v=>!v)){
+    setFeedback("clockFeedback","Die Uhrzeit und alle drei Zahnräder müssen eingestellt sein.");
+    return;
+  }
+  const correctTime=Number(h)===7&&Number(m)===35;
+  const correctGears=gears.every((v,i)=>v===["small","medium","large"][i]);
+  if(correctTime&&correctGears){
+    setFeedback("clockFeedback","Die Zeitkammer läuft wieder. Die dritte Zahl lautet 7.",true);
+    document.querySelectorAll(".gear").forEach(el=>el.classList.add("turn"));
+    completeStage(3);
+  }else{
+    setFeedback("clockFeedback","Die Mechanik blockiert. Prüfe die Zeiger und die Reihenfolge der Zahnräder.");
+  }
+}
+
+/* BEREICH 4 */
+function selectDrawer(n){
+  selectedDrawer=n;
+  document.querySelectorAll(".drawer").forEach(el=>el.classList.remove("selected"));
+  document.getElementById("drawer"+n).classList.add("selected");
+  if(n===4){
+    setFeedback("drawerFeedback","Die mittlere, gerade Schublade ist ausgewählt. Die vierte Zahl lautet 4.",true);
+  }else{
+    setFeedback("drawerFeedback","Diese Schublade lässt sich nicht öffnen. Prüfe die Hinweise auf dem Glas.");
+  }
+}
+function checkFinal(){
+  if(selectedDrawer!==4){
+    setFeedback("finalFeedback","Wähle zuerst die richtige Schublade.");
+    return;
+  }
+  const code=document.getElementById("finalCode").value.trim();
+  if(code===""){
+    setFeedback("finalFeedback","Der Zahlencode fehlt noch.");
+    return;
+  }
+  if(code==="3474"){
+    setFeedback("finalFeedback","Die Vitrine öffnet sich. Die Zeit ist wiederhergestellt.",true);
+    completed[3]=true;
+    updateProgress();
+    music.pause();
+    setTimeout(()=>document.getElementById("successModal").classList.add("show"),900);
+  }else{
+    setFeedback("finalFeedback","Der Code ist falsch. Die ersten drei Zahlen stammen aus den vorherigen Räumen. Die letzte aus der Schublade.");
+  }
+}
+</script>
+</body>
+</html>
