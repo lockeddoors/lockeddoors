@@ -1,0 +1,1187 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LOCKEDDOORS – Tür 3</title>
+
+<style>
+:root{
+  --red:#bf1532;
+  --dark:#17191b;
+  --metal:#353a3d;
+  --yellow:#f4cf43;
+  --green:#42df91;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f7f6f3;
+  color:#242424;
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+header{
+  height:65px;
+  background:white;
+  border-bottom:2px solid var(--red);
+  display:flex;
+  align-items:center;
+  padding:0 22px;
+  gap:13px;
+  position:relative;
+  z-index:20;
+}
+
+header img{
+  width:43px;
+  height:43px;
+  object-fit:contain;
+}
+
+.header-title{
+  color:var(--red);
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:19px;
+}
+
+.header-right{
+  margin-left:auto;
+  color:#777;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.intro{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:#f7f6f3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  animation:introFade 1s ease 2.7s forwards;
+}
+
+.intro img{
+  width:110px;
+  height:110px;
+  object-fit:contain;
+  animation:logoZoom 2.6s ease forwards;
+}
+
+.intro-number{
+  color:var(--yellow);
+  font-size:150px;
+  font-weight:1000;
+  line-height:1;
+  text-shadow:5px 5px 0 #d9b32e;
+  animation:numberZoom 2.5s ease forwards;
+}
+
+@keyframes logoZoom{
+  0%{transform:scale(.3);opacity:0}
+  35%{transform:scale(1.15);opacity:1}
+  65%{transform:scale(1);opacity:1}
+  100%{transform:scale(.8);opacity:0}
+}
+
+@keyframes numberZoom{
+  0%{transform:scale(.2);opacity:0}
+  30%{transform:scale(1.2);opacity:1}
+  65%{transform:scale(1);opacity:1}
+  100%{transform:scale(1.4);opacity:0}
+}
+
+@keyframes introFade{
+  to{opacity:0;visibility:hidden;pointer-events:none}
+}
+
+main{
+  max-width:1450px;
+  margin:auto;
+  padding:22px 18px 50px;
+}
+
+.book{
+  max-width:900px;
+  margin:0 auto 22px;
+  padding:20px 25px;
+  background:#fffdf6;
+  border:1px solid #ded5c0;
+  border-left:7px solid #bca77d;
+  box-shadow:0 5px 15px #0000000c;
+  position:relative;
+  animation:bookOpen .9s ease both;
+}
+
+@keyframes bookOpen{
+  from{opacity:0;transform:perspective(800px) rotateX(-15deg) translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+.book-label{
+  color:#a28b62;
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:bold;
+  margin-bottom:9px;
+}
+
+.book p{
+  margin:0;
+  font-family:Georgia,serif;
+  font-size:16px;
+  line-height:1.6;
+  color:#494033;
+}
+
+.section-heading{
+  text-align:center;
+  margin:25px 0 15px;
+}
+
+.section-heading h1{
+  color:var(--red);
+  font-size:clamp(23px,4vw,36px);
+  margin:0 0 6px;
+  letter-spacing:2px;
+}
+
+.section-heading p{
+  color:#777;
+  font-size:13px;
+  margin:0;
+}
+
+.cabinet-wrap{
+  width:100%;
+  max-width:1150px;
+  margin:auto;
+  padding:12px;
+  background:#242729;
+  border:8px solid #111416;
+  border-radius:9px;
+  box-shadow:
+    0 15px 40px #0004,
+    inset 0 0 0 3px #62696b,
+    inset 0 0 30px #000;
+  position:relative;
+}
+
+.cabinet-top{
+  height:36px;
+  background:linear-gradient(#52595c,#222729);
+  border:2px solid #171a1c;
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 15px;
+  color:#c4c7c7;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+.cabinet-top strong{
+  color:#e4c85a;
+  font-size:11px;
+}
+
+.cabinet-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 230px;
+  gap:12px;
+  min-height:530px;
+}
+
+.left-panel{
+  background:
+    repeating-linear-gradient(90deg,#41484b 0,#41484b 3px,#3a4043 3px,#3a4043 6px);
+  border:4px solid #171b1d;
+  padding:13px;
+  position:relative;
+  box-shadow:inset 0 0 25px #0009;
+}
+
+.panel-label{
+  color:#c9c9c2;
+  font-size:10px;
+  letter-spacing:3px;
+  padding:3px 4px 12px;
+  border-bottom:1px solid #777;
+  margin-bottom:12px;
+}
+
+.hatches{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+
+.hatch{
+  height:175px;
+  position:relative;
+  background:#202527;
+  border:3px solid #15191b;
+  box-shadow:inset 0 0 12px #000;
+  overflow:hidden;
+}
+
+.hatch-inside{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#161b1d,#333b3d);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:10px;
+}
+
+.hatch-inside .inside-label{
+  color:#a9adab;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.hatch-inside .cable-end{
+  width:27px;
+  height:27px;
+  border-radius:50%;
+  border:5px solid #111;
+  box-shadow:0 0 8px #000;
+  cursor:grab;
+  touch-action:none;
+  position:relative;
+  z-index:5;
+}
+
+.hatch-inside .cable-end:after{
+  content:"";
+  position:absolute;
+  inset:3px;
+  border-radius:50%;
+  background:#111;
+}
+
+.cable-end.red{background:#d92d39}
+.cable-end.blue{background:#2b8fe5}
+.cable-end.yellow{background:#edc83d}
+.cable-end.green{background:#35c77c}
+.cable-end.white{background:#e8e8e8}
+
+.cable-end.connected{
+  opacity:.35;
+  cursor:default;
+}
+
+.hatch-door{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  transform-origin:left center;
+  transition:transform .65s cubic-bezier(.2,.8,.2,1);
+  background:
+    linear-gradient(135deg,#777f81,#43494b 45%,#2d3234);
+  border:2px solid #858c8d;
+  box-shadow:inset 0 0 0 4px #343a3c, inset 0 0 15px #0009;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+.hatch-door:before,
+.hatch-door:after{
+  content:"";
+  position:absolute;
+  left:9px;
+  right:9px;
+  height:5px;
+  background:#24292b;
+  box-shadow:0 1px 2px #aaa;
+}
+
+.hatch-door:before{top:9px}
+.hatch-door:after{bottom:9px}
+
+.hatch-number{
+  color:#e4d7a1;
+  font-weight:bold;
+  font-size:22px;
+  text-shadow:1px 2px 2px #000;
+}
+
+.hatch-handle{
+  position:absolute;
+  right:9px;
+  top:50%;
+  width:8px;
+  height:29px;
+  transform:translateY(-50%);
+  background:#aeb3b3;
+  border:2px solid #313638;
+  border-radius:3px;
+}
+
+.hatch.open .hatch-door{
+  transform:perspective(600px) rotateY(-112deg);
+  pointer-events:none;
+}
+
+.hatch.open{overflow:visible}
+
+.hatch.special .hatch-inside{
+  background:#171313;
+}
+
+.mariah-inside{
+  position:absolute;
+  inset:0;
+  background:#181313;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.mariah-inside img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+
+.mariah-glow{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(0deg,#0008,transparent 55%);
+}
+
+.mariah-caption{
+  position:absolute;
+  bottom:8px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:white;
+  font-size:9px;
+  letter-spacing:2px;
+  font-weight:bold;
+  text-shadow:0 2px 5px black;
+}
+
+.special-hatch.open .hatch-door{
+  transform:perspective(600px) rotateY(-112deg);
+}
+
+.special-hatch{
+  border-color:#8c2525;
+}
+
+.special-hatch .hatch-door{
+  background:linear-gradient(135deg,#6b2525,#301010);
+}
+
+.special-hatch .hatch-number{
+  color:#ffe3e3;
+  font-size:16px;
+}
+
+.empty-inside{
+  color:#6f7778;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.empty-inside:before{
+  content:"";
+  display:block;
+  width:22px;
+  height:22px;
+  margin:0 auto 9px;
+  border:2px solid #596163;
+  border-radius:50%;
+}
+
+.right-panel{
+  background:linear-gradient(145deg,#454c4e,#222729);
+  border:4px solid #171b1d;
+  padding:14px 10px;
+  box-shadow:inset 0 0 25px #0009;
+}
+
+.right-title{
+  color:#d5d7d4;
+  text-align:center;
+  font-size:11px;
+  letter-spacing:2px;
+  padding-bottom:12px;
+  border-bottom:1px solid #747a7b;
+  margin-bottom:14px;
+}
+
+.socket-list{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.socket{
+  min-height:72px;
+  background:linear-gradient(#303638,#171c1e);
+  border:2px solid #141819;
+  box-shadow:inset 0 0 10px #000;
+  display:flex;
+  align-items:center;
+  padding:9px;
+  gap:10px;
+  position:relative;
+}
+
+.socket-number{
+  color:#aeb4b3;
+  font-size:10px;
+  letter-spacing:1px;
+  min-width:24px;
+}
+
+.socket-hole{
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  background:#090c0d;
+  border:5px solid #7d8586;
+  box-shadow:inset 0 0 8px #000,0 1px 4px #000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  transition:.2s;
+}
+
+.socket-hole:before,
+.socket-hole:after{
+  content:"";
+  position:absolute;
+  width:4px;
+  height:13px;
+  background:#050707;
+  border-radius:2px;
+}
+
+.socket-hole:before{transform:translateX(-5px)}
+.socket-hole:after{transform:translateX(5px)}
+
+.socket-hole.red{border-color:#d92d39}
+.socket-hole.blue{border-color:#2b8fe5}
+.socket-hole.yellow{border-color:#edc83d}
+.socket-hole.green{border-color:#35c77c}
+.socket-hole.white{border-color:#e8e8e8}
+
+.socket.connected .socket-hole{
+  background:#153d2b;
+  box-shadow:0 0 13px #42df91;
+}
+
+.socket.connected .socket-hole:before,
+.socket.connected .socket-hole:after{
+  background:var(--green);
+}
+
+.socket-status{
+  margin-left:auto;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#4d5556;
+  box-shadow:0 0 3px #000;
+}
+
+.socket.connected .socket-status{
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+}
+
+.cabinet-bottom{
+  height:36px;
+  margin-top:10px;
+  background:linear-gradient(#222729,#4c5355);
+  border:2px solid #171b1d;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 14px;
+  color:#9da3a3;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.power-lights{
+  display:flex;
+  gap:9px;
+  align-items:center;
+}
+
+.power-light{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#353b3c;
+  box-shadow:inset 0 0 3px #000;
+}
+
+.power-light.on{
+  background:#39d77d;
+  box-shadow:0 0 12px #39d77d;
+}
+
+.power-light.warning.on{
+  background:#f2c344;
+  box-shadow:0 0 12px #f2c344;
+}
+
+#cableSvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:10;
+  overflow:visible;
+}
+
+.cable-path{
+  fill:none;
+  stroke-width:7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 3px 2px #0009);
+}
+
+.cable-path.red{stroke:#d92d39}
+.cable-path.blue{stroke:#2b8fe5}
+.cable-path.yellow{stroke:#edc83d}
+.cable-path.green{stroke:#35c77c}
+.cable-path.white{stroke:#e8e8e8}
+
+.drag-cable{
+  position:fixed;
+  width:0;
+  height:0;
+  pointer-events:none;
+  z-index:200;
+}
+
+.status-line{
+  max-width:1150px;
+  margin:15px auto 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  color:#666;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.status-box{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.status-indicator{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#c5a73b;
+}
+
+.status-indicator.active{
+  background:#39c77c;
+  box-shadow:0 0 8px #39c77c;
+}
+
+.success-overlay{
+  position:fixed;
+  inset:0;
+  background:#101719ed;
+  z-index:500;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.success-overlay.show{display:flex}
+
+.success-card{
+  max-width:520px;
+  width:100%;
+  background:#f7f6f3;
+  border-top:8px solid var(--green);
+  padding:38px 28px;
+  text-align:center;
+  box-shadow:0 15px 50px #0008;
+  animation:successIn .6s ease;
+}
+
+@keyframes successIn{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.success-card h2{
+  color:var(--red);
+  font-size:27px;
+  letter-spacing:2px;
+  margin:0 0 15px;
+}
+
+.success-card p{
+  color:#555;
+  line-height:1.6;
+  font-family:Georgia,serif;
+}
+
+.success-card button{
+  margin-top:20px;
+  background:var(--red);
+  border:0;
+  color:white;
+  padding:15px 35px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+@media(max-width:760px){
+  header{height:58px;padding:0 12px}
+  .header-title{font-size:15px}
+  .header-right{font-size:9px}
+  main{padding:14px 8px 35px}
+  .book{padding:16px;margin-bottom:16px}
+  .book p{font-size:14px}
+  .cabinet-wrap{padding:7px;border-width:5px}
+  .cabinet-layout{
+    grid-template-columns:1fr;
+    min-height:auto;
+  }
+  .left-panel{padding:8px}
+  .hatches{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+  }
+  .hatch{height:135px}
+  .right-panel{padding:10px}
+  .socket-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+  }
+  .socket{min-height:60px;padding:6px;gap:6px}
+  .socket-hole{width:36px;height:36px}
+  .socket-number{font-size:9px;min-width:18px}
+  .cabinet-top{font-size:8px;padding:0 7px}
+}
+
+@media(max-width:390px){
+  .hatch{height:116px}
+  .hatch-number{font-size:18px}
+  .socket-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="images.png" alt="LOCKEDDOORS">
+  <div class="header-title">LOCKEDDOORS</div>
+  <div class="header-right">TÜR 03</div>
+</header>
+
+<div class="intro" id="intro">
+  <img src="images.png" alt="">
+  <div class="intro-number">3</div>
+</div>
+
+<main>
+
+  <section class="book">
+    <div class="book-label">LOCKEDDOORS · TÜR 03</div>
+    <p>
+      Ein gewaltiger Stromkasten versperrt euch den Weg.
+      Irgendwo in diesem alten System stimmt etwas nicht.
+      Vielleicht lässt sich der Strom wiederherstellen.
+    </p>
+  </section>
+
+  <div class="section-heading">
+    <h1>DER STROMAUSFALL</h1>
+    <p>Ein altes System. Viele Klappen. Ein ziemlich merkwürdiger Stromkasten.</p>
+  </div>
+
+  <div class="cabinet-wrap" id="cabinet">
+
+    <div class="cabinet-top">
+      <strong>ELEKTROTECHNIK · HAUPTVERTEILER</strong>
+      <span>ANLAGE 03 / 1987</span>
+    </div>
+
+    <div class="cabinet-layout">
+
+      <section class="left-panel">
+        <div class="panel-label">INSPEKTIONSFELD · A–H</div>
+
+        <div class="hatches">
+
+          <!-- KLAPPE A -->
+          <div class="hatch" id="hatchA">
+            <div class="hatch-inside">
+              <div class="inside-label">KABEL A</div>
+              <div class="cable-end red" data-color="red" data-id="A"></div>
+            </div>
+            <div class="hatch-door" onclick="openHatch('A')">
+              <span class="hatch-number">A</span>
+              <span class="hatch-handle"></span>
+            </div>
+          </div>
+
+          <!-- KLAPPE B -->
+          <div class="hatch" id="hatchB">
+            <div class="hatch-inside">
+              <div class="inside-label">KABEL B</div>
+              <div class="cable-end blue" data-color="blue" data-id="B"></div>
+            </div>
+            <div class="hatch-door" onclick="openHatch('B')">
+              <span class="hatch-number">B</span>
+              <span class="hatch-handle"></span>
+            </div>
+          </div>
+
+          <!-- KLAPPE C -->
+          <div class="hatch special-hatch" id="hatchC">
+            <div class="mariah-inside">
+              <img src="mariah_carey_in_santa_claus_costume_png_image_by_ongpng_dgo9kl8-pre.jpg" alt="Mariah Carey">
+              <div class="mariah-glow"></div>
+              <div class="mariah-caption">IT'S TIME!</div>
+            </div>
+            <div class="hatch-door" onclick="openHatch('C')">
+              <span class="hatch-number">?</span>
+              <span class="hatch-handle"></span>
+            </div>
+          </div>
+
+          <!-- KLAPPE D -->
+          <div class="hatch" id="hatchD">
+            <div class="hatch-inside">
+              <div class="inside-label">KABEL D</div>
+              <div class="cable-end yellow" data-color="yellow" data-id="D"></div>
+            </div>
+            <div class="hatch-door" onclick="openHatch('D')">
+              <span class="hatch-number">D</span>
+              <span class="hatch-handle"></span>
+            </div>
+          </div>
+
+          <!-- KLAPPE E -->
+          <div class="hatch" id="hatchE">
+            <div class="hatch-inside">
+              <div class="inside-label">KABEL E</div>
+              <div class="cable-end green" data-color="green" data-id="E"></div>
+            </div>
+            <div class="hatch-door" onclick="openHatch('E')">
+              <span class="hatch-number">E</span>
+              <span class="hatch-handle"></span>
+            </div>
+          </div>
+
+          <!-- KLAPPE F -->
+          <div class="hatch" id="hatchF">
+            <div class="hatch-inside">
+              <div class="empty-inside">LEER</div>
+            </div>
+            <div class="hatch-door" onclick="openHatch('F')">
+              <span class="hatch-number">F</span>
+              <span class="hatch-handle"></span>
+            </div>
+          </div>
+
+          <!-- KLAPPE G -->
+          <div class="hatch" id="hatchG">
+            <div class="hatch-inside">
+              <div class="inside-label">KABEL G</div>
+              <div class="cable-end white" data-color="white" data-id="G"></div>
+            </div>
+            <div class="hatch-door" onclick="openHatch('G')">
+              <span class="hatch-number">G</span>
+              <span class="hatch-handle"></span>
+            </div>
+          </div>
+
+          <!-- KLAPPE H -->
+          <div class="hatch" id="hatchH">
+            <div class="hatch-inside">
+              <div class="empty-inside">LEER</div>
+            </div>
+            <div class="hatch-door" onclick="openHatch('H')">
+              <span class="hatch-number">H</span>
+              <span class="hatch-handle"></span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="right-panel">
+        <div class="right-title">ANSCHLÜSSE</div>
+
+        <div class="socket-list">
+
+          <div class="socket" data-color="red">
+            <span class="socket-number">01</span>
+            <div class="socket-hole red"></div>
+            <span class="socket-status"></span>
+          </div>
+
+          <div class="socket" data-color="blue">
+            <span class="socket-number">02</span>
+            <div class="socket-hole blue"></div>
+            <span class="socket-status"></span>
+          </div>
+
+          <div class="socket" data-color="yellow">
+            <span class="socket-number">03</span>
+            <div class="socket-hole yellow"></div>
+            <span class="socket-status"></span>
+          </div>
+
+          <div class="socket" data-color="green">
+            <span class="socket-number">04</span>
+            <div class="socket-hole green"></div>
+            <span class="socket-status"></span>
+          </div>
+
+          <div class="socket" data-color="white">
+            <span class="socket-number">05</span>
+            <div class="socket-hole white"></div>
+            <span class="socket-status"></span>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <div class="cabinet-bottom">
+      <span>HAUPTSTROMVERSORGUNG</span>
+      <div class="power-lights">
+        <span class="power-light warning on"></span>
+        <span class="power-light"></span>
+        <span class="power-light"></span>
+        <span class="power-light"></span>
+      </div>
+      <span id="powerLabel">STÖRUNG</span>
+    </div>
+
+    <svg id="cableSvg"></svg>
+
+  </div>
+
+  <div class="status-line">
+    <div class="status-box">
+      <span class="status-indicator" id="statusIndicator"></span>
+      <span id="statusText">SYSTEM: STROMVERSORGUNG UNTERBROCHEN</span>
+    </div>
+    <span id="connectionCount">0 / 5 VERBINDUNGEN</span>
+  </div>
+
+</main>
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <h2>STROM WIEDERHERGESTELLT</h2>
+    <p>
+      Die Kontrollleuchten springen an.
+      Das alte System beginnt wieder zu arbeiten.
+      Irgendwo im Stromkasten entriegelt sich ein Mechanismus.
+    </p>
+    <button onclick="continueGame()">WEITER</button>
+  </div>
+</div>
+
+<audio id="backgroundMusic" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop></audio>
+<audio id="mariahMusic" src="Mariah Carey - It's Time!!!! (2026)-trim.mp3"></audio>
+
+<script>
+const backgroundMusic = document.getElementById("backgroundMusic");
+const mariahMusic = document.getElementById("mariahMusic");
+
+backgroundMusic.volume = 0.35;
+mariahMusic.volume = 1;
+
+let openedHatches = new Set();
+let connected = new Set();
+let activeCable = null;
+let cablePaths = {};
+let mariahTimer = null;
+let gameFinished = false;
+
+const correctConnections = {
+  A:"red",
+  B:"blue",
+  D:"yellow",
+  E:"green",
+  G:"white"
+};
+
+function startBackgroundMusic(){
+  if(mariahMusic.paused){
+    backgroundMusic.play().catch(()=>{});
+  }
+}
+
+window.addEventListener("pointerdown",startBackgroundMusic,{once:true});
+window.addEventListener("keydown",startBackgroundMusic,{once:true});
+
+window.addEventListener("load",()=>{
+  backgroundMusic.play().catch(()=>{});
+  setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+  },3800);
+});
+
+function openHatch(id){
+  if(gameFinished)return;
+
+  const hatch=document.getElementById("hatch"+id);
+  if(!hatch || openedHatches.has(id))return;
+
+  openedHatches.add(id);
+  hatch.classList.add("open");
+
+  if(id==="C"){
+    playMariahSurprise();
+  }
+}
+
+function playMariahSurprise(){
+  clearTimeout(mariahTimer);
+
+  backgroundMusic.pause();
+
+  mariahMusic.pause();
+  mariahMusic.currentTime=0;
+
+  // Die Überraschungsmusik beginnt direkt beim Öffnen.
+  mariahMusic.play().catch(()=>{});
+
+  // Nach kurzer Zeit fällt die Klappe zu.
+  mariahTimer=setTimeout(()=>{
+    closeMariahHatch();
+  },6500);
+}
+
+function closeMariahHatch(){
+  const hatch=document.getElementById("hatchC");
+  if(!hatch)return;
+
+  hatch.classList.remove("open");
+
+  // Kein Fade-out: Die Musik wird sofort gestoppt.
+  mariahMusic.pause();
+  mariahMusic.currentTime=0;
+
+  backgroundMusic.play().catch(()=>{});
+}
+
+document.querySelectorAll(".cable-end").forEach(end=>{
+  end.addEventListener("pointerdown",startCableDrag);
+});
+
+function startCableDrag(event){
+  const element=event.currentTarget;
+  const id=element.dataset.id;
+  const color=element.dataset.color;
+
+  if(!openedHatches.has(id) || connected.has(id) || gameFinished)return;
+
+  event.preventDefault();
+
+  activeCable={
+    id,
+    color,
+    element
+  };
+
+  element.setPointerCapture(event.pointerId);
+  updateCableDrag(event.clientX,event.clientY);
+
+  element.addEventListener("pointermove",moveCable);
+  element.addEventListener("pointerup",endCable);
+  element.addEventListener("pointercancel",endCable);
+}
+
+function moveCable(event){
+  if(!activeCable)return;
+  updateCableDrag(event.clientX,event.clientY);
+}
+
+function updateCableDrag(x,y){
+  const svg=document.getElementById("cableSvg");
+  const cabinet=document.getElementById("cabinet");
+  const rect=cabinet.getBoundingClientRect();
+
+  svg.setAttribute("viewBox",`0 0 ${rect.width} ${rect.height}`);
+
+  const element=activeCable.element;
+  const start=element.getBoundingClientRect();
+
+  const x1=start.left+start.width/2-rect.left;
+  const y1=start.top+start.height/2-rect.top;
+  const x2=x-rect.left;
+  const y2=y-rect.top;
+
+  svg.innerHTML=`
+    <path
+      d="M ${x1} ${y1} C ${x1+70} ${y1+30}, ${x2-70} ${y2-20}, ${x2} ${y2}"
+      class="cable-path ${activeCable.color}"
+    />
+  `;
+}
+
+function endCable(event){
+  if(!activeCable)return;
+
+  const element=activeCable.element;
+  element.removeEventListener("pointermove",moveCable);
+  element.removeEventListener("pointerup",endCable);
+  element.removeEventListener("pointercancel",endCable);
+
+  const socket=document.elementFromPoint(event.clientX,event.clientY)?.closest(".socket");
+
+  if(socket){
+    const targetColor=socket.dataset.color;
+
+    if(targetColor===activeCable.color && !socket.classList.contains("connected")){
+      connectCable(activeCable.id,socket);
+    }else{
+      document.getElementById("cableSvg").innerHTML="";
+    }
+  }else{
+    document.getElementById("cableSvg").innerHTML="";
+  }
+
+  activeCable=null;
+}
+
+function connectCable(id,socket){
+  if(connected.has(id))return;
+
+  connected.add(id);
+  socket.classList.add("connected");
+
+  const cable=document.querySelector(`.cable-end[data-id="${id}"]`);
+  cable.classList.add("connected");
+
+  cable.style.pointerEvents="none";
+
+  document.getElementById("cableSvg").innerHTML="";
+
+  drawConnectedCables();
+  updateStatus();
+
+  if(connected.size===5){
+    setTimeout(restorePower,900);
+  }
+}
+
+function drawConnectedCables(){
+  const svg=document.getElementById("cableSvg");
+  const cabinet=document.getElementById("cabinet");
+  const rect=cabinet.getBoundingClientRect();
+
+  svg.setAttribute("viewBox",`0 0 ${rect.width} ${rect.height}`);
+
+  let paths="";
+
+  connected.forEach(id=>{
+    const cable=document.querySelector(`.cable-end[data-id="${id}"]`);
+    const color=cable.dataset.color;
+    const socket=document.querySelector(`.socket[data-color="${color}"] .socket-hole`);
+
+    if(!cable || !socket)return;
+
+    const a=cable.getBoundingClientRect();
+    const b=socket.getBoundingClientRect();
+
+    const x1=a.left+a.width/2-rect.left;
+    const y1=a.top+a.height/2-rect.top;
+    const x2=b.left+b.width/2-rect.left;
+    const y2=b.top+b.height/2-rect.top;
+
+    const curve=Math.max(40,Math.abs(x2-x1)*.35);
+
+    paths+=`
+      <path
+        d="M ${x1} ${y1} C ${x1+curve} ${y1+25}, ${x2-curve} ${y2-20}, ${x2} ${y2}"
+        class="cable-path ${color}"
+      />
+    `;
+  });
+
+  svg.innerHTML=paths;
+}
+
+function updateStatus(){
+  document.getElementById("connectionCount").textContent=
+    connected.size+" / 5 VERBINDUNGEN";
+
+  if(connected.size>0){
+    document.getElementById("statusText").textContent=
+      "SYSTEM: VERBINDUNGEN ERKANNT";
+  }
+}
+
+function restorePower(){
+  gameFinished=true;
+
+  document.querySelectorAll(".power-light").forEach(light=>{
+    light.classList.add("on");
+  });
+
+  document.getElementById("powerLabel").textContent="SYSTEM AKTIV";
+
+  document.getElementById("statusText").textContent=
+    "SYSTEM: STROMVERSORGUNG WIEDERHERGESTELLT";
+
+  document.getElementById("statusIndicator").classList.add("active");
+
+  document.getElementById("successOverlay").classList.add("show");
+}
+
+function continueGame(){
+  window.location.href="door4.html";
+}
+
+window.addEventListener("resize",()=>{
+  if(connected.size>0){
+    setTimeout(drawConnectedCables,100);
+  }
+});
+</script>
+
+</body>
+</html>
