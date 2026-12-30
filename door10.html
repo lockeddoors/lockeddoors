@@ -324,7 +324,6 @@ input:focus{border-color:var(--gold)}
         <span class="bulb"></span><span class="bulb"></span>
       </div>
 
-      <!-- START -->
       <section class="section active" id="startScreen">
         <div class="show-logo">
           <div class="small">LOCKEDDOORS PRÄSENTIERT</div>
@@ -351,6 +350,7 @@ input:focus{border-color:var(--gold)}
               Du kannst allein spielen oder die Fragen gemeinsam mit
               Freunden und Familie beantworten. Ein Gerät genügt.
             </div>
+            <button class="action" style="width:100%" onclick="beginShow()">SHOW STARTEN</button>
           </div>
 
           <div class="panel">
@@ -368,12 +368,10 @@ input:focus{border-color:var(--gold)}
               <div class="round-chip"><b>04</b>Buzzer</div>
               <div class="round-chip"><b>05</b>Finale</div>
             </div>
-            <button class="action" style="width:100%" onclick="beginShow()">SHOW STARTEN</button>
           </div>
         </div>
       </section>
 
-      <!-- QUIZ -->
       <section class="section" id="quizScreen">
         <div class="quiz-head">
           <div>
@@ -405,7 +403,6 @@ input:focus{border-color:var(--gold)}
         </div>
       </section>
 
-      <!-- BUZZER -->
       <section class="section" id="buzzerScreen">
         <div class="stage-title" style="text-align:center;margin-bottom:8px">Die Buzzer-Challenge</div>
         <p class="muted" style="text-align:center">Jetzt zählt deine Reaktion. Warte auf das Signal und drücke dann so schnell wie möglich den Buzzer.</p>
@@ -424,7 +421,6 @@ input:focus{border-color:var(--gold)}
         <button class="action" id="buzzerContinue" style="display:none;width:100%" onclick="finishBuzzer()">ZUR NÄCHSTEN RUNDE</button>
       </section>
 
-      <!-- RUNDENENDE -->
       <section class="section" id="roundEndScreen">
         <div class="show-logo">
           <div class="small" id="roundEndEyebrow">RUNDE ABGESCHLOSSEN</div>
@@ -450,7 +446,6 @@ input:focus{border-color:var(--gold)}
         </div>
       </section>
 
-      <!-- FINALE -->
       <section class="section" id="finalScreen">
         <div class="show-logo">
           <div class="small">DIE LETZTE RUNDE</div>
@@ -556,6 +551,7 @@ function sound(type){
     const osc=audioContext.createOscillator();
     const gain=audioContext.createGain();
     osc.connect(gain);gain.connect(audioContext.destination);
+
     if(type==="correct"){
       osc.type="sine";
       osc.frequency.setValueAtTime(660,now);
@@ -612,7 +608,7 @@ const rounds=[
   {q:"Wer veröffentlichte den Welthit „Thriller“?",a:["Prince","Michael Jackson","Elton John","David Bowie"],c:1,why:"„Thriller“ ist ein berühmter Hit von Michael Jackson."},
   {q:"Welche Gruppe steht hinter „Dancing Queen“?",a:["ABBA","Boney M.","Bee Gees","Queen"],c:0,why:"„Dancing Queen“ wurde von ABBA veröffentlicht."},
   {q:"Wer war der bekannte Leadsänger der Band Queen?",a:["Mick Jagger","Freddie Mercury","Sting","Phil Collins"],c:1,why:"Freddie Mercury war der Leadsänger von Queen."},
-  {q:"Wie viele Mitglieder hatte ABBA?",a:["Drei","Vier","Fünf","Sechs"],c:1,why:"ABBA bestand aus vier Mitgliedern.",digit:"4"}
+  {q:"Wie viele Mitglieder hatte ABBA?",a:["Drei","Vier","Fünf","Sechs"],c:1,why:"ABBA bestand aus vier Mitgliedern."}
  ],
  digit:"4"
 },
@@ -623,7 +619,7 @@ const rounds=[
   {q:"Wer sang den Hit „99 Luftballons“?",a:["Nena","Nicole","Sandra","C.C. Catch"],c:0,why:"„99 Luftballons“ ist ein Hit von Nena."},
   {q:"Welche Gruppe veröffentlichte „Wannabe“?",a:["TLC","Destiny's Child","Spice Girls","Atomic Kitten"],c:2,why:"„Wannabe“ war die Debütsingle der Spice Girls."},
   {q:"„Smells Like Teen Spirit“ stammt von welcher Band?",a:["Oasis","Nirvana","Green Day","Blur"],c:1,why:"Der Song stammt von Nirvana."},
-  {q:"In welchem Jahr erschien „99 Luftballons“? Die letzte Ziffer des Jahres zählt.",a:["1981","1982","1983","1984"],c:2,why:"Der Song erschien 1983. Die letzte Ziffer ist 3.",digit:"3"}
+  {q:"In welchem Jahr erschien „99 Luftballons“? Die letzte Ziffer des Jahres zählt.",a:["1981","1982","1983","1984"],c:2,why:"Der Song erschien 1983. Die letzte Ziffer ist 3."}
  ],
  digit:"3"
 },
@@ -634,7 +630,7 @@ const rounds=[
   {q:"Wer singt „Rolling in the Deep“?",a:["Adele","Rihanna","Dua Lipa","Sia"],c:0,why:"„Rolling in the Deep“ ist ein Hit von Adele."},
   {q:"Welcher Künstler veröffentlichte „Blinding Lights“?",a:["Drake","The Weeknd","Justin Bieber","Bruno Mars"],c:1,why:"„Blinding Lights“ stammt von The Weeknd."},
   {q:"Wer veröffentlichte „Shape of You“?",a:["Ed Sheeran","Sam Smith","Shawn Mendes","Harry Styles"],c:0,why:"„Shape of You“ ist ein Song von Ed Sheeran."},
-  {q:"Wie viele Saiten hat eine gewöhnliche sechssaitige Gitarre?",a:["Vier","Fünf","Sechs","Sieben"],c:2,why:"Eine gewöhnliche Standardgitarre hat sechs Saiten.",digit:"6"}
+  {q:"Wie viele Saiten hat eine gewöhnliche sechssaitige Gitarre?",a:["Vier","Fünf","Sechs","Sieben"],c:2,why:"Eine gewöhnliche Standardgitarre hat sechs Saiten."}
  ],
  digit:"6"
 },
@@ -645,7 +641,7 @@ const rounds=[
   {q:"Welche Band veröffentlichte „Take On Me“?",a:["a-ha","Duran Duran","Tears for Fears","Depeche Mode"],c:0,why:"„Take On Me“ ist ein bekannter Song der norwegischen Band a-ha."},
   {q:"Wer sang „Like a Prayer“?",a:["Cyndi Lauper","Madonna","Whitney Houston","Cher"],c:1,why:"„Like a Prayer“ wurde von Madonna veröffentlicht."},
   {q:"Wer steht hinter dem Song „Y.M.C.A.“?",a:["Village People","Boney M.","The Jacksons","Earth, Wind & Fire"],c:0,why:"„Y.M.C.A.“ ist ein Hit der Village People."},
-  {q:"In welchem Jahr erschien Michael Jacksons Album „Thriller“? Die letzte Ziffer zählt.",a:["1980","1981","1982","1983"],c:2,why:"Das Album „Thriller“ erschien 1982. Die letzte Ziffer ist 2.",digit:"2"}
+  {q:"In welchem Jahr erschien Michael Jacksons Album „Thriller“? Die letzte Ziffer zählt.",a:["1980","1981","1982","1983"],c:2,why:"Das Album „Thriller“ erschien 1982. Die letzte Ziffer ist 2."}
  ],
  digit:"2"
 },
@@ -656,7 +652,7 @@ const rounds=[
   {q:"Wessen berühmte Version von „I Will Always Love You“ wurde durch den Film „The Bodyguard“ bekannt?",a:["Dolly Parton","Whitney Houston","Mariah Carey","Celine Dion"],c:1,why:"Whitney Houstons Version wurde durch „The Bodyguard“ weltberühmt."},
   {q:"Wer veröffentlichte „Poker Face“?",a:["Katy Perry","Lady Gaga","P!nk","Britney Spears"],c:1,why:"„Poker Face“ ist ein Hit von Lady Gaga."},
   {q:"„Uptown Funk“ ist ein Hit von Mark Ronson mit welchem Sänger?",a:["Bruno Mars","The Weeknd","Pharrell Williams","Justin Timberlake"],c:0,why:"„Uptown Funk“ wurde von Mark Ronson mit Bruno Mars veröffentlicht."},
-  {q:"Wie viele Mitglieder hatte die ursprüngliche Besetzung der Village People?",a:["Vier","Fünf","Sechs","Sieben"],c:2,why:"Die ursprüngliche Besetzung der Village People bestand aus sechs Mitgliedern.",digit:"6"}
+  {q:"Wie viele Mitglieder hatte die ursprüngliche Besetzung der Village People?",a:["Vier","Fünf","Sechs","Sieben"],c:2,why:"Die ursprüngliche Besetzung der Village People bestand aus sechs Mitgliedern."}
  ],
  digit:"6"
 }
@@ -688,29 +684,34 @@ function closeBook(){
   sound("start");
   lightsOn();
 }
+
 function lightsOn(){
   document.querySelectorAll(".bulb").forEach((b,i)=>{
     setTimeout(()=>b.classList.add("on"),i*75);
   });
 }
+
 function switchScreen(id,title){
   document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
   $(id).classList.add("active");
   $("stageTitle").textContent=title;
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function toast(msg){
   $("toast").textContent=msg;
   $("toast").classList.add("show");
   setTimeout(()=>$("toast").classList.remove("show"),2400);
 }
+
 function updateProgress(){
-  const n=completedRounds.length;
+  const n=completedRounds.filter(Boolean).length;
   $("progressText").textContent=n+" / 5";
   $("progressFill").style.width=(n/5*100)+"%";
   $("startRounds").textContent=n+"/5";
   $("startPoints").textContent=totalPoints;
 }
+
 function beginShow(){
   if(showStarted)return;
   showStarted=true;
@@ -718,7 +719,9 @@ function beginShow(){
   switchScreen("quizScreen","Die Show läuft");
   startRound(0);
 }
+
 function startRound(index){
+  clearInterval(timerInterval);
   currentRound=index;
   currentQuestion=0;
   roundPoints=0;
@@ -726,25 +729,32 @@ function startRound(index){
   updateQuizScore();
   showQuestion();
 }
+
 function updateQuizScore(){
   $("totalScore").textContent=totalPoints;
   $("roundScore").textContent=roundPoints;
   $("correctCount").textContent=roundCorrect;
 }
+
 function showQuestion(){
   clearInterval(timerInterval);
   answerLocked=false;
+
   const round=rounds[currentRound];
   const q=round.questions[currentQuestion];
+
   $("roundLabel").textContent="RUNDE "+(currentRound+1);
   $("roundName").textContent=round.name;
   $("questionCount").textContent="FRAGE "+(currentQuestion+1)+" / 4";
   $("questionCategory").textContent=round.category;
   $("questionText").textContent=q.q;
   $("questionFeedback").textContent="";
+  $("questionFeedback").className="feedback";
   $("nextQuestionBtn").style.display="none";
+
   const holder=$("answerButtons");
   holder.innerHTML="";
+
   q.a.forEach((answer,i)=>{
     const btn=document.createElement("button");
     btn.className="answer";
@@ -752,32 +762,42 @@ function showQuestion(){
     btn.onclick=()=>chooseAnswer(i,btn);
     holder.appendChild(btn);
   });
+
   timerValue=20;
   $("timerNumber").textContent=timerValue;
   $("timerFill").style.width="100%";
+
   timerInterval=setInterval(()=>{
     if(answerLocked)return;
+
     timerValue--;
     $("timerNumber").textContent=timerValue;
     $("timerFill").style.width=(timerValue/20*100)+"%";
+
     if(timerValue<=5&&timerValue>0)sound("tick");
+
     if(timerValue<=0){
       clearInterval(timerInterval);
       chooseAnswer(-1,null);
     }
   },1000);
 }
+
 function chooseAnswer(index,button){
   if(answerLocked)return;
+
   answerLocked=true;
   clearInterval(timerInterval);
+
   const q=rounds[currentRound].questions[currentQuestion];
   const buttons=[...$("answerButtons").children];
+
   buttons.forEach((b,i)=>{
     b.disabled=true;
     if(i===q.c)b.classList.add("correct");
     else if(i===index)b.classList.add("wrong");
   });
+
   if(index===q.c){
     roundCorrect++;
     roundPoints++;
@@ -787,15 +807,22 @@ function chooseAnswer(index,button){
     $("questionFeedback").className="feedback good";
   }else{
     sound("wrong");
-    $("questionFeedback").textContent=index===-1?"Zeit abgelaufen! "+q.why:"Leider falsch. "+q.why;
+    $("questionFeedback").textContent=index===-1
+      ?"Zeit abgelaufen! "+q.why
+      :"Leider falsch. "+q.why;
     $("questionFeedback").className="feedback bad";
   }
+
   updateQuizScore();
   $("nextQuestionBtn").style.display="block";
-  $("nextQuestionBtn").textContent=currentQuestion===3?"RUNDE AUSWERTEN":"NÄCHSTE FRAGE";
+  $("nextQuestionBtn").textContent=currentQuestion===3
+    ?"RUNDE AUSWERTEN"
+    :"NÄCHSTE FRAGE";
 }
+
 function nextQuestion(){
   if(!answerLocked)return;
+
   if(currentQuestion<3){
     currentQuestion++;
     showQuestion();
@@ -803,9 +830,12 @@ function nextQuestion(){
     endRound();
   }
 }
+
 function endRound(){
   clearInterval(timerInterval);
+
   const passed=roundCorrect>=3;
+
   if(!passed){
     $("roundEndEyebrow").textContent="NOCH NICHT GESCHAFFT";
     $("roundEndTitle").textContent="NOCH EINE RUNDE!";
@@ -815,36 +845,54 @@ function endRound(){
   }else{
     completedRounds[currentRound]=true;
     codeDigits[currentRound]=rounds[currentRound].digit;
+
     $("roundEndEyebrow").textContent="RUNDE BESTANDEN";
     $("roundEndTitle").textContent="STARK!";
     $("roundEndSubtitle").textContent="Der Showmaster gibt die nächste Zahl frei.";
     $("endDigit").textContent=rounds[currentRound].digit;
     $("digitNotice").textContent="Die Codezahl dieser Runde lautet "+rounds[currentRound].digit+". Merke sie dir für das Finale.";
+
     sound("fanfare");
     lightsOn();
   }
+
   $("endCorrect").textContent=roundCorrect+"/4";
   $("endPoints").textContent=roundPoints;
   $("collectedCode").textContent=codeDigits.map(v=>v||"_").join("  ");
+
   updateProgress();
   switchScreen("roundEndScreen","Rundenauswertung");
 }
+
+/* -------------------------------------------------------
+   REPARIERTER WEITER-ABLAUF
+------------------------------------------------------- */
 function continueAfterRound(){
+
+  // Wenn die Runde nicht bestanden wurde:
+  // Erst die Quiz-Anzeige einblenden, danach die Fragen neu laden.
   if(!completedRounds[currentRound]){
+    switchScreen("quizScreen","Die Show läuft");
     startRound(currentRound);
     toast("Die Runde startet erneut.");
     return;
   }
+
+  // Nach Runde 3 kommt die Buzzer-Challenge.
   if(currentRound===2){
     startBuzzer();
     return;
   }
+
+  // Die nächste reguläre Runde starten.
   if(currentRound<4){
+    switchScreen("quizScreen","Die Show läuft weiter");
     startRound(currentRound+1);
-    switchScreen("quizScreen","Die Show läuft");
-  }else{
-    startFinal();
+    return;
   }
+
+  // Nach der fünften Runde zum Finale wechseln.
+  startFinal();
 }
 
 /* -------------------------------------------------------
@@ -852,78 +900,106 @@ function continueAfterRound(){
 ------------------------------------------------------- */
 function startBuzzer(){
   switchScreen("buzzerScreen","Der große Buzzer");
+
   $("buzzerButton").disabled=true;
   $("buzzerContinue").style.display="none";
   $("buzzerFeedback").textContent="Achtung. Das Signal kommt zufällig.";
+  $("buzzerFeedback").className="feedback";
   $("buzzerInstruction").textContent="Drücke erst, wenn die Anzeige auf GRÜN springt.";
   $("buzzerCountdown").textContent="...";
   $("buzzerCountdown").style.color="var(--gold)";
+
   $("reactionTime").textContent="--";
   $("reactionBonus").textContent="0";
   $("buzzerStatus").textContent="BEREIT";
+
   buzzerReady=false;
   buzzerFinished=false;
+
   clearTimeout(buzzerTimeout);
+
   let count=3;
   $("buzzerCountdown").textContent=count;
+
   const countInterval=setInterval(()=>{
     count--;
+
     if(count>0){
       $("buzzerCountdown").textContent=count;
       sound("tick");
     }else{
       clearInterval(countInterval);
+
       const delay=1400+Math.random()*2800;
+
       buzzerTimeout=setTimeout(()=>{
         buzzerReady=true;
         buzzerStart=performance.now();
+
         $("buzzerCountdown").textContent="JETZT!";
         $("buzzerCountdown").style.color="var(--green)";
         $("buzzerButton").disabled=false;
         $("buzzerFeedback").textContent="LOS! LOS! LOS!";
         $("buzzerStatus").textContent="GO!";
+
         sound("start");
       },delay);
     }
   },1000);
 }
+
 function pressBuzzer(){
   if(buzzerFinished)return;
+
   if(!buzzerReady){
     buzzerFinished=true;
     clearTimeout(buzzerTimeout);
+
     $("buzzerButton").disabled=true;
     $("buzzerFeedback").textContent="Zu früh! Der Buzzer wurde vor dem Signal gedrückt.";
     $("buzzerFeedback").className="feedback bad";
     $("buzzerStatus").textContent="ZU FRÜH";
     $("reactionTime").textContent="Fehlstart";
     $("reactionBonus").textContent="0";
+
     sound("wrong");
+
     $("buzzerContinue").style.display="block";
     $("buzzerContinue").textContent="WEITER";
     return;
   }
+
   buzzerFinished=true;
+
   const elapsed=Math.round(performance.now()-buzzerStart);
+
   buzzerReady=false;
   $("buzzerButton").disabled=true;
   $("reactionTime").textContent=elapsed+" ms";
+
   let bonus=elapsed<300?3:elapsed<500?2:elapsed<850?1:0;
+
   totalPoints+=bonus;
+
   $("reactionBonus").textContent="+"+bonus;
   $("buzzerStatus").textContent="GEMESSEN";
   $("buzzerFeedback").textContent="Reaktionszeit: "+elapsed+" Millisekunden. Bonus: "+bonus+" Punkte.";
   $("buzzerFeedback").className="feedback good";
+
   $("buzzerContinue").style.display="block";
   $("buzzerContinue").textContent="ZUR NÄCHSTEN RUNDE";
+
   $("finalPoints").textContent=totalPoints;
+
   sound("correct");
 }
+
 function finishBuzzer(){
   if(!buzzerFinished){
     toast("Warte erst auf das Signal und drücke den Buzzer.");
     return;
   }
+
   startRound(3);
   switchScreen("quizScreen","Die Show läuft weiter");
 }
@@ -936,25 +1012,33 @@ function startFinal(){
   $("finalPoints").textContent=totalPoints;
   $("finalInput").value="";
   $("finalFeedback").textContent="";
+  $("finalFeedback").className="feedback";
+
   switchScreen("finalScreen","Das große Finale");
+
   sound("fanfare");
   lightsOn();
 }
+
 function checkFinal(){
   const code=$("finalInput").value.trim();
   const correct=codeDigits.join("");
+
   if(code.length!==5){
     $("finalFeedback").textContent="Der Code muss aus fünf Zahlen bestehen.";
     $("finalFeedback").className="feedback bad";
     sound("wrong");
     return;
   }
+
   if(code===correct){
     $("finalFeedback").textContent="RICHTIG! Der Ausgang öffnet sich.";
     $("finalFeedback").className="feedback good";
     $("finalScoreText").textContent="Gesamtpunktzahl: "+totalPoints+" Punkte.";
+
     sound("fanfare");
     confetti();
+
     setTimeout(()=>$("successModal").classList.add("show"),900);
   }else{
     $("finalFeedback").textContent="Falscher Code. Prüfe die Reihenfolge deiner fünf Runden.";
@@ -962,8 +1046,10 @@ function checkFinal(){
     sound("wrong");
   }
 }
+
 function confetti(){
   const colors=["#ff4384","#f2c94c","#52baff","#52df9c","#ffffff"];
+
   for(let i=0;i<100;i++){
     const el=document.createElement("span");
     el.className="confetti";
@@ -971,12 +1057,14 @@ function confetti(){
     el.style.background=colors[Math.floor(Math.random()*colors.length)];
     el.style.animationDelay=Math.random()*1.5+"s";
     el.style.animationDuration=(2+Math.random()*2)+"s";
+
     document.body.appendChild(el);
+
     setTimeout(()=>el.remove(),5000);
   }
 }
 
-/* Tastatur: Enter bestätigt im Finale */
+/* Enter-Taste im Codefeld */
 $("finalInput").addEventListener("keydown",e=>{
   if(e.key==="Enter")checkFinal();
 });
