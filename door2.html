@@ -3,35 +3,30 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#FFFFFF">
-<title>LOCKEDDOORS – DOOR 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>LOCKEDDOORS – Tür 2</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=EB+Garamond:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap');
 
 :root{
  --wine:#bf1532;
- --yellow:#E9B92E;
+ --yellow:#e9b92e;
  --text:#292438;
- --muted:#858093;
- --border:#EAE6F0;
 }
 
 *{box-sizing:border-box}
 
-html{scroll-behavior:smooth}
-
 body{
  margin:0;
- min-height:100vh;
  background:#fff;
  color:var(--text);
  font-family:'DM Sans',sans-serif;
  overflow-x:hidden;
 }
 
-/* TÜR-EINSTIEG */
+/* INTRO */
 
 .door-intro{
  position:fixed;
@@ -45,10 +40,8 @@ body{
 
 .door-intro-content{
  display:flex;
- align-items:center;
  flex-direction:column;
- gap:5px;
- transform-origin:center center;
+ align-items:center;
  animation:doorZoom 2.8s cubic-bezier(.65,0,.25,1) forwards;
 }
 
@@ -82,7 +75,7 @@ body{
  to{opacity:0;visibility:hidden}
 }
 
-/* SPIELSEITE */
+/* SEITE */
 
 #gamePage{
  opacity:0;
@@ -95,8 +88,6 @@ body{
  visibility:visible;
 }
 
-/* HEADER */
-
 header{
  height:70px;
  padding:0 5%;
@@ -104,7 +95,7 @@ header{
  align-items:center;
  justify-content:space-between;
  background:#fff;
- border-bottom:1px solid #F3E9EB;
+ border-bottom:1px solid #f3e9eb;
  box-shadow:0 3px 15px rgba(100,30,45,.06);
 }
 
@@ -132,7 +123,7 @@ header{
  letter-spacing:2px;
 }
 
-/* ALTES BUCH */
+/* BUCH */
 
 .book-area{
  padding:45px 20px 25px;
@@ -147,11 +138,9 @@ header{
  padding:38px 45px;
  background:
  linear-gradient(90deg,rgba(115,79,38,.07),transparent 8%,transparent 92%,rgba(115,79,38,.06)),
- #F8F1DF;
- border:1px solid #E5D6B8;
- box-shadow:
- 0 7px 22px rgba(75,55,30,.12),
- inset 0 0 25px rgba(135,99,48,.07);
+ #f8f1df;
+ border:1px solid #e5d6b8;
+ box-shadow:0 7px 22px rgba(75,55,30,.12),inset 0 0 25px rgba(135,99,48,.07);
  transform-origin:top center;
  opacity:0;
  transform:rotateX(-80deg);
@@ -180,7 +169,7 @@ header{
 .book-decoration{
  height:1px;
  width:65px;
- background:#B69B6D;
+ background:#b69b6d;
  margin:0 auto 20px;
 }
 
@@ -188,11 +177,9 @@ header{
  font-family:'EB Garamond',serif;
  font-size:clamp(19px,3vw,25px);
  line-height:1.75;
- color:#493A28;
+ color:#493a28;
  text-align:center;
 }
-
-.book-text p{margin:0}
 
 /* BRUNNEN */
 
@@ -212,7 +199,7 @@ header{
 }
 
 .well-description{
- color:#77717F;
+ color:#77717f;
  font-size:14px;
  line-height:1.6;
  margin:0 auto 18px;
@@ -222,13 +209,13 @@ header{
 .well-stage{
  position:relative;
  width:min(1100px,100%);
- height:600px;
+ height:620px;
  margin:0 auto;
- background:radial-gradient(ellipse at 50% 45%,#F2F0EA 0%,#E6E2D9 60%,#D9D5CC 100%);
- border:1px solid #D9D4CA;
+ background:radial-gradient(ellipse at 50% 45%,#e9e4d9 0%,#d7d1c5 65%,#c9c2b5 100%);
+ border:1px solid #d2cabc;
  border-radius:15px;
  overflow:hidden;
- box-shadow:0 12px 35px rgba(50,40,25,.12);
+ box-shadow:0 12px 35px rgba(50,40,25,.16);
 }
 
 #wellCanvas{
@@ -241,55 +228,25 @@ header{
 .crank-instruction{
  position:absolute;
  left:50%;
- bottom:17px;
+ bottom:15px;
  transform:translateX(-50%);
- background:rgba(255,255,255,.94);
- border:1px solid #E2DDD4;
+ background:rgba(255,255,255,.92);
+ border:1px solid #e2ddd4;
  border-radius:8px;
- padding:11px 17px;
- color:#554C42;
- font-size:13px;
+ padding:10px 15px;
+ color:#554c42;
+ font-size:12px;
  font-weight:600;
  pointer-events:none;
  white-space:nowrap;
- box-shadow:0 3px 12px rgba(0,0,0,.08);
 }
 
-.progress-area{
- width:min(420px,85%);
- margin:20px auto 0;
-}
-
-.progress-label{
- display:flex;
- justify-content:space-between;
- color:#77717F;
- font-size:11px;
- font-weight:700;
- letter-spacing:1px;
- margin-bottom:8px;
-}
-
-.progress-track{
- width:100%;
- height:8px;
- background:#EAE6E0;
- border-radius:20px;
- overflow:hidden;
-}
-
-.progress-fill{
- width:0%;
- height:100%;
- background:var(--wine);
- border-radius:20px;
- transition:width .12s linear;
-}
+/* TRUHE */
 
 .chest-area{
  display:none;
- margin:25px auto 0;
- animation:chestAppear .7s ease both;
+ margin:22px auto 0;
+ animation:chestAppear .6s ease both;
 }
 
 .chest-area.show{display:block}
@@ -318,44 +275,6 @@ header{
  to{opacity:1;transform:translateY(0)}
 }
 
-/* FREIRUBBEL-ANZEIGE */
-
-.rub-status{
- width:min(650px,90%);
- margin:18px auto 0;
- padding:14px 16px;
- background:#F8F5ED;
- border:1px solid #E7DDC9;
- border-radius:9px;
- color:#655B4D;
- font-size:13px;
- line-height:1.6;
-}
-
-.rub-status strong{
- color:var(--wine);
-}
-
-.rub-progress{
- display:flex;
- justify-content:center;
- gap:9px;
- margin-top:12px;
-}
-
-.rub-dot{
- width:13px;
- height:13px;
- border-radius:50%;
- background:#D6D0C5;
- transition:background .3s,transform .3s;
-}
-
-.rub-dot.done{
- background:#67845D;
- transform:scale(1.15);
-}
-
 /* ZAHLENSCHLOSS */
 
 .modal{
@@ -366,35 +285,35 @@ header{
  align-items:center;
  justify-content:center;
  padding:20px;
- background:rgba(20,18,18,.72);
+ background:rgba(20,18,18,.75);
  backdrop-filter:blur(5px);
 }
 
 .modal.show{
  display:flex;
- animation:modalFade .3s ease both;
+ animation:modalFade .25s ease both;
 }
 
 .modal-card{
  width:min(440px,100%);
  padding:30px;
- background:#F8F1DF;
- border:1px solid #DCCBAA;
+ background:#f8f1df;
+ border:1px solid #dccbaa;
  border-radius:12px;
  text-align:center;
  box-shadow:0 20px 70px rgba(0,0,0,.3);
- animation:modalCard .4s ease both;
+ animation:modalCard .35s ease both;
 }
 
 .modal-title{
  font-family:'EB Garamond',serif;
- color:#493A28;
+ color:#493a28;
  font-size:29px;
  margin:0 0 9px;
 }
 
 .modal-description{
- color:#75664F;
+ color:#75664f;
  font-size:14px;
  line-height:1.6;
  margin:0 0 22px;
@@ -410,10 +329,10 @@ header{
 .lock-digit{
  width:65px;
  height:75px;
- border:2px solid #A88D63;
+ border:2px solid #a88d63;
  border-radius:8px;
- background:linear-gradient(#fffdf7,#E9DFC9);
- color:#493A28;
+ background:linear-gradient(#fffdf7,#e9dfc9);
+ color:#493a28;
  font-family:'Orbitron',sans-serif;
  font-size:29px;
  font-weight:700;
@@ -445,7 +364,7 @@ header{
  margin-top:14px;
  border:0;
  background:transparent;
- color:#776B5C;
+ color:#776b5c;
  font-size:13px;
  cursor:pointer;
  padding:8px;
@@ -459,7 +378,7 @@ header{
  font-weight:700;
 }
 
-/* GEÖFFNETE TRUHE */
+/* ERFOLG */
 
 .treasure-message{
  display:none;
@@ -479,8 +398,8 @@ header{
  width:min(480px,100%);
  padding:35px;
  text-align:center;
- background:#F8F1DF;
- border:1px solid #DCCBAA;
+ background:#f8f1df;
+ border:1px solid #dccbaa;
  border-radius:12px;
  box-shadow:0 20px 70px rgba(0,0,0,.3);
  animation:modalCard .5s ease both;
@@ -489,12 +408,12 @@ header{
 .treasure-card h2{
  font-family:'EB Garamond',serif;
  font-size:30px;
- color:#493A28;
+ color:#493a28;
  margin:0 0 15px;
 }
 
 .treasure-card p{
- color:#594B39;
+ color:#594b39;
  font-family:'EB Garamond',serif;
  font-size:21px;
  line-height:1.6;
@@ -511,6 +430,15 @@ header{
  cursor:pointer;
 }
 
+footer{
+ border-top:1px solid #eae6f0;
+ padding:23px 15px;
+ text-align:center;
+ color:#858093;
+ font-size:10px;
+ letter-spacing:1.5px;
+}
+
 @keyframes modalFade{
  from{opacity:0}
  to{opacity:1}
@@ -521,19 +449,6 @@ header{
  to{opacity:1;transform:translateY(0) scale(1)}
 }
 
-/* FOOTER */
-
-footer{
- border-top:1px solid var(--border);
- padding:23px 15px;
- text-align:center;
- color:var(--muted);
- font-size:10px;
- letter-spacing:1.5px;
-}
-
-/* MOBILE */
-
 @media(max-width:600px){
  header{height:62px;padding:0 4%}
  .logo{font-size:14px;gap:7px;letter-spacing:1px}
@@ -543,7 +458,7 @@ footer{
  .old-book{padding:28px 25px}
  .book-text{font-size:20px;line-height:1.65}
  .well-section{padding:12px 10px 25px}
- .well-stage{height:470px}
+ .well-stage{height:490px}
  .crank-instruction{
   bottom:10px;
   font-size:11px;
@@ -559,13 +474,6 @@ footer{
  .lock-display{gap:5px}
  .lock-digit{width:52px;height:62px}
 }
-
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  animation-duration:.01ms!important;
-  transition-duration:.01ms!important;
- }
-}
 </style>
 </head>
 
@@ -574,8 +482,6 @@ footer{
 <audio id="backgroundMusic"
  src="hitslab-magic-fantasy-fairy-tale-644605.mp3"
  loop preload="auto"></audio>
-
-<!-- TÜR-EINSTIEG -->
 
 <section class="door-intro" id="doorIntro">
  <div class="door-intro-content">
@@ -600,12 +506,10 @@ footer{
  <div class="old-book" id="oldBook">
   <div class="book-decoration"></div>
   <div class="book-text">
-   <p>
-    Oho, na, wer hat es denn zur zweiten Tür geschafft?
-    Ihr seid besser als 1 % aller anderen, die schon an
-    Tür zwei aufgegeben haben. Eigentlich war es niemand.
-    Naja, mal schauen, was jetzt passiert.
-   </p>
+   Oho, na, wer hat es denn zur zweiten Tür geschafft?
+   Ihr seid besser als 1 % aller anderen, die schon an
+   Tür zwei aufgegeben haben. Eigentlich war es niemand.
+   Naja, mal schauen, was jetzt passiert.
   </div>
  </div>
 </section>
@@ -616,43 +520,16 @@ footer{
 
  <p class="well-description">
   Im Brunnen scheint etwas verborgen zu sein.
-  Ziehe den Eimer nach oben und untersuche anschließend
-  die alten Steine. Manchmal muss man genauer hinsehen.
  </p>
 
  <div class="well-stage" id="wellStage">
   <canvas id="wellCanvas"></canvas>
   <div class="crank-instruction" id="crankInstruction">
-   Drehe die Kurbel mit Maus oder Finger, um den Eimer hochzuziehen.
-  </div>
- </div>
-
- <div class="progress-area">
-  <div class="progress-label">
-   <span>SEILWINDUNG</span>
-   <span id="progressText">0 %</span>
-  </div>
-  <div class="progress-track">
-   <div class="progress-fill" id="progressFill"></div>
-  </div>
- </div>
-
- <div class="rub-status" id="rubStatus">
-  <strong>Geheimnisvolle Steine:</strong>
-  Auf einigen Steinen liegt eine dicke Schicht aus Schmutz und Moos.
-  Reibe mit dem Finger oder der Maus darüber, um zu sehen, was darunter verborgen ist.
-  <div class="rub-progress" id="rubProgress">
-   <span class="rub-dot"></span>
-   <span class="rub-dot"></span>
-   <span class="rub-dot"></span>
-   <span class="rub-dot"></span>
+   Ziehe den Kurbelgriff im Kreis.
   </div>
  </div>
 
  <div class="chest-area" id="chestArea">
-  <p class="well-description">
-   Der Eimer ist oben angekommen. Darin befindet sich eine alte Truhe.
-  </p>
   <button class="chest-button" id="openChestButton">
    TRUHE UNTERSUCHEN
   </button>
@@ -671,29 +548,33 @@ footer{
 <div class="modal" id="lockModal">
  <div class="modal-card">
   <h2 class="modal-title">Das Zahlenschloss</h2>
-  <p class="modal-description" id="lockDescription">
+
+  <p class="modal-description">
    Vier Zahlen halten die Truhe verschlossen.
-   Finde die eingeritzten Zeichen auf den Brunnensteinen.
   </p>
 
   <form id="lockForm">
    <div class="lock-display">
-    <input class="lock-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Erste Zahl" required disabled>
-    <input class="lock-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Zweite Zahl" required disabled>
-    <input class="lock-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Dritte Zahl" required disabled>
-    <input class="lock-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Vierte Zahl" required disabled>
+    <input class="lock-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Erste Zahl" required>
+    <input class="lock-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Zweite Zahl" required>
+    <input class="lock-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Dritte Zahl" required>
+    <input class="lock-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Vierte Zahl" required>
    </div>
-   <button class="lock-button" type="submit" id="lockSubmit" disabled>
+
+   <button class="lock-button" type="submit">
     SCHLOSS ÖFFNEN
    </button>
   </form>
 
   <p class="lock-error" id="lockError"></p>
-  <button class="modal-close" id="closeModal">Zurück zum Brunnen</button>
+
+  <button class="modal-close" id="closeModal" type="button">
+   Zurück zum Brunnen
+  </button>
  </div>
 </div>
 
-<!-- GEÖFFNETE TRUHE -->
+<!-- ERFOLG -->
 
 <div class="treasure-message" id="treasureMessage">
  <div class="treasure-card">
@@ -702,7 +583,7 @@ footer{
    Du hast das Geheimnis des Brunnens gelöst.
    In der Truhe wartet bereits die nächste Tür auf dich.
   </p>
-  <button id="treasureContinue">WEITER</button>
+  <button id="treasureContinue" type="button">WEITER</button>
  </div>
 </div>
 
@@ -710,56 +591,56 @@ footer{
 import * as THREE from
 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
-/* HINTERGRUNDMUSIK */
+/* MUSIK */
 
 const backgroundMusic=document.getElementById("backgroundMusic");
 backgroundMusic.volume=0.35;
 
 function startBackgroundMusic(){
- if(!backgroundMusic.paused)return;
- backgroundMusic.play().catch(function(){});
+ if(backgroundMusic.paused){
+  backgroundMusic.play().catch(()=>{});
+ }
 }
 
 window.addEventListener("load",startBackgroundMusic);
 document.addEventListener("pointerdown",startBackgroundMusic);
 document.addEventListener("keydown",startBackgroundMusic);
 
-/* TÜR-ANIMATION */
+/* INTRO */
 
 const doorIntro=document.getElementById("doorIntro");
 const gamePage=document.getElementById("gamePage");
-const oldBook=document.getElementById("oldBook");
 
-window.addEventListener("load",function(){
- setTimeout(function(){
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
   doorIntro.classList.add("hide");
   gamePage.classList.add("visible");
-  setTimeout(function(){
-   oldBook.classList.add("open");
+
+  setTimeout(()=>{
+   document.getElementById("oldBook").classList.add("open");
   },250);
  },2550);
 });
 
-/* THREE.JS GRUNDLAGE */
+/* THREE.JS */
 
 const canvas=document.getElementById("wellCanvas");
 const stage=document.getElementById("wellStage");
-const scene=new THREE.Scene();
 
-scene.background=new THREE.Color("#E6E2D9");
-scene.fog=new THREE.Fog("#E6E2D9",12,27);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color("#d9d4c9");
+scene.fog=new THREE.Fog("#d9d4c9",13,28);
 
 const camera=new THREE.PerspectiveCamera(
  38,stage.clientWidth/stage.clientHeight,.1,100
 );
 
-camera.position.set(0,5.6,11.8);
-camera.lookAt(0,1.7,0);
+camera.position.set(0,5.5,12);
+camera.lookAt(0,1.55,0);
 
 const renderer=new THREE.WebGLRenderer({
- canvas:canvas,
- antialias:true,
- alpha:false
+ canvas,
+ antialias:true
 });
 
 renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
@@ -770,75 +651,120 @@ renderer.outputColorSpace=THREE.SRGBColorSpace;
 
 /* LICHT */
 
-scene.add(new THREE.HemisphereLight(0xfff5df,0x51483b,2));
+scene.add(new THREE.HemisphereLight(0xfff4df,0x51483b,2.1));
 
-const sunlight=new THREE.DirectionalLight(0xffe6c1,2.7);
+const sunlight=new THREE.DirectionalLight(0xffe6c1,2.8);
 sunlight.position.set(-5,9,7);
 sunlight.castShadow=true;
 sunlight.shadow.mapSize.set(2048,2048);
 scene.add(sunlight);
 
-const fillLight=new THREE.PointLight(0xffd49a,35,15);
-fillLight.position.set(0,4,2);
+const fillLight=new THREE.PointLight(0xffd49a,25,15);
+fillLight.position.set(0,4,3);
 scene.add(fillLight);
 
 /* MATERIALIEN */
 
-const stoneMaterials=[
- new THREE.MeshStandardMaterial({color:"#77756B",roughness:1}),
- new THREE.MeshStandardMaterial({color:"#888477",roughness:1}),
- new THREE.MeshStandardMaterial({color:"#68675E",roughness:1}),
- new THREE.MeshStandardMaterial({color:"#969083",roughness:1})
+const stoneColors=[
+ "#77766d","#898477","#69685f","#969083",
+ "#777166","#817b70","#6c6b63","#8b8579"
 ];
 
 const woodMaterial=new THREE.MeshStandardMaterial({
- color:"#624128",roughness:.85
+ color:"#604027",roughness:.9
 });
 
 const darkWoodMaterial=new THREE.MeshStandardMaterial({
- color:"#38291E",roughness:.9
+ color:"#39291d",roughness:.9
 });
 
 const ironMaterial=new THREE.MeshStandardMaterial({
- color:"#353638",metalness:.7,roughness:.35
-});
-
-const waterMaterial=new THREE.MeshStandardMaterial({
- color:"#182F36",metalness:.25,roughness:.2
+ color:"#383a3b",metalness:.7,roughness:.38
 });
 
 /* BODEN */
 
 const ground=new THREE.Mesh(
- new THREE.CircleGeometry(12,64),
- new THREE.MeshStandardMaterial({color:"#77776A",roughness:1})
+ new THREE.CircleGeometry(14,64),
+ new THREE.MeshStandardMaterial({color:"#77776a",roughness:1})
 );
 ground.rotation.x=-Math.PI/2;
-ground.position.y=-.08;
+ground.position.y=-.12;
 ground.receiveShadow=true;
 scene.add(ground);
 
-/* BRUNNENKÖRPER */
+/* STEINMATERIAL MIT NATÜRLICHER STRUKTUR */
 
-const wellRadius=2.35;
-const stoneRows=5;
-const stonesPerRow=16;
+function makeStoneMaterial(baseColor){
+ const c=document.createElement("canvas");
+ c.width=256;
+ c.height=256;
 
-for(let row=0;row<stoneRows;row++){
+ const ctx=c.getContext("2d");
+ ctx.fillStyle=baseColor;
+ ctx.fillRect(0,0,256,256);
+
+ for(let i=0;i<18000;i++){
+  const shade=Math.random()>.5?255:0;
+  const alpha=Math.random()*.11;
+
+  ctx.fillStyle=`rgba(${shade},${shade},${shade},${alpha})`;
+  ctx.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*3,1+Math.random()*3);
+ }
+
+ for(let i=0;i<45;i++){
+  ctx.strokeStyle="rgba(35,32,27,.10)";
+  ctx.lineWidth=Math.random()*2+1;
+  ctx.beginPath();
+  const x=Math.random()*256;
+  const y=Math.random()*256;
+  ctx.moveTo(x,y);
+  ctx.lineTo(x+Math.random()*40-20,y+Math.random()*30-15);
+  ctx.stroke();
+ }
+
+ const texture=new THREE.CanvasTexture(c);
+ texture.colorSpace=THREE.SRGBColorSpace;
+
+ return new THREE.MeshStandardMaterial({
+  map:texture,
+  roughness:1
+ });
+}
+
+const stoneMaterials=stoneColors.map(makeStoneMaterial);
+
+/* UNREGELMÄSSIGER BRUNNENRING */
+
+const wellRadius=2.25;
+const rows=5;
+const stonesPerRow=18;
+
+for(let row=0;row<rows;row++){
  for(let i=0;i<stonesPerRow;i++){
+
   const angle=(i/stonesPerRow)*Math.PI*2;
+  const width=.72+Math.random()*.22;
+  const height=.39+Math.random()*.15;
+  const depth=.48+Math.random()*.12;
+
+  const geometry=new THREE.BoxGeometry(width,height,depth);
+
   const stone=new THREE.Mesh(
-   new THREE.BoxGeometry(1,.48,.48),
-   stoneMaterials[(i+row)%stoneMaterials.length]
+   geometry,
+   stoneMaterials[Math.floor(Math.random()*stoneMaterials.length)]
   );
 
   stone.position.set(
    Math.cos(angle)*wellRadius,
-   .25+row*.48,
+   .22+row*.43+(Math.random()-.5)*.045,
    Math.sin(angle)*wellRadius
   );
 
-  stone.rotation.y=-angle+Math.PI/2;
+  stone.rotation.y=-angle+Math.PI/2+(Math.random()-.5)*.09;
+  stone.rotation.z=(Math.random()-.5)*.035;
+  stone.scale.set(1,1+Math.random()*.12,1);
+
   stone.castShadow=true;
   stone.receiveShadow=true;
   scene.add(stone);
@@ -848,129 +774,191 @@ for(let row=0;row<stoneRows;row++){
 /* INNENWAND */
 
 const insideWall=new THREE.Mesh(
- new THREE.CylinderGeometry(2,2,2.5,48,1,true),
+ new THREE.CylinderGeometry(1.95,1.95,2.5,48,1,true),
  new THREE.MeshStandardMaterial({
-  color:"#34352F",side:THREE.BackSide,roughness:1
+  color:"#34352f",
+  side:THREE.BackSide,
+  roughness:1
  })
 );
-insideWall.position.y=1.35;
+insideWall.position.y=1.25;
 scene.add(insideWall);
 
 /* WASSER */
 
+const waterMaterial=new THREE.MeshStandardMaterial({
+ color:"#182f36",
+ metalness:.25,
+ roughness:.2
+});
+
 const water=new THREE.Mesh(
- new THREE.CircleGeometry(1.95,48),
+ new THREE.CircleGeometry(1.9,48),
  waterMaterial
 );
 water.rotation.x=-Math.PI/2;
-water.position.y=.45;
+water.position.y=.35;
 scene.add(water);
 
-/* VERBORGENE STEINZEICHEN */
+/* MOOS UND KLEINE STEINDETAILS */
+
+const mossMaterial=new THREE.MeshStandardMaterial({
+ color:"#566247",
+ roughness:1
+});
+
+for(let i=0;i<55;i++){
+ const angle=Math.random()*Math.PI*2;
+ const radius=2.25;
+ const moss=new THREE.Mesh(
+  new THREE.SphereGeometry(.035+Math.random()*.055,7,6),
+  mossMaterial
+ );
+
+ moss.position.set(
+  Math.cos(angle)*radius,
+  .15+Math.random()*1.9,
+  Math.sin(angle)*radius
+ );
+
+ moss.scale.set(1.5,.5,1);
+ scene.add(moss);
+}
+
+/* ZEICHEN UND SCHMUTZSCHICHT */
 
 const hiddenMarks=[];
 
-function createDirtTexture(){
- const dirtCanvas=document.createElement("canvas");
- dirtCanvas.width=256;
- dirtCanvas.height=160;
+function createDirtCanvas(){
+ const c=document.createElement("canvas");
+ c.width=320;
+ c.height=190;
 
- const ctx=dirtCanvas.getContext("2d");
- ctx.clearRect(0,0,256,160);
+ const ctx=c.getContext("2d");
 
- ctx.fillStyle="#514B3C";
- ctx.beginPath();
- ctx.ellipse(128,80,116,68,0,0,Math.PI*2);
- ctx.fill();
+ ctx.fillStyle="#514b3c";
+ ctx.fillRect(0,0,320,190);
 
- for(let i=0;i<170;i++){
-  const x=Math.random()*256;
-  const y=Math.random()*160;
-  const radius=1+Math.random()*5;
-  ctx.fillStyle=i%2===0
-   ?"rgba(31,35,25,.35)"
-   :"rgba(177,159,112,.25)";
+ for(let i=0;i<5000;i++){
+  const colors=[
+   "rgba(35,35,27,.15)",
+   "rgba(170,153,112,.16)",
+   "rgba(20,25,18,.13)",
+   "rgba(105,111,75,.12)"
+  ];
+
+  ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
   ctx.beginPath();
-  ctx.arc(x,y,radius,0,Math.PI*2);
+  ctx.arc(Math.random()*320,Math.random()*190,Math.random()*4,0,Math.PI*2);
   ctx.fill();
  }
 
- for(let i=0;i<25;i++){
-  const x=Math.random()*256;
-  const y=Math.random()*160;
-  ctx.strokeStyle="rgba(89,112,65,.35)";
-  ctx.lineWidth=2+Math.random()*4;
+ for(let i=0;i<55;i++){
+  ctx.strokeStyle="rgba(32,39,26,.17)";
+  ctx.lineWidth=1+Math.random()*4;
   ctx.beginPath();
+  const x=Math.random()*320;
+  const y=Math.random()*190;
   ctx.moveTo(x,y);
-  ctx.lineTo(x+Math.random()*18,y+Math.random()*8);
+  ctx.bezierCurveTo(
+   x+15,y-15,
+   x+30,y+20,
+   x+Math.random()*50,y+Math.random()*30
+  );
   ctx.stroke();
  }
 
- const texture=new THREE.CanvasTexture(dirtCanvas);
- texture.colorSpace=THREE.SRGBColorSpace;
- return texture;
+ return c;
 }
 
-const dirtTexture=createDirtTexture();
-
 function createMark(x,y,count){
- const group=new THREE.Group();
- group.position.set(x,y,2.58);
 
- const markMaterial=new THREE.MeshStandardMaterial({
-  color:"#29251E",
-  roughness:1,
-  transparent:true,
-  opacity:.08
- });
+ const group=new THREE.Group();
+ group.position.set(x,y,2.48);
+
+ /* Dunkle, leicht unregelmäßige Ritzlinien */
 
  for(let i=0;i<count;i++){
+
   const stroke=new THREE.Mesh(
-   new THREE.BoxGeometry(.045,.31,.025),
-   markMaterial.clone()
+   new THREE.BoxGeometry(.045,.29,.018),
+   new THREE.MeshStandardMaterial({
+    color:"#29251f",
+    roughness:1
+   })
   );
+
   stroke.position.x=(i-(count-1)/2)*.12;
-  stroke.rotation.z=i%2===0?-.035:.035;
+  stroke.rotation.z=(i%2===0?-.035:.035);
+
   group.add(stroke);
  }
 
  scene.add(group);
 
- const dirtMaterial=new THREE.MeshBasicMaterial({
+ /* Dezente helle Kante der eingeritzten Linien */
+
+ for(let i=0;i<count;i++){
+  const highlight=new THREE.Mesh(
+   new THREE.BoxGeometry(.018,.28,.012),
+   new THREE.MeshBasicMaterial({color:"#a49b85"})
+  );
+
+  highlight.position.set(
+   (i-(count-1)/2)*.12-.025,
+   0,
+   .012
+  );
+
+  group.add(highlight);
+ }
+
+ /* Individuelle Schmutztextur */
+
+ const dirtCanvas=createDirtCanvas();
+
+ const dirtTexture=new THREE.CanvasTexture(dirtCanvas);
+ dirtTexture.colorSpace=THREE.SRGBColorSpace;
+
+ const dirtMaterial=new THREE.MeshStandardMaterial({
   map:dirtTexture,
   transparent:true,
-  opacity:.98,
-  depthWrite:false,
-  side:THREE.DoubleSide
+  roughness:1,
+  side:THREE.DoubleSide,
+  depthWrite:false
  });
 
  const dirt=new THREE.Mesh(
-  new THREE.PlaneGeometry(.92,.56),
+  new THREE.PlaneGeometry(.88,.52),
   dirtMaterial
  );
 
- dirt.position.set(x,y,2.69);
+ dirt.position.set(x,y,2.58);
  scene.add(dirt);
 
  hiddenMarks.push({
-  group:group,
-  dirt:dirt,
-  progress:0,
   x:x,
   y:y,
-  revealed:false
+  group:group,
+  dirt:dirt,
+  canvas:dirtCanvas,
+  texture:dirtTexture,
+  revealed:false,
+  lastPoint:null
  });
 }
 
-createMark(-1.55,1.45,3);
-createMark(-.52,1.45,1);
-createMark(.52,1.45,4);
-createMark(1.55,1.45,2);
+/* VIER VERBORGENE GRUPPEN */
+
+createMark(-1.5,1.28,3);
+createMark(-.5,1.28,1);
+createMark(.5,1.28,4);
+createMark(1.5,1.28,2);
 
 /* HOLZBALKEN */
 
 const beam=new THREE.Mesh(
- new THREE.BoxGeometry(5.5,.24,.25),
+ new THREE.BoxGeometry(5.5,.25,.3),
  woodMaterial
 );
 beam.position.set(0,3.05,0);
@@ -981,18 +969,30 @@ scene.add(beam);
 
 for(const x of [-2.5,2.5]){
  const post=new THREE.Mesh(
-  new THREE.BoxGeometry(.25,1.9,.25),
+  new THREE.BoxGeometry(.27,2,.3),
   darkWoodMaterial
  );
- post.position.set(x,2.1,0);
+ post.position.set(x,2.05,0);
  post.castShadow=true;
  scene.add(post);
+}
+
+/* HOLZVERBINDUNGEN */
+
+for(const x of [-2.5,2.5]){
+ const brace=new THREE.Mesh(
+  new THREE.BoxGeometry(.85,.15,.18),
+  woodMaterial
+ );
+ brace.position.set(x*.78,2.55,0);
+ brace.rotation.z=x<0?-.65:.65;
+ scene.add(brace);
 }
 
 /* SEILROLLE */
 
 const pulley=new THREE.Mesh(
- new THREE.CylinderGeometry(.42,.42,.25,32),
+ new THREE.CylinderGeometry(.42,.42,.3,32),
  woodMaterial
 );
 pulley.rotation.x=Math.PI/2;
@@ -1002,7 +1002,7 @@ scene.add(pulley);
 /* KURBEL */
 
 const crankPivot=new THREE.Group();
-crankPivot.position.set(2.85,2.55,.45);
+crankPivot.position.set(2.85,2.55,.48);
 scene.add(crankPivot);
 
 const axle=new THREE.Mesh(
@@ -1030,22 +1030,11 @@ crankHandle.rotation.z=Math.PI/2;
 crankHandle.position.set(0,.92,0);
 crankArm.add(crankHandle);
 
-const handleCap=new THREE.Mesh(
- new THREE.SphereGeometry(.13,16,16),
- ironMaterial
-);
-handleCap.position.set(0,.92,.25);
-crankArm.add(handleCap);
-
 /* SEIL */
-
-const ropeMaterial=new THREE.MeshStandardMaterial({
- color:"#B69A6B",roughness:1
-});
 
 const rope=new THREE.Mesh(
  new THREE.CylinderGeometry(.035,.035,1,12),
- ropeMaterial
+ new THREE.MeshStandardMaterial({color:"#b69a6b",roughness:1})
 );
 rope.position.set(0,1.9,0);
 scene.add(rope);
@@ -1086,7 +1075,7 @@ bucketGroup.add(chestGroup);
 
 const chestBody=new THREE.Mesh(
  new THREE.BoxGeometry(.65,.4,.48),
- new THREE.MeshStandardMaterial({color:"#65401E",roughness:.7})
+ new THREE.MeshStandardMaterial({color:"#65401e",roughness:.7})
 );
 chestBody.position.y=.35;
 chestBody.castShadow=true;
@@ -1117,42 +1106,32 @@ const chestLock=new THREE.Mesh(
 chestLock.position.set(0,.43,.27);
 chestGroup.add(chestLock);
 
-/* STARTPOSITION */
+/* EIMERBEWEGUNG */
 
 let progress=0;
-let chestUnlocked=false;
 
 bucketGroup.position.set(0,-1.7,0);
 
-/* EIMER UND SEIL AKTUALISIEREN */
-
 function updateBucket(){
+
  const startY=-1.7;
  const endY=1.25;
 
  bucketGroup.position.y=startY+(endY-startY)*progress;
 
  const ropeLength=Math.max(.25,2.6-progress*1.6);
+
  rope.scale.y=ropeLength;
  rope.position.y=2.65-ropeLength/2;
 
- document.getElementById("progressFill").style.width=
-  (progress*100)+"%";
-
- document.getElementById("progressText").textContent=
-  Math.round(progress*100)+" %";
-
- if(progress>=1&&!chestUnlocked){
-  chestUnlocked=true;
+ if(progress>=1){
   document.getElementById("chestArea").classList.add("show");
   document.getElementById("crankInstruction").textContent=
    "Der Eimer ist oben angekommen.";
  }
 }
 
-/* PROJEKTION DER INTERAKTIONSBEREICHE */
-
-const crankScreenPosition=new THREE.Vector3(2.85,2.55,.45);
+/* INTERAKTION */
 
 function projectPoint(point){
  const p=point.clone();
@@ -1164,13 +1143,7 @@ function projectPoint(point){
  };
 }
 
-function getCrankScreenPosition(){
- return projectPoint(crankScreenPosition);
-}
-
-function getMarkScreenPosition(mark){
- return projectPoint(new THREE.Vector3(mark.x,mark.y,2.7));
-}
+const crankPosition=new THREE.Vector3(2.85,2.55,.48);
 
 function getPointerPosition(event){
  const rect=canvas.getBoundingClientRect();
@@ -1181,18 +1154,36 @@ function getPointerPosition(event){
  };
 }
 
+function getMarkBounds(mark){
+ const topLeft=projectPoint(
+  new THREE.Vector3(mark.x-.44,mark.y+.26,2.58)
+ );
+
+ const bottomRight=projectPoint(
+  new THREE.Vector3(mark.x+.44,mark.y-.26,2.58)
+ );
+
+ return {
+  left:Math.min(topLeft.x,bottomRight.x),
+  right:Math.max(topLeft.x,bottomRight.x),
+  top:Math.min(topLeft.y,bottomRight.y),
+  bottom:Math.max(topLeft.y,bottomRight.y)
+ };
+}
+
 /* KURBEL UND FREIRUBBELN */
 
 let interactionMode=null;
 let lastAngle=0;
-let lastPointer=null;
 
 canvas.addEventListener("pointerdown",function(event){
+
  const pointer=getPointerPosition(event);
 
- /* Kurbel hat Vorrang, solange der Eimer unten ist */
+ /* KURBEL */
+
  if(progress<1){
-  const crank=getCrankScreenPosition();
+  const crank=projectPoint(crankPosition);
 
   const distance=Math.hypot(
    pointer.x-crank.x,
@@ -1201,43 +1192,52 @@ canvas.addEventListener("pointerdown",function(event){
 
   if(distance<105){
    interactionMode="crank";
+
    lastAngle=Math.atan2(
     pointer.y-crank.y,
     pointer.x-crank.x
    );
 
-   lastPointer=pointer;
    canvas.setPointerCapture(event.pointerId);
    event.preventDefault();
    return;
   }
  }
 
- /* Freirubbeln der vier Stellen */
+ /* STEINE */
+
  if(progress>=1){
-  const mark=hiddenMarks.find(function(item){
-   if(item.revealed)return false;
+  for(const mark of hiddenMarks){
 
-   const pos=getMarkScreenPosition(item);
-   return Math.hypot(pointer.x-pos.x,pointer.y-pos.y)<65;
-  });
+   if(mark.revealed)continue;
 
-  if(mark){
-   interactionMode="rub";
-   lastPointer=pointer;
-   canvas.setPointerCapture(event.pointerId);
-   event.preventDefault();
+   const bounds=getMarkBounds(mark);
+
+   if(
+    pointer.x>=bounds.left-12 &&
+    pointer.x<=bounds.right+12 &&
+    pointer.y>=bounds.top-12 &&
+    pointer.y<=bounds.bottom+12
+   ){
+    interactionMode="rub";
+    mark.lastPoint=pointer;
+    canvas.setPointerCapture(event.pointerId);
+    event.preventDefault();
+    break;
+   }
   }
  }
 });
 
 canvas.addEventListener("pointermove",function(event){
+
  if(!interactionMode)return;
 
  const pointer=getPointerPosition(event);
 
  if(interactionMode==="crank"){
-  const crank=getCrankScreenPosition();
+
+  const crank=projectPoint(crankPosition);
 
   const angle=Math.atan2(
    pointer.y-crank.y,
@@ -1259,113 +1259,112 @@ canvas.addEventListener("pointermove",function(event){
  }
 
  if(interactionMode==="rub"){
-  const distance=Math.hypot(
-   pointer.x-lastPointer.x,
-   pointer.y-lastPointer.y
-  );
 
-  if(distance>0){
-   hiddenMarks.forEach(function(mark){
-    if(mark.revealed)return;
+  hiddenMarks.forEach(function(mark){
 
-    const pos=getMarkScreenPosition(mark);
+   if(mark.revealed)return;
 
-    const pointerDistance=Math.hypot(
-     pointer.x-pos.x,
-     pointer.y-pos.y
-    );
+   const bounds=getMarkBounds(mark);
 
-    if(pointerDistance<67){
-     /* Hin- und Herbewegung entfernt die Schmutzschicht */
-     mark.progress+=distance/175;
-     mark.progress=Math.min(mark.progress,1);
+   if(
+    pointer.x<bounds.left-12 ||
+    pointer.x>bounds.right+12 ||
+    pointer.y<bounds.top-12 ||
+    pointer.y>bounds.bottom+12
+   ){
+    return;
+   }
 
-     mark.dirt.material.opacity=
-      .98*(1-mark.progress);
+   const ctx=mark.canvas.getContext("2d");
 
-     mark.group.children.forEach(function(stroke){
-      stroke.material.opacity=
-       .08+mark.progress*.92;
-     });
+   const currentX=
+    ((pointer.x-bounds.left)/(bounds.right-bounds.left))*mark.canvas.width;
 
-     if(mark.progress>=1){
-      mark.revealed=true;
-      mark.dirt.visible=false;
-      mark.group.children.forEach(function(stroke){
-       stroke.material.opacity=1;
-      });
-     }
+   const currentY=
+    ((pointer.y-bounds.top)/(bounds.bottom-bounds.top))*mark.canvas.height;
 
-     updateRubProgress();
-    }
-   });
-  }
+   if(mark.lastPoint){
 
-  lastPointer=pointer;
+    const previousX=
+     ((mark.lastPoint.x-bounds.left)/(bounds.right-bounds.left))*mark.canvas.width;
+
+    const previousY=
+     ((mark.lastPoint.y-bounds.top)/(bounds.bottom-bounds.top))*mark.canvas.height;
+
+    ctx.save();
+    ctx.globalCompositeOperation="destination-out";
+    ctx.lineCap="round";
+    ctx.lineJoin="round";
+    ctx.lineWidth=35;
+
+    ctx.beginPath();
+    ctx.moveTo(previousX,previousY);
+    ctx.lineTo(currentX,currentY);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(currentX,currentY,18,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.restore();
+
+    mark.texture.needsUpdate=true;
+   }
+
+   mark.lastPoint=pointer;
+
+   /* Prüfen, ob genug Fläche freigelegt wurde */
+   const imageData=ctx.getImageData(
+    0,0,mark.canvas.width,mark.canvas.height
+   );
+
+   let transparent=0;
+
+   for(let i=3;i<imageData.data.length;i+=4){
+    if(imageData.data[i]<30)transparent++;
+   }
+
+   const ratio=transparent/(mark.canvas.width*mark.canvas.height);
+
+   if(ratio>.34){
+    mark.revealed=true;
+    mark.dirt.visible=false;
+   }
+  });
  }
 });
 
 function stopInteraction(){
  interactionMode=null;
- lastPointer=null;
+ hiddenMarks.forEach(mark=>mark.lastPoint=null);
 }
 
 canvas.addEventListener("pointerup",stopInteraction);
 canvas.addEventListener("pointercancel",stopInteraction);
 canvas.addEventListener("lostpointercapture",stopInteraction);
 
-/* STATUS DER VIER ZEICHEN */
-
-function updateRubProgress(){
- const revealed=hiddenMarks.filter(mark=>mark.revealed).length;
- const dots=document.querySelectorAll(".rub-dot");
-
- dots.forEach(function(dot,index){
-  dot.classList.toggle("done",index<revealed);
- });
-
- if(revealed===4){
-  document.getElementById("rubStatus").innerHTML=
-   "<strong>Alle Zeichen freigelegt!</strong> Du kannst die vier Strichgruppen jetzt von links nach rechts ablesen und den Code eingeben.";
- }
-}
-
-/* TRUHE ÖFFNEN */
+/* ZAHLENSCHLOSS ÖFFNEN */
 
 const lockModal=document.getElementById("lockModal");
+const digitInputs=Array.from(
+ document.querySelectorAll(".lock-digit")
+);
 
 document.getElementById("openChestButton")
 .addEventListener("click",function(){
 
  if(progress<1)return;
 
- const revealed=hiddenMarks.every(mark=>mark.revealed);
-
- if(!revealed){
-  document.getElementById("lockModal").classList.add("show");
-  document.getElementById("lockDescription").textContent=
-   "Das Schloss ist noch nicht bereit. Untersuche zuerst alle vier schmutzigen Stellen an den Brunnensteinen und reibe die Zeichen frei.";
-  document.getElementById("lockForm").style.display="none";
-  document.getElementById("lockError").textContent=
-   "Es sind noch nicht alle Zeichen freigelegt.";
-  return;
- }
-
- document.getElementById("lockForm").style.display="block";
- document.getElementById("lockDescription").textContent=
-  "Vier Zahlen halten die Truhe verschlossen. Lies die freigelegten Strichgruppen von links nach rechts.";
- document.getElementById("lockError").textContent="";
-
- digitInputs.forEach(input=>{
-  input.disabled=false;
- });
-
  lockModal.classList.add("show");
 
- setTimeout(function(){
+ document.getElementById("lockError").textContent="";
+
+ setTimeout(()=>{
   digitInputs[0].focus();
- },100);
+ },150);
 });
+
+/* SCHLOSS SCHLIESSEN */
 
 document.getElementById("closeModal")
 .addEventListener("click",function(){
@@ -1374,13 +1373,10 @@ document.getElementById("closeModal")
 
 /* ZAHLENFELDER */
 
-const digitInputs=Array.from(
- document.querySelectorAll(".lock-digit")
-);
-
 digitInputs.forEach(function(input,index){
+
  input.addEventListener("input",function(){
-  input.value=input.value.replace(/[^0-9]/g,"");
+  input.value=input.value.replace(/[^0-9]/g,"").slice(0,1);
 
   if(input.value&&index<digitInputs.length-1){
    digitInputs[index+1].focus();
@@ -1392,60 +1388,90 @@ digitInputs.forEach(function(input,index){
    digitInputs[index-1].focus();
   }
  });
+
+ input.addEventListener("paste",function(event){
+  event.preventDefault();
+
+  const pasted=(event.clipboardData||window.clipboardData)
+   .getData("text")
+   .replace(/[^0-9]/g,"")
+   .slice(0,4);
+
+  pasted.split("").forEach((digit,i)=>{
+   if(digitInputs[i])digitInputs[i].value=digit;
+  });
+
+  const nextIndex=Math.min(pasted.length,3);
+  digitInputs[nextIndex].focus();
+ });
 });
 
-/* ZAHLENSCHLOSS PRÜFEN */
+/* CODE PRÜFEN */
 
 document.getElementById("lockForm")
 .addEventListener("submit",function(event){
+
  event.preventDefault();
 
  const code=digitInputs.map(input=>input.value).join("");
 
+ if(code.length!==4){
+  document.getElementById("lockError").textContent=
+   "Bitte gib vier Zahlen ein.";
+  return;
+ }
+
  if(code==="3142"){
+
   lockModal.classList.remove("show");
 
   document.getElementById("treasureMessage")
    .classList.add("show");
 
   chestLidPivot.rotation.x=-1.5;
+
  }else{
+
   window.location.href="Wrong.html?return=door2.html";
+
  }
 });
 
-/* WEITER ZU TÜR 3 */
+/* WEITER */
 
 document.getElementById("treasureContinue")
 .addEventListener("click",function(){
  window.location.href="door3.html";
 });
 
-/* 3D-ANIMATION */
+/* RENDERING */
 
 const clock=new THREE.Clock();
 
 function animate(){
+
  requestAnimationFrame(animate);
 
  const elapsed=clock.getElapsedTime();
 
- water.position.y=.45+Math.sin(elapsed*1.5)*.018;
- water.rotation.z+=.001;
+ water.position.y=.35+Math.sin(elapsed*1.5)*.018;
+ water.rotation.z+=.0005;
 
  renderer.render(scene,camera);
 }
 
 animate();
 
-/* RESPONSIVE GRÖSSE */
+/* GRÖSSE ANPASSEN */
 
 function resizeScene(){
+
  const width=stage.clientWidth;
  const height=stage.clientHeight;
 
  camera.aspect=width/height;
  camera.updateProjectionMatrix();
+
  renderer.setSize(width,height);
 }
 
