@@ -3,600 +3,441 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#7956C9">
-
 <title>LOCKEDDOORS – Online Escape Game</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap');
 
 :root{
-  --purple:#7956C9;
-  --purple-dark:#6240AD;
-  --purple-light:#F1ECFA;
-  --yellow:#FFD85C;
-  --yellow-dark:#D9A51F;
-  --text:#292438;
-  --muted:#858093;
-  --border:#EAE6F0;
-  --bg:#FFFFFF;
+ --purple:#7956C9;
+ --purple-dark:#6240AD;
+ --purple-light:#F1ECFA;
+ --yellow:#E9B92E;
+ --text:#292438;
+ --muted:#858093;
+ --border:#EAE6F0;
 }
 
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
-  margin:0;
-  min-height:100vh;
-  background:var(--bg);
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
+ margin:0;
+ min-height:100vh;
+ background:#fff;
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
 }
 
-button,input{
-  font:inherit;
-}
-
-button{
-  cursor:pointer;
-}
+button,input{font:inherit}
+button{cursor:pointer}
 
 /* HEADER */
 
 header{
-  height:76px;
-  padding:0 6%;
-  background:var(--purple);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  box-shadow:0 3px 15px rgba(70,40,130,.13);
+ height:76px;
+ padding:0 6%;
+ background:var(--purple);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ box-shadow:0 3px 15px rgba(70,40,130,.13);
 }
 
 .logo{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:white;
-  font-family:'Orbitron',sans-serif;
-  font-size:19px;
-  font-weight:800;
-  letter-spacing:2px;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ color:white;
+ font-family:'Orbitron',sans-serif;
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:2px;
 }
 
 .logo img{
-  width:39px;
-  height:39px;
-  object-fit:contain;
-  image-rendering:pixelated;
+ width:39px;
+ height:39px;
+ object-fit:contain;
+ image-rendering:pixelated;
 }
 
-.logo span{
-  color:#E5D8FF;
-}
+.logo span{color:#E5D8FF}
 
 .header-right{
-  color:white;
-  font-size:12px;
-  opacity:.9;
-  letter-spacing:1px;
+ color:white;
+ font-size:12px;
+ letter-spacing:1px;
+ opacity:.9;
 }
-
-/* MAIN */
 
 main{
-  width:min(1050px,90%);
-  margin:auto;
+ width:min(1050px,90%);
+ margin:auto;
 }
 
+/* STARTSEITE */
+
 .hero{
-  text-align:center;
-  padding:65px 15px 38px;
-  animation:fadeIn .7s ease;
+ text-align:center;
+ padding:65px 15px 38px;
+ animation:fadeIn .7s ease;
 }
 
 .welcome{
-  font-size:clamp(23px,4vw,36px);
-  font-weight:700;
-  margin-bottom:8px;
+ font-size:clamp(23px,4vw,36px);
+ font-weight:700;
+ margin-bottom:8px;
 }
 
 .hero-logo{
-  font-family:'Orbitron',sans-serif;
-  font-size:clamp(35px,8vw,65px);
-  font-weight:800;
-  letter-spacing:clamp(1px,1vw,6px);
-  color:var(--purple);
-  margin:0;
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(35px,8vw,65px);
+ font-weight:800;
+ letter-spacing:clamp(1px,1vw,6px);
+ color:var(--purple);
+ margin:0;
 }
 
 .hero-subtitle{
-  margin-top:15px;
-  color:var(--muted);
-  font-size:15px;
+ margin-top:20px;
+ color:#777181;
+ font-size:clamp(14px,2.5vw,17px);
+ line-height:1.8;
 }
 
-/* PIXEL YEAR */
-
-.year-wrap{
-  display:flex;
-  justify-content:center;
-  margin:24px 0 0;
+.animated-year{
+ display:inline-block;
+ color:var(--yellow);
+ font-family:'Orbitron',sans-serif;
+ font-weight:800;
+ text-shadow:2px 2px 0 #F6E2A3;
 }
 
-.year{
-  position:relative;
-  display:flex;
-  gap:8px;
-  padding:13px 22px;
-  background:#FFF9E5;
-  border:2px solid #F2D77E;
-  border-radius:5px;
-  box-shadow:4px 4px 0 #E8D28B;
+.animated-year.animate{
+ animation:yearMystery .8s ease;
 }
 
-.year span{
-  display:inline-block;
-  color:#D6A31B;
-  font-family:'Orbitron',sans-serif;
-  font-size:clamp(27px,6vw,43px);
-  font-weight:800;
-  text-shadow:2px 2px 0 #F5DE9C;
-  image-rendering:pixelated;
-}
-
-.year.animate span{
-  animation:pixelMystery .65s ease;
-}
-
-.year.animate span:nth-child(2){
-  animation-delay:.07s;
-}
-
-.year.animate span:nth-child(3){
-  animation-delay:.14s;
-}
-
-.year.animate span:nth-child(4){
-  animation-delay:.21s;
-}
-
-@keyframes pixelMystery{
-  0%{transform:rotate(0) translateY(0);opacity:1}
-  35%{transform:rotateY(180deg) translateY(-5px);opacity:.5}
-  70%{transform:rotateY(360deg) translateY(2px);opacity:1}
-  100%{transform:rotateY(360deg) translateY(0)}
+@keyframes yearMystery{
+ 0%{transform:rotate(0) scale(1)}
+ 25%{transform:rotateY(90deg) scale(1.12);opacity:.45}
+ 55%{transform:rotateY(180deg) scale(.96);opacity:1}
+ 80%{transform:rotateY(300deg) scale(1.05)}
+ 100%{transform:rotateY(360deg) scale(1)}
 }
 
 /* MENU */
 
 .menu-section{
-  max-width:680px;
-  margin:15px auto 55px;
+ max-width:680px;
+ margin:15px auto 55px;
 }
 
-.menu-block{
-  margin-bottom:26px;
-}
+.menu-block{margin-bottom:26px}
 
 .menu-heading{
-  font-size:17px;
-  font-weight:700;
-  margin-bottom:11px;
+ font-size:17px;
+ font-weight:700;
+ margin-bottom:11px;
 }
 
 .menu-button{
-  width:100%;
-  border:1px solid #E8E0F5;
-  border-radius:11px;
-  background:var(--purple-light);
-  padding:18px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:var(--purple-dark);
-  font-weight:700;
-  font-size:14px;
-  transition:.2s;
+ width:100%;
+ border:1px solid #E8E0F5;
+ border-radius:11px;
+ background:var(--purple-light);
+ padding:18px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ color:var(--purple-dark);
+ font-weight:700;
+ font-size:14px;
+ transition:.2s;
 }
 
 .menu-button:hover{
-  background:#E9DFF9;
-  border-color:#C8B5ED;
-  transform:translateY(-2px);
-  box-shadow:0 5px 16px rgba(100,65,170,.1);
+ background:#E9DFF9;
+ border-color:#C8B5ED;
+ transform:translateY(-2px);
+ box-shadow:0 5px 16px rgba(100,65,170,.1);
 }
 
-.menu-button .arrow{
-  font-size:20px;
-}
+.menu-button .arrow{font-size:20px}
 
-/* POST IT */
+/* POST-ITS */
 
 .notes-heading{
-  font-size:17px;
-  font-weight:700;
-  margin-bottom:18px;
+ font-size:17px;
+ font-weight:700;
+ margin-bottom:18px;
 }
 
 .notes{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:24px;
-  align-items:start;
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:24px;
+ align-items:start;
 }
 
 .postit{
-  position:relative;
-  padding:25px 23px 27px;
-  background:#FFF1AD;
-  color:#57491F;
-  box-shadow:3px 6px 12px rgba(80,65,20,.13);
-  transform:rotate(-1deg);
-  transition:transform .25s,box-shadow .25s;
-  min-height:210px;
+ position:relative;
+ padding:25px 23px 27px;
+ background:#FFF1AD;
+ color:#57491F;
+ box-shadow:3px 6px 12px rgba(80,65,20,.13);
+ transform:rotate(-1deg);
+ transition:.25s;
+ min-height:210px;
 }
 
 .postit:nth-child(2){
-  transform:rotate(1.3deg);
-  background:#FFF5C9;
+ transform:rotate(1.3deg);
+ background:#FFF5C9;
 }
 
 .postit:hover{
-  transform:rotate(0) translateY(-4px);
-  box-shadow:4px 12px 20px rgba(80,65,20,.16);
+ transform:rotate(0) translateY(-4px);
+ box-shadow:4px 12px 20px rgba(80,65,20,.16);
 }
 
 .tape{
-  position:absolute;
-  top:-10px;
-  left:calc(50% - 33px);
-  width:66px;
-  height:20px;
-  background:rgba(255,255,255,.55);
-  transform:rotate(-3deg);
-  border-left:1px solid rgba(200,180,120,.2);
-  border-right:1px solid rgba(200,180,120,.2);
+ position:absolute;
+ top:-10px;
+ left:calc(50% - 33px);
+ width:66px;
+ height:20px;
+ background:rgba(255,255,255,.55);
+ transform:rotate(-3deg);
 }
 
 .postit h3{
-  font-size:17px;
-  margin:0 0 16px;
-  font-weight:800;
+ font-size:17px;
+ margin:0 0 16px;
+ font-weight:800;
 }
 
-.postit p{
-  font-size:13px;
-  line-height:1.75;
-  margin:0 0 12px;
+.postit p,.postit li{
+ font-size:13px;
+ line-height:1.75;
 }
 
-.postit ul{
-  padding-left:19px;
-  margin:0;
+.postit ul{padding-left:19px}
+
+/* SPEICHERSTAND ANIMATION */
+
+.loading-screen{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ background:#fff;
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
 }
 
-.postit li{
-  font-size:13px;
-  line-height:1.75;
-  margin-bottom:9px;
+.loading-screen.active{display:flex}
+
+.loading-logo{
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(28px,7vw,55px);
+ font-weight:800;
+ letter-spacing:3px;
+ color:var(--purple);
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
 }
 
-.postit .small{
-  font-size:11px;
-  line-height:1.6;
-  opacity:.8;
-  margin-top:13px;
+.loading-logo span{
+ display:inline-block;
+ opacity:0;
+ transform:translateY(25px) rotateX(90deg);
+ animation:letterAppear .5s forwards;
 }
 
-/* FOOTER */
+.loading-logo span:nth-child(1){animation-delay:.05s}
+.loading-logo span:nth-child(2){animation-delay:.12s}
+.loading-logo span:nth-child(3){animation-delay:.19s}
+.loading-logo span:nth-child(4){animation-delay:.26s}
+.loading-logo span:nth-child(5){animation-delay:.33s}
+.loading-logo span:nth-child(6){animation-delay:.40s}
+.loading-logo span:nth-child(7){animation-delay:.47s}
+.loading-logo span:nth-child(8){animation-delay:.54s}
+.loading-logo span:nth-child(9){animation-delay:.61s}
+.loading-logo span:nth-child(10){animation-delay:.68s}
+.loading-logo span:nth-child(11){animation-delay:.75s}
 
-footer{
-  border-top:1px solid var(--border);
-  padding:25px 15px;
-  text-align:center;
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:1px;
-  margin-top:60px;
+.loading-logo span:nth-child(7),
+.loading-logo span:nth-child(8),
+.loading-logo span:nth-child(9),
+.loading-logo span:nth-child(10),
+.loading-logo span:nth-child(11){
+ color:#A78BFA;
 }
 
-/* SUBPAGES */
-
-.page{
-  display:none;
-  padding:50px 0 80px;
-  animation:fadeIn .35s ease;
+@keyframes letterAppear{
+ to{
+  opacity:1;
+  transform:translateY(0) rotateX(0);
+ }
 }
 
-.page.active{
-  display:block;
+.loading-subtitle{
+ margin-top:20px;
+ font-size:11px;
+ letter-spacing:4px;
+ color:#9992A9;
+ opacity:0;
+ animation:fadeIn .8s 1s forwards;
+}
+
+.loading-bar{
+ width:min(250px,65%);
+ height:3px;
+ background:#EEEAF5;
+ border-radius:10px;
+ margin-top:30px;
+ overflow:hidden;
+}
+
+.loading-bar span{
+ display:block;
+ width:0;
+ height:100%;
+ background:var(--purple);
+ animation:loadBar 1.8s ease forwards;
+}
+
+@keyframes loadBar{
+ to{width:100%}
+}
+
+.particles{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+}
+
+.particle{
+ position:absolute;
+ width:5px;
+ height:5px;
+ background:#D7C6F8;
+ animation:particleFloat 2s infinite ease-in-out;
+}
+
+.particle:nth-child(1){left:15%;top:25%}
+.particle:nth-child(2){left:80%;top:30%;animation-delay:.3s}
+.particle:nth-child(3){left:25%;top:70%;animation-delay:.6s}
+.particle:nth-child(4){left:75%;top:75%;animation-delay:.9s}
+.particle:nth-child(5){left:50%;top:15%;animation-delay:1.2s}
+
+@keyframes particleFloat{
+ 0%,100%{transform:translateY(0);opacity:.2}
+ 50%{transform:translateY(-18px);opacity:1}
+}
+
+/* SAVE PAGE */
+
+.save-page{
+ display:none;
+ padding:45px 0 80px;
+ animation:fadeIn .4s ease;
+}
+
+.save-page.active{display:block}
+
+.page-title{
+ font-family:'Orbitron',sans-serif;
+ color:var(--purple);
+ font-size:clamp(24px,5vw,36px);
 }
 
 .back{
-  border:0;
-  background:none;
-  color:var(--purple);
-  font-weight:700;
-  padding:10px 0;
-  margin-bottom:22px;
-}
-
-.page-title{
-  font-family:'Orbitron',sans-serif;
-  color:var(--purple);
-  font-size:clamp(24px,5vw,36px);
-  margin:0 0 12px;
-}
-
-.page-description{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.7;
-  margin-bottom:25px;
+ border:0;
+ background:none;
+ color:var(--purple);
+ font-weight:700;
+ padding:10px 0;
+ margin-bottom:22px;
 }
 
 .panel{
-  background:#FAF9FC;
-  border:1px solid var(--border);
-  border-radius:13px;
-  padding:23px;
-  margin-bottom:18px;
-}
-
-.panel h3{
-  margin:0 0 15px;
-  font-size:16px;
-}
-
-.field{
-  width:100%;
-  padding:14px;
-  border:1px solid #DED7E9;
-  border-radius:8px;
-  background:white;
-  outline:none;
-  margin-bottom:12px;
-}
-
-.field:focus{
-  border-color:var(--purple);
-}
-
-.btn{
-  padding:13px 20px;
-  border:0;
-  border-radius:8px;
-  background:var(--purple);
-  color:white;
-  font-weight:700;
-  font-size:12px;
-  transition:.2s;
-}
-
-.btn:hover{
-  background:var(--purple-dark);
-}
-
-.btn.secondary{
-  background:#EEE8F8;
-  color:var(--purple-dark);
-}
-
-.btn:disabled{
-  opacity:.5;
-  cursor:not-allowed;
-}
-
-.player-list{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:15px;
-}
-
-.player-tag{
-  background:#EEE8F8;
-  padding:10px 13px;
-  border-radius:8px;
-  font-size:12px;
-}
-
-.story-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:16px;
-}
-
-.story{
-  border:1px solid var(--border);
-  border-radius:12px;
-  overflow:hidden;
-  background:white;
-}
-
-.story-art{
-  height:130px;
-  background:#F0EAF9;
-  display:grid;
-  place-items:center;
-  font-size:43px;
-}
-
-.story-info{
-  padding:17px;
-}
-
-.story-info h3{
-  font-size:15px;
-  margin:0 0 8px;
-}
-
-.story-info p{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-  min-height:45px;
-}
-
-.story-info button{
-  width:100%;
-}
-
-.game-screen{
-  border:1px solid var(--border);
-  border-radius:13px;
-  overflow:hidden;
-  background:#FAF9FC;
-}
-
-.game-top{
-  background:#F1ECFA;
-  padding:15px;
-  display:flex;
-  justify-content:space-between;
-  font-size:11px;
-  color:var(--purple-dark);
-}
-
-.game-scene{
-  min-height:290px;
-  padding:30px 20px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-}
-
-.game-icon{
-  font-size:55px;
-  margin-bottom:20px;
-}
-
-.game-scene h2{
-  font-family:'Orbitron',sans-serif;
-  font-size:20px;
-}
-
-.game-scene p{
-  max-width:480px;
-  color:var(--muted);
-  line-height:1.8;
-  font-size:13px;
-}
-
-.game-controls{
-  padding:20px;
-  display:flex;
-  gap:10px;
-  justify-content:center;
-  flex-wrap:wrap;
-  border-top:1px solid var(--border);
-}
-
-#codeMessage{
-  width:100%;
-  text-align:center;
-  color:var(--purple);
-  font-size:12px;
-}
-
-/* EXPLANATION */
-
-.explanation-list{
-  display:grid;
-  gap:12px;
-}
-
-.explanation-item{
-  background:#F7F4FC;
-  padding:17px;
-  border-radius:10px;
-  border:1px solid #EAE3F5;
-}
-
-.explanation-item strong{
-  display:block;
-  color:var(--purple-dark);
-  margin-bottom:6px;
-  font-size:14px;
-}
-
-.explanation-item p{
-  margin:0;
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.7;
+ background:#FAF9FC;
+ border:1px solid var(--border);
+ border-radius:13px;
+ padding:23px;
+ margin:20px 0;
 }
 
 .empty-state{
-  background:#FAF9FC;
-  border:1px dashed #D6CBE8;
-  border-radius:12px;
-  padding:25px;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
+ text-align:center;
+ padding:40px 20px;
+ color:var(--muted);
+}
+
+.empty-state .empty-icon{
+ font-size:45px;
+ margin-bottom:15px;
+}
+
+.save-card{
+ background:#F5F0FC;
+ border:1px solid #E6DDF4;
+ border-radius:12px;
+ padding:20px;
+ margin-top:15px;
+}
+
+.save-card h3{margin-top:0}
+
+.btn{
+ padding:13px 20px;
+ border:0;
+ border-radius:8px;
+ background:var(--purple);
+ color:white;
+ font-weight:700;
+ font-size:12px;
+ transition:.2s;
+}
+
+.btn:hover{background:var(--purple-dark)}
+
+footer{
+ border-top:1px solid var(--border);
+ padding:25px 15px;
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ letter-spacing:1px;
+ margin-top:60px;
 }
 
 @keyframes fadeIn{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:translateY(0)}
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
 @media(max-width:650px){
-  header{
-    height:68px;
-    padding:0 5%;
-  }
-
-  .logo{
-    font-size:15px;
-    letter-spacing:1px;
-    gap:8px;
-  }
-
-  .logo img{
-    width:33px;
-    height:33px;
-  }
-
-  .header-right{
-    font-size:9px;
-  }
-
-  .hero{
-    padding-top:48px;
-  }
-
-  .notes{
-    grid-template-columns:1fr;
-    gap:23px;
-  }
-
-  .postit{
-    min-height:auto;
-    padding:25px 20px;
-  }
-
-  .story-grid{
-    grid-template-columns:1fr;
-  }
-
-  .page{
-    padding-top:30px;
-  }
+ header{height:68px;padding:0 5%}
+ .logo{font-size:15px;letter-spacing:1px;gap:8px}
+ .logo img{width:33px;height:33px}
+ .header-right{font-size:9px}
+ .hero{padding-top:48px}
+ .notes{grid-template-columns:1fr;gap:23px}
+ .postit{min-height:auto;padding:25px 20px}
 }
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
-  }
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
 }
 </style>
 </head>
@@ -604,774 +445,312 @@ footer{
 <body>
 
 <header>
-  <div class="logo">
-    <img src="Pixelart-Tor%20mit%20Steinfassung.png"
-         alt="LOCKEDDOORS Tür-Logo">
-    LOCKED<span>DOORS</span>
-  </div>
-  <div class="header-right">ONLINE ESCAPE GAME</div>
+ <div class="logo">
+  <img src="Pixelart-Tor%20mit%20Steinfassung.png"
+       alt="LOCKEDDOORS Logo">
+  LOCKED<span>DOORS</span>
+ </div>
+ <div class="header-right">ONLINE ESCAPE GAME</div>
 </header>
 
 <main>
 
 <!-- STARTSEITE -->
 
-<section id="home" class="page active">
+<section id="home">
 
-  <div class="hero">
+ <div class="hero">
 
-    <div class="welcome">Willkommen bei</div>
+  <div class="welcome">Willkommen bei</div>
 
-    <h1 class="hero-logo">LOCKEDDOORS</h1>
+  <h1 class="hero-logo">LOCKEDDOORS</h1>
 
-    <div class="hero-subtitle">
-      Dem Online Escape Spiel aus dem Jahr
-    </div>
-
-    <div class="year-wrap">
-      <div class="year" id="year">
-        <span>2</span>
-        <span>0</span>
-        <span>2</span>
-        <span>7</span>
-      </div>
-    </div>
-
+  <div class="hero-subtitle">
+   Das Online Escape Spiel aus dem Jahr
+   <span class="animated-year" id="year">2027</span>
+   ist endlich da!
   </div>
 
-  <div class="menu-section">
+ </div>
 
-    <div class="menu-block">
-      <div class="menu-heading">
-        Du spielst zum ersten Mal?
-      </div>
+ <div class="menu-section">
 
-      <button class="menu-button"
-              onclick="showPage('explanation')">
-        <span>Erklärung anschauen</span>
-        <span class="arrow">→</span>
-      </button>
-    </div>
+  <div class="menu-block">
+   <div class="menu-heading">
+    Du spielst zum ersten Mal?
+   </div>
 
-    <div class="menu-block">
-      <div class="menu-heading">
-        Hier kannst du weiterspielen:
-      </div>
-
-      <button class="menu-button"
-              onclick="loadSave()">
-        <span>Speicherstand laden</span>
-        <span class="arrow">→</span>
-      </button>
-    </div>
-
+   <button class="menu-button"
+    onclick="window.location.href='Tutorial.html'">
+    <span>Erklärung anschauen</span>
+    <span class="arrow">→</span>
+   </button>
   </div>
 
-  <!-- POST-ITS -->
+  <div class="menu-block">
+   <div class="menu-heading">
+    Hier kannst du weiterspielen:
+   </div>
 
-  <div class="notes-heading">Das brauchst du für dein Abenteuer</div>
-
-  <div class="notes">
-
-    <div class="postit">
-      <div class="tape"></div>
-
-      <h3>Was ich brauche</h3>
-
-      <ul>
-        <li>
-          Zwei Geräte mit Internetzugang:
-          eines zum Anzeigen dieser Website und
-          eines zum Scannen von QR-Codes.
-        </li>
-
-        <li>
-          Blätter, Stifte oder eine Schere
-          zum Lösen der Aufgaben.
-        </li>
-      </ul>
-
-    </div>
-
-    <div class="postit">
-      <div class="tape"></div>
-
-      <h3>Gut zu wissen</h3>
-
-      <p>
-        Du hast nicht alle benötigten Materialien?
-        Kein Problem!
-      </p>
-
-      <p>
-        Auf den jeweiligen Spielseiten werden immer
-        Alternativen angezeigt, falls du etwas
-        nicht besitzt.
-      </p>
-
-      <p class="small">
-        Bereite dich vor und entdecke,
-        was hinter den Türen wartet.
-      </p>
-
-    </div>
-
+   <button class="menu-button" onclick="loadSave()">
+    <span>Speicherstand laden</span>
+    <span class="arrow">→</span>
+   </button>
   </div>
+
+ </div>
+
+ <div class="notes-heading">
+  Das brauchst du für dein Abenteuer
+ </div>
+
+ <div class="notes">
+
+  <div class="postit">
+   <div class="tape"></div>
+   <h3>Was ich brauche</h3>
+
+   <ul>
+    <li>
+     Zwei Geräte mit Internetzugang, eins zum
+     Anzeigen dieser Website und eines zum
+     Scannen von QR-Codes.
+    </li>
+
+    <li>
+     Blätter, Stifte oder eine Schere zum
+     Lösen der Aufgaben.
+    </li>
+   </ul>
+  </div>
+
+  <div class="postit">
+   <div class="tape"></div>
+   <h3>Gut zu wissen</h3>
+
+   <p>
+    Du besitzt nicht alle benötigten Materialien?
+    Kein Problem!
+   </p>
+
+   <p>
+    Auf den Seiten werden immer Alternativen
+    angezeigt, falls du etwas nicht besitzt.
+   </p>
+  </div>
+
+ </div>
 
 </section>
-
-
-<!-- ERKLÄRUNG -->
-
-<section id="explanation" class="page">
-
-  <button class="back" onclick="showPage('home')">
-    ← ZURÜCK
-  </button>
-
-  <h2 class="page-title">SO FUNKTIONIERT'S</h2>
-
-  <p class="page-description">
-    Willkommen bei LOCKEDDOORS! Hier erwarten dich
-    spannende Geschichten, geheimnisvolle Hinweise
-    und interaktive Rätsel.
-  </p>
-
-  <div class="explanation-list">
-
-    <div class="explanation-item">
-      <strong>01 – Abenteuer auswählen</strong>
-      <p>
-        Wähle eine Geschichte aus und starte dein
-        persönliches Escape-Abenteuer.
-      </p>
-    </div>
-
-    <div class="explanation-item">
-      <strong>02 – Hinweise entdecken</strong>
-      <p>
-        Untersuche Räume, lies Dokumente und
-        entdecke versteckte Hinweise.
-      </p>
-    </div>
-
-    <div class="explanation-item">
-      <strong>03 – Rätsel lösen</strong>
-      <p>
-        Kombiniere Informationen, entschlüssele Codes
-        und finde heraus, wie du weiterkommst.
-      </p>
-    </div>
-
-    <div class="explanation-item">
-      <strong>04 – Auch in echt spielen</strong>
-      <p>
-        Manche Aufgaben beziehen Papier, Stifte,
-        QR-Codes oder andere reale Gegenstände ein.
-        Die jeweiligen Alternativen stehen direkt
-        bei den Aufgaben.
-      </p>
-    </div>
-
-    <div class="explanation-item">
-      <strong>05 – Gemeinsam oder allein</strong>
-      <p>
-        Du kannst alleine spielen oder mit mehreren
-        Personen an einem gemeinsamen Gerät rätseln.
-      </p>
-    </div>
-
-  </div>
-
-  <button class="btn"
-          style="width:100%;margin-top:22px"
-          onclick="showPage('stories')">
-    ABENTEUER ENTDECKEN →
-  </button>
-
-</section>
-
-
-<!-- SPIELER -->
-
-<section id="players" class="page">
-
-  <button class="back" onclick="showPage('home')">
-    ← ZURÜCK
-  </button>
-
-  <h2 class="page-title" id="modeTitle">SPIELER</h2>
-
-  <p class="page-description" id="modeDescription">
-    Wer stellt sich dem Abenteuer?
-  </p>
-
-  <div class="panel">
-
-    <h3>Spieler hinzufügen</h3>
-
-    <input id="playerName"
-           class="field"
-           maxlength="18"
-           placeholder="Spielername eingeben">
-
-    <button class="btn" onclick="addPlayer()">
-      + SPIELER HINZUFÜGEN
-    </button>
-
-    <div class="player-list" id="playerList"></div>
-
-    <button class="btn"
-            style="width:100%;margin-top:22px"
-            onclick="showPage('stories')">
-      WEITER ZUR STORY →
-    </button>
-
-  </div>
-
-</section>
-
-
-<!-- STORY-AUSWAHL -->
-
-<section id="stories" class="page">
-
-  <button class="back" onclick="showPage('home')">
-    ← ZURÜCK
-  </button>
-
-  <h2 class="page-title">DEINE ABENTEUER</h2>
-
-  <p class="page-description">
-    Jede Geschichte ist ein neues Geheimnis.
-    Welche Tür öffnest du?
-  </p>
-
-  <div class="story-grid">
-
-    <article class="story">
-      <div class="story-art">🚪</div>
-
-      <div class="story-info">
-        <h3>THE FIRST DOOR</h3>
-
-        <p>
-          Eine verschlossene Tür. Ein unbekannter Ort.
-          Und eine Nachricht, die alles verändert.
-        </p>
-
-        <button class="btn" onclick="startGame()">
-          ABENTEUER STARTEN
-        </button>
-      </div>
-    </article>
-
-    <article class="story">
-      <div class="story-art">⌁</div>
-
-      <div class="story-info">
-        <h3>THE UNKNOWN</h3>
-
-        <p>
-          Ein mysteriöser Ort und Geheimnisse,
-          die niemand erklären kann.
-        </p>
-
-        <button class="btn secondary" disabled>
-          COMING SOON
-        </button>
-      </div>
-    </article>
-
-    <article class="story">
-      <div class="story-art">◉</div>
-
-      <div class="story-info">
-        <h3>THE SIGNAL</h3>
-
-        <p>
-          Ein unbekanntes Signal führt dich
-          zu einem rätselhaften Fund.
-        </p>
-
-        <button class="btn secondary" disabled>
-          COMING SOON
-        </button>
-      </div>
-    </article>
-
-    <article class="story">
-      <div class="story-art">▤</div>
-
-      <div class="story-info">
-        <h3>THE FILE</h3>
-
-        <p>
-          Eine mysteriöse Akte wartet darauf,
-          untersucht zu werden.
-        </p>
-
-        <button class="btn secondary" disabled>
-          COMING SOON
-        </button>
-      </div>
-    </article>
-
-  </div>
-
-</section>
-
-
-<!-- SPIEL -->
-
-<section id="game" class="page">
-
-  <button class="back" onclick="showPage('stories')">
-    ← SPIEL VERLASSEN
-  </button>
-
-  <div class="game-screen">
-
-    <div class="game-top">
-      <span>LOCKEDDOORS / THE FIRST DOOR</span>
-      <span id="turnLabel">DEIN ABENTEUER</span>
-    </div>
-
-    <div class="game-scene">
-
-      <div class="game-icon" id="sceneIcon">🚪</div>
-
-      <h2 id="sceneTitle">DIE ERSTE TÜR</h2>
-
-      <p id="sceneText">
-        Du befindest dich in einem dunklen Raum.
-        Vor dir steht eine verschlossene Tür.
-        Daneben leuchtet ein kleines Display.
-      </p>
-
-    </div>
-
-    <div class="game-controls" id="gameControls">
-
-      <button class="btn" onclick="nextScene()">
-        RAUM UNTERSUCHEN →
-      </button>
-
-    </div>
-
-  </div>
-
-</section>
-
 
 <!-- SPEICHERSTAND -->
 
-<section id="save" class="page">
+<section id="savePage" class="save-page">
 
-  <button class="back" onclick="showPage('home')">
-    ← ZURÜCK
-  </button>
+ <button class="back" onclick="showHome()">
+  ← ZURÜCK
+ </button>
 
-  <h2 class="page-title">SPEICHERSTAND</h2>
+ <h2 class="page-title">SPEICHERSTAND</h2>
 
-  <p class="page-description">
-    Hier kannst du dein letztes Abenteuer fortsetzen.
-  </p>
+ <p style="color:#858093;font-size:14px">
+  Deine bisherigen Abenteuer und Fortschritte.
+ </p>
 
-  <div class="panel" id="saveContent">
-    <div class="empty-state">
-      Noch kein Speicherstand vorhanden.
-      <br><br>
-      Starte zuerst ein Abenteuer!
-    </div>
-  </div>
+ <div class="panel" id="saveContent"></div>
 
 </section>
 
 </main>
 
-<footer>
-  LOCKEDDOORS © 2027 · UNLOCK THE UNKNOWN.
-</footer>
+<!-- ANIMIERTER LADEBILDSCHIRM -->
 
+<div class="loading-screen" id="loadingScreen">
+
+ <div class="particles">
+  <span class="particle"></span>
+  <span class="particle"></span>
+  <span class="particle"></span>
+  <span class="particle"></span>
+  <span class="particle"></span>
+ </div>
+
+ <div class="loading-logo">
+  <span>L</span><span>O</span><span>C</span><span>K</span>
+  <span>E</span><span>D</span><span>D</span><span>O</span>
+  <span>O</span><span>R</span><span>S</span>
+ </div>
+
+ <div class="loading-subtitle">
+  DEINE GEHEIMNISSE WARTEN...
+ </div>
+
+ <div class="loading-bar">
+  <span></span>
+ </div>
+
+</div>
+
+<footer>
+ LOCKEDDOORS © 2027 · UNLOCK THE UNKNOWN.
+</footer>
 
 <script>
 
-/* NAVIGATION */
-
-const pages=[
-  "home",
-  "explanation",
-  "players",
-  "stories",
-  "game",
-  "save"
-];
-
-function showPage(id){
-
-  pages.forEach(page=>{
-    document.getElementById(page)
-      .classList.toggle("active",page===id);
-  });
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-
-}
-
-
-/* JAHRESZAHL-ANIMATION */
+/* JAHRESZAHL */
 
 const year=document.getElementById("year");
 
 function animateYear(){
-
-  year.classList.remove("animate");
-
-  void year.offsetWidth;
-
-  year.classList.add("animate");
-
+ year.classList.remove("animate");
+ void year.offsetWidth;
+ year.classList.add("animate");
 }
 
 setInterval(animateYear,5000);
 
 
-/* SPIELER */
-
-let players=[];
-let mode="single";
-
-function openMode(type){
-
-  mode=type;
-  players=[];
-
-  renderPlayers();
-
-  document.getElementById("modeTitle").textContent=
-    type==="single"?"EINZELSPIELER":"MEHRSPIELER";
-
-  document.getElementById("modeDescription").textContent=
-    type==="single"
-    ?"Dein Abenteuer. Deine Entscheidungen."
-    :"Spielt gemeinsam auf einem Gerät.";
-
-  showPage("players");
-
-}
-
-function addPlayer(){
-
-  const input=document.getElementById("playerName");
-  const name=input.value.trim();
-
-  if(!name)return;
-
-  if(mode==="single"&&players.length>=1){
-    alert("Im Einzelspieler gibt es nur einen Spieler.");
-    return;
-  }
-
-  if(players.length>=8){
-    alert("Maximal 8 Spieler möglich.");
-    return;
-  }
-
-  players.push(name);
-
-  input.value="";
-
-  renderPlayers();
-
-}
-
-function renderPlayers(){
-
-  document.getElementById("playerList").innerHTML=
-    players.map((player,index)=>
-      `<div class="player-tag">
-        ${index+1}. ${escapeHTML(player)}
-       </div>`
-    ).join("");
-
-}
-
-function escapeHTML(str){
-
-  return str.replace(/[&<>"']/g,char=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  }[char]));
-
-}
-
-document.getElementById("playerName")
-  .addEventListener("keydown",event=>{
-    if(event.key==="Enter")addPlayer();
-  });
-
-
-/* SPIEL */
-
-let scene=0;
-let completed=false;
-
-function startGame(){
-
-  if(players.length===0){
-    alert("Bitte füge zuerst mindestens einen Spieler hinzu.");
-    showPage("players");
-    return;
-  }
-
-  scene=0;
-  completed=false;
-
-  updateScene();
-  saveProgress();
-
-  showPage("game");
-
-}
-
-function updateScene(){
-
-  const icon=document.getElementById("sceneIcon");
-  const title=document.getElementById("sceneTitle");
-  const text=document.getElementById("sceneText");
-  const controls=document.getElementById("gameControls");
-  const turn=document.getElementById("turnLabel");
-
-  turn.textContent=players.length>1
-    ?"AM ZUG: "+players[scene%players.length]
-    :"DEIN ABENTEUER";
-
-  if(scene===0){
-
-    icon.textContent="🚪";
-
-    title.textContent="DIE ERSTE TÜR";
-
-    text.textContent=
-      "Ein dunkler Raum. Vor dir befindet sich eine massive Tür. "+
-      "Daneben leuchtet ein kleines Display. Vielleicht gibt es hier einen Hinweis.";
-
-    controls.innerHTML=`
-      <button class="btn" onclick="nextScene()">
-        RAUM UNTERSUCHEN →
-      </button>
-    `;
-
-  }
-
-  if(scene===1){
-
-    icon.textContent="▣";
-
-    title.textContent="DAS DISPLAY";
-
-    text.textContent=
-      "Auf dem Display erscheint eine Nachricht: "+
-      "DREI ZAHLEN. EIN CODE. FINDE DEN RICHTIGEN WEG.";
-
-    controls.innerHTML=`
-      <button class="btn" onclick="nextScene()">
-        CODE EINGEBEN →
-      </button>
-    `;
-
-  }
-
-  if(scene===2){
-
-    icon.textContent="🔐";
-
-    title.textContent="DAS ZAHLENSCHLOSS";
-
-    text.textContent=
-      "Das Schloss verlangt einen dreistelligen Code. "+
-      "Der Hinweis lautet: 2 + 3 = ? "+
-      "Die Antwort muss dreistellig sein.";
-
-    controls.innerHTML=`
-      <input id="codeInput"
-        class="field"
-        style="max-width:180px;text-align:center;letter-spacing:5px"
-        maxlength="3"
-        inputmode="numeric"
-        placeholder="000">
-
-      <button class="btn" onclick="checkCode()">
-        ENTSPERREN
-      </button>
-
-      <p id="codeMessage"></p>
-    `;
-
-  }
-
-  if(scene===3){
-
-    completed=true;
-
-    icon.textContent="✨";
-
-    title.textContent="TÜR GEÖFFNET";
-
-    text.textContent=
-      "Das Schloss klickt. Die Tür öffnet sich langsam. "+
-      "Du hast dein erstes LOCKEDDOORS-Rätsel gelöst. "+
-      "Dein Abenteuer hat gerade erst begonnen.";
-
-    controls.innerHTML=`
-      <button class="btn" onclick="saveProgress()">
-        SPEICHERSTAND SICHERN
-      </button>
-
-      <button class="btn secondary" onclick="showPage('home')">
-        ZURÜCK ZUM MENÜ
-      </button>
-    `;
-
-    saveProgress();
-
-  }
-
-}
-
-function nextScene(){
-
-  if(scene<2){
-    scene++;
-    updateScene();
-    saveProgress();
-  }
-
-}
-
-function checkCode(){
-
-  const input=document.getElementById("codeInput");
-  const message=document.getElementById("codeMessage");
-
-  if(!input)return;
-
-  if(input.value==="005"){
-
-    scene=3;
-    updateScene();
-
-  }else{
-
-    message.textContent=
-      "FALSCHER CODE. UNTERSUCHE DEN HINWEIS ERNEUT.";
-
-    input.value="";
-
-  }
-
+/* NAVIGATION */
+
+function showHome(){
+ document.getElementById("savePage").classList.remove("active");
+ document.getElementById("home").style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 
-/* SPEICHERSTAND */
-
-function saveProgress(){
-
-  const data={
-    scene:scene,
-    players:players,
-    mode:mode,
-    completed:completed,
-    savedAt:new Date().toISOString()
-  };
-
-  localStorage.setItem(
-    "lockeddoors_save",
-    JSON.stringify(data)
-  );
-
-}
+/* SPEICHERSTAND LADEN */
 
 function loadSave(){
 
-  const raw=localStorage.getItem("lockeddoors_save");
+ const loading=document.getElementById("loadingScreen");
 
-  if(!raw){
+ loading.classList.add("active");
 
-    document.getElementById("saveContent").innerHTML=`
-      <div class="empty-state">
-        Noch kein Speicherstand vorhanden.
-        <br><br>
-        Starte zuerst ein Abenteuer!
-      </div>
-    `;
+ setTimeout(()=>{
 
-    showPage("save");
+  loading.classList.remove("active");
 
-    return;
+  document.getElementById("home").style.display="none";
 
-  }
+  document.getElementById("savePage").classList.add("active");
 
-  let data;
+  renderSave();
 
-  try{
-    data=JSON.parse(raw);
-  }catch(error){
+  window.scrollTo({top:0,behavior:"smooth"});
 
-    document.getElementById("saveContent").innerHTML=`
-      <div class="empty-state">
-        Der Speicherstand konnte nicht gelesen werden.
-      </div>
-    `;
-
-    showPage("save");
-    return;
-
-  }
-
-  document.getElementById("saveContent").innerHTML=`
-    <h3>THE FIRST DOOR</h3>
-
-    <p style="color:#858093;font-size:13px">
-      Spieler: ${data.players.map(escapeHTML).join(", ")}
-    </p>
-
-    <p style="color:#858093;font-size:13px">
-      Fortschritt: ${data.completed?"Abgeschlossen":"In Bearbeitung"}
-    </p>
-
-    <button class="btn" onclick="continueGame()">
-      ABENTEUER FORTSETZEN →
-    </button>
-  `;
-
-  showPage("save");
+ },2400);
 
 }
 
+
+/* SPEICHERSTAND ANZEIGEN */
+
+function renderSave(){
+
+ const content=document.getElementById("saveContent");
+
+ let data=null;
+
+ try{
+  const raw=localStorage.getItem("lockeddoors_save");
+  if(raw)data=JSON.parse(raw);
+ }catch(error){
+  data=null;
+ }
+
+ if(!data){
+
+  content.innerHTML=`
+   <div class="empty-state">
+    <div class="empty-icon">🚪</div>
+
+    <h3>Noch keine geöffneten Türen...</h3>
+
+    <p>
+     Du hast bisher noch keinen Speicherstand.
+     Starte ein Abenteuer und dein Fortschritt
+     wird hier gespeichert.
+    </p>
+   </div>
+  `;
+
+  return;
+
+ }
+
+ const names=Array.isArray(data.players)
+  ?data.players.map(escapeHTML).join(", ")
+  :"Unbekannt";
+
+ content.innerHTML=`
+  <div class="save-card">
+
+   <h3>🚪 THE FIRST DOOR</h3>
+
+   <p style="font-size:13px;color:#777">
+    Spieler: ${names}
+   </p>
+
+   <p style="font-size:13px;color:#777">
+    Fortschritt: ${data.completed?"Abgeschlossen":"In Bearbeitung"}
+   </p>
+
+   <p style="font-size:12px;color:#999">
+    Gespeichert: ${data.savedAt
+     ?new Date(data.savedAt).toLocaleString("de-DE")
+     :"Unbekannt"}
+   </p>
+
+   <button class="btn" onclick="continueGame()">
+    ABENTEUER FORTSETZEN →
+   </button>
+
+  </div>
+ `;
+
+}
+
+
+/* SPIEL FORTSETZEN */
+
 function continueGame(){
 
-  const raw=localStorage.getItem("lockeddoors_save");
+ const raw=localStorage.getItem("lockeddoors_save");
 
-  if(!raw)return;
+ if(!raw)return;
+
+ try{
 
   const data=JSON.parse(raw);
 
-  players=data.players||[];
-  mode=data.mode||"single";
-  scene=data.scene||0;
-  completed=!!data.completed;
+  sessionStorage.setItem(
+   "lockeddoors_continue",
+   JSON.stringify(data)
+  );
 
-  updateScene();
+  window.location.href="game.html";
 
-  showPage("game");
+ }catch(error){
+
+  alert("Der Speicherstand konnte nicht geladen werden.");
+
+ }
+
+}
+
+
+/* HTML SICHER AUSGEBEN */
+
+function escapeHTML(str){
+
+ return String(str).replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
 
 }
 
