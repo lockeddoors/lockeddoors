@@ -77,7 +77,7 @@ button{font:inherit}
 
 .heading{
   display:flex;
-  align-items:flex-end;
+  align-items:center;
   justify-content:space-between;
   gap:20px;
   margin-bottom:18px;
@@ -94,14 +94,44 @@ button{font:inherit}
   margin:7px 0 0;
   color:var(--muted);
   font-size:13px;
+  line-height:1.5;
 }
 
-.door-label{
-  color:var(--gold);
-  font-size:12px;
-  letter-spacing:3px;
-  font-weight:bold;
+.door-number{
+  color:#f0c84f;
+  font-size:clamp(65px,9vw,105px);
+  font-weight:900;
+  line-height:.85;
+  letter-spacing:0;
   white-space:nowrap;
+  text-shadow:
+    0 0 12px #f0c84f66,
+    0 0 35px #f0c84f33;
+  animation:
+    doorNumberIn 1.1s ease both,
+    doorNumberGlow 3s ease-in-out 1.1s infinite;
+  transform-origin:center;
+  padding:5px 12px;
+}
+
+@keyframes doorNumberIn{
+  from{
+    opacity:0;
+    transform:translateY(-18px) scale(.8);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+@keyframes doorNumberGlow{
+  0%,100%{
+    text-shadow:0 0 12px #f0c84f66,0 0 35px #f0c84f33;
+  }
+  50%{
+    text-shadow:0 0 20px #f0c84fbb,0 0 55px #f0c84f66;
+  }
 }
 
 .room{
@@ -662,80 +692,7 @@ button{font:inherit}
 
 .reset-btn:hover{border-color:var(--red);color:white}
 
-.overlay{
-  position:fixed;
-  inset:0;
-  background:#080a0bea;
-  z-index:30;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  opacity:1;
-  transition:opacity .7s;
-}
-
-.overlay.hide{
-  opacity:0;
-  pointer-events:none;
-}
-
-.intro-card{
-  text-align:center;
-  max-width:620px;
-  width:100%;
-  padding:35px 25px;
-  animation:introIn 1.1s ease both;
-}
-
-.intro-logo{
-  width:90px;
-  height:90px;
-  object-fit:contain;
-  margin-bottom:16px;
-}
-
-.intro-number{
-  color:#f0c84f;
-  font-size:clamp(100px,24vw,180px);
-  font-weight:900;
-  line-height:.9;
-  text-shadow:0 0 35px #e6bb3c55;
-}
-
-.intro-line{
-  width:100px;
-  height:3px;
-  background:var(--red);
-  margin:25px auto;
-}
-
-.intro-card h1{
-  font-size:clamp(20px,4vw,30px);
-  letter-spacing:5px;
-  margin:0;
-}
-
-.intro-card p{
-  color:#aeb5b6;
-  letter-spacing:2px;
-  font-size:11px;
-  margin-top:13px;
-}
-
-.intro-small{
-  color:#777f81;
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:35px;
-  animation:pulse 1.5s infinite;
-}
-
-@keyframes introIn{
-  from{opacity:0;transform:translateY(25px) scale(.96)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-@keyframes pulse{50%{opacity:.35}}
+/* BUCH */
 
 .book-overlay{
   position:fixed;
@@ -761,8 +718,14 @@ button{font:inherit}
 }
 
 @keyframes bookOpen{
-  from{transform:rotateY(-30deg) scale(.8);opacity:0}
-  to{transform:rotateY(0) scale(1);opacity:1}
+  from{
+    transform:rotateY(-30deg) scale(.8);
+    opacity:0;
+  }
+  to{
+    transform:rotateY(0) scale(1);
+    opacity:1;
+  }
 }
 
 .book:before{
@@ -810,11 +773,13 @@ button{font:inherit}
   font-weight:bold;
 }
 
+/* MODAL */
+
 .modal{
   position:fixed;
   inset:0;
   background:#000b;
-  z-index:20;
+  z-index:35;
   display:none;
   align-items:center;
   justify-content:center;
@@ -861,6 +826,8 @@ button{font:inherit}
   border-color:var(--red);
 }
 
+/* ERFOLG */
+
 .success-overlay{
   position:fixed;
   inset:0;
@@ -878,6 +845,17 @@ button{font:inherit}
   animation:introIn .8s ease;
 }
 
+@keyframes introIn{
+  from{
+    opacity:0;
+    transform:translateY(25px) scale(.96);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
 .success-box .success-light{
   width:120px;
   height:120px;
@@ -889,8 +867,14 @@ button{font:inherit}
 }
 
 @keyframes lightPulse{
-  from{opacity:.5;box-shadow:0 0 15px #6df0a0}
-  to{opacity:1;box-shadow:0 0 60px #6df0a0,0 0 120px #6df0a0}
+  from{
+    opacity:.5;
+    box-shadow:0 0 15px #6df0a0;
+  }
+  to{
+    opacity:1;
+    box-shadow:0 0 60px #6df0a0,0 0 120px #6df0a0;
+  }
 }
 
 .success-box h1{
@@ -924,36 +908,103 @@ button{font:inherit}
   to{transform:translateX(1px)}
 }
 
+/* RESPONSIVE */
+
 @media(max-width:900px){
-  .control-layout{grid-template-columns:1fr}
-  .side-panel{display:grid;grid-template-columns:1fr 1fr}
+  .control-layout{
+    grid-template-columns:1fr;
+  }
+
+  .side-panel{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
 }
 
 @media(max-width:600px){
   .page{padding:12px}
+
   .room{padding:12px}
-  .heading{align-items:flex-start;flex-direction:column}
-  .room-top{align-items:flex-start;flex-direction:column}
+
+  .heading{
+    align-items:center;
+    gap:10px;
+  }
+
+  .heading h1{
+    font-size:23px;
+  }
+
+  .heading p{
+    font-size:11px;
+  }
+
+  .door-number{
+    font-size:70px;
+    padding:3px 5px;
+  }
+
+  .room-top{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
   .machine{padding:11px}
+
   .gauges{gap:5px}
+
   .gauge{padding:9px 3px}
-  .gauge-face{width:65px;height:65px}
-  .gauge-face:before{height:25px;transform-origin:50% 22px}
+
+  .gauge-face{
+    width:65px;
+    height:65px;
+  }
+
+  .gauge-face:before{
+    height:25px;
+    transform-origin:50% 22px;
+  }
+
   .gauge-face:after{top:27px}
+
   .regulators{gap:5px}
+
   .regulator{padding:10px 3px}
+
   .levers{gap:4px}
+
   .lever{padding:8px 2px}
-  .lever-slot{width:34px;height:76px}
-  .lever-handle{width:24px;height:24px}
+
+  .lever-slot{
+    width:34px;
+    height:76px;
+  }
+
+  .lever-handle{
+    width:24px;
+    height:24px;
+  }
+
   .lever.right .lever-handle{top:43px}
+
   .side-panel{grid-template-columns:1fr}
+
   .book{padding:23px}
+
   .book p{font-size:13px}
+
   .machine-bottom{align-items:flex-start}
+
   .lamp-row{flex-wrap:wrap}
 }
 
+@media(prefers-reduced-motion:reduce){
+  .door-number,
+  .success-light,
+  .machine.running{
+    animation:none;
+  }
+}
 </style>
 </head>
 
@@ -974,7 +1025,8 @@ button{font:inherit}
       <h1>Die letzte Schaltung</h1>
       <p>Ein stillgelegter Maschinenraum. Eine Anlage, die niemals hätte abgeschaltet werden dürfen.</p>
     </div>
-    <div class="door-label">TÜR 05 / MASCHINENRAUM</div>
+
+    <div class="door-number">5</div>
   </div>
 
   <section class="room">
@@ -1107,9 +1159,17 @@ button{font:inherit}
           </div>
 
           <div class="lamp-row">
-            <div class="lamp" id="lampFuse"><div class="lamp-dot"></div> SICHERUNG</div>
-            <div class="lamp" id="lampPressure"><div class="lamp-dot"></div> DRUCK</div>
-            <div class="lamp" id="lampPower"><div class="lamp-dot"></div> STROM</div>
+            <div class="lamp" id="lampFuse">
+              <div class="lamp-dot"></div> SICHERUNG
+            </div>
+
+            <div class="lamp" id="lampPressure">
+              <div class="lamp-dot"></div> DRUCK
+            </div>
+
+            <div class="lamp" id="lampPower">
+              <div class="lamp-dot"></div> STROM
+            </div>
           </div>
 
         </div>
@@ -1184,37 +1244,29 @@ button{font:inherit}
   </section>
 </main>
 
-<!-- INTRO -->
-
-<div class="overlay" id="intro">
-  <div class="intro-card">
-    <img class="intro-logo" src="images.png" alt="LOCKEDDOORS">
-    <div class="intro-number">5</div>
-    <div class="intro-line"></div>
-    <h1>DIE LETZTE SCHALTUNG</h1>
-    <p>MASCHINENRAUM · GENERATOR 04</p>
-    <div class="intro-small">EIN NEUES KAPITEL ÖFFNET SICH</div>
-  </div>
-</div>
-
-<!-- BOOK -->
+<!-- BUCH -->
 
 <div class="book-overlay" id="bookOverlay">
   <div class="book">
     <h2>DER MASCHINENRAUM</h2>
+
     <p>
       Hinter dieser Tür liegt eine Anlage, die seit Jahren keinen Strom mehr führt.
       Die Tür am anderen Ende des Raumes wird durch den Generator verriegelt.
     </p>
+
     <p>
       Der alte Wartungsmeister hat seine letzten Hinweise hinterlassen.
       Suche nach der Ersatzsicherung. Prüfe die Druckregler und beachte die Schaltregeln.
       Nicht jede Stellung ist zufällig.
     </p>
+
     <p>
       Die Maschine lässt sich nicht mit Gewalt überreden. Sie muss richtig vorbereitet werden.
     </p>
+
     <p class="book-note">„Eine einzige falsche Verbindung genügt, um alles zum Stillstand zu bringen.“</p>
+
     <button onclick="closeBook()">MASCHINENRAUM BETRETEN</button>
   </div>
 </div>
@@ -1225,6 +1277,7 @@ button{font:inherit}
   <div class="modal-box">
     <h2 id="modalTitle">WARTUNGSFACH</h2>
     <p id="modalText"></p>
+
     <div class="modal-actions">
       <button onclick="closeModal()">SCHLIESSEN</button>
       <button class="primary" id="modalAction" onclick="closeModal()">OK</button>
@@ -1232,17 +1285,20 @@ button{font:inherit}
   </div>
 </div>
 
-<!-- SUCCESS -->
+<!-- ERFOLG -->
 
 <div class="success-overlay" id="successOverlay">
   <div class="success-box">
     <div class="success-light"></div>
+
     <h1>GENERATOR AKTIV</h1>
+
     <p>
       Die Leitungen beginnen zu vibrieren. Die Anzeigen leuchten auf.
       Tief im Gebäude setzt sich ein schwerer Mechanismus in Bewegung.
       Die Tür wurde entriegelt.
     </p>
+
     <button onclick="location.href='door6.html'">WEITER</button>
   </div>
 </div>
@@ -1260,12 +1316,11 @@ function playMusic(){
 window.addEventListener("pointerdown",playMusic,{once:true});
 window.addEventListener("keydown",playMusic,{once:true});
 
-setTimeout(()=>{
-  document.getElementById("intro").classList.add("hide");
-  setTimeout(()=>{
-    document.getElementById("bookOverlay").style.display="flex";
-  },700);
-},3600);
+/* BUCH DIREKT BEIM SEITENSTART ÖFFNEN */
+
+window.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById("bookOverlay").style.display="flex";
+});
 
 function closeBook(){
   document.getElementById("bookOverlay").style.display="none";
@@ -1297,6 +1352,7 @@ function message(text,type=""){
   const box=document.getElementById("message");
   box.textContent=text;
   box.className="interaction-message";
+
   if(type)box.classList.add(type);
 }
 
@@ -1322,16 +1378,20 @@ function inspectFuse(number){
     state.fuseFound=true;
     slot.classList.add("found");
     slot.textContent="SICHERUNG";
+
     message("Im dritten Fach liegt eine passende Ersatzsicherung. Sie ist noch intakt.","good");
+
     showModal(
       "ERSATZSICHERUNG GEFUNDEN",
       "Du hast eine passende Sicherung entdeckt. Sie muss noch in den leeren Sicherungshalter eingesetzt werden."
     );
+
     return;
   }
 
   state.inspected[number]=true;
   slot.textContent="LEER";
+
   message("Das Wartungsfach ist leer. Hier liegt keine Ersatzsicherung.","bad");
 }
 
@@ -1349,12 +1409,16 @@ function installFuse(){
   }
 
   state.fuseInstalled=true;
+
   const holder=document.getElementById("fuseInstall");
+
   holder.textContent="SICHERUNG EINGESETZT";
   holder.classList.add("installed");
+
   document.getElementById("lampFuse").classList.add("on");
 
   message("Die Sicherung sitzt. Ein schwaches Klicken ist aus dem Inneren der Anlage zu hören.","good");
+
   updateSystem();
 }
 
@@ -1369,6 +1433,7 @@ function changeRegulator(which,direction){
   if(next<0||next>2)return;
 
   state.regulators[which]=next;
+
   updateRegulators();
 
   const names={
@@ -1378,25 +1443,27 @@ function changeRegulator(which,direction){
   };
 
   message(names[which]+" wurde auf Stufe "+next+" gestellt.");
+
   updateSystem();
 }
 
 function updateRegulators(){
   const data=[
-    ["steam","Steam", "gaugeSteam","steamValue","regSteam"],
-    ["cool","Cool","gaugeCool","coolValue","regCool"],
-    ["return","Return","gaugeReturn","returnValue","regReturn"]
+    ["steam","gaugeSteam","steamValue","regSteam"],
+    ["cool","gaugeCool","coolValue","regCool"],
+    ["return","gaugeReturn","returnValue","regReturn"]
   ];
 
   data.forEach(item=>{
     const key=item[0];
     const value=state.regulators[key];
 
+    document.getElementById(item[2]).textContent=value;
     document.getElementById(item[3]).textContent=value;
-    document.getElementById(item[4]).textContent=value;
 
     const angle=[-60,0,60][value];
-    document.getElementById(item[2]).style.setProperty("--needle",angle+"deg");
+
+    document.getElementById(item[1]).style.setProperty("--needle",angle+"deg");
   });
 
   const pressureCorrect=
@@ -1419,9 +1486,11 @@ function toggleLever(letter){
   const isRight=state.levers[letter];
 
   lever.classList.toggle("right",isRight);
+
   position.textContent=isRight?"RECHTS":"LINKS";
 
   message("Hebel "+letter+" wurde umgelegt.");
+
   updateSystem();
 }
 
@@ -1451,6 +1520,7 @@ function updateSystem(){
     checkLevers();
 
   const button=document.getElementById("masterButton");
+
   button.disabled=!allReady;
 
   document.getElementById("lampPower").classList.toggle("on",allReady);
@@ -1472,6 +1542,8 @@ function updateSystem(){
   }
 }
 
+/* GENERATOR STARTEN */
+
 function startGenerator(){
   if(state.started)return;
 
@@ -1480,9 +1552,11 @@ function startGenerator(){
     return;
   }
 
-  if(state.regulators.steam!==2 ||
-     state.regulators.cool!==0 ||
-     state.regulators.return!==1){
+  if(
+    state.regulators.steam!==2 ||
+    state.regulators.cool!==0 ||
+    state.regulators.return!==1
+  ){
     message("Die Druckwerte stimmen nicht. Die Anlage verweigert den Start.","bad");
     return;
   }
@@ -1493,14 +1567,17 @@ function startGenerator(){
   }
 
   state.started=true;
+
   updateSystem();
 
   const machine=document.getElementById("machine");
+
   machine.classList.add("running");
 
   message("Die Hauptleitung wird aktiviert. Der Generator läuft an.","good");
 
   const button=document.getElementById("masterButton");
+
   button.textContent="AKTIV";
 
   setTimeout(()=>{
@@ -1536,6 +1613,7 @@ function resetMachine(){
   });
 
   updateSystem();
+
   message("Die Regler und Hebel wurden in ihre Ausgangsstellung zurückgesetzt.");
 }
 
