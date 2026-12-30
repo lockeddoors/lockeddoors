@@ -11,7 +11,6 @@
   --red:#bf1532;
   --green:#42df91;
   --yellow:#f4cf43;
-  --dark:#15191b;
 }
 
 *{box-sizing:border-box}
@@ -164,7 +163,7 @@ main{
   margin:0;
 }
 
-/* LIGHT BULB */
+/* GLÜHBIRNE */
 
 .bulb-area{
   width:100%;
@@ -284,9 +283,7 @@ main{
   transition:color .5s;
 }
 
-.bulb-area.powered .bulb-caption{
-  color:#856313;
-}
+.bulb-area.powered .bulb-caption{color:#856313}
 
 .light-rays{
   position:absolute;
@@ -296,11 +293,9 @@ main{
   transition:opacity .8s;
 }
 
-.bulb-area.powered .light-rays{
-  opacity:1;
-}
+.bulb-area.powered .light-rays{opacity:1}
 
-/* CABINET */
+/* STROMKASTEN */
 
 .cabinet-wrap{
   width:100%;
@@ -310,10 +305,7 @@ main{
   background:#242729;
   border:8px solid #111416;
   border-radius:9px;
-  box-shadow:
-    0 15px 40px #0004,
-    inset 0 0 0 3px #62696b,
-    inset 0 0 30px #000;
+  box-shadow:0 15px 40px #0004,inset 0 0 0 3px #62696b,inset 0 0 30px #000;
   position:relative;
 }
 
@@ -344,8 +336,7 @@ main{
 }
 
 .left-panel{
-  background:
-    repeating-linear-gradient(90deg,#41484b 0,#41484b 3px,#3a4043 3px,#3a4043 6px);
+  background:repeating-linear-gradient(90deg,#41484b 0,#41484b 3px,#3a4043 3px,#3a4043 6px);
   border:4px solid #171b1d;
   padding:13px;
   position:relative;
@@ -393,6 +384,8 @@ main{
   letter-spacing:2px;
 }
 
+/* KABELENDEN */
+
 .cable-end{
   width:27px;
   height:27px;
@@ -423,6 +416,8 @@ main{
   opacity:.35;
   cursor:default;
 }
+
+/* KLAPPEN */
 
 .hatch-door{
   position:absolute;
@@ -479,9 +474,7 @@ main{
 
 .hatch.open{overflow:visible}
 
-.hatch.special .hatch-inside{
-  background:#171313;
-}
+.hatch.special .hatch-inside{background:#171313}
 
 .mariah-inside{
   position:absolute;
@@ -546,7 +539,7 @@ main{
   border-radius:50%;
 }
 
-/* SOCKETS */
+/* STECKDOSEN */
 
 .right-panel{
   background:linear-gradient(145deg,#454c4e,#222729);
@@ -647,6 +640,42 @@ main{
   box-shadow:0 0 10px var(--green);
 }
 
+/* KABELVERBINDUNGEN - WICHTIG */
+
+#cableSvg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:30;
+  overflow:visible;
+}
+
+/* Hier werden die Farben der Kabel festgelegt. */
+.cable-path{
+  fill:none;
+  stroke-width:8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  filter:drop-shadow(0 2px 3px #000);
+  pointer-events:none;
+}
+
+.cable-path.red{stroke:#f02e3d}
+.cable-path.blue{stroke:#319cf5}
+.cable-path.yellow{stroke:#ffdb3d}
+.cable-path.green{stroke:#36e38b}
+.cable-path.white{stroke:#f5f5f5}
+
+/* Das gerade gezogene Kabel wird etwas kräftiger dargestellt. */
+.cable-path.dragging{
+  stroke-width:10;
+  filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 3px 3px #000);
+}
+
+/* KASTENUNTERSEITE */
+
 .cabinet-bottom{
   height:36px;
   margin-top:10px;
@@ -685,26 +714,6 @@ main{
   box-shadow:0 0 12px #f2c344;
 }
 
-/* CABLES */
-
-#cableSvg{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:10;
-  overflow:visible;
-}
-
-.cable-path{
-  fill:none;
-  stroke-width:7;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  filter:drop-shadow(0 3px 2px #0009);
-}
-
 /* STATUS */
 
 .status-line{
@@ -738,7 +747,7 @@ main{
   box-shadow:0 0 8px #39c77c;
 }
 
-/* SUCCESS */
+/* FINALE */
 
 .success-overlay{
   position:fixed;
@@ -798,7 +807,7 @@ main{
   transform:translateY(-2px);
 }
 
-/* MOBILE */
+/* MOBIL */
 
 @media(max-width:760px){
   header{height:58px;padding:0 12px}
@@ -867,7 +876,6 @@ main{
     <p>Ein altes System. Viele Klappen. Ein ziemlich merkwürdiger Stromkasten.</p>
   </div>
 
-  <!-- DIE GLÜHBIRNE -->
   <div class="bulb-area" id="bulbArea">
     <div class="light-rays"></div>
     <div class="bulb-wire"></div>
@@ -915,7 +923,6 @@ main{
             </div>
           </div>
 
-          <!-- MARIAH-CAREY-ÜBERRASCHUNG -->
           <div class="hatch special-hatch" id="hatchC">
             <div class="mariah-inside">
               <img src="mariah_carey_in_santa_claus_costume_png_image_by_ongpng_dgo9kl8-pre.jpg" alt="Mariah Carey">
@@ -1035,7 +1042,7 @@ main{
       <span id="powerLabel">STÖRUNG</span>
     </div>
 
-    <svg id="cableSvg"></svg>
+    <svg id="cableSvg" aria-hidden="true"></svg>
 
   </div>
 
@@ -1068,6 +1075,8 @@ main{
 <script>
 const backgroundMusic=document.getElementById("backgroundMusic");
 const mariahMusic=document.getElementById("mariahMusic");
+const cableSvg=document.getElementById("cableSvg");
+const cabinet=document.getElementById("cabinet");
 
 backgroundMusic.volume=0.35;
 mariahMusic.volume=1;
@@ -1078,6 +1087,14 @@ let activeCable=null;
 let mariahTimer=null;
 let gameFinished=false;
 
+window.addEventListener("load",()=>{
+  backgroundMusic.play().catch(()=>{});
+
+  setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+  },3800);
+});
+
 function startBackgroundMusic(){
   if(mariahMusic.paused){
     backgroundMusic.play().catch(()=>{});
@@ -1087,19 +1104,13 @@ function startBackgroundMusic(){
 window.addEventListener("pointerdown",startBackgroundMusic,{once:true});
 window.addEventListener("keydown",startBackgroundMusic,{once:true});
 
-window.addEventListener("load",()=>{
-  backgroundMusic.play().catch(()=>{});
-  setTimeout(()=>{
-    document.getElementById("intro").style.display="none";
-  },3800);
-});
-
 /* KLAPPEN */
 
 function openHatch(id){
   if(gameFinished)return;
 
   const hatch=document.getElementById("hatch"+id);
+
   if(!hatch || openedHatches.has(id))return;
 
   openedHatches.add(id);
@@ -1120,12 +1131,10 @@ function playMariahSurprise(){
   mariahMusic.pause();
   mariahMusic.currentTime=0;
 
-  // Musik startet direkt beim Öffnen der Klappe.
   mariahMusic.play().catch(error=>{
     console.warn("Mariah-Audio konnte nicht gestartet werden:",error);
   });
 
-  // Die Klappe fällt nach 6,5 Sekunden zu.
   mariahTimer=setTimeout(()=>{
     closeMariahHatch();
   },6500);
@@ -1133,18 +1142,18 @@ function playMariahSurprise(){
 
 function closeMariahHatch(){
   const hatch=document.getElementById("hatchC");
+
   if(!hatch)return;
 
   hatch.classList.remove("open");
 
-  // Musik wird sofort abgebrochen.
   mariahMusic.pause();
   mariahMusic.currentTime=0;
 
   backgroundMusic.play().catch(()=>{});
 }
 
-/* KABEL */
+/* KABEL ZIEHEN */
 
 document.querySelectorAll(".cable-end").forEach(end=>{
   end.addEventListener("pointerdown",startCableDrag);
@@ -1159,68 +1168,115 @@ function startCableDrag(event){
 
   event.preventDefault();
 
-  activeCable={id,color,element};
+  activeCable={
+    id,
+    color,
+    element,
+    pointerId:event.pointerId
+  };
 
   element.setPointerCapture(event.pointerId);
+
   updateCableDrag(event.clientX,event.clientY);
 
   element.addEventListener("pointermove",moveCable);
   element.addEventListener("pointerup",endCable);
-  element.addEventListener("pointercancel",endCable);
+  element.addEventListener("pointercancel",cancelCable);
+}
+
+/* WICHTIG: SVG-KOORDINATEN AN DER TATSÄCHLICHEN SVG-POSITION AUSRICHTEN */
+
+function getSvgPosition(clientX,clientY){
+  const rect=cableSvg.getBoundingClientRect();
+
+  return {
+    x:clientX-rect.left,
+    y:clientY-rect.top,
+    width:rect.width,
+    height:rect.height
+  };
+}
+
+function getCableStart(){
+  const rect=cableSvg.getBoundingClientRect();
+  const start=activeCable.element.getBoundingClientRect();
+
+  return {
+    x:start.left+start.width/2-rect.left,
+    y:start.top+start.height/2-rect.top
+  };
 }
 
 function moveCable(event){
   if(!activeCable)return;
+
   updateCableDrag(event.clientX,event.clientY);
 }
 
-function updateCableDrag(x,y){
-  const svg=document.getElementById("cableSvg");
-  const cabinet=document.getElementById("cabinet");
-  const rect=cabinet.getBoundingClientRect();
+/* AKTUELLE KABELSCHNUR */
 
-  svg.setAttribute("viewBox",`0 0 ${rect.width} ${rect.height}`);
+function updateCableDrag(clientX,clientY){
+  if(!activeCable)return;
 
-  const start=activeCable.element.getBoundingClientRect();
+  const start=getCableStart();
+  const end=getSvgPosition(clientX,clientY);
 
-  const x1=start.left+start.width/2-rect.left;
-  const y1=start.top+start.height/2-rect.top;
-  const x2=x-rect.left;
-  const y2=y-rect.top;
+  const curve=Math.max(35,Math.abs(end.x-start.x)*0.35);
 
-  svg.innerHTML=`
+  const path=`
     <path
-      d="M ${x1} ${y1} C ${x1+70} ${y1+30}, ${x2-70} ${y2-20}, ${x2} ${y2}"
-      class="cable-path ${activeCable.color}"
+      d="M ${start.x} ${start.y}
+         C ${start.x+curve} ${start.y+35},
+           ${end.x-curve} ${end.y-25},
+           ${end.x} ${end.y}"
+      class="cable-path ${activeCable.color} dragging"
     />
   `;
+
+  cableSvg.setAttribute("viewBox",`0 0 ${end.width} ${end.height}`);
+
+  cableSvg.innerHTML=drawConnectedCableMarkup()+path;
 }
 
 function endCable(event){
+  if(!activeCable)return;
+
+  const current=activeCable;
+  const element=current.element;
+
+  element.removeEventListener("pointermove",moveCable);
+  element.removeEventListener("pointerup",endCable);
+  element.removeEventListener("pointercancel",cancelCable);
+
+  const target=document.elementFromPoint(event.clientX,event.clientY);
+  const socket=target?.closest(".socket");
+
+  if(socket){
+    if(socket.dataset.color===current.color && !socket.classList.contains("connected")){
+      activeCable=null;
+      connectCable(current.id,socket);
+      return;
+    }
+  }
+
+  activeCable=null;
+  drawConnectedCables();
+}
+
+function cancelCable(){
   if(!activeCable)return;
 
   const element=activeCable.element;
 
   element.removeEventListener("pointermove",moveCable);
   element.removeEventListener("pointerup",endCable);
-  element.removeEventListener("pointercancel",endCable);
-
-  const socket=document.elementFromPoint(event.clientX,event.clientY)?.closest(".socket");
-
-  if(socket){
-    const targetColor=socket.dataset.color;
-
-    if(targetColor===activeCable.color && !socket.classList.contains("connected")){
-      connectCable(activeCable.id,socket);
-    }else{
-      document.getElementById("cableSvg").innerHTML="";
-    }
-  }else{
-    document.getElementById("cableSvg").innerHTML="";
-  }
+  element.removeEventListener("pointercancel",cancelCable);
 
   activeCable=null;
+  drawConnectedCables();
 }
+
+/* KABEL EINSTECKEN */
 
 function connectCable(id,socket){
   if(connected.has(id))return;
@@ -1229,10 +1285,9 @@ function connectCable(id,socket){
   socket.classList.add("connected");
 
   const cable=document.querySelector(`.cable-end[data-id="${id}"]`);
+
   cable.classList.add("connected");
   cable.style.pointerEvents="none";
-
-  document.getElementById("cableSvg").innerHTML="";
 
   drawConnectedCables();
   updateStatus();
@@ -1242,43 +1297,55 @@ function connectCable(id,socket){
   }
 }
 
-/* VERBUNDENE KABEL ZEICHNEN */
+/* ALLE FESTEN KABEL ZEICHNEN */
 
-function drawConnectedCables(){
-  const svg=document.getElementById("cableSvg");
-  const cabinet=document.getElementById("cabinet");
-  const rect=cabinet.getBoundingClientRect();
-
-  svg.setAttribute("viewBox",`0 0 ${rect.width} ${rect.height}`);
-
-  let paths="";
+function drawConnectedCableMarkup(){
+  const svgRect=cableSvg.getBoundingClientRect();
+  let markup="";
 
   connected.forEach(id=>{
     const cable=document.querySelector(`.cable-end[data-id="${id}"]`);
-    const color=cable.dataset.color;
-    const socket=document.querySelector(`.socket[data-color="${color}"] .socket-hole`);
 
-    if(!cable || !socket)return;
+    if(!cable)return;
+
+    const color=cable.dataset.color;
+
+    const socket=document.querySelector(
+      `.socket[data-color="${color}"] .socket-hole`
+    );
+
+    if(!socket)return;
 
     const a=cable.getBoundingClientRect();
     const b=socket.getBoundingClientRect();
 
-    const x1=a.left+a.width/2-rect.left;
-    const y1=a.top+a.height/2-rect.top;
-    const x2=b.left+b.width/2-rect.left;
-    const y2=b.top+b.height/2-rect.top;
+    const x1=a.left+a.width/2-svgRect.left;
+    const y1=a.top+a.height/2-svgRect.top;
 
-    const curve=Math.max(40,Math.abs(x2-x1)*.35);
+    const x2=b.left+b.width/2-svgRect.left;
+    const y2=b.top+b.height/2-svgRect.top;
 
-    paths+=`
+    const curve=Math.max(35,Math.abs(x2-x1)*0.35);
+
+    markup+=`
       <path
-        d="M ${x1} ${y1} C ${x1+curve} ${y1+25}, ${x2-curve} ${y2-20}, ${x2} ${y2}"
+        d="M ${x1} ${y1}
+           C ${x1+curve} ${y1+30},
+             ${x2-curve} ${y2-20},
+             ${x2} ${y2}"
         class="cable-path ${color}"
       />
     `;
   });
 
-  svg.innerHTML=paths;
+  return markup;
+}
+
+function drawConnectedCables(){
+  const rect=cableSvg.getBoundingClientRect();
+
+  cableSvg.setAttribute("viewBox",`0 0 ${rect.width} ${rect.height}`);
+  cableSvg.innerHTML=drawConnectedCableMarkup();
 }
 
 /* STATUS */
@@ -1301,7 +1368,6 @@ function restorePower(){
   const bulbArea=document.getElementById("bulbArea");
   const bulbCaption=document.getElementById("bulbCaption");
 
-  // Kurzes Flackern vor dem Einschalten.
   bulbArea.classList.add("flicker");
   bulbCaption.textContent="STROMKEHR";
 
@@ -1333,10 +1399,14 @@ function continueGame(){
   window.location.href="door4.html";
 }
 
+/* BEI GRÖSSENÄNDERUNGEN KABEL NEU ZEICHNEN */
+
 window.addEventListener("resize",()=>{
-  if(connected.size>0){
-    setTimeout(drawConnectedCables,100);
-  }
+  requestAnimationFrame(drawConnectedCables);
+});
+
+window.addEventListener("orientationchange",()=>{
+  setTimeout(drawConnectedCables,250);
 });
 </script>
 
