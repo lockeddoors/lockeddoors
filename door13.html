@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 13 | THE UNDERGROUND</title>
+<style>
+:root{
+ --red:#bf1532;
+ --gold:#f2c94c;
+ --bg:#090c10;
+ --panel:#121922;
+ --panel2:#18232d;
+ --line:#293846;
+ --text:#edf3f7;
+ --muted:#91a1ae;
+ --green:#42e69b;
+ --blue:#49b9ff;
+ --orange:#ff9b43;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at 50% 0%,#1a2631 0%,#090c10 65%);
+ color:var(--text);font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+header{
+ height:64px;background:#fff;color:#161616;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 20px;border-bottom:4px solid var(--red);
+ position:sticky;top:0;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1.5px}
+.brand img{width:39px;height:39px;object-fit:contain}
+.brand small{display:block;font-size:10px;letter-spacing:3px;color:#666;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:15px}
+.header-status{font-size:11px;font-weight:bold;color:#8b182b;letter-spacing:1px}
+.door-number{
+ font-size:38px;font-weight:1000;color:#e3b52d;
+ text-shadow:0 2px 0 #755b13,0 0 16px #f2c94c77;
+ animation:numberPulse 1.8s infinite alternate;
+}
+@keyframes numberPulse{from{transform:scale(1)}to{transform:scale(1.09)}}
+main{max-width:1250px;margin:auto;padding:22px 18px 70px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.eyebrow{font-size:11px;color:var(--green);letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(29px,5vw,52px);margin:7px 0 5px;letter-spacing:-1.5px}
+.subtitle{color:var(--muted);font-size:13px}
+.status-pill{
+ border:1px solid #6d2835;color:#ff7185;background:#2a1018;
+ padding:9px 13px;border-radius:4px;font-size:11px;font-weight:bold;letter-spacing:1px;
+}
+.status-pill.online{color:var(--green);border-color:#245a45;background:#10251c}
+.alarm-strip{
+ margin:20px 0;background:#241018;border:1px solid #632237;
+ padding:12px 15px;display:flex;align-items:center;gap:12px;
+ color:#ff9aac;font-size:12px;letter-spacing:.5px;
+}
+.alarm-light{width:9px;height:9px;border-radius:50%;background:#ff3153;box-shadow:0 0 12px #ff3153;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:.25}}
+.dashboard{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.panel{
+ background:linear-gradient(145deg,#17212b,#10161d);
+ border:1px solid var(--line);border-radius:8px;padding:17px;
+ box-shadow:0 10px 28px #0005;min-width:0;
+}
+.span8{grid-column:span 8}.span4{grid-column:span 4}
+.span6{grid-column:span 6}.span12{grid-column:span 12}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.panel-title{font-size:13px;font-weight:900;letter-spacing:1.5px}
+.panel-code{font-family:monospace;font-size:10px;color:var(--muted)}
+.mini-status{font-size:10px;color:var(--orange);letter-spacing:1px}
+.mini-status.ok{color:var(--green)}
+button,input{font:inherit}
+button{
+ cursor:pointer;border:1px solid #3a4b59;background:#202e39;color:#edf3f7;
+ border-radius:4px;padding:10px 13px;font-weight:bold;transition:.18s;
+}
+button:hover:not(:disabled){background:#304657;border-color:#7292a7;transform:translateY(-1px)}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.primary{background:var(--red);border-color:#e33a58;color:white}
+button.primary:hover:not(:disabled){background:#dc2444}
+button.green{background:#123d2b;border-color:#267a53;color:#8fffc2}
+button.small{font-size:11px;padding:7px 10px}
+button.active{background:#174d36;border-color:var(--green);color:#9fffc9;box-shadow:0 0 12px #42e69b33}
+button.danger{background:#421923;border-color:#9c3046;color:#ff8fa0}
+.camera-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.camera{
+ background:#05080b;border:1px solid #34424c;border-radius:5px;
+ min-height:115px;position:relative;overflow:hidden;padding:10px;
+ display:flex;flex-direction:column;justify-content:space-between;
+}
+.camera:before{
+ content:"";position:absolute;inset:0;opacity:.13;
+ background:repeating-linear-gradient(0deg,transparent 0 4px,#a9d2dc 5px 6px);
+ pointer-events:none;
+}
+.camera.selected{border:2px solid var(--green);box-shadow:0 0 15px #42e69b33}
+.cam-label{font:10px monospace;color:#8da1ac;z-index:1}
+.cam-scene{z-index:1;text-align:center;font-size:25px;letter-spacing:5px;color:#a8bac2;text-shadow:0 0 10px #9ac9d0}
+.cam-desc{z-index:1;font-size:10px;color:#a8bac2}
+.cam-select{z-index:1;width:100%;padding:6px;font-size:10px;background:#18232d}
+.camera-clue{background:#0b1117;border-left:3px solid var(--gold);padding:11px;font-size:12px;color:#c5d0d7;margin-bottom:12px;line-height:1.5}
+.readout{font-family:monospace;color:var(--green);font-size:12px}
+.switchboard{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.switch{
+ padding:12px;background:#0b1117;border:1px solid #34414c;border-radius:5px;
+ display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.switch b{font-size:11px;letter-spacing:1px}
+.switch button{min-width:75px}
+.circuit{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:15px 0}
+.node{width:31px;height:31px;border:1px solid #51616e;border-radius:50%;display:grid;place-items:center;font:11px monospace;color:#8d9da8;background:#0b1117}
+.node.on{background:#12432e;color:#a2ffca;border-color:var(--green);box-shadow:0 0 10px #42e69b55}
+.wire{height:3px;flex:1;min-width:12px;background:#34424c}
+.wire.on{background:var(--green);box-shadow:0 0 7px var(--green)}
+.gauge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gauge{background:#0b1117;border:1px solid #34414c;border-radius:5px;padding:13px 9px;text-align:center}
+.gauge-name{font-size:10px;color:var(--muted);letter-spacing:1px}
+.gauge-value{font-size:25px;font-weight:900;margin:9px 0;color:var(--blue);font-family:monospace}
+.gauge-unit{font-size:9px;color:#82939f}
+.gauge-actions{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.gauge-actions button{padding:7px 10px}
+.vent-track{height:7px;background:#27343e;border-radius:9px;margin-top:12px;overflow:hidden}
+.vent-fill{height:100%;width:0;background:linear-gradient(90deg,#2386c0,#54d4ff);transition:width .3s}
+.log{
+ background:#070b0f;border:1px solid #283742;border-radius:5px;
+ padding:12px;height:155px;overflow:auto;font:11px/1.8 monospace;color:#a4b5c0;
+}
+.log .good{color:var(--green)}.log .warn{color:var(--orange)}.log .bad{color:#ff7185}
+.terminal{
+ background:#050b0a;border:1px solid #24503d;border-radius:5px;padding:15px;
+ font-family:monospace;color:#6af0a7;min-height:180px;
+ box-shadow:inset 0 0 25px #0a301b55;
+}
+.terminal h3{font-size:12px;letter-spacing:2px;margin:0 0 12px;color:#9bffc5}
+.terminal p{font-size:11px;line-height:1.7;color:#9bd5b2}
+.terminal input{
+ background:#07130c;color:#b5ffd0;border:1px solid #31744e;
+ padding:12px;width:100%;border-radius:3px;outline:none;
+ font-family:monospace;text-transform:uppercase;letter-spacing:2px;
+}
+.terminal input:focus{border-color:var(--green);box-shadow:0 0 10px #42e69b33}
+.terminal-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.progress{height:6px;background:#25323d;border-radius:9px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--green);transition:width .4s}
+.objective-list{display:grid;gap:9px}
+.objective{display:flex;align-items:center;gap:10px;font-size:11px;color:#aab8c2}
+.check{width:19px;height:19px;border:1px solid #52616b;border-radius:50%;display:grid;place-items:center;font-size:11px;flex-shrink:0}
+.objective.done .check{background:#16432e;border-color:var(--green);color:var(--green)}
+.objective.done{color:#e1f7e9}
+.countdown{
+ font-family:monospace;font-size:40px;font-weight:900;color:#ff657b;
+ text-align:center;text-shadow:0 0 20px #ff315355;margin:10px 0;
+}
+.final-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.final-step{background:#0a1015;border:1px solid #34424c;padding:13px 7px;text-align:center;border-radius:5px}
+.final-step strong{display:block;font-size:10px;letter-spacing:1px;margin-bottom:9px}
+.final-step.done{border-color:var(--green);background:#10271c;color:var(--green)}
+.final-step span{font-size:10px;color:var(--muted)}
+.hidden{display:none!important}
+#toast{
+ position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
+ opacity:0;pointer-events:none;background:#eef4f7;color:#111;
+ border-left:5px solid var(--green);padding:13px 18px;border-radius:4px;
+ z-index:100;font-size:12px;font-weight:bold;transition:.25s;max-width:90vw;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{
+ position:fixed;inset:0;background:#030609ed;z-index:80;
+ display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal{
+ width:min(620px,100%);background:linear-gradient(145deg,#1c2832,#0d1319);
+ border:1px solid #53616b;border-top:4px solid var(--red);
+ padding:25px;border-radius:7px;box-shadow:0 20px 80px #000b;
+}
+.modal-kicker{font-size:10px;color:var(--gold);letter-spacing:3px;font-weight:bold}
+.modal h2{font-size:clamp(25px,5vw,38px);margin:10px 0}
+.modal p{color:#b4c0c8;font-size:13px;line-height:1.7}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.success-title{color:var(--green)}
+.door-complete{
+ text-align:center;padding:22px;background:#0b1c14;border:1px solid #27764d;border-radius:6px;
+}
+.door-complete h2{color:var(--green);font-size:30px}
+.footer-note{text-align:center;color:#667783;font-size:10px;margin-top:25px;letter-spacing:1px}
+@media(max-width:800px){
+ .span8,.span4,.span6{grid-column:span 12}
+}
+@media(max-width:480px){
+ header{padding:0 11px}.brand{font-size:12px}.brand img{width:32px;height:32px}
+ .header-status{display:none}.door-number{font-size:32px}
+ main{padding:17px 11px 50px}
+ .panel{padding:13px}.camera{min-height:105px}
+ .final-steps{grid-template-columns:1fr}
+ .gauge-grid{gap:5px}.gauge{padding:10px 4px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <img src="images.png" alt="LOCKEDDOORS">
+  <div>LOCKEDDOORS<small>ONLINE ESCAPE EXPERIENCE</small></div>
+ </div>
+ <div class="header-right">
+  <div class="header-status" id="headerStatus">ANLAGE GESPERRT</div>
+  <div class="door-number">13</div>
+ </div>
+</header>
+
+<main>
+ <div class="topline">
+  <div>
+   <div class="eyebrow">GEHEIME ANLAGE 07 · NACHTPROTOKOLL</div>
+   <h1>THE UNDERGROUND</h1>
+   <div class="subtitle">OPERATION MITTERNACHT – Wiederherstellung des Systems</div>
+  </div>
+  <div class="status-pill" id="mainStatus">SYSTEMKRITISCH</div>
+ </div>
+
+ <div class="alarm-strip">
+  <div class="alarm-light"></div>
+  <span id="alarmText">WARNUNG: Hauptsystem ausgefallen. Notfallprotokoll aktiv. Verbleibende Energieversorgung: instabil.</span>
+ </div>
+
+ <div class="dashboard">
+
+  <!-- ÜBERWACHUNG -->
+  <section class="panel span8" id="cameraPanel">
+   <div class="panel-head">
+    <div class="panel-title">01 / ÜBERWACHUNGSZENTRALE</div>
+    <div class="panel-code">CAM-NETWORK // 4 FEEDS</div>
+   </div>
+   <div class="camera-clue">
+    <b>GESUCHTES SIGNAL</b><br>
+    In welchem überwachten Bereich befinden sich zwei rote Warnleuchten direkt nebeneinander? Öffne die passende Kamera und untersuche die Aufnahme.
+   </div>
+   <div class="camera-grid">
+    <div class="camera" id="cam1">
+     <div class="cam-label">CAM 01 · EINGANG</div>
+     <div class="cam-scene">▥ &nbsp; ◯ &nbsp; ▥</div>
+     <div class="cam-desc">Leerer Zugang · eine weiße Lampe</div>
+     <button class="cam-select" onclick="inspectCamera(1)">KAMERA ÖFFNEN</button>
+    </div>
+    <div class="camera" id="cam2">
+     <div class="cam-label">CAM 02 · LAGER</div>
+     <div class="cam-scene">▤ &nbsp; ▤ &nbsp; ◉</div>
+     <div class="cam-desc">Lagerbereich · gelbes Licht</div>
+     <button class="cam-select" onclick="inspectCamera(2)">KAMERA ÖFFNEN</button>
+    </div>
+    <div class="camera" id="cam3">
+     <div class="cam-label">CAM 03 · GENERATOR</div>
+     <div class="cam-scene" style="color:#ff536b">● &nbsp; ● &nbsp; ▥</div>
+     <div class="cam-desc">Zwei rote Warnleuchten</div>
+     <button class="cam-select" onclick="inspectCamera(3)">KAMERA ÖFFNEN</button>
+    </div>
+    <div class="camera" id="cam4">
+     <div class="cam-label">CAM 04 · TUNNEL</div>
+     <div class="cam-scene">◌ &nbsp; ▥ &nbsp; ◌</div>
+     <div class="cam-desc">Tunnelbereich · blaues Licht</div>
+     <button class="cam-select" onclick="inspectCamera(4)">KAMERA ÖFFNEN</button>
+    </div>
+   </div>
+   <div id="cameraReadout" class="camera-clue" style="margin-top:12px;margin-bottom:0">
+    <span class="readout">KAMERASYSTEM BEREIT.</span> Wähle eine Kamera zur Untersuchung.
+   </div>
+  </section>
+
+  <!-- STATUS -->
+  <section class="panel span4">
+   <div class="panel-head">
+    <div class="panel-title">ANLAGENSTATUS</div>
+    <div class="panel-code">SYS. 07</div>
+   </div>
+   <div class="objective-list">
+    <div class="objective" id="objCam"><div class="check"></div><span>Überwachung ausgewertet</span></div>
+    <div class="objective" id="objPower"><div class="check"></div><span>Stromversorgung aktiviert</span></div>
+    <div class="objective" id="objVent"><div class="check"></div><span>Lüftung stabilisiert</span></div>
+    <div class="objective" id="objTerminal"><div class="check"></div><span>Terminal entschlüsselt</span></div>
+    <div class="objective" id="objFinal"><div class="check"></div><span>Notfallprotokoll abgeschlossen</span></div>
+   </div>
+   <div style="margin-top:19px;display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:7px">
+    <span>ANLAGENFORTSCHRITT</span><b id="progressText">0 / 5</b>
+   </div>
+   <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+   <div style="margin-top:17px;background:#0b1117;padding:12px;border-radius:4px">
+    <div class="panel-code">ZENTRALER SYSTEMLOG</div>
+    <div class="log" id="systemLog" style="height:105px;margin-top:8px">
+     <div>[00:00] Verbindung hergestellt.</div>
+     <div class="warn">[00:01] Hauptsystem offline.</div>
+     <div>[00:02] Warte auf Eingaben...</div>
+    </div>
+   </div>
+  </section>
+
+  <!-- STROM -->
+  <section class="panel span6" id="powerPanel">
+   <div class="panel-head">
+    <div class="panel-title">02 / STROMVERSORGUNG</div>
+    <div class="mini-status" id="powerStatus">OFFLINE</div>
+   </div>
+   <p style="font-size:12px;color:#aab8c2;line-height:1.6;margin-top:0">
+    Das Hauptrelais ist ausgefallen. Stelle die vier Schalter anhand des Wartungsprotokolls ein.
+   </p>
+   <div class="camera-clue">
+    <b>WARTUNGSPROTOKOLL 07-B</b><br>
+    Das Hauptrelais muss eingeschaltet sein. Die Notstromversorgung bleibt ausgeschaltet. Kühlung und Steuerkreis müssen aktiv sein.
+   </div>
+   <div class="switchboard">
+    <div class="switch"><b>01 · HAUPTRELAIS</b><button id="sw1" onclick="toggleSwitch(1)">AUS</button></div>
+    <div class="switch"><b>02 · NOTSTROM</b><button id="sw2" onclick="toggleSwitch(2)">AUS</button></div>
+    <div class="switch"><b>03 · KÜHLUNG</b><button id="sw3" onclick="toggleSwitch(3)">AUS</button></div>
+    <div class="switch"><b>04 · STEUERKREIS</b><button id="sw4" onclick="toggleSwitch(4)">AUS</button></div>
+   </div>
+   <div class="circuit">
+    <div class="node" id="node1">01</div><div class="wire" id="wire1"></div>
+    <div class="node" id="node2">02</div><div class="wire" id="wire2"></div>
+    <div class="node" id="node3">03</div><div class="wire" id="wire3"></div>
+    <div class="node" id="node4">04</div>
+   </div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div class="readout" id="powerReadout">LEITUNG: UNTERBROCHEN</div>
+    <button class="primary" onclick="testPower()">SYSTEM TESTEN</button>
+   </div>
+  </section>
+
+  <!-- LÜFTUNG -->
+  <section class="panel span6" id="ventPanel">
+   <div class="panel-head">
+    <div class="panel-title">03 / LÜFTUNGSANLAGE</div>
+    <div class="mini-status" id="ventStatus">DRUCKFEHLER</div>
+   </div>
+   <p style="font-size:12px;color:#aab8c2;line-height:1.6;margin-top:0">
+    Drei Luftkanäle müssen auf die vorgeschriebenen Werte eingestellt werden. Nutze die Wartungsnotiz.
+   </p>
+   <div class="camera-clue">
+    <b>WARTUNGSNOTIZ</b><br>
+    Kanal A benötigt 30 Einheiten. Kanal B benötigt doppelt so viel wie A. Kanal C benötigt so viel wie A und B zusammen.
+   </div>
+   <div class="gauge-grid">
+    <div class="gauge">
+     <div class="gauge-name">KANAL A</div>
+     <div class="gauge-value" id="valA">0</div>
+     <div class="gauge-unit">LUFT-EINHEITEN</div>
+     <div class="gauge-actions">
+      <button onclick="changeVent('A',-10)">−</button>
+      <button onclick="changeVent('A',10)">+</button>
+     </div>
+     <div class="vent-track"><div class="vent-fill" id="barA"></div></div>
+    </div>
+    <div class="gauge">
+     <div class="gauge-name">KANAL B</div>
+     <div class="gauge-value" id="valB">0</div>
+     <div class="gauge-unit">LUFT-EINHEITEN</div>
+     <div class="gauge-actions">
+      <button onclick="changeVent('B',-10)">−</button>
+      <button onclick="changeVent('B',10)">+</button>
+     </div>
+     <div class="vent-track"><div class="vent-fill" id="barB"></div></div>
+    </div>
+    <div class="gauge">
+     <div class="gauge-name">KANAL C</div>
+     <div class="gauge-value" id="valC">0</div>
+     <div class="gauge-unit">LUFT-EINHEITEN</div>
+     <div class="gauge-actions">
+      <button onclick="changeVent('C',-10)">−</button>
+      <button onclick="changeVent('C',10)">+</button>
+     </div>
+     <div class="vent-track"><div class="vent-fill" id="barC"></div></div>
+    </div>
+   </div>
+   <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div class="readout" id="ventReadout">GESAMTDRUCK: 0</div>
+    <button class="primary" onclick="testVent()">LUFTSYSTEM PRÜFEN</button>
+   </div>
+  </section>
+
+  <!-- TERMINAL -->
+  <section class="panel span8" id="terminalPanel">
+   <div class="panel-head">
+    <div class="panel-title">04 / ZENTRALER DATENSERVER</div>
+    <div class="panel-code">TERMINAL // ENCRYPTED</div>
+   </div>
+   <div class="terminal">
+    <h3>▰ TERMINAL 07 – ZUGRIFF BESCHRÄNKT</h3>
+    <p id="terminalText">
+     SYSTEMMELDUNG: Eine alte Wartungsdatei wurde gefunden.<br>
+     Die Buchstaben wurden im Archiv jeweils um eine Stelle nach vorne verschoben.<br><br>
+     DEKODIERE DEN DATEINAMEN:<br>
+     <strong style="font-size:18px;color:#b6ffd0;letter-spacing:3px">TUSPN</strong><br><br>
+     Hinweis: Jeder Buchstabe muss im Alphabet eine Position zurück.
+    </p>
+    <input id="terminalInput" type="text" maxlength="20" placeholder="DATEINAME EINGEBEN" autocomplete="off">
+    <div class="terminal-actions">
+     <button class="green" onclick="checkTerminal()">DATEI ENTSCHLÜSSELN</button>
+     <button class="small" onclick="showTerminalHint()">HINWEIS ANZEIGEN</button>
+    </div>
+    <p id="terminalFeedback" style="min-height:17px;margin-bottom:0"></p>
+   </div>
+  </section>
+
+  <!-- NOTFALL -->
+  <section class="panel span4">
+   <div class="panel-head">
+    <div class="panel-title">NOTFALLPROTOKOLL</div>
+    <div class="panel-code">EMERGENCY</div>
+   </div>
+   <div style="text-align:center;background:#090e13;padding:15px;border:1px solid #33414c;border-radius:5px">
+    <div class="panel-code">SYSTEMSTATUS</div>
+    <div style="font-size:22px;font-weight:900;color:#ff6a7d;margin:9px 0" id="emergencyStatus">GESPERRT</div>
+    <div style="font-size:10px;color:#8b9ba6">ZUGANG ZUR NOTSTEUERUNG</div>
+   </div>
+   <p style="font-size:11px;color:#aab8c2;line-height:1.6">
+    Die Notsteuerung wird erst freigegeben, wenn alle vier Systeme wieder arbeiten.
+   </p>
+   <button class="primary" id="emergencyBtn" style="width:100%" onclick="openEmergency()" disabled>NOTFALLMODUS ÖFFNEN</button>
+   <div class="panel-code" style="margin-top:13px">SICHERHEIT: <span id="securityStatus" style="color:#ff7589">AKTIV</span></div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="panel span12 hidden" id="finalPanel">
+   <div class="panel-head">
+    <div class="panel-title">05 / MANUELLE NOTSTEUERUNG</div>
+    <div class="mini-status">ZUGRIFF ERTEILT</div>
+   </div>
+   <div class="camera-clue">
+    <b>LETZTE ANWEISUNG</b><br>
+    Die Anlage ist bereit. Führe die drei manuellen Schritte in der richtigen Reihenfolge aus. Der Countdown beginnt mit dem ersten Schritt.
+   </div>
+   <div class="countdown" id="countdown">00:45</div>
+   <div class="final-steps">
+    <div class="final-step" id="finalStep1">
+     <strong>01 · ENERGIE</strong>
+     <button onclick="finalAction(1)">RELAIS STARTEN</button>
+     <span id="finalText1">WARTET</span>
+    </div>
+    <div class="final-step" id="finalStep2">
+     <strong>02 · DRUCK</strong>
+     <button onclick="finalAction(2)" disabled>VENTILE ÖFFNEN</button>
+     <span id="finalText2">GESPERRT</span>
+    </div>
+    <div class="final-step" id="finalStep3">
+     <strong>03 · FREIGABE</strong>
+     <button onclick="finalAction(3)" disabled>ANLAGE FREIGEBEN</button>
+     <span id="finalText3">GESPERRT</span>
+    </div>
+   </div>
+   <div id="finalMessage" style="font-size:12px;color:#aab8c2;margin-top:15px;text-align:center">
+    Bereit für den manuellen Neustart.
+   </div>
+  </section>
+
+  <section class="panel span12 hidden" id="successPanel">
+   <div class="door-complete">
+    <div class="eyebrow">OPERATION MITTERNACHT</div>
+    <h2>ANLAGE WIEDERHERGESTELLT</h2>
+    <p style="color:#c4e6d2;font-size:13px;line-height:1.7">
+     Die Systeme sind online. Die Sicherheitstür entriegelt. Ein letzter Weg führt aus der unterirdischen Anlage.
+    </p>
+    <div style="font:12px monospace;color:#72dba0;margin:20px 0">SYSTEM 07 · STATUS: STABIL · EXIT: FREIGEGEBEN</div>
+    <button class="primary" onclick="location.href='door14.html'">WEITER ZU TÜR 14</button>
+   </div>
+  </section>
+
+ </div>
+ <div class="footer-note">LOCKEDDOORS // FACILITY 07 // UNAUTHORIZED ACCESS PROHIBITED</div>
+</main>
+
+<div id="toast"></div>
+
+<div class="overlay" id="intro">
+ <div class="modal">
+  <div class="modal-kicker">LOCKEDDOORS PRESENTS · TÜR 13</div>
+  <h2>THE UNDERGROUND</h2>
+  <p>
+   02:17 Uhr. Du befindest dich tief unter der Erde in einer verlassenen Anlage.
+   Ein automatisches Sicherheitssystem hat sämtliche Ausgänge verriegelt.
+  </p>
+  <p>
+   Die Stromversorgung ist ausgefallen. Die Lüftung steht still. Der Datenspeicher ist verschlüsselt.
+   Nur die manuelle Notsteuerung kann die Anlage wieder öffnen.
+  </p>
+  <p style="color:#f2c94c;font-weight:bold">
+   Vier Systeme. Eine Notsteuerung. Ein einziger Weg nach draußen.
+  </p>
+  <div class="modal-actions">
+   <button class="primary" onclick="startGame()">OPERATION STARTEN</button>
+  </div>
+ </div>
+</div>
+
+<div class="overlay hidden" id="successOverlay">
+ <div class="modal" style="text-align:center">
+  <div class="modal-kicker">SYSTEM 07 · WIEDERHERSTELLUNG</div>
+  <h2 class="success-title">ZUGANG FREIGEGEBEN</h2>
+  <p>Die Sicherheitstür öffnet sich. Die Anlage ist wieder unter Kontrolle.</p>
+  <button class="primary" onclick="closeSuccess()">WEITER</button>
+ </div>
+</div>
+
+<script>
+const state={
+ camera:false,power:false,vent:false,terminal:false,final:false,
+ switches:[false,false,false,false],
+ vents:{A:0,B:0,C:0},
+ finalStep:0,countdownStarted:false,timeLeft:45,timer:null,
+ started:false,finished:false
+};
+
+let audioCtx=null;
+let bgAudio=null;
+let toastTimer=null;
+
+function sound(type){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const now=audioCtx.currentTime;
+  const osc=audioCtx.createOscillator();
+  const gain=audioCtx.createGain();
+  osc.connect(gain);gain.connect(audioCtx.destination);
+  const sounds={
+   click:[520,.045,"square",.035],
+   good:[740,.15,"sine",.06],
+   bad:[145,.22,"sawtooth",.045],
+   alarm:[330,.35,"square",.035],
+   unlock:[520,.5,"sine",.07],
+   tick:[900,.035,"square",.018]
+  };
+  const s=sounds[type]||sounds.click;
+  osc.type=s[2];osc.frequency.setValueAtTime(s[0],now);
+  if(type==="good"||type==="unlock")osc.frequency.exponentialRampToValueAtTime(s[0]*1.45,now+s[1]);
+  if(type==="bad")osc.frequency.exponentialRampToValueAtTime(65,now+s[1]);
+  gain.gain.setValueAtTime(s[3],now);
+  gain.gain.exponentialRampToValueAtTime(.001,now+s[1]);
+  osc.start(now);osc.stop(now+s[1]);
+ }catch(e){}
+}
+
+function startMusic(){
+ if(bgAudio)return;
+ bgAudio=new Audio("hitslab-magic-fantasy-fairy-tale-644605.mp3");
+ bgAudio.loop=true;bgAudio.volume=.22;
+ bgAudio.play().catch(()=>{});
+}
+function startGame(){
+ state.started=true;
+ document.getElementById("intro").classList.add("hidden");
+ sound("unlock");startMusic();
+ log("Notfallprotokoll gestartet.","good");
+ toast("ANLAGE 07 – OPERATION BEGINNT");
+}
+document.addEventListener("pointerdown",()=>{
+ if(state.started&&!bgAudio)startMusic();
+},{once:true});
+
+function log(message,type=""){
+ const el=document.getElementById("systemLog");
+ const line=document.createElement("div");
+ line.className=type;
+ line.textContent="["+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+"] "+message;
+ el.appendChild(line);el.scrollTop=el.scrollHeight;
+}
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;el.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
+}
+function markObjective(id,done){
+ const el=document.getElementById(id);
+ if(done){el.classList.add("done");el.querySelector(".check").textContent="✓";}
+ else{el.classList.remove("done");el.querySelector(".check").textContent="";}
+ updateProgress();
+}
+function updateProgress(){
+ const count=[state.camera,state.power,state.vent,state.terminal,state.final].filter(Boolean).length;
+ document.getElementById("progressText").textContent=count+" / 5";
+ document.getElementById("progressFill").style.width=(count/5*100)+"%";
+ if(state.camera&&state.power&&state.vent&&state.terminal){
+  document.getElementById("emergencyBtn").disabled=false;
+  document.getElementById("emergencyStatus").textContent="BEREIT";
+  document.getElementById("emergencyStatus").style.color="var(--green)";
+  document.getElementById("mainStatus").textContent="SYSTEME BEREIT";
+  document.getElementById("mainStatus").classList.add("online");
+  document.getElementById("headerStatus").textContent="NOTSTEUERUNG BEREIT";
+  document.getElementById("alarmText").textContent="SYSTEMMELDUNG: Alle vier Hauptsysteme reagieren. Manuelle Notsteuerung verfügbar.";
+ }
+}
+
+function inspectCamera(n){
+ sound("click");
+ document.querySelectorAll(".camera").forEach(c=>c.classList.remove("selected"));
+ document.getElementById("cam"+n).classList.add("selected");
+ const descriptions={
+  1:"CAM 01: Eingangshalle. Eine weiße Lampe über der Zugangstür. Kein weiteres Signal.",
+  2:"CAM 02: Lagerbereich. Ein gelbes Warnlicht blinkt neben den Regalen.",
+  3:"CAM 03: Generatorraum. Zwei rote Warnleuchten stehen direkt nebeneinander. Darunter befindet sich eine Wartungsplakette: PROTOKOLL 6.",
+  4:"CAM 04: Tunnel. Zwei blaue Lichtpunkte am Ende des Ganges. Keine roten Warnleuchten."
+ };
+ document.getElementById("cameraReadout").innerHTML='<span class="readout">AUFNAHME CAM 0'+n+'</span><br>'+descriptions[n];
+ if(n===3&&!state.camera){
+  state.camera=true;markObjective("objCam",true);
+  log("Kamera 03 identifiziert. Wartungsprotokoll 6 gefunden.","good");
+  toast("ÜBERWACHUNG AUSGEWERTET · ZIFFER 6");
+  sound("good");
+ }
+}
+
+function toggleSwitch(n){
+ if(state.power)return;
+ state.switches[n-1]=!state.switches[n-1];
+ const b=document.getElementById("sw"+n);
+ b.textContent=state.switches[n-1]?"EIN":"AUS";
+ b.classList.toggle("active",state.switches[n-1]);
+ sound("click");
+}
+function testPower(){
+ if(state.power){toast("Stromversorgung bereits aktiv.");return;}
+ const correct=[true,false,true,true];
+ const ok=state.switches.every((v,i)=>v===correct[i]);
+ if(!ok){
+  sound("bad");log("Schaltplan fehlerhaft. Stromkreis unterbrochen.","bad");
+  document.getElementById("powerReadout").textContent="FEHLER: SCHALTERKONFIGURATION";
+  toast("FALSCHE SCHALTERSTELLUNG");
+  return;
+ }
+ state.power=true;
+ for(let i=1;i<=4;i++){
+  document.getElementById("node"+i).classList.add("on");
+  if(i<4)document.getElementById("wire"+i).classList.add("on");
+  document.getElementById("sw"+i).disabled=true;
+ }
+ document.getElementById("powerStatus").textContent="ONLINE";
+ document.getElementById("powerStatus").classList.add("ok");
+ document.getElementById("powerReadout").textContent="LEITUNG: STABIL · RELAIS 2";
+ markObjective("objPower",true);
+ sound("unlock");log("Hauptstromversorgung wiederhergestellt.","good");
+ toast("STROM ONLINE · RELAIS 2");
+ updateProgress();
+}
+
+function changeVent(channel,amount){
+ if(state.vent)return;
+ const next=state.vents[channel]+amount;
+ if(next<0||next>120)return;
+ state.vents[channel]=next;
+ document.getElementById("val"+channel).textContent=next;
+ document.getElementById("bar"+channel).style.width=(next/120*100)+"%";
+ const total=state.vents.A+state.vents.B+state.vents.C;
+ document.getElementById("ventReadout").textContent="GESAMTDRUCK: "+total;
+ sound("tick");
+}
+function testVent(){
+ if(state.vent)return;
+ const v=state.vents;
+ if(v.A===30&&v.B===60&&v.C===90){
+  state.vent=true;
+  ["A","B","C"].forEach(c=>{
+   document.querySelectorAll("#ventPanel button").forEach(b=>b.disabled=true);
+  });
+  document.getElementById("ventStatus").textContent="STABIL";
+  document.getElementById("ventStatus").classList.add("ok");
+  document.getElementById("ventReadout").textContent="GESAMTDRUCK: 180 · OPTIMAL";
+  markObjective("objVent",true);
+  sound("unlock");log("Luftdruck ausgeglichen. Lüftung läuft.","good");
+  toast("LÜFTUNG STABIL · ZIFFER 8");
+  updateProgress();
+ }else{
+  sound("bad");log("Luftdruck außerhalb der Sollwerte.","bad");
+  document.getElementById("ventReadout").textContent="DRUCKFEHLER · SOLLWERTE PRÜFEN";
+  toast("LUFTDRUCK NICHT KORREKT");
+ }
+}
+
+function checkTerminal(){
+ if(state.terminal)return;
+ const value=document.getElementById("terminalInput").value.trim().toUpperCase();
+ const feedback=document.getElementById("terminalFeedback");
+ if(value==="STROM"){
+  state.terminal=true;
+  feedback.textContent="DATEI ENTSCHLÜSSELT: ARCHIV 4 – ZUGANG BESTÄTIGT.";
+  feedback.style.color="#6af0a7";
+  document.getElementById("terminalInput").disabled=true;
+  markObjective("objTerminal",true);
+  sound("unlock");log("Datei STROM entschlüsselt. Archiv 4 freigegeben.","good");
+  toast("DATENSERVER ENTSCHLÜSSELT · ZIFFER 4");
+  updateProgress();
+ }else{
+  feedback.textContent="FEHLER: DATEI NICHT GEFUNDEN.";
+  feedback.style.color="#ff7185";
+  sound("bad");log("Terminalzugriff fehlgeschlagen.","bad");
+ }
+}
+function showTerminalHint(){
+ document.getElementById("terminalFeedback").textContent="T wird zu S. U wird zu T. S wird zu R. O wird zu N. N wird zu M.";
+ document.getElementById("terminalFeedback").style.color="#f2c94c";
+ sound("click");
+}
+
+function openEmergency(){
+ if(!(state.camera&&state.power&&state.vent&&state.terminal))return;
+ document.getElementById("finalPanel").classList.remove("hidden");
+ document.getElementById("finalPanel").scrollIntoView({behavior:"smooth",block:"center"});
+ document.getElementById("emergencyBtn").disabled=true;
+ document.getElementById("securityStatus").textContent="MANUELL";
+ document.getElementById("securityStatus").style.color="var(--green)";
+ sound("alarm");log("Notfallmodus geöffnet. Manueller Neustart möglich.","warn");
+ toast("NOTFALLMODUS AKTIV");
+}
+
+function finalAction(step){
+ if(state.finished||step!==state.finalStep+1)return;
+ if(!state.countdownStarted){
+  state.countdownStarted=true;
+  state.timeLeft=45;
+  state.timer=setInterval(updateCountdown,1000);
+  log("Manueller Neustart gestartet. Countdown läuft.","warn");
+ }
+ state.finalStep=step;
+ const box=document.getElementById("finalStep"+step);
+ box.classList.add("done");
+ document.getElementById("finalText"+step).textContent="ERLEDIGT";
+ box.querySelector("button").disabled=true;
+ sound("good");
+ if(step<3){
+  document.querySelector("#finalStep"+(step+1)+" button").disabled=false;
+  document.getElementById("finalText"+(step+1)).textContent="BEREIT";
+  document.getElementById("finalMessage").textContent="Schritt "+step+" abgeschlossen. Nächsten Schritt ausführen.";
+  log("Notfallsequenz Schritt "+step+" bestätigt.","good");
+ }else{
+  clearInterval(state.timer);
+  state.final=true;state.finished=true;
+  markObjective("objFinal",true);
+  document.getElementById("countdown").textContent="ONLINE";
+  document.getElementById("countdown").style.color="var(--green)";
+  document.getElementById("finalMessage").textContent="ALLE SYSTEME ONLINE. SICHERHEITSTÜR ENTRIEGELT.";
+  document.getElementById("mainStatus").textContent="ANLAGE STABIL";
+  document.getElementById("alarmText").textContent="ERFOLG: Anlage 07 wiederhergestellt. Ausgang freigegeben.";
+  document.getElementById("alarmText").style.color="var(--green)";
+  document.querySelector(".alarm-light").style.background="var(--green)";
+  document.querySelector(".alarm-light").style.boxShadow="0 0 12px var(--green)";
+  sound("unlock");log("Operation Mitternacht erfolgreich abgeschlossen.","good");
+  setTimeout(()=>{
+   document.getElementById("successOverlay").classList.remove("hidden");
+  },900);
+ }
+}
+function updateCountdown(){
+ if(state.timeLeft<=0){
+  clearInterval(state.timer);
+  state.timeLeft=45;
+  state.countdownStarted=false;
+  state.finalStep=0;
+  document.getElementById("countdown").textContent="00:45";
+  document.getElementById("countdown").style.color="#ff657b";
+  document.getElementById("finalMessage").textContent="Zeitfenster abgelaufen. Die Notsteuerung wurde zurückgesetzt. Starte die Sequenz erneut.";
+  for(let i=1;i<=3;i++){
+   const box=document.getElementById("finalStep"+i);
+   box.classList.remove("done");
+   box.querySelector("button").disabled=i!==1;
+   document.getElementById("finalText"+i).textContent=i===1?"WARTET":"GESPERRT";
+  }
+  sound("bad");log("Zeitfenster abgelaufen. Sequenz zurückgesetzt.","bad");
+  toast("ZEIT ABGELAUFEN – ERNEUT VERSUCHEN");
+  return;
+ }
+ state.timeLeft--;
+ const m=String(Math.floor(state.timeLeft/60)).padStart(2,"0");
+ const s=String(state.timeLeft%60).padStart(2,"0");
+ document.getElementById("countdown").textContent=m+":"+s;
+ if(state.timeLeft<=10){sound("tick");}
+}
+function closeSuccess(){
+ document.getElementById("successOverlay").classList.add("hidden");
+ document.getElementById("successPanel").classList.remove("hidden");
+ document.getElementById("successPanel").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("terminalInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")checkTerminal();
+});
+</script>
+</body>
+</html>
