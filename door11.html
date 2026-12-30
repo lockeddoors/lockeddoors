@@ -1,0 +1,1231 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 11 | Die Nachtschicht</title>
+<style>
+:root{
+  --red:#bf1532;
+  --gold:#f2c94c;
+  --green:#51e0a0;
+  --blue:#55baff;
+  --bg:#080b10;
+  --panel:#151a22;
+  --muted:#929eaa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:#e9edf1;
+  font-family:Arial,Helvetica,sans-serif;min-height:100vh;
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  height:68px;background:#fff;color:#222;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;position:relative;z-index:5;
+  box-shadow:0 3px 20px #0009;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.brand img{width:42px;height:42px;object-fit:contain}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#777;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:20px;font-size:10px;color:#777;letter-spacing:1px}
+.door-number{
+  font-size:43px;font-weight:900;color:var(--gold);
+  text-shadow:0 0 16px #f2c94c66;animation:numberPulse 2.4s infinite;
+}
+@keyframes numberPulse{
+  50%{transform:scale(1.1);text-shadow:0 0 28px #f2c94caa}
+}
+main{width:min(1250px,95%);margin:24px auto 55px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.eyebrow{font-size:10px;color:var(--gold);letter-spacing:3px;font-weight:bold}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(29px,5vw,46px);margin:7px 0}
+.subtitle{font-size:13px;color:var(--muted)}
+.progress-wrap{width:220px;max-width:35%}
+.progress-label{display:flex;justify-content:space-between;font-size:10px;color:#9da5ad;margin-bottom:7px}
+.progress-track{height:5px;background:#2c333d;border-radius:8px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:.5s}
+.room{
+  position:relative;overflow:hidden;min-height:730px;
+  border:1px solid #ffffff1a;border-radius:12px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#263849 0%,transparent 42%),
+    radial-gradient(ellipse at 90% 60%,#321b27 0%,transparent 40%),
+    linear-gradient(155deg,#151b24,#080b10 72%);
+  box-shadow:0 25px 80px #000b;
+}
+.room:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px);
+}
+.ceiling-light{
+  position:absolute;top:-150px;width:200px;height:500px;
+  filter:blur(35px);opacity:.13;pointer-events:none;
+}
+.ceiling-light.a{left:10%;background:#55baff;transform:rotate(20deg)}
+.ceiling-light.b{right:10%;background:#bf1532;transform:rotate(-20deg)}
+.room-inner{position:relative;z-index:1;padding:22px}
+.room-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.room-title{font-family:Georgia,serif;font-size:23px}
+.status{
+  font-size:10px;letter-spacing:2px;color:#ff6b7c;font-weight:bold;
+}
+.status:before{
+  content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#ff415e;margin-right:8px;box-shadow:0 0 12px #ff415e;
+  animation:blink 1s infinite;
+}
+@keyframes blink{50%{opacity:.2}}
+.screen{display:none;animation:appear .35s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel{
+  background:#151b24ed;border:1px solid #ffffff1b;border-radius:8px;
+  padding:18px;box-shadow:0 12px 30px #0005;
+}
+.panel-title{
+  color:var(--gold);font-size:10px;letter-spacing:2px;
+  font-weight:bold;text-transform:uppercase;margin-bottom:12px;
+}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.action{
+  background:linear-gradient(135deg,#d51c42,#8e102d);color:white;
+  border:1px solid #ff6a8a66;border-radius:5px;padding:12px 19px;
+  font-weight:bold;letter-spacing:.5px;transition:.2s;
+}
+.action:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.secondary{
+  background:#29313b;color:#e9edf1;border:1px solid #ffffff20;
+  padding:10px 14px;border-radius:5px;
+}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+.feedback{font-size:12px;min-height:22px;margin-top:12px;color:#e7ca7b;line-height:1.5}
+.good{color:var(--green)!important}
+.bad{color:#ff8793!important}
+.notice{
+  border-left:3px solid var(--gold);background:#f2c94c0d;
+  padding:12px 14px;color:#d4d0c5;font-size:12px;line-height:1.7;margin:14px 0;
+}
+.console{
+  background:#080d13;border:1px solid #31404e;border-radius:7px;
+  padding:14px;font-family:"Courier New",monospace;color:#8ed8ee;
+  font-size:11px;line-height:1.8;overflow:hidden;
+}
+.console .red{color:#ff7587}
+.console .green{color:#75e5aa}
+.console .yellow{color:#f2c94c}
+.intro-logo{text-align:center;padding:35px 10px 25px}
+.intro-logo .tiny{font-size:10px;letter-spacing:5px;color:var(--gold)}
+.intro-logo .big{
+  font-family:Georgia,serif;font-size:clamp(40px,8vw,78px);
+  line-height:1.05;font-weight:bold;
+  background:linear-gradient(90deg,#65cfff,#d5e8f4,#e85a77,#65cfff);
+  background-size:250%;color:transparent;background-clip:text;
+  animation:glowText 6s linear infinite;
+}
+@keyframes glowText{to{background-position:250%}}
+.intro-logo .sub{font-size:11px;letter-spacing:4px;color:#9aa8b4;margin-top:12px}
+.control-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.monitor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.monitor{
+  position:relative;min-height:140px;padding:10px;
+  background:#03070b;border:5px solid #252c35;border-radius:7px;
+  box-shadow:inset 0 0 25px #000;
+  cursor:pointer;transition:.2s;overflow:hidden;
+}
+.monitor:hover{border-color:#697b8b;transform:translateY(-2px)}
+.monitor.selected{border-color:var(--gold);box-shadow:0 0 18px #f2c94c44}
+.monitor .m-label{font-family:"Courier New",monospace;color:#9fb0bb;font-size:10px}
+.monitor .m-scene{
+  height:76px;margin-top:8px;position:relative;overflow:hidden;
+  background:linear-gradient(#17242d,#06090d);
+}
+.m-scene:after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff0b 4px);
+}
+.scene-hall{background:linear-gradient(90deg,#101820,#34404a,#111923)!important}
+.scene-hall:before{
+  content:"";position:absolute;left:45%;top:0;width:10%;height:100%;
+  background:#090e14;box-shadow:0 0 25px #000;
+}
+.scene-clock{background:radial-gradient(circle,#9da6a0 0 2%,#17242b 3% 35%,#05090d 36%)!important}
+.scene-clock:before{
+  content:"";position:absolute;width:3px;height:25px;background:#d7e2e4;
+  left:50%;top:14px;transform:rotate(40deg);transform-origin:bottom;
+}
+.scene-studio{background:linear-gradient(90deg,#0d1017,#29212a,#111923)!important}
+.scene-studio:before{
+  content:"";position:absolute;width:40%;height:18px;bottom:10px;left:30%;
+  background:#4d2a35;box-shadow:0 0 20px #bf153266;
+}
+.scene-outside{background:linear-gradient(#101a2b,#243e4c,#080c12)!important}
+.scene-outside:before{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:35%;
+  background:linear-gradient(90deg,#06090d 20%,#17232b 21% 30%,#06090d 31% 55%,#17232b 56% 65%,#06090d 66%);
+}
+.scene-archive{background:linear-gradient(90deg,#11100d,#4b3826,#15120f)!important}
+.scene-archive:before{
+  content:"";position:absolute;left:15%;right:15%;top:10px;bottom:5px;
+  background:repeating-linear-gradient(0deg,#715439 0 5px,#1b1712 6px 12px);
+}
+.scene-static{
+  background:repeating-linear-gradient(0deg,#b7b7b7 0 2px,#20252a 3px 5px)!important;
+  animation:staticFlicker .2s infinite;
+}
+@keyframes staticFlicker{50%{opacity:.6}}
+.monitor .signal{
+  position:absolute;right:9px;bottom:8px;color:#6ce4a6;
+  font:10px "Courier New",monospace;
+}
+.monitor .signal.warn{color:#ff7587}
+.monitor-detail{
+  margin-top:14px;background:#0b1118;border:1px solid #ffffff16;
+  border-radius:6px;padding:14px;min-height:95px;
+}
+.monitor-detail h3{margin:0 0 7px;font-size:13px;color:#e8d18c}
+.monitor-detail p{font-size:12px;color:#aab5bf;line-height:1.6;margin:0}
+.monitor.selected .signal{color:var(--gold)}
+.station-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.station-tab{
+  background:#222a34;border:1px solid #ffffff19;color:#b9c3cb;
+  padding:9px 13px;border-radius:4px;font-size:11px;
+}
+.station-tab.active{background:#3a2630;border-color:var(--red);color:white}
+.wave-box{
+  background:#060b11;border:1px solid #2e4655;border-radius:7px;
+  padding:20px 12px;margin:12px 0;
+}
+.wave{
+  height:75px;display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.wave span{
+  width:5px;background:#59c5e9;border-radius:5px;
+  animation:wave 1s ease-in-out infinite alternate;
+}
+.wave span:nth-child(3n){animation-delay:.2s}
+.wave span:nth-child(3n + 1){animation-delay:.4s}
+@keyframes wave{from{height:8px;opacity:.4}to{height:65px;opacity:1}}
+.tone-list{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+.tone{
+  background:#202a34;border:1px solid #ffffff20;color:#dbe5ed;
+  border-radius:6px;padding:13px 5px;font-size:12px;
+}
+.tone:hover{border-color:var(--blue);background:#273c4c}
+.tone.active{background:#17435a;border-color:#55baff;color:#fff}
+.tone strong{display:block;font-size:19px;margin-bottom:5px}
+.sequence-slots{display:flex;gap:8px;justify-content:center;margin:15px 0}
+.slot{
+  width:48px;height:48px;border:1px dashed #647382;border-radius:5px;
+  display:grid;place-items:center;color:var(--gold);font-size:19px;
+  background:#080d13;
+}
+.switchboard{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.switch{
+  background:#0b1118;border:1px solid #ffffff1b;border-radius:7px;
+  padding:13px 5px;text-align:center;
+}
+.switch-name{font-size:11px;color:#aab6c0;letter-spacing:1px}
+.switch-toggle{
+  display:block;margin:13px auto 7px;width:42px;height:65px;
+  border-radius:8px;background:#333d47;border:2px solid #65717a;
+  position:relative;cursor:pointer;transition:.2s;
+}
+.switch-toggle:after{
+  content:"";position:absolute;left:6px;top:7px;width:26px;height:22px;
+  background:linear-gradient(#d9e1e6,#77848d);border-radius:4px;
+  transition:.2s;box-shadow:0 3px 5px #0008;
+}
+.switch-toggle.on{background:#123d32;border-color:#4fe0a1}
+.switch-toggle.on:after{top:31px;background:linear-gradient(#a7f5d0,#42b985)}
+.switch-state{font-size:9px;color:#9aa6b1}
+.switch.on .switch-state{color:var(--green)}
+.rule-list{display:grid;gap:8px}
+.rule{
+  padding:10px 12px;background:#0d141c;border:1px solid #ffffff12;
+  border-radius:5px;color:#bac4cc;font-size:12px;line-height:1.5;
+}
+.archive-list{display:grid;gap:9px}
+.archive-item{
+  display:grid;grid-template-columns:45px 1fr auto;align-items:center;
+  gap:12px;background:#0c1219;border:1px solid #ffffff1b;
+  padding:12px;border-radius:6px;cursor:grab;
+}
+.archive-item:active{cursor:grabbing}
+.archive-item.dragging{opacity:.35}
+.archive-item.over{border-color:var(--gold);background:#302b1d}
+.archive-item .file-no{
+  color:var(--gold);font-family:"Courier New",monospace;font-size:18px;
+}
+.archive-item strong{display:block;font-size:12px;color:#e1e6eb}
+.archive-item small{display:block;font-size:10px;color:#84919c;margin-top:4px}
+.archive-item .handle{color:#74818d;font-size:17px}
+.archive-item input{
+  width:45px;background:#05090e;color:white;border:1px solid #42505d;
+  padding:7px;text-align:center;border-radius:4px;
+}
+.archive-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.archive-slot{
+  border:1px dashed #566674;min-height:45px;display:grid;place-items:center;
+  color:#9aa7b0;font-size:10px;border-radius:4px;
+}
+.archive-slot.filled{border-style:solid;border-color:var(--gold);color:var(--gold)}
+.final-display{
+  background:#05090e;border:1px solid #f2c94c66;border-radius:8px;
+  padding:20px;text-align:center;font-family:"Courier New",monospace;
+  color:var(--gold);font-size:29px;letter-spacing:9px;
+  text-shadow:0 0 16px #f2c94c44;
+}
+input[type=text]{
+  background:#070b10;border:1px solid #ffffff30;color:white;
+  padding:13px;border-radius:5px;width:100%;font-size:19px;
+  letter-spacing:5px;text-align:center;outline:none;
+}
+input:focus{border-color:var(--gold)}
+.scoreboard{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.score{
+  background:#0a1017;border:1px solid #ffffff15;border-radius:6px;
+  padding:12px;text-align:center;
+}
+.score span{display:block;color:#87939d;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.score strong{display:block;color:var(--gold);font-size:23px;margin-top:5px}
+.book-overlay{
+  position:fixed;inset:0;background:#03060bee;z-index:20;
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.book{
+  width:min(660px,100%);background:#e9dfc5;color:#29241d;
+  padding:34px;border:8px solid #79664a;border-radius:5px;
+  box-shadow:0 25px 100px #000;
+}
+.book h2{font-family:Georgia,serif;text-align:center;font-size:29px;color:#493b2a}
+.book p{font-family:Georgia,serif;font-size:16px;line-height:1.75}
+.book-foot{text-align:center;margin-top:22px}
+.book button{background:#493b2a;color:#fff;border:0;padding:12px 24px;border-radius:3px}
+.modal{
+  display:none;position:fixed;inset:0;background:#03040aee;z-index:30;
+  align-items:center;justify-content:center;padding:18px;
+}
+.modal.show{display:flex}
+.modal-card{
+  width:min(550px,100%);background:linear-gradient(145deg,#222b35,#10151d);
+  border:1px solid #ffffff30;border-radius:12px;padding:30px;text-align:center;
+  box-shadow:0 20px 100px #000;
+}
+.modal-card h2{font-family:Georgia,serif;font-size:32px;font-weight:normal}
+.modal-card p{color:#b4bec6;line-height:1.7;font-size:13px}
+.modal-symbol{font-size:48px;color:var(--gold);margin:8px}
+#toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+  background:#222a34;border:1px solid #ffffff25;padding:12px 18px;
+  border-radius:6px;color:#eee;z-index:50;opacity:0;pointer-events:none;
+  transition:.3s;font-size:12px;box-shadow:0 8px 30px #0008;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;color:#65717c;font-size:10px;margin-top:17px;letter-spacing:1px}
+@media(max-width:760px){
+  header{height:62px;padding:0 13px}
+  .brand{font-size:12px;letter-spacing:1px}
+  .brand img{width:34px;height:34px}
+  .header-right span{display:none}
+  .door-number{font-size:35px}
+  main{margin-top:17px}
+  .topline{align-items:flex-start}
+  .progress-wrap{width:125px}
+  .room-inner{padding:13px}
+  .grid-two{grid-template-columns:1fr}
+  .monitor-grid{grid-template-columns:repeat(2,1fr)}
+  .monitor{min-height:120px}
+  .monitor .m-scene{height:60px}
+  .switchboard{gap:5px}
+  .switch{padding:10px 2px}
+  .switch-toggle{width:34px;height:57px}
+  .switch-toggle:after{width:20px;height:19px;left:5px}
+  .switch-toggle.on:after{top:28px}
+  .tone-list{grid-template-columns:repeat(2,1fr)}
+  .book{padding:23px 19px}
+  .archive-item{grid-template-columns:34px 1fr auto;gap:8px;padding:9px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images.png" alt="LOCKEDDOORS">
+    <div>LOCKEDDOORS<small>ONLINE ESCAPE EXPERIENCE</small></div>
+  </div>
+  <div class="header-right">
+    <span>DIE NACHTSCHICHT · SENDEZENTRALE</span>
+    <div class="door-number">11</div>
+  </div>
+</header>
+
+<main>
+  <div class="topline">
+    <div>
+      <div class="eyebrow">Tür 11 · Die letzte Sendestation</div>
+      <h1>Die Nachtschicht</h1>
+      <div class="subtitle">Eine Sendung. Vier Systeme. Eine gestörte Übertragung.</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Systemstatus</span><span id="progressText">0 / 4</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="room">
+    <div class="ceiling-light a"></div>
+    <div class="ceiling-light b"></div>
+    <div class="room-inner">
+      <div class="room-head">
+        <div class="room-title" id="roomTitle">Sendezentrale · Hauptregie</div>
+        <div class="status">SIGNAL GESTÖRT</div>
+      </div>
+
+      <!-- START -->
+      <section class="screen active" id="startScreen">
+        <div class="intro-logo">
+          <div class="tiny">LOCKEDDOORS · NACHTPROGRAMM</div>
+          <div class="big">DIE<br>NACHTSCHICHT</div>
+          <div class="sub">SENDUNG UNTERBROCHEN</div>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Eingehende Meldung</div>
+            <div class="console">
+              [02:17:04] VERBINDUNG HERGESTELLT<br>
+              [02:17:05] <span class="red">HAUPTSIGNAL UNTERBROCHEN</span><br>
+              [02:17:06] NOTFALLSYSTEM AKTIV<br>
+              [02:17:07] REGIEPERSONAL: KEINES<br>
+              [02:17:08] <span class="yellow">WARTEN AUF MANUELLE FREIGABE...</span>
+            </div>
+            <p class="muted">
+              Die alte Fernseh-Sendezentrale ist seit Jahren außer Betrieb.
+              Trotzdem läuft hier noch eine Sendung. Zumindest sollte sie laufen.
+            </p>
+            <div class="notice">
+              Vier Systeme müssen wiederhergestellt werden. Erst dann lässt
+              sich die letzte Übertragung starten.
+            </div>
+            <button class="action" style="width:100%" onclick="beginMission()">REGIERAUM BETRETEN</button>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Systemübersicht</div>
+            <div class="scoreboard">
+              <div class="score"><span>Monitore</span><strong>06</strong></div>
+              <div class="score"><span>Systeme</span><strong>04</strong></div>
+              <div class="score"><span>Status</span><strong>OFF</strong></div>
+            </div>
+            <div class="panel-title">Letzter Eintrag</div>
+            <div class="console">
+              ARCHIVNOTIZ 11-B<br>
+              <span class="green">„Nicht jeder Bildschirm zeigt die Wahrheit.“</span><br><br>
+              TONTECHNIK:<br>
+              <span class="yellow">„Die Reihenfolge ist entscheidend.“</span><br><br>
+              SENDELEITUNG:<br>
+              <span class="red">„Kein Start ohne vollständige Freigabe.“</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONITORE -->
+      <section class="screen" id="monitorScreen">
+        <div class="control-row">
+          <div>
+            <div class="panel-title">System 01 · Bildregie</div>
+            <div class="room-title">Die sechs Übertragungen</div>
+          </div>
+          <div class="console">CAM FEED / LIVE</div>
+        </div>
+        <p class="muted">
+          Sechs Kameras liefern Bilder aus dem Gebäude. Eine Übertragung
+          passt nicht zu den übrigen Aufzeichnungen. Untersuche die Monitore
+          und finde den fehlerhaften Feed.
+        </p>
+
+        <div class="monitor-grid" id="monitorGrid">
+          <div class="monitor" onclick="selectMonitor(0)">
+            <div class="m-label">CAM 01 · FLUR</div><div class="m-scene scene-hall"></div>
+            <div class="signal">SIGNAL OK</div>
+          </div>
+          <div class="monitor" onclick="selectMonitor(1)">
+            <div class="m-label">CAM 02 · UHR</div><div class="m-scene scene-clock"></div>
+            <div class="signal">SIGNAL OK</div>
+          </div>
+          <div class="monitor" onclick="selectMonitor(2)">
+            <div class="m-label">CAM 03 · STUDIO</div><div class="m-scene scene-studio"></div>
+            <div class="signal">SIGNAL OK</div>
+          </div>
+          <div class="monitor" onclick="selectMonitor(3)">
+            <div class="m-label">CAM 04 · AUSSEN</div><div class="m-scene scene-outside"></div>
+            <div class="signal">SIGNAL OK</div>
+          </div>
+          <div class="monitor" onclick="selectMonitor(4)">
+            <div class="m-label">CAM 05 · ARCHIV</div><div class="m-scene scene-archive"></div>
+            <div class="signal">SIGNAL OK</div>
+          </div>
+          <div class="monitor" onclick="selectMonitor(5)">
+            <div class="m-label">CAM 06 · UNBEKANNT</div><div class="m-scene scene-static"></div>
+            <div class="signal warn">SIGNAL PRÜFEN</div>
+          </div>
+        </div>
+
+        <div class="monitor-detail" id="monitorDetail">
+          <h3>Kein Monitor ausgewählt</h3>
+          <p>Wähle einen Bildschirm aus, um die zugehörigen Übertragungsdaten zu untersuchen.</p>
+        </div>
+
+        <div class="grid-two" style="margin-top:14px">
+          <div class="panel">
+            <div class="panel-title">Regieprotokoll</div>
+            <div class="console">
+              CAM 01 · FLUR · 02:10:14<br>
+              CAM 02 · UHR · 02:10:19<br>
+              CAM 03 · STUDIO · 02:10:23<br>
+              CAM 04 · AUSSEN · 02:10:29<br>
+              CAM 05 · ARCHIV · 02:10:34<br>
+              CAM 06 · <span class="red">DATEN UNVOLLSTÄNDIG</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Bildregie freigeben</div>
+            <p class="muted">Wähle den Feed aus, dessen Bilddaten nicht zur dokumentierten Aufnahme passen.</p>
+            <button class="action" style="width:100%" onclick="checkMonitor()">FEED PRÜFEN</button>
+            <div class="feedback" id="monitorFeedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TON -->
+      <section class="screen" id="audioScreen">
+        <div class="panel-title">System 02 · Tonregie</div>
+        <div class="room-title">Die verlorene Tonfolge</div>
+        <p class="muted">
+          Im Tonarchiv wurde eine kurze Signalfolge gespeichert. Sie besteht
+          aus vier unterschiedlichen Tönen. Höre sie dir an und stelle die
+          Reihenfolge anschließend am Mischpult wieder her.
+        </p>
+
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Aufzeichnung 04-B</div>
+            <div class="wave-box">
+              <div class="wave" id="wave">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <button class="action" style="width:100%" onclick="playSequence()">AUFZEICHNUNG ABSPIELEN</button>
+            <div class="feedback" id="audioFeedback">Aufzeichnung bereit.</div>
+            <div class="notice">
+              Die vier Signalarten sind im Archiv eindeutig zugeordnet.
+              Du kannst die Aufzeichnung beliebig oft anhören.
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Tonarchiv · Frequenzlegende</div>
+            <div class="rule-list">
+              <div class="rule"><strong style="color:#67d3f0">Tief</strong> – 220 Hz – Grundsignal</div>
+              <div class="rule"><strong style="color:#e9b5ff">Mittel</strong> – 330 Hz – Kontrollsignal</div>
+              <div class="rule"><strong style="color:#f2c94c">Hoch</strong> – 440 Hz – Freigabesignal</div>
+              <div class="rule"><strong style="color:#7ee2a7">Sehr hoch</strong> – 660 Hz – Rücksignal</div>
+            </div>
+            <p class="muted">Die Töne sind nicht nach ihrer Höhe sortiert gespeichert.</p>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:15px">
+          <div class="panel-title">Signalfolge rekonstruieren</div>
+          <p class="muted">Tippe die vier Signalarten in der gehörten Reihenfolge an.</p>
+          <div class="sequence-slots" id="sequenceSlots">
+            <div class="slot">1</div><div class="slot">2</div>
+            <div class="slot">3</div><div class="slot">4</div>
+          </div>
+          <div class="tone-list">
+            <button class="tone" onclick="addTone('T')"><strong>♪</strong>TIEF</button>
+            <button class="tone" onclick="addTone('M')"><strong>♫</strong>MITTEL</button>
+            <button class="tone" onclick="addTone('H')"><strong>♬</strong>HOCH</button>
+            <button class="tone" onclick="addTone('S')"><strong>♩</strong>SEHR HOCH</button>
+          </div>
+          <div class="control-row">
+            <button class="secondary" onclick="clearTones()">ZURÜCKSETZEN</button>
+            <button class="action" onclick="checkTones()">SIGNAL REKONSTRUIEREN</button>
+          </div>
+          <div class="feedback" id="toneFeedback"></div>
+        </div>
+      </section>
+
+      <!-- SCHALTBOARD -->
+      <section class="screen" id="switchScreen">
+        <div class="panel-title">System 03 · Sendeleitung</div>
+        <div class="room-title">Das Schaltboard</div>
+        <p class="muted">
+          Die Stromversorgung der Sendeanlage wurde getrennt.
+          Fünf Schalter steuern unterschiedliche Leitungen.
+          Die Notizen des Technikers sind noch lesbar.
+        </p>
+
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Technikernotizen</div>
+            <div class="rule-list">
+              <div class="rule">Die Leitung <strong>ROT</strong> muss eingeschaltet sein.</div>
+              <div class="rule">Die Leitung <strong>BLAU</strong> muss ausgeschaltet sein.</div>
+              <div class="rule">GRÜN und GELB haben denselben Schaltzustand.</div>
+              <div class="rule">Die Leitung WEISS ist eingeschaltet, wenn ROT ausgeschaltet ist.</div>
+              <div class="rule">Genau drei Leitungen müssen eingeschaltet sein.</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Leitungsanzeige</div>
+            <div class="console" id="switchConsole">
+              POWER CONTROL / MANUAL<br>
+              ROT: <span class="red">OFFLINE</span><br>
+              BLAU: <span class="red">OFFLINE</span><br>
+              GRÜN: <span class="red">OFFLINE</span><br>
+              GELB: <span class="red">OFFLINE</span><br>
+              WEISS: <span class="red">OFFLINE</span><br>
+              <br>WAITING FOR INPUT...
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:15px">
+          <div class="panel-title">Manuelle Schaltung</div>
+          <div class="switchboard" id="switchboard">
+            <div class="switch" data-name="ROT">
+              <div class="switch-name">ROT</div>
+              <button class="switch-toggle" onclick="toggleSwitch(0)" aria-label="Rot schalten"></button>
+              <div class="switch-state">AUS</div>
+            </div>
+            <div class="switch" data-name="BLAU">
+              <div class="switch-name">BLAU</div>
+              <button class="switch-toggle" onclick="toggleSwitch(1)" aria-label="Blau schalten"></button>
+              <div class="switch-state">AUS</div>
+            </div>
+            <div class="switch" data-name="GRÜN">
+              <div class="switch-name">GRÜN</div>
+              <button class="switch-toggle" onclick="toggleSwitch(2)" aria-label="Grün schalten"></button>
+              <div class="switch-state">AUS</div>
+            </div>
+            <div class="switch" data-name="GELB">
+              <div class="switch-name">GELB</div>
+              <button class="switch-toggle" onclick="toggleSwitch(3)" aria-label="Gelb schalten"></button>
+              <div class="switch-state">AUS</div>
+            </div>
+            <div class="switch" data-name="WEISS">
+              <div class="switch-name">WEISS</div>
+              <button class="switch-toggle" onclick="toggleSwitch(4)" aria-label="Weiß schalten"></button>
+              <div class="switch-state">AUS</div>
+            </div>
+          </div>
+          <div class="control-row">
+            <div class="muted" id="switchCount">0 von 5 Leitungen aktiv</div>
+            <button class="action" onclick="checkSwitches()">STROMZUFUHR PRÜFEN</button>
+          </div>
+          <div class="feedback" id="switchFeedback"></div>
+        </div>
+      </section>
+
+      <!-- ARCHIV -->
+      <section class="screen" id="archiveScreen">
+        <div class="panel-title">System 04 · Sendungsarchiv</div>
+        <div class="room-title">Die letzte Aufzeichnung</div>
+        <p class="muted">
+          Der Server enthält vier beschädigte Sendungsprotokolle.
+          Die Zeitstempel sind noch vorhanden, aber die Dateien wurden
+          durcheinandergebracht. Sortiere sie in die richtige Reihenfolge.
+        </p>
+
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Archivdatensätze</div>
+            <div class="archive-list" id="archiveList">
+              <div class="archive-item" draggable="true" data-id="C">
+                <div class="file-no">C</div>
+                <div><strong>ÜBERTRAGUNG ABGEBROCHEN</strong><small>Protokollzeit: 02:14:08</small></div>
+                <div class="handle">☷</div>
+              </div>
+              <div class="archive-item" draggable="true" data-id="A">
+                <div class="file-no">A</div>
+                <div><strong>REGIE VORBEREITET</strong><small>Protokollzeit: 02:03:12</small></div>
+                <div class="handle">☷</div>
+              </div>
+              <div class="archive-item" draggable="true" data-id="D">
+                <div class="file-no">D</div>
+                <div><strong>NOTFALLSYSTEM AKTIV</strong><small>Protokollzeit: 02:17:04</small></div>
+                <div class="handle">☷</div>
+              </div>
+              <div class="archive-item" draggable="true" data-id="B">
+                <div class="file-no">B</div>
+                <div><strong>TONSIGNAL EMPFANGEN</strong><small>Protokollzeit: 02:08:45</small></div>
+                <div class="handle">☷</div>
+              </div>
+            </div>
+            <p class="muted">Ziehe die Datensätze mit der Maus oder dem Finger in die richtige Reihenfolge.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Serverauswertung</div>
+            <div class="console" id="archiveConsole">
+              ARCHIVE SERVER 04<br>
+              RECORDS FOUND: 04<br>
+              INTEGRITY: PARTIAL<br>
+              <br>
+              TIME INDEX: AVAILABLE<br>
+              EVENT INDEX: DAMAGED<br>
+              <br>
+              <span class="yellow">WAITING FOR SORTING...</span>
+            </div>
+            <div class="notice">
+              Die Uhrzeiten geben an, wann die Ereignisse protokolliert wurden.
+              Die Ereignisse müssen zeitlich aufeinanderfolgen.
+            </div>
+            <button class="action" style="width:100%" onclick="checkArchive()">ARCHIV REKONSTRUIEREN</button>
+            <div class="feedback" id="archiveFeedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINALE -->
+      <section class="screen" id="finalScreen">
+        <div class="intro-logo">
+          <div class="tiny">ALLE SYSTEME WIEDERHERGESTELLT</div>
+          <div class="big">SENDUNG<br>STARTEN</div>
+          <div class="sub">LETZTE FREIGABE ERFORDERLICH</div>
+        </div>
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Zentrale Steuerung</div>
+            <div class="console">
+              VIDEOREGIE ........ <span class="green">ONLINE</span><br>
+              TONREGIE .......... <span class="green">ONLINE</span><br>
+              STROMVERSORGUNG ... <span class="green">ONLINE</span><br>
+              ARCHIVSERVER ...... <span class="green">ONLINE</span><br>
+              <br>
+              SENDESIGNAL: <span class="yellow">WARTET AUF CODE</span>
+            </div>
+            <p class="muted">
+              Die vier Systeme sind wieder verbunden. Die automatische
+              Freigabe verlangt nun den vierstelligen Sicherheitscode.
+            </p>
+            <div class="final-display" id="finalClue">_ _ _ _</div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Manuelle Freigabe</div>
+            <p class="muted">Trage den vierstelligen Code ein, um die Übertragung zu starten.</p>
+            <input id="finalInput" type="text" inputmode="numeric" maxlength="4" placeholder="CODE">
+            <div class="feedback" id="finalFeedback"></div>
+            <button class="action" style="width:100%;margin-top:12px" onclick="checkFinal()">SENDUNG STARTEN</button>
+            <div class="notice">
+              „Die Sendung wird nicht von allein starten. Jemand muss den letzten Knopf drücken.“
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <div class="footer">LOCKEDDOORS · DIE NACHTSCHICHT · SENDUNG 11</div>
+</main>
+
+<!-- BUCH -->
+<div class="book-overlay" id="bookOverlay">
+  <div class="book">
+    <h2>Die Nachtschicht</h2>
+    <p>
+      Hinter der Tür liegt ein dunkler Gang. Am Ende flackert ein kaltes,
+      blaues Licht. Du hörst ein leises Brummen und das Knacken eines alten
+      Lautsprechers.
+    </p>
+    <p>
+      Du betrittst einen verlassenen Fernseh-Regieraum. Überall stehen
+      Monitore. Auf einem Bildschirm läuft eine alte Testübertragung,
+      auf einem anderen blinkt eine rote Warnmeldung.
+    </p>
+    <p>
+      Plötzlich ertönt eine Stimme aus den Lautsprechern:
+      „Achtung. Hier spricht die letzte Sendestation. Die automatische
+      Übertragung wurde unterbrochen. Manuelle Wiederherstellung erforderlich.“
+    </p>
+    <p>
+      Die Tür hinter dir verriegelt sich. Vier Systeme müssen wieder
+      aktiviert werden. Erst dann kannst du die Sendung starten und
+      diesen Raum verlassen.
+    </p>
+    <div class="book-foot">
+      <button onclick="closeBook()">REGIERAUM BETRETEN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ERFOLG -->
+<div class="modal" id="successModal">
+  <div class="modal-card">
+    <div class="modal-symbol">ON AIR</div>
+    <div class="eyebrow">ÜBERTRAGUNG ERFOLGREICH</div>
+    <h2>Die Sendung läuft!</h2>
+    <p>
+      Die Monitore erwachen zum Leben. Die Tonanlage fährt hoch und auf
+      dem Hauptbildschirm erscheint das Sendesignal.
+    </p>
+    <p class="good">Die Nachtschicht ist beendet. Der Ausgang ist freigegeben.</p>
+    <button class="action" onclick="location.href='door12.html'">WEITER ZU TÜR 12</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* -------------------------------------------------------
+   AUDIOENGINE
+------------------------------------------------------- */
+let audioCtx=null;
+let backgroundAudio=null;
+
+function getAudio(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+
+function beep(freq=440,duration=.16,type="sine",volume=.08){
+  try{
+    const ctx=getAudio();
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.type=type;
+    osc.frequency.value=freq;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    gain.gain.setValueAtTime(volume,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
+    osc.start();
+    osc.stop(ctx.currentTime+duration);
+  }catch(e){}
+}
+
+function playSound(kind){
+  if(kind==="click")beep(540,.07,"square",.035);
+  if(kind==="success"){
+    beep(520,.18,"triangle",.09);
+    setTimeout(()=>beep(660,.18,"triangle",.09),150);
+    setTimeout(()=>beep(880,.3,"triangle",.09),300);
+  }
+  if(kind==="error"){
+    beep(150,.35,"sawtooth",.08);
+  }
+  if(kind==="static"){
+    try{
+      const ctx=getAudio();
+      const buffer=ctx.createBuffer(1,ctx.sampleRate*.45,ctx.sampleRate);
+      const data=buffer.getChannelData(0);
+      for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.5;
+      const source=ctx.createBufferSource();
+      const gain=ctx.createGain();
+      source.buffer=buffer;
+      gain.gain.value=.09;
+      source.connect(gain);
+      gain.connect(ctx.destination);
+      source.start();
+    }catch(e){}
+  }
+  if(kind==="switch")beep(260,.09,"square",.06);
+  if(kind==="transmission"){
+    beep(330,.12,"sine",.07);
+    setTimeout(()=>beep(660,.15,"sine",.07),160);
+  }
+  if(kind==="alarm"){
+    beep(720,.22,"square",.06);
+    setTimeout(()=>beep(480,.22,"square",.06),260);
+  }
+}
+
+function startBackground(){
+  try{
+    if(!backgroundAudio){
+      backgroundAudio=new Audio("hitslab-magic-fantasy-fairy-tale-644605.mp3");
+      backgroundAudio.loop=true;
+      backgroundAudio.volume=.22;
+    }
+    backgroundAudio.play().catch(()=>{});
+  }catch(e){}
+}
+
+document.addEventListener("pointerdown",()=>{
+  getAudio();
+  startBackground();
+},{once:true});
+
+/* -------------------------------------------------------
+   SPIELZUSTAND
+------------------------------------------------------- */
+let completed=[false,false,false,false];
+let digits=["","","",""];
+let selectedMonitor=-1;
+let toneSequence=[];
+let switches=[false,false,false,false,false];
+let archiveOrder=["C","A","D","B"];
+let missionStarted=false;
+
+const $=id=>document.getElementById(id);
+
+function toast(message){
+  $("toast").textContent=message;
+  $("toast").classList.add("show");
+  setTimeout(()=>$("toast").classList.remove("show"),2300);
+}
+
+function showScreen(id,title){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
+  $("roomTitle").textContent=title;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function closeBook(){
+  $("bookOverlay").style.display="none";
+  getAudio();
+  startBackground();
+  playSound("transmission");
+}
+
+function updateProgress(){
+  const n=completed.filter(Boolean).length;
+  $("progressText").textContent=n+" / 4";
+  $("progressFill").style.width=(n/4*100)+"%";
+}
+
+function beginMission(){
+  if(missionStarted)return;
+  missionStarted=true;
+  playSound("alarm");
+  showScreen("monitorScreen","Bildregie · Kamerasystem");
+  toast("Verbindung zur Bildregie hergestellt.");
+}
+
+/* -------------------------------------------------------
+   SYSTEM 01 – MONITORRÄTSEL
+------------------------------------------------------- */
+const monitorData=[
+ {
+  title:"CAM 01 · FLUR",
+  text:"Aufnahme: 02:10:14. Der Flur ist leer. Die Uhr im Hintergrund zeigt 02:10. Die Kamera arbeitet mit normaler Bildrate.",
+  clue:"Aufnahmezeit und eingeblendete Uhr stimmen überein."
+ },
+ {
+  title:"CAM 02 · UHR",
+  text:"Aufnahme: 02:10:19. Die Wanduhr zeigt 02:10. Der Sekundenzeiger bewegt sich gleichmäßig.",
+  clue:"Die Zeitangabe passt zur Aufnahme."
+ },
+ {
+  title:"CAM 03 · STUDIO",
+  text:"Aufnahme: 02:10:23. Das Studio ist dunkel. Die rote Kontrollleuchte am Pult blinkt im regelmäßigen Abstand.",
+  clue:"Die Kontrollleuchte blinkt in einem normalen Rhythmus."
+ },
+ {
+  title:"CAM 04 · AUSSEN",
+  text:"Aufnahme: 02:10:29. Draußen ist es dunkel. Die Außenkamera meldet eine stabile Verbindung.",
+  clue:"Das Bild passt zur Nachtaufnahme."
+ },
+ {
+  title:"CAM 05 · ARCHIV",
+  text:"Aufnahme: 02:10:34. Die Archivkamera zeigt die Regale. Das Bild ist leicht verrauscht, aber der Zeitstempel ist korrekt.",
+  clue:"Leichtes Bildrauschen ist bei dieser alten Kamera normal."
+ },
+ {
+  title:"CAM 06 · UNBEKANNT",
+  text:"Aufnahme: 02:10:39. Im Bild ist eine Szene zu erkennen, die laut Gebäudeplan gar nicht existiert. Die Kamera meldet außerdem eine unbekannte Quelle.",
+  clue:"Die Quelle ist nicht im Kameraplan verzeichnet."
+ }
+];
+
+function selectMonitor(index){
+  selectedMonitor=index;
+  document.querySelectorAll(".monitor").forEach((el,i)=>{
+    el.classList.toggle("selected",i===index);
+  });
+  const d=monitorData[index];
+  $("monitorDetail").innerHTML="<h3>"+d.title+"</h3><p>"+d.text+"</p>";
+  playSound("click");
+}
+
+function checkMonitor(){
+  if(selectedMonitor<0){
+    $("monitorFeedback").textContent="Untersuche zuerst einen Monitor.";
+    $("monitorFeedback").className="feedback bad";
+    playSound("error");
+    return;
+  }
+  if(selectedMonitor===5){
+    $("monitorFeedback").textContent="Unbekannte Quelle isoliert. Bildregie wiederhergestellt. Die erste Freigabezahl wurde gespeichert.";
+    $("monitorFeedback").className="feedback good";
+    completeSystem(0,"7");
+    playSound("success");
+    setTimeout(()=>showScreen("audioScreen","Tonregie · Signalrekonstruktion"),1000);
+  }else{
+    $("monitorFeedback").textContent="Dieser Feed ist in Ordnung. Prüfe die übrigen Übertragungen.";
+    $("monitorFeedback").className="feedback bad";
+    playSound("static");
+  }
+}
+
+/* -------------------------------------------------------
+   SYSTEM 02 – TONFOLGE
+------------------------------------------------------- */
+const toneMap={
+ T:{freq:220,label:"TIEF"},
+ M:{freq:330,label:"MITTEL"},
+ H:{freq:440,label:"HOCH"},
+ S:{freq:660,label:"SEHR HOCH"}
+};
+const correctToneSequence=["H","T","S","M"];
+
+function playTone(key){
+  beep(toneMap[key].freq,.38,"sine",.1);
+}
+
+function playSequence(){
+  $("audioFeedback").textContent="Aufzeichnung wird abgespielt...";
+  $("audioFeedback").className="feedback";
+  $("wave").style.opacity="1";
+  correctToneSequence.forEach((key,i)=>{
+    setTimeout(()=>playTone(key),i*650+250);
+  });
+  setTimeout(()=>{
+    $("audioFeedback").textContent="Aufzeichnung beendet. Du kannst sie erneut abspielen.";
+    $("wave").style.opacity=".55";
+  },correctToneSequence.length*650+500);
+}
+
+function addTone(key){
+  if(completed[1])return;
+  if(toneSequence.length>=4){
+    toast("Die Folge ist bereits vollständig.");
+    return;
+  }
+  toneSequence.push(key);
+  playTone(key);
+  renderToneSlots();
+}
+
+function renderToneSlots(){
+  const slots=[...$("sequenceSlots").children];
+  slots.forEach((slot,i)=>{
+    if(toneSequence[i]){
+      slot.textContent=toneSequence[i];
+      slot.style.borderStyle="solid";
+      slot.style.borderColor="var(--blue)";
+    }else{
+      slot.textContent=i+1;
+      slot.style.borderStyle="dashed";
+      slot.style.borderColor="#647382";
+    }
+  });
+}
+
+function clearTones(){
+  toneSequence=[];
+  renderToneSlots();
+  $("toneFeedback").textContent="";
+  playSound("click");
+}
+
+function checkTones(){
+  if(toneSequence.length!==4){
+    $("toneFeedback").textContent="Die Signalfolge ist noch nicht vollständig.";
+    $("toneFeedback").className="feedback bad";
+    playSound("error");
+    return;
+  }
+
+  if(toneSequence.join("")===correctToneSequence.join("")){
+    $("toneFeedback").textContent="Signalfolge korrekt. Die Tonregie ist wieder verbunden.";
+    $("toneFeedback").className="feedback good";
+    completeSystem(1,"3");
+    playSound("success");
+    setTimeout(()=>showScreen("switchScreen","Sendeleitung · Schaltboard"),1000);
+  }else{
+    $("toneFeedback").textContent="Falsche Reihenfolge. Die Aufzeichnung kann erneut abgespielt werden.";
+    $("toneFeedback").className="feedback bad";
+    playSound("error");
+  }
+}
+
+/* -------------------------------------------------------
+   SYSTEM 03 – SCHALTBOARD
+------------------------------------------------------- */
+function toggleSwitch(index){
+  if(completed[2])return;
+  switches[index]=!switches[index];
+  const cards=[...document.querySelectorAll(".switch")];
+  const card=cards[index];
+  card.classList.toggle("on",switches[index]);
+  card.querySelector(".switch-toggle").classList.toggle("on",switches[index]);
+  card.querySelector(".switch-state").textContent=switches[index]?"EIN":"AUS";
+  $("switchCount").textContent=switches.filter(Boolean).length+" von 5 Leitungen aktiv";
+  updateSwitchConsole();
+  playSound("switch");
+}
+
+function updateSwitchConsole(){
+  const names=["ROT","BLAU","GRÜN","GELB","WEISS"];
+  $("switchConsole").innerHTML=
+    "POWER CONTROL / MANUAL<br>"+
+    names.map((name,i)=>name+": <span class='"+(switches[i]?"green":"red")+"'>"+(switches[i]?"ONLINE":"OFFLINE")+"</span>").join("<br>")+
+    "<br><br>ACTIVE LINES: "+switches.filter(Boolean).length;
+}
+
+function checkSwitches(){
+  const correct=[true,false,true,true,false];
+  const matches=switches.every((v,i)=>v===correct[i]);
+
+  if(matches){
+    $("switchFeedback").textContent="Alle Leitungen korrekt geschaltet. Die Stromversorgung ist wieder aktiv.";
+    $("switchFeedback").className="feedback good";
+    completeSystem(2,"8");
+    playSound("success");
+    setTimeout(()=>showScreen("archiveScreen","Sendungsarchiv · Server 04"),1000);
+  }else{
+    let message="Schaltplan fehlerhaft. ";
+    if(switches.filter(Boolean).length!==3)message+="Die Anzahl aktiver Leitungen stimmt nicht. ";
+    else message+="Mindestens eine Leitung ist falsch geschaltet. ";
+    $("switchFeedback").textContent=message;
+    $("switchFeedback").className="feedback bad";
+    playSound("error");
+  }
+}
+
+/* -------------------------------------------------------
+   SYSTEM 04 – ARCHIV
+------------------------------------------------------- */
+let dragItem=null;
+
+function initArchiveDrag(){
+  const list=$("archiveList");
+  list.querySelectorAll(".archive-item").forEach(item=>{
+    item.addEventListener("dragstart",()=>{
+      dragItem=item;
+      item.classList.add("dragging");
+    });
+    item.addEventListener("dragend",()=>{
+      item.classList.remove("dragging");
+      dragItem=null;
+      updateArchiveOrder();
+    });
+    item.addEventListener("dragover",e=>{
+      e.preventDefault();
+      if(!dragItem||dragItem===item)return;
+      const rect=item.getBoundingClientRect();
+      const after=e.clientY>rect.top+rect.height/2;
+      list.insertBefore(dragItem,after?item.nextSibling:item);
+    });
+  });
+}
+
+function updateArchiveOrder(){
+  archiveOrder=[...$("archiveList").children].map(el=>el.dataset.id);
+}
+
+function checkArchive(){
+  updateArchiveOrder();
+  const correct=["A","B","C","D"];
+
+  if(archiveOrder.join("")===correct.join("")){
+    $("archiveFeedback").textContent="Archiv rekonstruiert. Die Ereignisse sind wieder in zeitlicher Reihenfolge.";
+    $("archiveFeedback").className="feedback good";
+    $("archiveConsole").innerHTML=
+      "ARCHIVE SERVER 04<br>"+
+      "RECORDS FOUND: 04<br>"+
+      "INTEGRITY: <span class='green'>RESTORED</span><br><br>"+
+      "TIME INDEX: <span class='green'>VALID</span><br>"+
+      "EVENT INDEX: <span class='green'>VALID</span><br><br>"+
+      "<span class='yellow'>ARCHIVE READY.</span>";
+    completeSystem(3,"4");
+    playSound("success");
+    setTimeout(()=>startFinal(),1100);
+  }else{
+    $("archiveFeedback").textContent="Die zeitliche Reihenfolge stimmt noch nicht. Vergleiche die Zeitstempel.";
+    $("archiveFeedback").className="feedback bad";
+    playSound("error");
+  }
+}
+
+initArchiveDrag();
+
+/* -------------------------------------------------------
+   SYSTEMFREIGABE UND FINALE
+------------------------------------------------------- */
+function completeSystem(index,digit){
+  if(completed[index])return;
+  completed[index]=true;
+  digits[index]=digit;
+  updateProgress();
+}
+
+function startFinal(){
+  if(!completed.every(Boolean)){
+    toast("Noch nicht alle Systeme sind wiederhergestellt.");
+    return;
+  }
+  $("finalClue").textContent=digits.map(()=>"_").join("  ");
+  $("finalInput").value="";
+  $("finalFeedback").textContent="";
+  showScreen("finalScreen","Hauptregie · Sendefreigabe");
+  playSound("transmission");
+}
+
+function checkFinal(){
+  const value=$("finalInput").value.trim();
+  const correct=digits.join("");
+
+  if(value.length!==4){
+    $("finalFeedback").textContent="Die Freigabe benötigt vier Ziffern.";
+    $("finalFeedback").className="feedback bad";
+    playSound("error");
+    return;
+  }
+
+  if(value===correct){
+    $("finalFeedback").textContent="Freigabe akzeptiert. Übertragung wird gestartet...";
+    $("finalFeedback").className="feedback good";
+    $("finalClue").textContent=value.split("").join("  ");
+    playSound("success");
+
+    setTimeout(()=>{
+      playSound("transmission");
+      setTimeout(()=>{
+        $("successModal").classList.add("show");
+        if(backgroundAudio){
+          backgroundAudio.volume=.12;
+        }
+      },700);
+    },700);
+  }else{
+    $("finalFeedback").textContent="Zugriff verweigert. Prüfe die Reihenfolge der Freigaben.";
+    $("finalFeedback").className="feedback bad";
+    playSound("alarm");
+  }
+}
+
+$("finalInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")checkFinal();
+});
+
+updateProgress();
+renderToneSlots();
+</script>
+</body>
+</html>
