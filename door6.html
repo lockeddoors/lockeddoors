@@ -1,0 +1,1622 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 6</title>
+
+<style>
+:root{
+  --red:#bf1532;
+  --gold:#efc84f;
+  --bg:#111315;
+  --panel:#202629;
+  --panel2:#2b3337;
+  --text:#e9e9e6;
+  --muted:#a9b0b2;
+  --green:#65df9b;
+  --blue:#76d9ed;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#101214;
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+
+button{font:inherit}
+
+.topbar{
+  height:64px;
+  background:#fff;
+  color:#222;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  box-shadow:0 3px 14px #0005;
+  position:relative;
+  z-index:5;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.brand img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+}
+
+.brand span{color:var(--red)}
+
+.top-right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  color:#555;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.door-number{
+  color:#d5a900;
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:0;
+  line-height:1;
+  text-shadow:0 0 12px #e4bd5970;
+  animation:numberGlow 2s ease-in-out infinite;
+}
+
+@keyframes numberGlow{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.68;transform:scale(1.09)}
+}
+
+.page{
+  max-width:1450px;
+  margin:auto;
+  padding:24px;
+}
+
+.heading{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:18px;
+}
+
+.heading h1{
+  margin:0;
+  font-size:clamp(25px,4vw,39px);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.heading p{
+  margin:7px 0 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+}
+
+.door-label{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.room{
+  background:
+    linear-gradient(#ffffff08 1px,transparent 1px),
+    linear-gradient(90deg,#ffffff08 1px,transparent 1px),
+    radial-gradient(ellipse at center,#343b3e 0%,#1d2225 65%,#111416 100%);
+  background-size:34px 34px,34px 34px,100% 100%;
+  border:1px solid #596166;
+  border-radius:12px;
+  padding:20px;
+  min-height:650px;
+  box-shadow:0 18px 55px #0008,inset 0 0 50px #0008;
+  position:relative;
+}
+
+.room-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.room-top strong{
+  letter-spacing:2px;
+  font-size:13px;
+}
+
+.room-top span{
+  color:#aab1b4;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.status{
+  border:1px solid #8a343f;
+  background:#3a171d;
+  color:#ffb4bc;
+  padding:8px 12px;
+  border-radius:4px;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.status.ready{
+  border-color:#397e5c;
+  background:#143323;
+  color:#9af0bb;
+}
+
+.progress{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-bottom:18px;
+}
+
+.progress-item{
+  background:#151a1d;
+  border:1px solid #515c61;
+  padding:11px 13px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#aeb6b8;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.progress-item .number{
+  width:25px;
+  height:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #687277;
+  border-radius:50%;
+  font-weight:bold;
+}
+
+.progress-item.active{
+  border-color:var(--gold);
+  color:#f1d77d;
+  background:#302a19;
+}
+
+.progress-item.active .number{
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+.progress-item.done{
+  border-color:#4b9e70;
+  color:#a5efbd;
+}
+
+.progress-item.done .number{
+  border-color:#65d69a;
+  background:#1b5134;
+  color:#fff;
+}
+
+.game-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(270px,.75fr);
+  gap:18px;
+}
+
+.chamber{
+  background:linear-gradient(145deg,#30383c,#171d20);
+  border:4px solid #667176;
+  border-radius:8px;
+  padding:17px;
+  box-shadow:inset 0 0 35px #0009,0 12px 25px #0007;
+  min-width:0;
+}
+
+.chamber-heading{
+  text-align:center;
+  border-bottom:1px solid #78828655;
+  padding:3px 0 14px;
+  margin-bottom:15px;
+}
+
+.chamber-heading h2{
+  margin:0;
+  font-size:18px;
+  letter-spacing:4px;
+}
+
+.chamber-heading small{
+  display:block;
+  color:#9da8aa;
+  font-size:9px;
+  letter-spacing:3px;
+  margin-top:6px;
+}
+
+.board-wrap{
+  background:#101619;
+  border:1px solid #687479;
+  padding:12px;
+  box-shadow:inset 0 0 20px #000;
+  overflow:hidden;
+}
+
+.board{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+  width:100%;
+  max-width:610px;
+  margin:auto;
+}
+
+.cell{
+  aspect-ratio:1;
+  min-width:0;
+  position:relative;
+  background:linear-gradient(145deg,#283136,#171e21);
+  border:1px solid #39464b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.cell.empty{
+  background:#171e21;
+}
+
+.cell.mirror{
+  cursor:pointer;
+  background:linear-gradient(145deg,#424d52,#20282c);
+  border:2px solid #899397;
+  box-shadow:inset 0 0 10px #0009,0 2px 5px #0007;
+  transition:border-color .2s,background .2s;
+}
+
+.cell.mirror:hover{
+  border-color:var(--gold);
+  background:#42403a;
+}
+
+.mirror-shape{
+  width:76%;
+  height:76%;
+  position:relative;
+  pointer-events:none;
+}
+
+.mirror-shape:before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:5px;
+  left:0;
+  top:50%;
+  background:linear-gradient(90deg,#9caeb2,#fff,#87969a);
+  border-radius:5px;
+  box-shadow:0 0 7px #d8f6ff77;
+}
+
+.mirror.slash .mirror-shape:before{
+  transform:rotate(-45deg);
+}
+
+.mirror.backslash .mirror-shape:before{
+  transform:rotate(45deg);
+}
+
+.mirror-label{
+  position:absolute;
+  bottom:3px;
+  right:4px;
+  color:#b8c2c4;
+  font-size:8px;
+  font-weight:bold;
+  pointer-events:none;
+}
+
+.cell.source{
+  border:2px solid #68d6ef;
+  background:#153441;
+}
+
+.cell.source:after{
+  content:"START";
+  color:#8ceaff;
+  font-size:9px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.cell.exit{
+  border:2px solid #e1bd5d;
+  background:#3b3018;
+}
+
+.cell.exit:after{
+  content:"ZIEL";
+  color:#f5d77f;
+  font-size:9px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.cell.crystal{
+  background:#172a31;
+  border:1px solid #568c9b;
+}
+
+.crystal-shape{
+  width:27%;
+  height:38%;
+  background:linear-gradient(135deg,#d9ffff,#5acbe8 50%,#276a87);
+  clip-path:polygon(50% 0,100% 35%,75% 100%,25% 100%,0 35%);
+  filter:drop-shadow(0 0 5px #6de8ff);
+  opacity:.75;
+}
+
+.cell.crystal.lit{
+  background:#1c594e;
+  border-color:#73f2c0;
+  box-shadow:inset 0 0 15px #57f5b477,0 0 12px #57f5b477;
+}
+
+.cell.crystal.lit .crystal-shape{
+  opacity:1;
+  filter:drop-shadow(0 0 10px #8affd5);
+}
+
+.cell.beam{
+  background:#164653;
+  box-shadow:inset 0 0 12px #3ad5ff66;
+}
+
+.cell.beam:after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:4px;
+  background:#7ceaff;
+  box-shadow:0 0 8px #67e5ff,0 0 16px #67e5ff;
+  border-radius:5px;
+}
+
+.cell.beam.vertical:after{
+  width:4px;
+  height:100%;
+}
+
+.cell.mirror.beam{
+  background:#394b4c;
+  border-color:#8ceaff;
+}
+
+.cell.mirror.beam .mirror-shape:before{
+  background:#b9f5ff;
+  box-shadow:0 0 12px #7ceaff;
+}
+
+.cell.beam-hit{
+  animation:beamFlash .45s ease;
+}
+
+@keyframes beamFlash{
+  0%{filter:brightness(1)}
+  50%{filter:brightness(2)}
+  100%{filter:brightness(1)}
+}
+
+.board-legend{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:16px;
+  margin-top:12px;
+  color:#aab4b7;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.legend-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#72dff3;
+  box-shadow:0 0 6px #72dff3;
+}
+
+.legend-dot.gold{background:#e8c65c;box-shadow:0 0 6px #e8c65c}
+.legend-dot.green{background:#69e6aa;box-shadow:0 0 6px #69e6aa}
+
+.board-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:14px;
+  flex-wrap:wrap;
+}
+
+.board-controls button{
+  background:#343e43;
+  border:1px solid #7a8589;
+  color:#e7e9e8;
+  padding:10px 15px;
+  cursor:pointer;
+  border-radius:3px;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.board-controls button:hover{
+  background:var(--red);
+  border-color:#ff9eaa;
+}
+
+.board-controls button.primary{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+  font-weight:bold;
+}
+
+.board-controls button:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+.side-panel{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.side-card{
+  background:linear-gradient(145deg,#30383c,#1a2023);
+  border:1px solid #647075;
+  border-radius:5px;
+  padding:15px;
+  box-shadow:0 8px 15px #0004;
+}
+
+.side-card h3{
+  font-size:11px;
+  letter-spacing:2px;
+  margin:0 0 11px;
+  color:#e3e5e4;
+}
+
+.side-card p{
+  color:#b5bec0;
+  font-size:12px;
+  line-height:1.65;
+  margin:0;
+}
+
+.old-note{
+  background:#d9cfb0;
+  color:#393426;
+  border:5px solid #786a4b;
+  box-shadow:inset 0 0 15px #65583c;
+  transform:rotate(-.3deg);
+}
+
+.old-note h3{
+  color:#302b20;
+  border-bottom:1px solid #988b69;
+  padding-bottom:9px;
+}
+
+.old-note p{
+  color:#4c4533;
+  font-family:Georgia,serif;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.clue-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.clue-list li{
+  color:#c7cecf;
+  font-size:11px;
+  line-height:1.6;
+  padding:9px 0;
+  border-bottom:1px solid #ffffff17;
+}
+
+.clue-list li:last-child{border-bottom:0}
+
+.clue-list b{color:var(--gold)}
+
+.crystal-status{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.crystal-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#151b1e;
+  border:1px solid #4d595e;
+  padding:9px 10px;
+  color:#b9c3c5;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.crystal-row span:last-child{
+  color:#7e898c;
+  font-weight:bold;
+}
+
+.crystal-row.lit{
+  border-color:#57bd8b;
+  background:#173629;
+}
+
+.crystal-row.lit span:last-child{color:#8cf0b7}
+
+.interaction-message{
+  background:#111619;
+  border:1px solid #5b666b;
+  padding:12px 15px;
+  margin-top:16px;
+  min-height:48px;
+  color:#c8cecf;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.interaction-message.good{
+  border-color:#4b9e70;
+  color:#a5efbd;
+}
+
+.interaction-message.bad{
+  border-color:#a44c55;
+  color:#ffb7be;
+}
+
+.room-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:16px;
+  color:#8f999c;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.reset-btn{
+  background:transparent;
+  border:1px solid #586267;
+  color:#aab3b5;
+  padding:8px 12px;
+  cursor:pointer;
+  border-radius:3px;
+  font-size:10px;
+}
+
+.reset-btn:hover{border-color:var(--red);color:white}
+
+.book-overlay{
+  position:fixed;
+  inset:0;
+  z-index:25;
+  background:#000c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.book{
+  max-width:650px;
+  width:100%;
+  background:#e2d7b8;
+  color:#302b20;
+  padding:35px;
+  border:9px solid #66543b;
+  box-shadow:0 20px 70px #000;
+  position:relative;
+  animation:bookOpen .7s ease;
+}
+
+@keyframes bookOpen{
+  from{transform:rotateY(-30deg) scale(.8);opacity:0}
+  to{transform:rotateY(0) scale(1);opacity:1}
+}
+
+.book:before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:#9a8b69;
+  opacity:.5;
+}
+
+.book h2{
+  font-family:Georgia,serif;
+  letter-spacing:3px;
+  text-align:center;
+  font-size:22px;
+  margin:0 0 22px;
+}
+
+.book p{
+  font-family:Georgia,serif;
+  line-height:1.9;
+  font-size:15px;
+  position:relative;
+}
+
+.book .book-note{
+  text-align:center;
+  font-style:italic;
+  margin-top:24px;
+  color:#6d5d3c;
+}
+
+.book button{
+  display:block;
+  margin:25px auto 0;
+  border:0;
+  background:var(--red);
+  color:white;
+  padding:12px 24px;
+  cursor:pointer;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:30;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal-box{
+  background:#252c30;
+  border:2px solid #788286;
+  padding:25px;
+  width:min(440px,100%);
+  box-shadow:0 20px 50px #000;
+}
+
+.modal-box h2{
+  margin:0 0 12px;
+  letter-spacing:2px;
+  font-size:18px;
+}
+
+.modal-box p{
+  color:#bdc4c5;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:20px;
+}
+
+.modal-actions button{
+  padding:10px 15px;
+  border:1px solid #788286;
+  background:#3b4449;
+  color:white;
+  cursor:pointer;
+}
+
+.modal-actions button.primary{
+  background:var(--red);
+  border-color:var(--red);
+}
+
+.success-overlay{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:#050907f2;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.success-box{
+  max-width:650px;
+  animation:bookOpen .8s ease;
+}
+
+.success-light{
+  width:115px;
+  height:115px;
+  border-radius:50%;
+  background:#7ceaff;
+  margin:0 auto 30px;
+  box-shadow:0 0 30px #7ceaff,0 0 100px #7ceaff88;
+  animation:lightPulse 1.4s infinite alternate;
+}
+
+@keyframes lightPulse{
+  from{opacity:.5;box-shadow:0 0 15px #7ceaff}
+  to{opacity:1;box-shadow:0 0 60px #7ceaff,0 0 120px #7ceaff}
+}
+
+.success-box h1{
+  font-size:clamp(25px,5vw,43px);
+  letter-spacing:4px;
+  margin:0;
+}
+
+.success-box p{
+  color:#aeb8b3;
+  line-height:1.8;
+  margin:15px 0 25px;
+}
+
+.success-box button{
+  background:var(--red);
+  border:0;
+  color:white;
+  padding:15px 30px;
+  font-weight:bold;
+  letter-spacing:3px;
+  cursor:pointer;
+}
+
+.stage-overlay{
+  position:fixed;
+  inset:0;
+  z-index:35;
+  background:#050809ed;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.stage-box{
+  max-width:550px;
+  animation:bookOpen .7s ease;
+}
+
+.stage-box .stage-symbol{
+  font-size:65px;
+  color:var(--blue);
+  text-shadow:0 0 25px #70e7ff;
+  margin-bottom:20px;
+}
+
+.stage-box h2{
+  font-size:clamp(24px,5vw,38px);
+  letter-spacing:4px;
+  margin:0;
+}
+
+.stage-box p{
+  color:#aeb8b3;
+  line-height:1.8;
+  margin:15px 0 25px;
+}
+
+.stage-box button{
+  background:var(--red);
+  border:0;
+  color:white;
+  padding:14px 28px;
+  font-weight:bold;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+@media(max-width:900px){
+  .game-layout{grid-template-columns:1fr}
+  .side-panel{display:grid;grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:600px){
+  .page{padding:12px}
+  .room{padding:11px}
+  .heading{align-items:flex-start;flex-direction:column}
+  .room-top{align-items:flex-start;flex-direction:column}
+  .chamber{padding:9px}
+  .board{gap:3px}
+  .board-wrap{padding:5px}
+  .cell.source:after,.cell.exit:after{font-size:7px}
+  .mirror-label{font-size:7px}
+  .progress{gap:4px}
+  .progress-item{padding:8px 5px;gap:5px;font-size:8px}
+  .progress-item .number{width:20px;height:20px;flex-shrink:0}
+  .side-panel{grid-template-columns:1fr}
+  .book{padding:22px}
+  .book p{font-size:13px}
+  .top-right{gap:8px;font-size:9px}
+  .door-number{font-size:26px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="images.png" alt="LOCKEDDOORS">
+    <div>LOCKED<span>DOORS</span></div>
+  </div>
+  <div class="top-right">
+    <span>ESCAPE EXPERIENCE · 2026</span>
+    <span class="door-number">6</span>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="heading">
+    <div>
+      <h1>Das Spiegelkabinett</h1>
+      <p>Ein Raum ohne Fenster. Doch irgendwo hinter den Wänden wartet ein Licht, das den Weg nach draußen kennt.</p>
+    </div>
+    <div class="door-label">TÜR 06 / LICHTKAMMER</div>
+  </div>
+
+  <section class="room">
+
+    <div class="room-top">
+      <div>
+        <strong id="roomTitle">LICHTKAMMER I – DER ERSTE STRAHL</strong><br>
+        <span id="roomSubtitle">SPIEGELSYSTEM · KAMMER 01</span>
+      </div>
+      <div class="status" id="systemStatus">LICHTQUELLE INAKTIV</div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-item active" id="progress1">
+        <span class="number">1</span>
+        <span>KAMMER I</span>
+      </div>
+      <div class="progress-item" id="progress2">
+        <span class="number">2</span>
+        <span>KAMMER II</span>
+      </div>
+      <div class="progress-item" id="progress3">
+        <span class="number">3</span>
+        <span>KAMMER III</span>
+      </div>
+    </div>
+
+    <div class="game-layout">
+
+      <section class="chamber">
+
+        <div class="chamber-heading">
+          <h2 id="chamberName">DAS ERSTE LICHT</h2>
+          <small id="chamberDescription">RICHTE DEN STRAHL DURCH DIE KAMMER</small>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" id="board"></div>
+
+          <div class="board-legend">
+            <div class="legend-item"><span class="legend-dot"></span> LICHTQUELLE</div>
+            <div class="legend-item"><span class="legend-dot green"></span> LICHTKRISTALL</div>
+            <div class="legend-item"><span class="legend-dot gold"></span> AUSGANG</div>
+          </div>
+        </div>
+
+        <div class="board-controls">
+          <button onclick="resetMirrors()">SPIEGEL ZURÜCKSETZEN</button>
+          <button class="primary" id="testButton" onclick="testBeam()">LICHTSTRAHL AKTIVIEREN</button>
+        </div>
+
+      </section>
+
+      <aside class="side-panel">
+
+        <div class="side-card">
+          <h3>AUFZEICHNUNG DES WÄCHTERS</h3>
+          <p id="stageIntro">
+            Die erste Kammer wurde für die Prüfung der Lichtführung gebaut.
+            Ein Strahl muss seinen Weg durch die Spiegel finden.
+          </p>
+        </div>
+
+        <div class="side-card old-note">
+          <h3>VERGILBTE NOTIZ</h3>
+          <p id="stageNote">
+            „Ein Spiegel verändert nicht das Licht. Er verändert nur seine Richtung.
+            Wer den Weg kennt, braucht keine Kraft.“
+          </p>
+        </div>
+
+        <div class="side-card">
+          <h3>ÜBERLIEFERTE REGELN</h3>
+          <ul class="clue-list" id="clueList">
+            <li>Der Lichtstrahl muss alle Kristalle erreichen.</li>
+            <li>Die Kristalle müssen in der richtigen Reihenfolge aufleuchten.</li>
+            <li>Erst danach kann der Ausgang aktiviert werden.</li>
+            <li>Ein Spiegel lässt sich durch Anklicken drehen.</li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <h3>KRISTALLANZEIGEN</h3>
+          <div class="crystal-status" id="crystalStatus"></div>
+        </div>
+
+        <div class="side-card">
+          <h3>SPIEGELBEDIENUNG</h3>
+          <p>
+            Jeder Spiegel besitzt zwei mögliche Ausrichtungen.
+            Klicke einen Spiegel an, um ihn um 90 Grad zu drehen.
+            Der Lichtstrahl kann jederzeit getestet werden.
+          </p>
+        </div>
+
+      </aside>
+
+    </div>
+
+    <div class="interaction-message" id="message">
+      Die Kammer ist dunkel. Untersuche die Spiegel und finde den Weg des Lichts.
+    </div>
+
+    <div class="room-footer">
+      <span>LOCKEDDOORS / SYSTEM 06</span>
+      <span id="mirrorCounter">SPIEGEL: 6</span>
+    </div>
+
+  </section>
+</main>
+
+<!-- BUCH -->
+
+<div class="book-overlay" id="bookOverlay">
+  <div class="book">
+    <h2>DAS SPIEGELKABINETT</h2>
+
+    <p>
+      Du betrittst einen Raum, dessen Wände vollständig mit alten Spiegeln
+      verkleidet sind. In der Mitte befindet sich eine Lichtquelle.
+      Am anderen Ende liegt eine verschlossene Tür.
+    </p>
+
+    <p>
+      Drei Lichtkammern trennen dich vom Ausgang. Jede Kammer besitzt
+      eigene Spiegel und leuchtende Kristalle. Nur wenn das Licht seinen
+      vollständigen Weg findet, wird die nächste Kammer freigegeben.
+    </p>
+
+    <p>
+      Die Spiegel lassen sich drehen. Beobachte, wie sich der Lichtstrahl
+      verändert. Nicht jeder Spiegel muss auf seinem Weg liegen.
+    </p>
+
+    <p class="book-note">
+      „Das Licht zeigt dir den Weg. Aber nur, wenn du ihm zuhörst.“
+    </p>
+
+    <button onclick="closeBook()">KAMMER BETRETEN</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2 id="modalTitle">LICHTKAMMER</h2>
+    <p id="modalText"></p>
+    <div class="modal-actions">
+      <button onclick="closeModal()">SCHLIESSEN</button>
+      <button class="primary" onclick="closeModal()">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- NÄCHSTE KAMMER -->
+
+<div class="stage-overlay" id="stageOverlay">
+  <div class="stage-box">
+    <div class="stage-symbol">✧</div>
+    <h2 id="stageTitle">KAMMER ERREICHT</h2>
+    <p id="stageText"></p>
+    <button onclick="continueStage()">WEITER</button>
+  </div>
+</div>
+
+<!-- ERFOLG -->
+
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-light"></div>
+    <h1>DAS LICHT IST FREI</h1>
+    <p>
+      Die drei Kristalle beginnen gleichzeitig zu leuchten.
+      Ein tiefes Geräusch hallt durch das Spiegelkabinett.
+      Die Spiegelwände fahren langsam auseinander.
+      Dahinter öffnet sich der Weg zur nächsten Tür.
+    </p>
+    <button onclick="location.href='door7.html'">WEITER</button>
+  </div>
+</div>
+
+<audio id="backgroundMusic" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop></audio>
+
+<script>
+const music=document.getElementById("backgroundMusic");
+music.volume=.32;
+
+function playMusic(){
+  music.play().catch(()=>{});
+}
+
+window.addEventListener("pointerdown",playMusic,{once:true});
+window.addEventListener("keydown",playMusic,{once:true});
+
+/*
+  SPIEGELKAMMERN
+
+  "/" und "\" sind die beiden möglichen Spiegelstellungen.
+  Die Spieler müssen den Lichtweg selbst herstellen.
+*/
+
+const stages=[
+  {
+    title:"DAS ERSTE LICHT",
+    room:"LICHTKAMMER I – DER ERSTE STRAHL",
+    subtitle:"SPIEGELSYSTEM · KAMMER 01",
+    intro:"Die erste Kammer prüft, ob du den Verlauf des Lichtes verstehst. Vier Spiegel liegen auf dem richtigen Weg. Zwei weitere Spiegel gehören zu alten Nebenleitungen.",
+    note:"„Der erste Strahl steigt auf. Danach sucht er den Weg nach Osten. Am Ende muss er wieder nach unten und schließlich zum Ausgang finden.“",
+    start:{r:5,c:0,dir:"E"},
+    exit:{r:5,c:6,dir:"E"},
+    mirrors:[
+      {r:5,c:2,solution:"/",initial:"\\"},
+      {r:2,c:2,solution:"/",initial:"\\"},
+      {r:2,c:5,solution:"\\",initial:"/"},
+      {r:5,c:5,solution:"\\",initial:"/"},
+      {r:0,c:4,solution:"/",initial:"\\"},
+      {r:4,c:4,solution:"\\",initial:"/"}
+    ],
+    crystals:[
+      {r:5,c:1},
+      {r:4,c:2},
+      {r:2,c:4}
+    ],
+    clues:[
+      "Der erste Spiegel lenkt den Strahl nach oben.",
+      "Der zweite Spiegel führt ihn nach rechts.",
+      "Der dritte Spiegel lenkt ihn nach unten.",
+      "Der letzte Spiegel führt ihn zum Ausgang."
+    ]
+  },
+  {
+    title:"DER VERDREHTE WEG",
+    room:"LICHTKAMMER II – DER VERDREHTE WEG",
+    subtitle:"SPIEGELSYSTEM · KAMMER 02",
+    intro:"Die zweite Kammer besitzt einen anderen Eingang. Der Lichtstrahl beginnt diesmal am unteren Rand und muss sich seinen Weg durch mehrere Richtungswechsel suchen.",
+    note:"„Beginne mit einem Blick nach oben. Der erste Kristall liegt noch vor dem ersten Richtungswechsel. Folge danach dem Weg nach Osten, dann wieder nach oben.“",
+    start:{r:6,c:0,dir:"N"},
+    exit:{r:6,c:6,dir:"S"},
+    mirrors:[
+      {r:3,c:0,solution:"/",initial:"\\"},
+      {r:3,c:4,solution:"/",initial:"\\"},
+      {r:1,c:4,solution:"/",initial:"\\"},
+      {r:1,c:6,solution:"\\",initial:"/"},
+      {r:0,c:2,solution:"/",initial:"\\"},
+      {r:5,c:3,solution:"\\",initial:"/"}
+    ],
+    crystals:[
+      {r:4,c:0},
+      {r:3,c:2},
+      {r:2,c:4},
+      {r:4,c:6}
+    ],
+    clues:[
+      "Der Strahl beginnt mit einer Bewegung nach oben.",
+      "Der erste Richtungswechsel führt nach Osten.",
+      "Danach muss das Licht wieder nach oben.",
+      "Der letzte Richtungswechsel führt nach unten zum Ausgang."
+    ]
+  },
+  {
+    title:"DIE LETZTE REFLEXION",
+    room:"LICHTKAMMER III – DIE LETZTE REFLEXION",
+    subtitle:"SPIEGELSYSTEM · KAMMER 03",
+    intro:"Die letzte Kammer ist das älteste und komplizierteste System. Der Strahl kommt von oben rechts. Er muss mehrere Kristalle erreichen und schließlich durch den oberen Ausgang entweichen.",
+    note:"„Das Licht fällt zuerst nach unten. Danach wendet es sich nach Westen. Es fällt erneut, bevor es nach Osten zieht. Der letzte Spiegel führt es zurück nach oben.“",
+    start:{r:0,c:6,dir:"S"},
+    exit:{r:0,c:5,dir:"N"},
+    mirrors:[
+      {r:3,c:6,solution:"/",initial:"\\"},
+      {r:3,c:2,solution:"/",initial:"\\"},
+      {r:6,c:2,solution:"\\",initial:"/"},
+      {r:6,c:5,solution:"/",initial:"\\"},
+      {r:0,c:2,solution:"\\",initial:"/"},
+      {r:5,c:4,solution:"/",initial:"\\"}
+    ],
+    crystals:[
+      {r:2,c:6},
+      {r:3,c:4},
+      {r:5,c:2},
+      {r:6,c:4},
+      {r:1,c:5}
+    ],
+    clues:[
+      "Der erste Spiegel lenkt das Licht nach Westen.",
+      "Der zweite Spiegel führt den Strahl nach unten.",
+      "Der dritte Spiegel lenkt ihn nach Osten.",
+      "Der vierte Spiegel führt ihn nach oben zum Ausgang.",
+      "Alle fünf Kristalle müssen aufleuchten."
+    ]
+  }
+];
+
+let currentStage=0;
+let mirrorState=[];
+let lastResult=null;
+let stageSolved=false;
+let beamTimer=null;
+
+const board=document.getElementById("board");
+
+function closeBook(){
+  document.getElementById("bookOverlay").style.display="none";
+  playMusic();
+}
+
+function showModal(title,text){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalText").textContent=text;
+  document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+function message(text,type=""){
+  const box=document.getElementById("message");
+  box.textContent=text;
+  box.className="interaction-message";
+  if(type)box.classList.add(type);
+}
+
+function directionDelta(dir){
+  return {
+    N:{r:-1,c:0},
+    E:{r:0,c:1},
+    S:{r:1,c:0},
+    W:{r:0,c:-1}
+  }[dir];
+}
+
+function reflect(dir,mirror){
+  if(mirror==="/"){
+    return {N:"E",E:"N",S:"W",W:"S"}[dir];
+  }
+  return {N:"W",W:"N",S:"E",E:"S"}[dir];
+}
+
+function getStage(){
+  return stages[currentStage];
+}
+
+function getMirrorAt(r,c){
+  return mirrorState.find(m=>m.r===r&&m.c===c);
+}
+
+function getCrystalAt(r,c){
+  return getStage().crystals.some(x=>x.r===r&&x.c===c);
+}
+
+function buildBoard(){
+  const stage=getStage();
+  board.innerHTML="";
+
+  document.getElementById("roomTitle").textContent=stage.room;
+  document.getElementById("roomSubtitle").textContent=stage.subtitle;
+  document.getElementById("chamberName").textContent=stage.title;
+  document.getElementById("chamberDescription").textContent="RICHTE DEN STRAHL DURCH DIE KAMMER";
+  document.getElementById("stageIntro").textContent=stage.intro;
+  document.getElementById("stageNote").textContent=stage.note;
+  document.getElementById("mirrorCounter").textContent="SPIEGEL: "+stage.mirrors.length;
+
+  const clueList=document.getElementById("clueList");
+  clueList.innerHTML="";
+  stage.clues.forEach(clue=>{
+    const li=document.createElement("li");
+    li.textContent=clue;
+    clueList.appendChild(li);
+  });
+
+  for(let r=0;r<7;r++){
+    for(let c=0;c<7;c++){
+      const cell=document.createElement("div");
+      cell.className="cell empty";
+      cell.dataset.r=r;
+      cell.dataset.c=c;
+
+      if(stage.start.r===r&&stage.start.c===c){
+        cell.className="cell source";
+      }else if(stage.exit.r===r&&stage.exit.c===c){
+        cell.className="cell exit";
+      }else if(getCrystalAt(r,c)){
+        cell.className="cell crystal";
+        const crystal=document.createElement("div");
+        crystal.className="crystal-shape";
+        cell.appendChild(crystal);
+      }
+
+      const mirror=getMirrorAt(r,c);
+      if(mirror){
+        cell.className="cell mirror "+(mirror.current==="/"?"slash":"backslash");
+        cell.innerHTML="";
+        const shape=document.createElement("div");
+        shape.className="mirror-shape";
+        const label=document.createElement("span");
+        label.className="mirror-label";
+        label.textContent=mirror.id;
+        cell.appendChild(shape);
+        cell.appendChild(label);
+
+        cell.addEventListener("click",()=>rotateMirror(mirror.id));
+        cell.title="Spiegel "+mirror.id+" drehen";
+      }
+
+      board.appendChild(cell);
+    }
+  }
+
+  updateCrystalStatus([]);
+  updateProgress();
+  updateSystemStatus(false);
+}
+
+function updateCrystalStatus(lit=[]){
+  const stage=getStage();
+  const box=document.getElementById("crystalStatus");
+  box.innerHTML="";
+
+  stage.crystals.forEach((crystal,index)=>{
+    const row=document.createElement("div");
+    const isLit=lit.some(x=>x.r===crystal.r&&x.c===crystal.c);
+    row.className="crystal-row"+(isLit?" lit":"");
+
+    const left=document.createElement("span");
+    left.textContent="KRISTALL "+String(index+1).padStart(2,"0");
+
+    const right=document.createElement("span");
+    right.textContent=isLit?"AKTIV":"DUNKEL";
+
+    row.appendChild(left);
+    row.appendChild(right);
+    box.appendChild(row);
+  });
+}
+
+function updateProgress(){
+  for(let i=0;i<3;i++){
+    const item=document.getElementById("progress"+(i+1));
+    item.classList.remove("active","done");
+
+    if(i<currentStage)item.classList.add("done");
+    if(i===currentStage)item.classList.add("active");
+  }
+}
+
+function updateSystemStatus(ready){
+  const status=document.getElementById("systemStatus");
+  if(ready){
+    status.textContent="LICHTWEG VOLLSTÄNDIG";
+    status.classList.add("ready");
+  }else{
+    status.textContent="LICHTWEG UNVOLLSTÄNDIG";
+    status.classList.remove("ready");
+  }
+}
+
+function rotateMirror(id){
+  if(stageSolved)return;
+
+  const mirror=mirrorState.find(m=>m.id===id);
+  if(!mirror)return;
+
+  mirror.current=mirror.current==="/"?"\\":"/";
+
+  lastResult=null;
+  renderMirrorsOnly();
+  clearBeam();
+  updateCrystalStatus([]);
+  updateSystemStatus(false);
+
+  message("Spiegel "+id+" wurde gedreht. Der Lichtweg muss erneut geprüft werden.");
+}
+
+function renderMirrorsOnly(){
+  const cells=board.querySelectorAll(".cell");
+  cells.forEach(cell=>{
+    const r=Number(cell.dataset.r);
+    const c=Number(cell.dataset.c);
+    const mirror=getMirrorAt(r,c);
+
+    if(!mirror)return;
+
+    cell.className="cell mirror "+(mirror.current==="/"?"slash":"backslash");
+    cell.innerHTML="";
+
+    const shape=document.createElement("div");
+    shape.className="mirror-shape";
+
+    const label=document.createElement("span");
+    label.className="mirror-label";
+    label.textContent=mirror.id;
+
+    cell.appendChild(shape);
+    cell.appendChild(label);
+  });
+}
+
+function clearBeam(){
+  if(beamTimer){
+    clearTimeout(beamTimer);
+    beamTimer=null;
+  }
+
+  board.querySelectorAll(".cell").forEach(cell=>{
+    cell.classList.remove("beam","vertical","beam-hit");
+  });
+}
+
+function resetMirrors(){
+  if(stageSolved)return;
+
+  mirrorState.forEach(m=>m.current=m.initial);
+  renderMirrorsOnly();
+  clearBeam();
+  updateCrystalStatus([]);
+  updateSystemStatus(false);
+  message("Alle Spiegel wurden auf ihre ursprüngliche Stellung zurückgesetzt.");
+}
+
+function traceBeam(){
+  const stage=getStage();
+  let r=stage.start.r;
+  let c=stage.start.c;
+  let dir=stage.start.dir;
+
+  const visited=[];
+  const lit=[];
+  const seen=new Set();
+
+  let reachedExit=false;
+  let loopDetected=false;
+
+  for(let step=0;step<150;step++){
+    const delta=directionDelta(dir);
+    r+=delta.r;
+    c+=delta.c;
+
+    if(r<0||r>6||c<0||c>6){
+      const expected=stage.exit;
+      reachedExit=
+        r===expected.r+directionDelta(expected.dir).r &&
+        c===expected.c+directionDelta(expected.dir).c &&
+        dir===expected.dir;
+      break;
+    }
+
+    const key=r+","+c+","+dir;
+    if(seen.has(key)){
+      loopDetected=true;
+      break;
+    }
+    seen.add(key);
+
+    visited.push({r,c,dir});
+
+    if(getCrystalAt(r,c)){
+      if(!lit.some(x=>x.r===r&&x.c===c)){
+        lit.push({r,c});
+      }
+    }
+
+    const mirror=getMirrorAt(r,c);
+    if(mirror){
+      dir=reflect(dir,mirror.current);
+    }
+  }
+
+  const allCrystals=lit.length===stage.crystals.length;
+  const success=reachedExit&&allCrystals&&!loopDetected;
+
+  return {
+    visited,
+    lit,
+    reachedExit,
+    loopDetected,
+    allCrystals,
+    success
+  };
+}
+
+function drawBeam(result){
+  clearBeam();
+
+  result.visited.forEach((point,index)=>{
+    const cell=board.querySelector(
+      '.cell[data-r="'+point.r+'"][data-c="'+point.c+'"]'
+    );
+
+    if(!cell)return;
+
+    cell.classList.add("beam");
+
+    if(point.dir==="N"||point.dir==="S"){
+      cell.classList.add("vertical");
+    }
+
+    if(getCrystalAt(point.r,point.c)){
+      cell.classList.add("beam-hit");
+    }
+  });
+
+  result.lit.forEach(point=>{
+    const cell=board.querySelector(
+      '.cell[data-r="'+point.r+'"][data-c="'+point.c+'"]'
+    );
+    if(cell)cell.classList.add("lit");
+  });
+
+  updateCrystalStatus(result.lit);
+}
+
+function testBeam(){
+  if(stageSolved)return;
+
+  const button=document.getElementById("testButton");
+  button.disabled=true;
+  button.textContent="LICHT WIRD GEFÜHRT ...";
+
+  const result=traceBeam();
+  lastResult=result;
+
+  drawBeam(result);
+
+  setTimeout(()=>{
+    button.disabled=false;
+    button.textContent="LICHTSTRAHL AKTIVIEREN";
+
+    if(result.success){
+      handleStageSuccess();
+      return;
+    }
+
+    updateSystemStatus(false);
+
+    if(result.loopDetected){
+      message("Der Lichtstrahl gerät in eine Schleife. Er kehrt immer wieder an dieselbe Stelle zurück.","bad");
+    }else if(!result.reachedExit){
+      message("Der Lichtstrahl hat den vorgesehenen Ausgang nicht erreicht. Prüfe die Spiegelstellungen und verfolge seinen Weg.","bad");
+    }else if(!result.allCrystals){
+      message("Der Ausgang wurde erreicht, aber nicht alle Kristalle wurden aktiviert. Der Lichtweg ist noch unvollständig.","bad");
+    }else{
+      message("Die Lichtführung ist noch nicht korrekt. Untersuche den Verlauf des Strahls.","bad");
+    }
+  },450);
+}
+
+function handleStageSuccess(){
+  stageSolved=true;
+  updateSystemStatus(true);
+
+  message("Alle Kristalle leuchten. Der Lichtstrahl hat den richtigen Ausgang gefunden.","good");
+
+  const title=document.getElementById("stageTitle");
+  const text=document.getElementById("stageText");
+
+  if(currentStage<2){
+    title.textContent="LICHTKAMMER AKTIVIERT";
+    text.textContent=
+      "Die Kristalle leuchten auf. Ein verborgenes Schloss löst sich aus der Wand. Die nächste Kammer wird freigegeben.";
+  }else{
+    title.textContent="DAS SPIEGELKABINETT IST OFFEN";
+    text.textContent=
+      "Der letzte Lichtstrahl erreicht sein Ziel. Alle drei Kammern sind aktiviert. Die Spiegelwände beginnen sich zu bewegen.";
+  }
+
+  setTimeout(()=>{
+    if(currentStage<2){
+      document.getElementById("stageOverlay").style.display="flex";
+    }else{
+      document.getElementById("successOverlay").style.display="flex";
+    }
+  },1100);
+}
+
+function continueStage(){
+  document.getElementById("stageOverlay").style.display="none";
+  currentStage++;
+
+  loadStage();
+}
+
+function loadStage(){
+  stageSolved=false;
+  lastResult=null;
+
+  const stage=getStage();
+  mirrorState=stage.mirrors.map((mirror,index)=>({
+    ...mirror,
+    id:String.fromCharCode(65+index),
+    current:mirror.initial
+  }));
+
+  buildBoard();
+  clearBeam();
+
+  document.getElementById("testButton").disabled=false;
+  document.getElementById("testButton").textContent="LICHTSTRAHL AKTIVIEREN";
+
+  message("Die nächste Kammer ist geöffnet. Untersuche die neue Anordnung der Spiegel.");
+}
+
+loadStage();
+</script>
+
+</body>
+</html>
