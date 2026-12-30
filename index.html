@@ -4,13 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#7956C9">
+<meta name="theme-color" content="#A94B5B">
 <title>LOCKEDDOORS – Online Escape Game</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap');
 
 :root{
+ --wine:#A94B5B;
+ --wine-dark:#873746;
+ --wine-light:#F9ECEF;
  --purple:#7956C9;
  --purple-dark:#6240AD;
  --purple-light:#F1ECFA;
@@ -38,11 +41,11 @@ button{cursor:pointer}
 header{
  height:76px;
  padding:0 6%;
- background:var(--purple);
+ background:var(--wine);
  display:flex;
  align-items:center;
  justify-content:space-between;
- box-shadow:0 3px 15px rgba(70,40,130,.13);
+ box-shadow:0 3px 15px rgba(100,30,45,.15);
 }
 
 .logo{
@@ -61,15 +64,17 @@ header{
  height:39px;
  object-fit:contain;
  image-rendering:pixelated;
+ background:white;
+ border-radius:5px;
 }
 
-.logo span{color:#E5D8FF}
+.logo span{color:#FFE0E5}
 
 .header-right{
  color:white;
  font-size:12px;
  letter-spacing:1px;
- opacity:.9;
+ opacity:.95;
 }
 
 main{
@@ -271,11 +276,7 @@ main{
 .loading-logo span:nth-child(10){animation-delay:.68s}
 .loading-logo span:nth-child(11){animation-delay:.75s}
 
-.loading-logo span:nth-child(7),
-.loading-logo span:nth-child(8),
-.loading-logo span:nth-child(9),
-.loading-logo span:nth-child(10),
-.loading-logo span:nth-child(11){
+.loading-logo span:nth-child(n+7){
  color:#A78BFA;
 }
 
@@ -395,6 +396,13 @@ main{
 
 .save-card h3{margin-top:0}
 
+.save-actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:18px;
+}
+
 .btn{
  padding:13px 20px;
  border:0;
@@ -407,6 +415,23 @@ main{
 }
 
 .btn:hover{background:var(--purple-dark)}
+
+.delete-btn{
+ padding:13px 20px;
+ border:1px solid #E8BFC6;
+ border-radius:8px;
+ background:#FFF0F2;
+ color:#A33247;
+ font-weight:700;
+ font-size:12px;
+ transition:.2s;
+}
+
+.delete-btn:hover{
+ background:#F8DDE2;
+ border-color:#D99AA5;
+ transform:translateY(-1px);
+}
 
 footer{
  border-top:1px solid var(--border);
@@ -431,6 +456,8 @@ footer{
  .hero{padding-top:48px}
  .notes{grid-template-columns:1fr;gap:23px}
  .postit{min-height:auto;padding:25px 20px}
+ .save-actions{flex-direction:column}
+ .save-actions button{width:100%}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -446,8 +473,7 @@ footer{
 
 <header>
  <div class="logo">
-  <img src="Pixelart-Tor%20mit%20Steinfassung.png"
-       alt="LOCKEDDOORS Logo">
+  <img src="images.png" alt="LOCKEDDOORS Logo">
   LOCKED<span>DOORS</span>
  </div>
  <div class="header-right">ONLINE ESCAPE GAME</div>
@@ -599,7 +625,7 @@ footer{
 
 /* JAHRESZAHL */
 
-const year=document.getElementById("year");
+const year = document.getElementById("year");
 
 function animateYear(){
  year.classList.remove("animate");
@@ -614,7 +640,7 @@ setInterval(animateYear,5000);
 
 function showHome(){
  document.getElementById("savePage").classList.remove("active");
- document.getElementById("home").style.display="block";
+ document.getElementById("home").style.display = "block";
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -623,7 +649,7 @@ function showHome(){
 
 function loadSave(){
 
- const loading=document.getElementById("loadingScreen");
+ const loading = document.getElementById("loadingScreen");
 
  loading.classList.add("active");
 
@@ -631,7 +657,7 @@ function loadSave(){
 
   loading.classList.remove("active");
 
-  document.getElementById("home").style.display="none";
+  document.getElementById("home").style.display = "none";
 
   document.getElementById("savePage").classList.add("active");
 
@@ -648,20 +674,20 @@ function loadSave(){
 
 function renderSave(){
 
- const content=document.getElementById("saveContent");
+ const content = document.getElementById("saveContent");
 
- let data=null;
+ let data = null;
 
  try{
-  const raw=localStorage.getItem("lockeddoors_save");
-  if(raw)data=JSON.parse(raw);
+  const raw = localStorage.getItem("lockeddoors_save");
+  if(raw) data = JSON.parse(raw);
  }catch(error){
-  data=null;
+  data = null;
  }
 
  if(!data){
 
-  content.innerHTML=`
+  content.innerHTML = `
    <div class="empty-state">
     <div class="empty-icon">🚪</div>
 
@@ -676,14 +702,21 @@ function renderSave(){
   `;
 
   return;
-
  }
 
- const names=Array.isArray(data.players)
-  ?data.players.map(escapeHTML).join(", ")
-  :"Unbekannt";
+ const names = Array.isArray(data.players)
+  ? data.players.map(escapeHTML).join(", ")
+  : "Unbekannt";
 
- content.innerHTML=`
+ const progress = data.completed
+  ? "Abgeschlossen"
+  : "In Bearbeitung";
+
+ const savedAt = data.savedAt
+  ? new Date(data.savedAt).toLocaleString("de-DE")
+  : "Unbekannt";
+
+ content.innerHTML = `
   <div class="save-card">
 
    <h3>🚪 THE FIRST DOOR</h3>
@@ -693,21 +726,67 @@ function renderSave(){
    </p>
 
    <p style="font-size:13px;color:#777">
-    Fortschritt: ${data.completed?"Abgeschlossen":"In Bearbeitung"}
+    Fortschritt: ${progress}
    </p>
 
    <p style="font-size:12px;color:#999">
-    Gespeichert: ${data.savedAt
-     ?new Date(data.savedAt).toLocaleString("de-DE")
-     :"Unbekannt"}
+    Gespeichert: ${escapeHTML(savedAt)}
    </p>
 
-   <button class="btn" onclick="continueGame()">
-    ABENTEUER FORTSETZEN →
-   </button>
+   <div class="save-actions">
+
+    <button class="btn" onclick="continueGame()">
+     ABENTEUER FORTSETZEN →
+    </button>
+
+    <button class="delete-btn" onclick="deleteSave()">
+     🗑 SPEICHERSTAND LÖSCHEN
+    </button>
+
+   </div>
 
   </div>
  `;
+
+}
+
+
+/* SPEICHERSTAND LÖSCHEN */
+
+function deleteSave(){
+
+ const raw = localStorage.getItem("lockeddoors_save");
+
+ if(!raw){
+  renderSave();
+  return;
+ }
+
+ const confirmed = confirm(
+  "Möchtest du diesen Speicherstand wirklich löschen?\n\n" +
+  "Dein bisheriger Spielfortschritt geht dadurch verloren.\n\n" +
+  "Dieser Vorgang kann nicht rückgängig gemacht werden."
+ );
+
+ if(!confirmed){
+  return;
+ }
+
+ try{
+
+  localStorage.removeItem("lockeddoors_save");
+
+  sessionStorage.removeItem("lockeddoors_continue");
+
+  renderSave();
+
+  alert("Der Speicherstand wurde erfolgreich gelöscht.");
+
+ }catch(error){
+
+  alert("Der Speicherstand konnte leider nicht gelöscht werden.");
+
+ }
 
 }
 
@@ -716,20 +795,24 @@ function renderSave(){
 
 function continueGame(){
 
- const raw=localStorage.getItem("lockeddoors_save");
+ const raw = localStorage.getItem("lockeddoors_save");
 
- if(!raw)return;
+ if(!raw){
+  alert("Es wurde kein Speicherstand gefunden.");
+  renderSave();
+  return;
+ }
 
  try{
 
-  const data=JSON.parse(raw);
+  const data = JSON.parse(raw);
 
   sessionStorage.setItem(
    "lockeddoors_continue",
    JSON.stringify(data)
   );
 
-  window.location.href="game.html";
+  window.location.href = "game.html";
 
  }catch(error){
 
