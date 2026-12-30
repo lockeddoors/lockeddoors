@@ -7,9 +7,12 @@
 <title>LOCKEDDOORS – Tür 6</title>
 <style>
 :root{
-  --red:#bf1532;--gold:#efc84f;--bg:#111416;
-  --panel:#222a2e;--text:#e9e9e6;--muted:#aab3b5;
-  --green:#65df9b;--blue:#76d9ed;
+  --red:#bf1532;
+  --gold:#efc84f;
+  --text:#e9e9e6;
+  --muted:#aab3b5;
+  --green:#65df9b;
+  --blue:#76d9ed;
 }
 *{box-sizing:border-box}
 body{margin:0;background:#101214;color:var(--text);font-family:Arial,Helvetica,sans-serif}
@@ -96,8 +99,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .interaction-message.good{border-color:#4b9e70;color:#a5efbd}
 .interaction-message.bad{border-color:#a44c55;color:#ffb7be}
 .room-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;color:#8f999c;font-size:10px;letter-spacing:1px}
-.reset-btn{background:transparent;border:1px solid #586267;color:#aab3b5;padding:8px 12px;cursor:pointer;border-radius:3px;font-size:10px}
-.reset-btn:hover{border-color:var(--red);color:white}
 .lever-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:20px 0}
 .lever{background:#151b1e;border:2px solid #647075;border-radius:5px;padding:12px 5px;text-align:center;cursor:pointer;min-width:0}
 .lever:hover{border-color:var(--gold)}
@@ -111,7 +112,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .logic-paper{background:#d9cfb0;color:#393426;border:5px solid #786a4b;padding:16px;margin:14px 0;box-shadow:inset 0 0 15px #65583c}
 .logic-paper h3{font-family:Georgia,serif;color:#302b20;font-size:14px;letter-spacing:1px;margin:0 0 10px}
 .logic-paper p{font-family:Georgia,serif;color:#4c4533;font-size:13px;line-height:1.75;margin:8px 0}
-.logic-paper b{color:#282316}
 .logic-readout{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
 .logic-readout div{background:#111719;border:1px solid #59666b;padding:10px 4px;text-align:center;color:#aeb8bb;font-size:10px}
 .logic-readout strong{display:block;color:#f0d47a;font-size:18px;margin-top:5px}
@@ -157,8 +157,14 @@ button:disabled{opacity:.35;cursor:not-allowed}
 <body>
 
 <header class="topbar">
-  <div class="brand"><img src="images.png" alt="LOCKEDDOORS"><div>LOCKED<span>DOORS</span></div></div>
-  <div class="top-right"><span>ESCAPE EXPERIENCE · 2026</span><span class="door-number">6</span></div>
+  <div class="brand">
+    <img src="images.png" alt="LOCKEDDOORS">
+    <div>LOCKED<span>DOORS</span></div>
+  </div>
+  <div class="top-right">
+    <span>ESCAPE EXPERIENCE · 2026</span>
+    <span class="door-number">6</span>
+  </div>
 </header>
 
 <main class="page">
@@ -172,7 +178,10 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
   <section class="room">
     <div class="room-top">
-      <div><strong id="roomTitle">LICHTKAMMER I</strong><br><span id="roomSubtitle">SPIEGELSYSTEM · KAMMER 01</span></div>
+      <div>
+        <strong id="roomTitle">LICHTKAMMER I</strong><br>
+        <span id="roomSubtitle">SPIEGELSYSTEM · KAMMER 01</span>
+      </div>
       <div class="status" id="systemStatus">SYSTEM INAKTIV</div>
     </div>
 
@@ -190,7 +199,8 @@ button:disabled{opacity:.35;cursor:not-allowed}
         </div>
 
         <div id="mirrorArea">
-          <div class="board-wrap"><div class="board" id="board"></div>
+          <div class="board-wrap">
+            <div class="board" id="board"></div>
             <div class="board-legend">
               <div class="legend-item"><span class="legend-dot"></span> LICHTQUELLE</div>
               <div class="legend-item"><span class="legend-dot green"></span> KRISTALL</div>
@@ -247,7 +257,10 @@ button:disabled{opacity:.35;cursor:not-allowed}
     </div>
 
     <div class="interaction-message" id="message">Die Kammer ist dunkel.</div>
-    <div class="room-footer"><span>LOCKEDDOORS / SYSTEM 06</span><span id="mirrorCounter">SPIEGEL: 4</span></div>
+    <div class="room-footer">
+      <span>LOCKEDDOORS / SYSTEM 06</span>
+      <span id="mirrorCounter">SPIEGEL: 6</span>
+    </div>
   </section>
 </main>
 
@@ -293,6 +306,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 <script>
 const music=document.getElementById("backgroundMusic");
 music.volume=.32;
+
 function playMusic(){music.play().catch(()=>{});}
 window.addEventListener("pointerdown",playMusic,{once:true});
 window.addEventListener("keydown",playMusic,{once:true});
@@ -305,7 +319,8 @@ const stages=[
  subtitle:"SPIEGELSYSTEM · KAMMER 01",
  intro:"Die erste Kammer prüft, ob du den Verlauf des Lichts rekonstruieren kannst. Vier Spiegel liegen auf dem richtigen Weg. Zwei weitere Spiegel gehören zu alten Nebenleitungen.",
  note:"„Der Strahl beginnt im Osten. Er steigt nach dem ersten Spiegel auf, wendet sich nach rechts, fällt wieder hinab und sucht zuletzt den Ausgang.“",
- start:{r:6,c:0,dir:"E"},exit:{r:6,c:6,dir:"E"},
+ start:{r:6,c:0,dir:"E"},
+ exit:{r:6,c:6,dir:"E"},
  mirrors:[
   {r:6,c:2,solution:"/",initial:"\\"},
   {r:3,c:2,solution:"/",initial:"\\"},
@@ -314,7 +329,9 @@ const stages=[
   {r:0,c:4,solution:"/",initial:"\\"},
   {r:4,c:4,solution:"\\",initial:"/"}
  ],
- crystals:[{r:6,c:1},{r:5,c:2},{r:3,c:3},{r:4,c:5}],
+ crystals:[
+  {r:6,c:1},{r:5,c:2},{r:3,c:3},{r:4,c:5}
+ ],
  clues:[
   "Der erste Spiegel liegt zwei Felder östlich der Lichtquelle.",
   "Der zweite Spiegel befindet sich auf derselben Spalte wie der erste.",
@@ -341,36 +358,50 @@ const stages=[
  title:"DIE LETZTE REFLEXION",
  room:"LICHTKAMMER III – DER PRÜFSTRAHL",
  subtitle:"SPIEGELSYSTEM · KAMMER 03",
- intro:"Die letzte Kammer ist das älteste System. Der Strahl kommt diesmal von oben. Fünf Kristalle müssen aktiviert werden. Einige Spiegel sind Ablenkungen; andere bilden einen einzigen durchgehenden Weg.",
+ intro:"Die letzte Kammer ist das älteste System. Der Strahl kommt von oben links. Sechs Kristalle müssen aktiviert werden. Einige Spiegel sind Ablenkungen; andere bilden einen einzigen durchgehenden Weg.",
  note:"„Das Licht fällt zuerst nach Süden. Danach zieht es nach Osten. Es steigt erneut, wendet sich nach Osten und fällt am Ende ein letztes Mal hinab.“",
- start:{r:0,c:0,dir:"S"},exit:{r:6,c:6,dir:"S"},
+ start:{r:0,c:0,dir:"S"},
+ exit:{r:6,c:6,dir:"S"},
  mirrors:[
   {r:2,c:0,solution:"\\",initial:"/"},
   {r:2,c:4,solution:"/",initial:"\\"},
   {r:0,c:4,solution:"/",initial:"\\"},
   {r:0,c:6,solution:"\\",initial:"/"},
-  {r:3,c:6,solution:"\\",initial:"/"},
+  {r:4,c:3,solution:"/",initial:"\\"},
   {r:5,c:3,solution:"/",initial:"\\"},
   {r:4,c:1,solution:"\\",initial:"/"}
  ],
  crystals:[
-  {r:1,c:0},{r:2,c:2},{r:1,c:4},{r:0,c:5},{r:4,c:6},{r:5,c:6}
+  {r:1,c:0},
+  {r:2,c:2},
+  {r:1,c:4},
+  {r:0,c:5},
+  {r:4,c:6},
+  {r:5,c:6}
  ],
  clues:[
   "Der erste Spiegel befindet sich zwei Felder unter dem Start.",
   "Der zweite liegt auf derselben Zeile wie der erste.",
   "Der dritte Spiegel befindet sich auf derselben Spalte wie der zweite.",
   "Der vierte liegt auf derselben Zeile wie der dritte.",
-  "Der letzte Spiegel führt den Strahl zum unteren Ausgang."
+  "Der letzte Spiegel führt den Strahl zum unteren Ausgang.",
+  "Der Strahl muss alle sechs Kristalle erreichen."
  ]
 }
 ];
 
-let currentStage=0,mirrorState=[],stageSolved=false;
-let beamTimer=null,leverState=[false,false,false,false,false];
+let currentStage=0;
+let mirrorState=[];
+let stageSolved=false;
+let beamTimer=null;
+let leverState=[false,false,false,false,false];
+
 const board=document.getElementById("board");
 
-function closeBook(){document.getElementById("bookOverlay").style.display="none";playMusic();}
+function closeBook(){
+ document.getElementById("bookOverlay").style.display="none";
+ playMusic();
+}
 function showModal(title,text){
  document.getElementById("modalTitle").textContent=title;
  document.getElementById("modalText").textContent=text;
@@ -379,13 +410,18 @@ function showModal(title,text){
 function closeModal(){document.getElementById("modal").style.display="none";}
 function message(text,type=""){
  const box=document.getElementById("message");
- box.textContent=text;box.className="interaction-message";
+ box.textContent=text;
+ box.className="interaction-message";
  if(type)box.classList.add(type);
 }
 function getStage(){return stages[currentStage];}
-function directionDelta(dir){return {N:{r:-1,c:0},E:{r:0,c:1},S:{r:1,c:0},W:{r:0,c:-1}}[dir];}
+function directionDelta(dir){
+ return {N:{r:-1,c:0},E:{r:0,c:1},S:{r:1,c:0},W:{r:0,c:-1}}[dir];
+}
 function reflect(dir,mirror){
- return mirror==="/" ? {N:"E",E:"N",S:"W",W:"S"}[dir] : {N:"W",W:"N",S:"E",E:"S"}[dir];
+ return mirror==="/"
+ ? {N:"E",E:"N",S:"W",W:"S"}[dir]
+ : {N:"W",W:"N",S:"E",E:"S"}[dir];
 }
 function getMirrorAt(r,c){return mirrorState.find(m=>m.r===r&&m.c===c);}
 function getCrystalAt(r,c){return getStage().crystals.some(x=>x.r===r&&x.c===c);}
@@ -397,176 +433,317 @@ function buildCommon(){
  document.getElementById("chamberName").textContent=s.title;
  document.getElementById("stageIntro").textContent=s.intro;
  document.getElementById("stageNote").textContent=s.note;
- const list=document.getElementById("clueList");list.innerHTML="";
- s.clues.forEach(t=>{const li=document.createElement("li");li.textContent=t;list.appendChild(li);});
+
+ const list=document.getElementById("clueList");
+ list.innerHTML="";
+ s.clues.forEach(t=>{
+  const li=document.createElement("li");
+  li.textContent=t;
+  list.appendChild(li);
+ });
+
  for(let i=0;i<3;i++){
   const p=document.getElementById("progress"+(i+1));
   p.classList.remove("active","done");
   if(i<currentStage)p.classList.add("done");
   if(i===currentStage)p.classList.add("active");
  }
+
  const status=document.getElementById("systemStatus");
- status.textContent="SYSTEM INAKTIV";status.classList.remove("ready");
+ status.textContent="SYSTEM INAKTIV";
+ status.classList.remove("ready");
 }
 
 function loadStage(){
  stageSolved=false;
  const s=getStage();
  buildCommon();
+
  document.getElementById("mirrorArea").style.display=s.type==="mirror"?"block":"none";
  document.getElementById("logicArea").style.display=s.type==="logic"?"block":"none";
  document.getElementById("statusTitle").textContent=s.type==="mirror"?"KRISTALLANZEIGEN":"SCHALTERSTATUS";
+
  document.getElementById("controlText").textContent=s.type==="mirror"
-  ?"Klicke einen Spiegel an, um ihn zu drehen. Teste den Lichtstrahl, sobald du eine mögliche Lösung gefunden hast."
-  :"Klicke die fünf Hebel an. Lies die Aussagen sorgfältig und prüfe anschließend die gesamte Schaltung.";
+ ?"Klicke einen Spiegel an, um ihn zu drehen. Teste den Lichtstrahl, sobald du eine mögliche Lösung gefunden hast."
+ :"Klicke die fünf Hebel an. Lies die Aussagen sorgfältig und prüfe anschließend die gesamte Schaltung.";
+
  if(s.type==="mirror"){
-  mirrorState=s.mirrors.map((m,i)=>({...m,id:String.fromCharCode(65+i),current:m.initial}));
+  mirrorState=s.mirrors.map((m,i)=>({
+   ...m,
+   id:String.fromCharCode(65+i),
+   current:m.initial
+  }));
   document.getElementById("mirrorCounter").textContent="SPIEGEL: "+s.mirrors.length;
   document.getElementById("chamberDescription").textContent="RICHTE DEN STRAHL DURCH DIE KAMMER";
-  buildBoard();updateCrystalStatus([]);
+  buildBoard();
+  updateCrystalStatus([]);
  }else{
   leverState=[false,false,false,false,false];
   document.getElementById("mirrorCounter").textContent="LEITUNGEN: 5";
   document.getElementById("chamberDescription").textContent="LOGISCHE SCHALTUNG";
-  buildLevers();updateLeverStatus();
+  buildLevers();
+  updateLeverStatus();
  }
+
+ document.getElementById("testButton").disabled=false;
+ document.getElementById("testButton").textContent="LICHTSTRAHL AKTIVIEREN";
  message("Die Kammer ist bereit. Untersuche die Hinweise und finde die richtige Lösung.");
 }
 
 function buildBoard(){
- const s=getStage();board.innerHTML="";
- for(let r=0;r<7;r++)for(let c=0;c<7;c++){
-  const cell=document.createElement("div");cell.className="cell empty";cell.dataset.r=r;cell.dataset.c=c;
-  if(s.start.r===r&&s.start.c===c)cell.className="cell source";
-  else if(s.exit.r===r&&s.exit.c===c)cell.className="cell exit";
-  else if(getCrystalAt(r,c)){
-   cell.className="cell crystal";const shape=document.createElement("div");shape.className="crystal-shape";cell.appendChild(shape);
+ const s=getStage();
+ board.innerHTML="";
+
+ for(let r=0;r<7;r++){
+  for(let c=0;c<7;c++){
+   const cell=document.createElement("div");
+   cell.className="cell empty";
+   cell.dataset.r=r;
+   cell.dataset.c=c;
+
+   if(s.start.r===r&&s.start.c===c){
+    cell.className="cell source";
+   }else if(s.exit.r===r&&s.exit.c===c){
+    cell.className="cell exit";
+   }else if(getCrystalAt(r,c)){
+    cell.className="cell crystal";
+    const shape=document.createElement("div");
+    shape.className="crystal-shape";
+    cell.appendChild(shape);
+   }
+
+   const m=getMirrorAt(r,c);
+   if(m){
+    cell.className="cell mirror "+(m.current==="/"?"slash":"backslash");
+    const shape=document.createElement("div");
+    shape.className="mirror-shape";
+    const label=document.createElement("span");
+    label.className="mirror-label";
+    label.textContent=m.id;
+    cell.append(shape,label);
+    cell.addEventListener("click",()=>rotateMirror(m.id));
+   }
+   board.appendChild(cell);
   }
-  const m=getMirrorAt(r,c);
-  if(m){
-   cell.className="cell mirror "+(m.current==="/"?"slash":"backslash");
-   const shape=document.createElement("div");shape.className="mirror-shape";
-   const label=document.createElement("span");label.className="mirror-label";label.textContent=m.id;
-   cell.append(shape,label);cell.addEventListener("click",()=>rotateMirror(m.id));
-  }
-  board.appendChild(cell);
  }
 }
+
 function updateCrystalStatus(lit=[]){
- const box=document.getElementById("crystalStatus");box.innerHTML="";
+ const box=document.getElementById("crystalStatus");
+ box.innerHTML="";
+
  getStage().crystals.forEach((cr,i)=>{
-  const row=document.createElement("div");const on=lit.some(x=>x.r===cr.r&&x.c===cr.c);
+  const row=document.createElement("div");
+  const on=lit.some(x=>x.r===cr.r&&x.c===cr.c);
   row.className="crystal-row"+(on?" lit":"");
-  row.innerHTML="<span>KRISTALL "+String(i+1).padStart(2,"0")+"</span><span>"+(on?"AKTIV":"DUNKEL")+"</span>";
+  const left=document.createElement("span");
+  left.textContent="KRISTALL "+String(i+1).padStart(2,"0");
+  const right=document.createElement("span");
+  right.textContent=on?"AKTIV":"DUNKEL";
+  row.append(left,right);
   box.appendChild(row);
  });
 }
+
 function rotateMirror(id){
  if(stageSolved)return;
- const m=mirrorState.find(x=>x.id===id);if(!m)return;
+ const m=mirrorState.find(x=>x.id===id);
+ if(!m)return;
+
  m.current=m.current==="/"?"\\":"/";
- renderMirrorsOnly();clearBeam();updateCrystalStatus([]);
- document.getElementById("systemStatus").classList.remove("ready");
- document.getElementById("systemStatus").textContent="SYSTEM INAKTIV";
+ renderMirrorsOnly();
+ clearBeam();
+ updateCrystalStatus([]);
+
+ const status=document.getElementById("systemStatus");
+ status.classList.remove("ready");
+ status.textContent="SYSTEM INAKTIV";
+
  message("Spiegel "+id+" gedreht. Die neue Ausrichtung ist eingestellt.");
 }
+
 function renderMirrorsOnly(){
  board.querySelectorAll(".cell").forEach(cell=>{
-  const m=getMirrorAt(Number(cell.dataset.r),Number(cell.dataset.c));if(!m)return;
+  const m=getMirrorAt(Number(cell.dataset.r),Number(cell.dataset.c));
+  if(!m)return;
+
   cell.className="cell mirror "+(m.current==="/"?"slash":"backslash");
   cell.innerHTML='<div class="mirror-shape"></div><span class="mirror-label">'+m.id+'</span>';
  });
 }
+
 function clearBeam(){
- if(beamTimer){clearTimeout(beamTimer);beamTimer=null;}
- board.querySelectorAll(".cell").forEach(c=>c.classList.remove("beam","vertical","lit"));
+ if(beamTimer){
+  clearTimeout(beamTimer);
+  beamTimer=null;
+ }
+ board.querySelectorAll(".cell").forEach(c=>{
+  c.classList.remove("beam","vertical","lit");
+ });
 }
+
 function resetMirrors(){
  if(stageSolved)return;
  mirrorState.forEach(m=>m.current=m.initial);
- renderMirrorsOnly();clearBeam();updateCrystalStatus([]);
+ renderMirrorsOnly();
+ clearBeam();
+ updateCrystalStatus([]);
+ document.getElementById("systemStatus").classList.remove("ready");
+ document.getElementById("systemStatus").textContent="SYSTEM INAKTIV";
  message("Alle Spiegel stehen wieder in ihrer ursprünglichen Position.");
 }
+
 function traceBeam(){
- const s=getStage();let r=s.start.r,c=s.start.c,dir=s.start.dir;
- const visited=[],lit=[],seen=new Set();let reachedExit=false,loop=false;
+ const s=getStage();
+ let r=s.start.r,c=s.start.c,dir=s.start.dir;
+ const visited=[],lit=[],seen=new Set();
+ let reachedExit=false,loop=false;
+
  for(let step=0;step<120;step++){
-  const d=directionDelta(dir);r+=d.r;c+=d.c;
+  const d=directionDelta(dir);
+  r+=d.r;
+  c+=d.c;
+
   if(r<0||r>6||c<0||c>6){
    const out=directionDelta(s.exit.dir);
-   reachedExit=(r===s.exit.r+out.r&&c===s.exit.c+out.c&&dir===s.exit.dir);
+   reachedExit=
+    r===s.exit.r+out.r&&
+    c===s.exit.c+out.c&&
+    dir===s.exit.dir;
    break;
   }
+
   const key=r+","+c+","+dir;
   if(seen.has(key)){loop=true;break;}
-  seen.add(key);visited.push({r,c,dir});
-  if(getCrystalAt(r,c)&&!lit.some(x=>x.r===r&&x.c===c))lit.push({r,c});
-  const m=getMirrorAt(r,c);if(m)dir=reflect(dir,m.current);
+  seen.add(key);
+
+  visited.push({r,c,dir});
+
+  if(getCrystalAt(r,c)&&!lit.some(x=>x.r===r&&x.c===c)){
+   lit.push({r,c});
+  }
+
+  const m=getMirrorAt(r,c);
+  if(m)dir=reflect(dir,m.current);
  }
+
  const all=lit.length===s.crystals.length;
- return {visited,lit,reachedExit,loop,all,success:reachedExit&&all&&!loop};
+ return {
+  visited,lit,reachedExit,loop,all,
+  success:reachedExit&&all&&!loop
+ };
 }
+
 function drawBeam(result){
  clearBeam();
+
  result.visited.forEach(p=>{
-  const cell=board.querySelector('.cell[data-r="'+p.r+'"][data-c="'+p.c+'"]');if(!cell)return;
+  const cell=board.querySelector('.cell[data-r="'+p.r+'"][data-c="'+p.c+'"]');
+  if(!cell)return;
   cell.classList.add("beam");
   if(p.dir==="N"||p.dir==="S")cell.classList.add("vertical");
   if(getCrystalAt(p.r,p.c))cell.classList.add("lit");
  });
+
  updateCrystalStatus(result.lit);
 }
+
 function testBeam(){
  if(stageSolved)return;
+
  const button=document.getElementById("testButton");
- button.disabled=true;button.textContent="LICHT WIRD GEFÜHRT ...";
- const result=traceBeam();drawBeam(result);
+ button.disabled=true;
+ button.textContent="LICHT WIRD GEFÜHRT ...";
+
+ const result=traceBeam();
+ drawBeam(result);
+
  setTimeout(()=>{
-  button.disabled=false;button.textContent="LICHTSTRAHL AKTIVIEREN";
-  if(result.success){stageSuccess();return;}
-  document.getElementById("systemStatus").textContent="LICHTWEG UNVOLLSTÄNDIG";
-  document.getElementById("systemStatus").classList.remove("ready");
-  if(result.loop)message("Der Strahl kehrt an eine bereits besuchte Stelle zurück. Er steckt in einer Schleife.","bad");
-  else if(!result.reachedExit)message("Der Lichtstrahl erreicht den vorgesehenen Ausgang nicht. Verfolge seine Richtung Schritt für Schritt.","bad");
-  else if(!result.all)message("Der Ausgang wird erreicht, aber nicht alle Kristalle leuchten. Der Weg ist noch nicht vollständig.","bad");
+  button.disabled=false;
+  button.textContent="LICHTSTRAHL AKTIVIEREN";
+
+  if(result.success){
+   stageSuccess();
+   return;
+  }
+
+  const status=document.getElementById("systemStatus");
+  status.textContent="LICHTWEG UNVOLLSTÄNDIG";
+  status.classList.remove("ready");
+
+  if(result.loop){
+   message("Der Strahl kehrt an eine bereits besuchte Stelle zurück. Er steckt in einer Schleife.","bad");
+  }else if(!result.reachedExit){
+   message("Der Lichtstrahl erreicht den vorgesehenen Ausgang nicht. Verfolge seine Richtung Schritt für Schritt.","bad");
+  }else if(!result.all){
+   message("Der Ausgang wird erreicht, aber nicht alle Kristalle leuchten. Der Weg ist noch nicht vollständig.","bad");
+  }
  },450);
 }
 
 function buildLevers(){
- const grid=document.getElementById("leverGrid");grid.innerHTML="";
+ const grid=document.getElementById("leverGrid");
+ grid.innerHTML="";
+
  ["A","B","C","D","E"].forEach((name,i)=>{
-  const lever=document.createElement("button");lever.className="lever";lever.type="button";lever.id="lever"+i;
-  lever.innerHTML='<span class="lever-name">'+name+'</span><span class="lever-track"><span class="lever-knob"></span></span><span class="lever-state">AUS</span>';
-  lever.addEventListener("click",()=>toggleLever(i));grid.appendChild(lever);
+  const lever=document.createElement("button");
+  lever.className="lever";
+  lever.type="button";
+  lever.id="lever"+i;
+  lever.innerHTML=
+   '<span class="lever-name">'+name+'</span>'+
+   '<span class="lever-track"><span class="lever-knob"></span></span>'+
+   '<span class="lever-state">AUS</span>';
+  lever.addEventListener("click",()=>toggleLever(i));
+  grid.appendChild(lever);
  });
 }
+
 function toggleLever(i){
  if(stageSolved)return;
- leverState[i]=!leverState[i];updateLeverStatus();
+ leverState[i]=!leverState[i];
+ updateLeverStatus();
  message("Schalter "+String.fromCharCode(65+i)+" steht jetzt auf "+(leverState[i]?"EIN":"AUS")+".");
 }
+
 function updateLeverStatus(){
  leverState.forEach((on,i)=>{
-  const el=document.getElementById("lever"+i);if(!el)return;
-  el.classList.toggle("on",on);el.querySelector(".lever-state").textContent=on?"EIN":"AUS";
+  const el=document.getElementById("lever"+i);
+  if(!el)return;
+  el.classList.toggle("on",on);
+  el.querySelector(".lever-state").textContent=on?"EIN":"AUS";
  });
- const readout=document.getElementById("logicReadout");readout.innerHTML="";
+
+ const readout=document.getElementById("logicReadout");
+ readout.innerHTML="";
+
  leverState.forEach((on,i)=>{
-  const d=document.createElement("div");d.innerHTML=String.fromCharCode(65+i)+"<strong>"+(on?"1":"0")+"</strong>";readout.appendChild(d);
+  const d=document.createElement("div");
+  d.innerHTML=String.fromCharCode(65+i)+"<strong>"+(on?"1":"0")+"</strong>";
+  readout.appendChild(d);
  });
- const box=document.getElementById("crystalStatus");box.innerHTML="";
+
+ const box=document.getElementById("crystalStatus");
+ box.innerHTML="";
+
  leverState.forEach((on,i)=>{
-  const row=document.createElement("div");row.className="crystal-row"+(on?" lit":"");
-  row.innerHTML="<span>LEITUNG "+String.fromCharCode(65+i)+"</span><span>"+(on?"EIN":"AUS")+"</span>";box.appendChild(row);
+  const row=document.createElement("div");
+  row.className="crystal-row"+(on?" lit":"");
+  row.innerHTML="<span>LEITUNG "+String.fromCharCode(65+i)+"</span><span>"+(on?"EIN":"AUS")+"</span>";
+  box.appendChild(row);
  });
 }
+
 function resetLevers(){
  if(stageSolved)return;
- leverState=[false,false,false,false,false];updateLeverStatus();
+ leverState=[false,false,false,false,false];
+ updateLeverStatus();
  message("Alle fünf Leitungen wurden ausgeschaltet.");
 }
+
 function testLevers(){
  if(stageSolved)return;
+
  const [A,B,C,D,E]=leverState;
  const conditions=[
   A!==C,
@@ -575,7 +752,9 @@ function testLevers(){
   A===D,
   leverState.filter(Boolean).length===3
  ];
+
  const correct=conditions.every(Boolean);
+
  if(correct){
   message("Alle fünf Bedingungen stimmen. Die Schaltanlage reagiert.","good");
   stageSuccess();
@@ -586,24 +765,36 @@ function testLevers(){
 }
 
 function stageSuccess(){
+ if(stageSolved)return;
  stageSolved=true;
+
  const status=document.getElementById("systemStatus");
- status.textContent="KAMMER AKTIVIERT";status.classList.add("ready");
+ status.textContent="KAMMER AKTIVIERT";
+ status.classList.add("ready");
+
  message("Die Prüfung ist bestanden. Ein Mechanismus löst sich aus der Wand.","good");
- document.getElementById("stageTitle").textContent=currentStage===2?"DAS SPIEGELKABINETT IST OFFEN":"KAMMER AKTIVIERT";
- document.getElementById("stageText").textContent=currentStage===0
+
+ document.getElementById("stageTitle").textContent=
+  currentStage===2?"DAS SPIEGELKABINETT IST OFFEN":"KAMMER AKTIVIERT";
+
+ document.getElementById("stageText").textContent=
+  currentStage===0
   ?"Der Lichtstrahl erreicht alle Kristalle und findet den Ausgang. Hinter einer Spiegelplatte wird eine weitere Kammer sichtbar."
   :currentStage===1
   ?"Alle fünf Bedingungen sind erfüllt. Die Schaltanlage gibt den Zugang zur letzten Lichtkammer frei."
   :"Der letzte Lichtstrahl erreicht sein Ziel. Alle drei Prüfungen sind bestanden. Die Spiegelwände beginnen sich zu bewegen.";
+
  setTimeout(()=>{
   document.getElementById(currentStage===2?"successOverlay":"stageOverlay").style.display="flex";
  },700);
 }
+
 function continueStage(){
  document.getElementById("stageOverlay").style.display="none";
- currentStage++;loadStage();
+ currentStage++;
+ loadStage();
 }
+
 loadStage();
 </script>
 </body>
