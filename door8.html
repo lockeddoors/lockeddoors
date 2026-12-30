@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCKEDDOORS – Tür 7</title>
+<title>LOCKEDDOORS – Tür 8</title>
 
 <style>
 :root{
@@ -13,7 +13,8 @@
   --dark:#101116;
   --panel:#1b1d25;
   --muted:#a9aab3;
-  --line:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.13);
+  --green:#58d69a;
 }
 *{box-sizing:border-box}
 body{
@@ -45,9 +46,7 @@ header{
   font-weight:900;
   letter-spacing:2px;
 }
-.brand img{
-  width:42px;height:42px;object-fit:contain;
-}
+.brand img{width:42px;height:42px;object-fit:contain}
 .brand small{
   display:block;
   font-size:9px;
@@ -123,7 +122,7 @@ h1{
 }
 .room{
   position:relative;
-  min-height:520px;
+  min-height:540px;
   overflow:hidden;
   border:1px solid #ffffff20;
   border-radius:12px;
@@ -136,7 +135,978 @@ h1{
   content:"";
   position:absolute;inset:0;
   opacity:.22;
+  pointer-events:none;
   background-image:
     radial-gradient(1px 1px at 10% 20%,white 100%,transparent),
     radial-gradient(2px 2px at 70% 15%,white 100%,transparent),
-    radial-gradient(1px 1px at 35% 45%,white
+    radial-gradient(1px 1px at 35% 45%,white 100%,transparent),
+    radial-gradient(1px 1px at 85% 70%,white 100%,transparent);
+  background-size:190px 160px,250px 210px,170px 190px,230px 170px;
+}
+.room-content{position:relative;z-index:1;padding:24px}
+.room-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+.room-heading h2{
+  font-family:Georgia,serif;
+  font-size:25px;
+  font-weight:normal;
+  margin:0;
+}
+.room-tag{
+  border:1px solid #ffffff30;
+  padding:7px 11px;
+  border-radius:4px;
+  color:#c6c4bd;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.section{
+  display:none;
+  animation:appear .5s ease;
+}
+.section.active{display:block}
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.panel{
+  background:#191a22e8;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:20px;
+  box-shadow:0 10px 30px #0003;
+}
+.panel-title{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.muted{color:var(--muted);font-size:13px;line-height:1.65}
+button.action{
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:5px;
+  padding:12px 19px;
+  font-weight:bold;
+  transition:.2s;
+}
+button.action:hover{filter:brightness(1.18);transform:translateY(-1px)}
+button.secondary{
+  background:#343640;
+  color:#eee;
+  border:1px solid #ffffff20;
+  border-radius:5px;
+  padding:10px 15px;
+}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+.feedback{
+  min-height:22px;
+  margin-top:13px;
+  font-size:12px;
+  color:#e7c56b;
+}
+.success-text{color:var(--green)!important}
+.danger-text{color:#f18a8a!important}
+.grid-two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.grid-three{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.divider{height:1px;background:var(--line);margin:18px 0}
+input[type=text],input[type=number]{
+  background:#101116;
+  border:1px solid #555761;
+  color:#fff;
+  border-radius:5px;
+  padding:11px;
+  width:100%;
+  outline:none;
+}
+input:focus{border-color:var(--gold)}
+.book-overlay{
+  position:fixed;
+  inset:0;
+  background:#08090deF;
+  z-index:20;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.book{
+  width:min(620px,100%);
+  background:#e9dfc5;
+  color:#28231c;
+  padding:34px;
+  border-radius:5px;
+  box-shadow:0 25px 100px #000;
+  position:relative;
+  border:8px solid #79664a;
+}
+.book::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:0;bottom:0;
+  width:2px;
+  background:#b8a98b;
+}
+.book-inner{position:relative;z-index:1}
+.book h2{
+  font-family:Georgia,serif;
+  text-align:center;
+  font-size:29px;
+  margin:0 0 20px;
+  color:#493b2a;
+}
+.book p{
+  font-family:Georgia,serif;
+  font-size:16px;
+  line-height:1.75;
+}
+.book .book-foot{
+  text-align:center;
+  margin-top:22px;
+}
+.book button{
+  background:#493b2a;
+  color:#fff;
+  border:0;
+  padding:12px 24px;
+  border-radius:3px;
+}
+.notice{
+  border-left:3px solid var(--gold);
+  background:#f2c94c12;
+  padding:12px 15px;
+  color:#ded6c2;
+  font-size:12px;
+  line-height:1.6;
+  margin:14px 0;
+}
+.station-scene{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:18px;
+}
+.timetable{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+  margin-top:12px;
+}
+.timetable th{
+  color:var(--gold);
+  text-align:left;
+  font-size:10px;
+  letter-spacing:1px;
+  padding:10px 7px;
+  border-bottom:1px solid #ffffff30;
+}
+.timetable td{
+  padding:12px 7px;
+  border-bottom:1px solid #ffffff12;
+}
+.timetable tr:last-child td{border-bottom:0}
+.timetable select{
+  width:100%;
+  background:#11131a;
+  border:1px solid #555761;
+  color:white;
+  padding:8px;
+  border-radius:4px;
+}
+.train-visual{
+  min-height:270px;
+  border-radius:8px;
+  border:1px solid #ffffff20;
+  background:
+    linear-gradient(180deg,#141925,#282b35 60%,#15161b);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding-bottom:22px;
+}
+.station-sign{
+  position:absolute;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#e8e4d7;
+  color:#292722;
+  padding:10px 24px;
+  font-family:Georgia,serif;
+  font-weight:bold;
+  letter-spacing:2px;
+  white-space:nowrap;
+  box-shadow:0 5px 15px #0008;
+}
+.train{
+  width:75%;
+  height:100px;
+  background:linear-gradient(180deg,#8b8b83,#45464b);
+  border-radius:12px 12px 5px 5px;
+  position:relative;
+  box-shadow:0 12px 20px #0008;
+}
+.train::before{
+  content:"";
+  position:absolute;
+  left:10%;right:10%;top:16px;
+  height:30px;
+  background:repeating-linear-gradient(90deg,#222b36 0 29px,#b8b3a0 30px 34px);
+  border-radius:4px;
+}
+.train::after{
+  content:"";
+  position:absolute;
+  bottom:-10px;left:12%;right:12%;
+  height:15px;
+  background:radial-gradient(circle,#111 0 7px,transparent 8px) left center/35px 15px repeat-x;
+}
+.track-lines{
+  position:absolute;
+  bottom:10px;left:0;right:0;
+  height:4px;
+  background:#aaa;
+  box-shadow:0 8px 0 #777;
+}
+.signal-layout{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  margin:20px 0;
+}
+.signal{
+  border:1px solid #ffffff24;
+  border-radius:7px;
+  padding:13px 7px;
+  text-align:center;
+  background:#11131a;
+}
+.signal strong{
+  display:block;
+  font-size:19px;
+  margin-bottom:9px;
+  color:#ddd;
+}
+.signal-light{
+  width:26px;height:26px;border-radius:50%;
+  background:#383a42;
+  margin:0 auto 10px;
+  box-shadow:inset 0 0 8px #000;
+}
+.signal-light.green{background:#45d78e;box-shadow:0 0 15px #45d78e88}
+.signal-light.red{background:#d64a50;box-shadow:0 0 15px #d64a5088}
+.signal select{
+  width:100%;
+  background:#1b1d25;
+  border:1px solid #555761;
+  color:white;
+  padding:8px 3px;
+  border-radius:4px;
+  font-size:11px;
+}
+.clock-scene{
+  min-height:270px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle,#34333a,#15161d 72%);
+  border:1px solid #ffffff20;
+  border-radius:8px;
+}
+.clock{
+  width:220px;height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle,#e7dfc9 0%,#bdb39b 75%,#746a59 100%);
+  border:10px solid #65513c;
+  box-shadow:0 0 0 5px #29231d,0 12px 30px #0009;
+  position:relative;
+}
+.clock::before{
+  content:"";
+  position:absolute;inset:12px;
+  border:1px solid #887b64;
+  border-radius:50%;
+}
+.clock-center{
+  width:12px;height:12px;border-radius:50%;
+  background:#3a3025;
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%);
+  z-index:3;
+}
+.clock-number{
+  position:absolute;
+  color:#32291f;
+  font-family:Georgia,serif;
+  font-weight:bold;
+  font-size:18px;
+  transform:translate(-50%,-50%);
+}
+.hand{
+  position:absolute;
+  left:50%;top:50%;
+  transform-origin:bottom center;
+  background:#342b21;
+  border-radius:4px;
+  z-index:2;
+}
+.hand.hour{width:6px;height:55px;margin-left:-3px;margin-top:-55px;transform:rotate(222.5deg)}
+.hand.minute{width:3px;height:82px;margin-left:-1.5px;margin-top:-82px;transform:rotate(150deg)}
+.final-platform{
+  min-height:220px;
+  background:linear-gradient(#1b2330,#11141a);
+  border:1px solid #ffffff20;
+  border-radius:8px;
+  position:relative;
+  overflow:hidden;
+  padding:22px;
+}
+.platform-sign{
+  background:#eee8d7;color:#29251f;
+  width:max-content;max-width:100%;
+  padding:12px 20px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin:0 auto 28px;
+  box-shadow:0 5px 15px #0007;
+}
+.platform-rails{
+  position:absolute;
+  bottom:26px;left:0;right:0;
+  height:5px;
+  background:#aaa;
+  box-shadow:0 12px 0 #777;
+}
+.platform-light{
+  width:10px;height:10px;
+  border-radius:50%;
+  background:#e9d99b;
+  box-shadow:0 0 20px #e9d99b;
+  position:absolute;top:15px;right:20px;
+}
+.modal{
+  display:none;
+  position:fixed;inset:0;
+  background:#050609e8;
+  z-index:30;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+}
+.modal.show{display:flex}
+.modal-card{
+  width:min(480px,100%);
+  background:#1b1d25;
+  border:1px solid #ffffff25;
+  border-radius:10px;
+  padding:28px;
+  box-shadow:0 20px 70px #000;
+  text-align:center;
+}
+.modal-card h2{
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:29px;
+}
+.modal-card p{color:#bbb;line-height:1.7;font-size:13px}
+#toast{
+  position:fixed;
+  left:50%;bottom:22px;
+  transform:translate(-50%,20px);
+  background:#242630;
+  border:1px solid #ffffff25;
+  padding:12px 18px;
+  border-radius:6px;
+  color:#eee;
+  z-index:50;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+  font-size:12px;
+  box-shadow:0 8px 30px #0008;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){
+  header{padding:0 13px;height:62px}
+  .header-right{gap:9px}
+  .brand{font-size:13px;letter-spacing:1px}
+  .brand img{width:34px;height:34px}
+  .door-number{font-size:35px}
+  main{width:94%;margin-top:20px}
+  .topline{align-items:flex-start}
+  .progress-wrap{width:120px}
+  .room-content{padding:15px}
+  .grid-two,.station-scene{grid-template-columns:1fr}
+  .grid-three{grid-template-columns:1fr}
+  .signal-layout{gap:5px}
+  .signal{padding:10px 3px}
+  .signal select{font-size:10px}
+  .book{padding:25px 22px}
+  .book::before{display:none}
+}
+@media(max-width:420px){
+  .header-right span:first-child{display:none}
+  .progress-wrap{max-width:40%}
+  .signal strong{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images.png" alt="LOCKEDDOORS">
+    <div>LOCKEDDOORS<small>ONLINE ESCAPE EXPERIENCE</small></div>
+  </div>
+  <div class="header-right">
+    <span>DER BAHNHOF DER LETZTEN ABFAHRT</span>
+    <div class="door-number">8</div>
+  </div>
+</header>
+
+<main>
+  <div class="topline">
+    <div>
+      <div class="eyebrow">Tür 08 · Verlassener Bahnhof</div>
+      <h1>Der Bahnhof der letzten Abfahrt</h1>
+      <div class="subtitle">Manche Züge fahren nur ein einziges Mal.</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Fortschritt</span>
+        <span id="progressText">0 / 4</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="room">
+    <div class="room-content">
+
+      <!-- ABSCHNITT 1 -->
+      <section class="section active" id="stage1">
+        <div class="room-heading">
+          <h2>Die alte Bahnhofshalle</h2>
+          <div class="room-tag">BEREICH 01 / FAHRPLAN</div>
+        </div>
+
+        <div class="station-scene">
+          <div class="panel">
+            <div class="panel-title">Der letzte Fahrplan</div>
+            <p class="muted">
+              Der Fahrplan hängt schief an der Wand. Die Tinte ist an vielen
+              Stellen verblasst. Vier Zielorte sind noch lesbar – doch die
+              Reihenfolge der Abfahrten scheint durcheinandergeraten zu sein.
+            </p>
+
+            <div class="notice">
+              Auf dem Rand steht handschriftlich:
+              <br><br>
+              „Der Wald kommt vor dem Hafen. Berlin liegt vor allen anderen.
+              Das Gebirge ist das letzte Ziel. Der Hafen folgt unmittelbar
+              auf den Wald.“
+            </div>
+
+            <table class="timetable">
+              <thead>
+                <tr><th>ABFAHRT</th><th>ZIEL</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>06:10</td>
+                  <td>
+                    <select id="route1">
+                      <option value="">Ziel auswählen</option>
+                      <option>Berlin</option><option>Wald</option>
+                      <option>Hafen</option><option>Gebirge</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>07:25</td>
+                  <td>
+                    <select id="route2">
+                      <option value="">Ziel auswählen</option>
+                      <option>Berlin</option><option>Wald</option>
+                      <option>Hafen</option><option>Gebirge</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>08:40</td>
+                  <td>
+                    <select id="route3">
+                      <option value="">Ziel auswählen</option>
+                      <option>Berlin</option><option>Wald</option>
+                      <option>Hafen</option><option>Gebirge</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td>10:15</td>
+                  <td>
+                    <select id="route4">
+                      <option value="">Ziel auswählen</option>
+                      <option>Berlin</option><option>Wald</option>
+                      <option>Hafen</option><option>Gebirge</option>
+                    </select>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="feedback" id="routeFeedback"></div>
+            <button class="action" onclick="checkRoute()">Fahrplan bestätigen</button>
+          </div>
+
+          <div class="train-visual">
+            <div class="station-sign">BAHNHOF · 1924</div>
+            <div class="train"></div>
+            <div class="track-lines"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABSCHNITT 2 -->
+      <section class="section" id="stage2">
+        <div class="room-heading">
+          <h2>Das verlassene Stellwerk</h2>
+          <div class="room-tag">BEREICH 02 / SIGNALE</div>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Die Signalsteuerung</div>
+            <p class="muted">
+              Fünf Signale stehen auf dem Bedienpult. Der alte Stellwerker
+              hat eine Notiz hinterlassen. Die Lampen müssen in die richtige
+              Stellung gebracht werden.
+            </p>
+            <div class="notice">
+              „A und D weisen den Weg für freie Fahrt.
+              B, C und E müssen Halt zeigen.
+              Erst wenn alle fünf Signale stimmen, darf der Hauptschalter
+              betätigt werden.“
+            </div>
+            <div class="muted">
+              Grün bedeutet freie Fahrt. Rot bedeutet Halt.
+              Die Buchstaben stehen für die fünf Signalabschnitte.
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Signalpult</div>
+            <div class="signal-layout">
+              <div class="signal">
+                <strong>A</strong>
+                <div class="signal-light" id="lightA"></div>
+                <select id="sigA" onchange="paintSignals()">
+                  <option value="">?</option>
+                  <option value="green">Grün</option>
+                  <option value="red">Rot</option>
+                </select>
+              </div>
+              <div class="signal">
+                <strong>B</strong>
+                <div class="signal-light" id="lightB"></div>
+                <select id="sigB" onchange="paintSignals()">
+                  <option value="">?</option>
+                  <option value="green">Grün</option>
+                  <option value="red">Rot</option>
+                </select>
+              </div>
+              <div class="signal">
+                <strong>C</strong>
+                <div class="signal-light" id="lightC"></div>
+                <select id="sigC" onchange="paintSignals()">
+                  <option value="">?</option>
+                  <option value="green">Grün</option>
+                  <option value="red">Rot</option>
+                </select>
+              </div>
+              <div class="signal">
+                <strong>D</strong>
+                <div class="signal-light" id="lightD"></div>
+                <select id="sigD" onchange="paintSignals()">
+                  <option value="">?</option>
+                  <option value="green">Grün</option>
+                  <option value="red">Rot</option>
+                </select>
+              </div>
+              <div class="signal">
+                <strong>E</strong>
+                <div class="signal-light" id="lightE"></div>
+                <select id="sigE" onchange="paintSignals()">
+                  <option value="">?</option>
+                  <option value="green">Grün</option>
+                  <option value="red">Rot</option>
+                </select>
+              </div>
+            </div>
+            <div class="feedback" id="signalFeedback"></div>
+            <button class="action" onclick="checkSignals()">Stellwerk aktivieren</button>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:18px">
+          Als du dich über das Pult beugst, hörst du ein leises Knacken aus
+          dem Lautsprecher. Auf dem kleinen Display erscheint kurz:
+          „DER ZUG WARTET NICHT.“
+        </div>
+      </section>
+
+      <!-- ABSCHNITT 3 -->
+      <section class="section" id="stage3">
+        <div class="room-heading">
+          <h2>Die Uhr des Bahnhofsvorstehers</h2>
+          <div class="room-tag">BEREICH 03 / ZEIT</div>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Die stehengebliebene Zeit</div>
+            <p class="muted">
+              Im Büro des Bahnhofsvorstehers steht eine riesige Uhr.
+              Sie ist stehengeblieben. Daneben liegt ein Zettel mit einer
+              letzten Notiz.
+            </p>
+            <div class="notice">
+              „Der große Zeiger steht auf der Fünf.
+              Der kleine Zeiger ist genau zwischen Sieben und Acht.
+              Die Zeit muss stimmen, bevor die letzte Abfahrt freigegeben wird.“
+            </div>
+            <p class="muted">
+              Stelle die Uhrzeit ein. Verwende das 24-Stunden-Format.
+            </p>
+            <div class="grid-two">
+              <div>
+                <label class="muted">Stunde</label>
+                <input type="number" id="clockHour" min="0" max="23" placeholder="HH">
+              </div>
+              <div>
+                <label class="muted">Minute</label>
+                <input type="number" id="clockMinute" min="0" max="59" placeholder="MM">
+              </div>
+            </div>
+            <div class="feedback" id="clockFeedback"></div>
+            <button class="action" onclick="checkClock()">Uhr einstellen</button>
+          </div>
+
+          <div class="clock-scene">
+            <div class="clock">
+              <span class="clock-number" style="left:50%;top:10%">12</span>
+              <span class="clock-number" style="left:70%;top:15%">1</span>
+              <span class="clock-number" style="left:85%;top:30%">2</span>
+              <span class="clock-number" style="left:90%;top:50%">3</span>
+              <span class="clock-number" style="left:85%;top:70%">4</span>
+              <span class="clock-number" style="left:70%;top:85%">5</span>
+              <span class="clock-number" style="left:50%;top:90%">6</span>
+              <span class="clock-number" style="left:30%;top:85%">7</span>
+              <span class="clock-number" style="left:15%;top:70%">8</span>
+              <span class="clock-number" style="left:10%;top:50%">9</span>
+              <span class="clock-number" style="left:15%;top:30%">10</span>
+              <span class="clock-number" style="left:30%;top:15%">11</span>
+              <div class="hand hour"></div>
+              <div class="hand minute"></div>
+              <div class="clock-center"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABSCHNITT 4 -->
+      <section class="section" id="stage4">
+        <div class="room-heading">
+          <h2>Gleis 3 – Die letzte Abfahrt</h2>
+          <div class="room-tag">BEREICH 04 / FINALE</div>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Die letzte Durchsage</div>
+            <p class="muted">
+              Das Stellwerk ist bereit. Die Uhr läuft wieder.
+              Am Ende des Bahnsteigs leuchtet eine alte Anzeigetafel auf.
+              Nur noch eine einzige Information fehlt.
+            </p>
+            <div class="notice">
+              „Die letzte Abfahrt findet auf dem Gleis statt,
+              dessen Nummer zwischen zwei geraden Gleisen liegt.
+              Es ist weder Gleis 1 noch Gleis 5.“
+            </div>
+            <p class="muted">
+              Welches Gleis ist gemeint? Trage die Nummer ein.
+            </p>
+            <input type="number" id="platformNumber" min="1" max="5" placeholder="Gleisnummer">
+            <div class="feedback" id="platformFeedback"></div>
+            <button class="action" onclick="checkPlatform()">Letzte Abfahrt freigeben</button>
+          </div>
+
+          <div class="final-platform">
+            <div class="platform-light"></div>
+            <div class="platform-sign">GLEIS 3 · ABFAHRT</div>
+            <div class="muted" style="text-align:center">
+              Letzter Zug<br>
+              Ziel unbekannt<br>
+              Abfahrt: einmalig
+            </div>
+            <div class="platform-rails"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<!-- BUCH -->
+<div class="book-overlay" id="bookOverlay">
+  <div class="book">
+    <div class="book-inner">
+      <h2>Der Bahnhof der letzten Abfahrt</h2>
+      <p>
+        Du stehst vor einem verlassenen Bahnhof. Der Wind zieht durch die
+        leeren Hallen. Eine alte Anzeigetafel flackert, obwohl hier seit
+        Jahrzehnten kein Strom mehr sein dürfte.
+      </p>
+      <p>
+        Vier Bereiche sind noch aktiv: der Fahrplan, das Stellwerk,
+        die Uhr des Bahnhofsvorstehers und der letzte Bahnsteig.
+      </p>
+      <p>
+        In jedem Bereich wartet eine Aufgabe. Finde heraus, was hier
+        geschehen ist, bringe die Anlage wieder in Betrieb und erreiche
+        die letzte Abfahrt.
+      </p>
+      <p>
+        Die Hinweise sind im Bahnhof verteilt. Sie gehören zusammen.
+        Nimm dir Zeit – und übersieh keine Einzelheit.
+      </p>
+      <div class="book-foot">
+        <button onclick="startGame()">Bahnhof betreten</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ERFOLG -->
+<div class="modal" id="successModal">
+  <div class="modal-card">
+    <div class="eyebrow">ABFAHRT BESTÄTIGT</div>
+    <h2>Der Zug fährt.</h2>
+    <p>
+      Die Lampen am Bahnsteig leuchten auf. Aus der Ferne ertönt das
+      Geräusch eines anfahrenden Zuges. Die Anzeigetafel wird schwarz.
+      Auf dem Bahnsteig bleibt nur eine offene Tür zurück.
+    </p>
+    <p class="success-text">TÜR 8 ERFOLGREICH GEÖFFNET</p>
+    <button class="action" onclick="location.href='door9.html'">Weiter zu Tür 9</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<audio id="backgroundMusic" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop preload="auto"></audio>
+<audio id="horrorSound" src="jonasblakewood-horror-intro-654080.mp3" preload="auto"></audio>
+<audio id="trainSound" src="kauasilbershlachparodes-train-493986.mp3" preload="auto"></audio>
+
+<script>
+const music = document.getElementById("backgroundMusic");
+const horrorSound = document.getElementById("horrorSound");
+const trainSound = document.getElementById("trainSound");
+
+music.volume = 0.32;
+horrorSound.volume = 0.48;
+trainSound.volume = 0.58;
+
+let currentStage = 1;
+let completed = [false,false,false,false];
+let horrorPlayed = false;
+let trainPlayed = false;
+let gameStarted = false;
+
+function startGame(){
+  document.getElementById("bookOverlay").style.display="none";
+  gameStarted = true;
+  music.play().catch(()=>{});
+  playHorrorOnce();
+}
+
+function tryMusic(){
+  if(!gameStarted)return;
+  if(music.paused)music.play().catch(()=>{});
+}
+document.addEventListener("pointerdown",tryMusic,{once:true});
+document.addEventListener("keydown",tryMusic,{once:true});
+
+function playHorrorOnce(){
+  if(horrorPlayed)return;
+  horrorPlayed=true;
+  horrorSound.currentTime=0;
+  horrorSound.play().catch(()=>{});
+}
+
+function playTrainOnce(){
+  if(trainPlayed)return;
+  trainPlayed=true;
+  trainSound.currentTime=0;
+  trainSound.play().catch(()=>{});
+}
+
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"),2600);
+}
+
+function updateProgress(){
+  const count=completed.filter(Boolean).length;
+  document.getElementById("progressText").textContent=count+" / 4";
+  document.getElementById("progressFill").style.width=(count/4*100)+"%";
+}
+
+function showStage(number){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("stage"+number).classList.add("active");
+  currentStage=number;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function completeStage(number){
+  completed[number-1]=true;
+  updateProgress();
+  if(number<4){
+    toast("Bereich abgeschlossen. Der nächste Bereich ist freigegeben.");
+    setTimeout(()=>showStage(number+1),900);
+  }
+}
+
+function checkRoute(){
+  const values=[
+    document.getElementById("route1").value,
+    document.getElementById("route2").value,
+    document.getElementById("route3").value,
+    document.getElementById("route4").value
+  ];
+  const feedback=document.getElementById("routeFeedback");
+
+  if(values.some(v=>!v)){
+    feedback.textContent="Nicht alle Abfahrten sind eingetragen.";
+    feedback.className="feedback danger-text";
+    return;
+  }
+  if(new Set(values).size!==4){
+    feedback.textContent="Ein Ziel wurde mehrfach eingetragen. Jedes Ziel kommt nur einmal vor.";
+    feedback.className="feedback danger-text";
+    return;
+  }
+  const correct=["Berlin","Wald","Hafen","Gebirge"];
+  if(values.every((v,i)=>v===correct[i])){
+    feedback.textContent="Fahrplan rekonstruiert. Die erste Anzeige leuchtet auf: 4.";
+    feedback.className="feedback success-text";
+    completeStage(1);
+  }else{
+    feedback.textContent="Die Reihenfolge stimmt noch nicht. Lies die Notiz am Rand erneut.";
+    feedback.className="feedback danger-text";
+  }
+}
+
+function paintSignals(){
+  ["A","B","C","D","E"].forEach(letter=>{
+    const value=document.getElementById("sig"+letter).value;
+    const light=document.getElementById("light"+letter);
+    light.className="signal-light";
+    if(value==="green")light.classList.add("green");
+    if(value==="red")light.classList.add("red");
+  });
+}
+
+function checkSignals(){
+  const values=["A","B","C","D","E"].map(l=>document.getElementById("sig"+l).value);
+  const feedback=document.getElementById("signalFeedback");
+  if(values.some(v=>!v)){
+    feedback.textContent="Einige Signale sind noch nicht eingestellt.";
+    feedback.className="feedback danger-text";
+    return;
+  }
+  const correct=["green","red","red","green","red"];
+  if(values.every((v,i)=>v===correct[i])){
+    feedback.textContent="Alle Signale stehen richtig. Die zweite Anzeige zeigt: 2.";
+    feedback.className="feedback success-text";
+    completeStage(2);
+  }else{
+    feedback.textContent="Das Stellwerk meldet eine falsche Signalstellung.";
+    feedback.className="feedback danger-text";
+  }
+}
+
+function checkClock(){
+  const hour=document.getElementById("clockHour").value;
+  const minute=document.getElementById("clockMinute").value;
+  const feedback=document.getElementById("clockFeedback");
+
+  if(hour===""||minute===""){
+    feedback.textContent="Stunde und Minute fehlen noch.";
+    feedback.className="feedback danger-text";
+    return;
+  }
+
+  if(Number(hour)===7&&Number(minute)===25){
+    feedback.textContent="Die Bahnhofsuhr beginnt wieder zu laufen. Die dritte Anzeige zeigt: 7.";
+    feedback.className="feedback success-text";
+    completeStage(3);
+  }else{
+    feedback.textContent="Die Zeiger stehen noch nicht auf der gesuchten Zeit.";
+    feedback.className="feedback danger-text";
+  }
+}
+
+function checkPlatform(){
+  const value=document.getElementById("platformNumber").value;
+  const feedback=document.getElementById("platformFeedback");
+
+  if(value===""){
+    feedback.textContent="Welche Gleisnummer soll freigegeben werden?";
+    feedback.className="feedback danger-text";
+    return;
+  }
+
+  if(Number(value)===3){
+    feedback.textContent="Gleis 3 ist freigegeben. Die letzte Abfahrt beginnt.";
+    feedback.className="feedback success-text";
+    completed[3]=true;
+    updateProgress();
+    playTrainOnce();
+    music.pause();
+    setTimeout(()=>{
+      document.getElementById("successModal").classList.add("show");
+    },1300);
+  }else{
+    feedback.textContent="Dieses Gleis ist nicht für die letzte Abfahrt vorgesehen.";
+    feedback.className="feedback danger-text";
+  }
+}
+</script>
+
+</body>
+</html>
