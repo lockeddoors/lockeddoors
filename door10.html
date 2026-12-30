@@ -1,0 +1,985 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 10 | Die Mega Party der Hits</title>
+<style>
+:root{
+  --red:#bf1532;
+  --gold:#f2c94c;
+  --pink:#ff4384;
+  --blue:#52baff;
+  --green:#52df9c;
+  --dark:#090a10;
+  --panel:#171923;
+  --muted:#a9aab3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#08090e;
+  color:#f6f4f0;
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  height:68px;
+  background:#fff;
+  color:#24242a;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  position:relative;
+  z-index:5;
+  box-shadow:0 3px 18px #0008;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.brand img{width:42px;height:42px;object-fit:contain}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#777;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:20px;font-size:11px;color:#777}
+.door-number{
+  color:var(--gold);font-size:43px;font-weight:900;line-height:1;
+  text-shadow:0 0 15px #f2c94c66;animation:pulse 2.4s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);text-shadow:0 0 10px #f2c94c44}
+  50%{transform:scale(1.09);text-shadow:0 0 25px #f2c94caa}
+}
+main{width:min(1200px,94%);margin:25px auto 60px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.eyebrow{color:var(--gold);font-size:10px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(28px,5vw,45px);margin:7px 0}
+.subtitle{font-size:13px;color:var(--muted)}
+.progress-wrap{width:210px;max-width:35%}
+.progress-label{display:flex;justify-content:space-between;color:#aaa;font-size:10px;margin-bottom:7px;text-transform:uppercase;letter-spacing:1px}
+.progress-track{height:5px;background:#30313a;border-radius:8px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--pink),var(--gold));transition:width .5s}
+.basement{
+  position:relative;overflow:hidden;border:1px solid #ffffff20;border-radius:12px;
+  min-height:690px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#4b263d 0%,transparent 42%),
+    radial-gradient(ellipse at 10% 45%,#152e45 0%,transparent 40%),
+    radial-gradient(ellipse at 90% 50%,#3e1a31 0%,transparent 40%),
+    linear-gradient(160deg,#191821,#090a10 75%);
+  box-shadow:0 25px 80px #000b;
+}
+.basement:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 54px,#ffffff0a 55px 57px),
+    repeating-linear-gradient(90deg,transparent 0 100px,#ffffff07 101px 103px);
+}
+.beam{
+  position:absolute;top:-150px;width:150px;height:600px;filter:blur(28px);
+  opacity:.22;transform-origin:top center;pointer-events:none;
+}
+.beam.one{left:10%;background:linear-gradient(#ff3c8b,transparent);transform:rotate(22deg);animation:beamMove 5s infinite alternate}
+.beam.two{right:12%;background:linear-gradient(#47aaff,transparent);transform:rotate(-20deg);animation:beamMove 4s infinite alternate-reverse}
+@keyframes beamMove{to{transform:rotate(-15deg) translateX(100px)}}
+.stage{position:relative;z-index:1;padding:22px}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.stage-title{font-family:Georgia,serif;font-size:23px}
+.live{color:#ff657c;font-size:10px;letter-spacing:2px;font-weight:bold}
+.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff345d;margin-right:8px;box-shadow:0 0 12px #ff345d;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.section{display:none;animation:fade .4s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel{
+  background:#171923eF;border:1px solid #ffffff19;border-radius:9px;
+  padding:19px;box-shadow:0 12px 30px #0005;
+}
+.panel-title{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:bold;text-transform:uppercase;margin-bottom:12px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button.action{
+  background:linear-gradient(135deg,#d51c42,#8e102d);color:#fff;
+  border:1px solid #ff6a8a66;border-radius:5px;padding:13px 20px;
+  font-weight:bold;letter-spacing:.5px;box-shadow:0 5px 20px #bf153244;
+  transition:.2s;
+}
+button.action:hover{filter:brightness(1.2);transform:translateY(-2px)}
+button.secondary{
+  background:#30323d;color:#eee;border:1px solid #ffffff20;
+  border-radius:5px;padding:10px 15px;
+}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+.feedback{min-height:23px;font-size:12px;margin-top:12px;color:#eacb72}
+.good{color:var(--green)!important}
+.bad{color:#ff8585!important}
+.notice{
+  border-left:3px solid var(--gold);background:#f2c94c10;
+  padding:12px 14px;color:#ddd3bf;font-size:12px;line-height:1.7;margin:14px 0;
+}
+.stage-lights{
+  display:flex;justify-content:center;align-items:center;gap:20px;
+  padding:16px;margin-bottom:17px;background:#08090d;border-radius:8px;
+  border:1px solid #ffffff13;
+}
+.bulb{width:13px;height:13px;border-radius:50%;background:#363641;box-shadow:0 0 5px #000;transition:.3s}
+.bulb.on:nth-child(odd){background:#ff4384;box-shadow:0 0 20px #ff4384}
+.bulb.on:nth-child(even){background:#52baff;box-shadow:0 0 20px #52baff}
+.show-logo{text-align:center;padding:30px 10px 25px}
+.show-logo .small{font-size:11px;letter-spacing:6px;color:#e9c66e;font-weight:bold}
+.show-logo .big{
+  font-family:Georgia,serif;font-size:clamp(35px,8vw,74px);
+  line-height:1.05;font-weight:bold;text-transform:uppercase;
+  background:linear-gradient(90deg,#ff4b8e,#ffd76c,#55c9ff,#ff4b8e);
+  background-size:250%;color:transparent;background-clip:text;
+  animation:shine 5s linear infinite;
+  text-shadow:0 0 35px #ff438433;
+}
+@keyframes shine{to{background-position:250%}}
+.show-logo .sub{font-size:12px;color:#b8b2bc;letter-spacing:3px;margin-top:12px}
+.scoreboard{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0;
+}
+.score-card{
+  text-align:center;background:#10121a;border:1px solid #ffffff19;
+  padding:13px;border-radius:7px;
+}
+.score-card span{display:block;font-size:9px;color:#aaa;letter-spacing:1.5px;text-transform:uppercase}
+.score-card strong{display:block;font-size:25px;margin-top:6px;color:var(--gold)}
+.host{
+  display:flex;gap:14px;align-items:center;background:#10121a;
+  border:1px solid #ffffff17;padding:15px;border-radius:8px;
+}
+.host-avatar{
+  flex:0 0 55px;width:55px;height:55px;border-radius:50%;
+  display:grid;place-items:center;font-family:Georgia,serif;font-size:27px;
+  background:radial-gradient(circle,#e5b968,#68412e 75%);
+  color:#24190e;border:3px solid #f4d18a;
+}
+.host strong{font-family:Georgia,serif;font-size:17px}
+.host p{margin:5px 0 0;color:#aaa;font-size:12px;line-height:1.5}
+.round-list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
+.round-chip{
+  background:#10121a;border:1px solid #ffffff18;border-radius:6px;
+  padding:12px 5px;text-align:center;color:#aaa;font-size:10px;
+}
+.round-chip b{display:block;color:#f0d17b;font-size:19px;margin-bottom:6px}
+.round-chip.done{border-color:#52df9c88;background:#153126;color:#b7ebd1}
+.round-chip.current{border-color:#ff4384;background:#381b2b;color:white;box-shadow:0 0 20px #ff438433}
+.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.round-label{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.question-count{font-size:11px;color:#aaa}
+.question{
+  font-family:Georgia,serif;font-size:clamp(21px,4vw,30px);
+  line-height:1.35;margin:10px 0 20px;
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.answer{
+  min-height:65px;background:#242632;color:#f4f1ed;
+  border:1px solid #ffffff20;border-radius:7px;padding:13px;
+  text-align:left;font-size:14px;transition:.18s;
+}
+.answer:hover:not(:disabled){background:#353746;border-color:#ff4384;transform:translateY(-2px)}
+.answer.correct{background:#123d2c;border-color:#52df9c;color:#baf5d5}
+.answer.wrong{background:#481d29;border-color:#ff657c;color:#ffd2d9}
+.answer:disabled{opacity:1;cursor:default}
+.timer-wrap{display:flex;align-items:center;gap:12px;margin:17px 0}
+.timer-track{height:7px;background:#30313a;border-radius:9px;overflow:hidden;flex:1}
+.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,#52df9c,#f2c94c,#ff4384);transition:width 1s linear}
+.timer-number{font-size:19px;font-weight:bold;color:var(--gold);width:28px;text-align:center}
+.quiz-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px}
+.points{font-size:12px;color:#aaa}
+.points b{color:var(--gold);font-size:17px}
+.buzzer-area{
+  background:radial-gradient(ellipse at 50% 30%,#3b1a2c,#11121a 70%);
+  border:1px solid #ffffff1d;border-radius:9px;padding:25px;text-align:center;
+}
+.buzzer{
+  width:min(190px,55vw);height:min(190px,55vw);border-radius:50%;
+  border:10px solid #5b1528;background:radial-gradient(circle at 35% 25%,#ff8199,#bf1532 60%,#610d22);
+  color:white;font-weight:900;font-size:24px;letter-spacing:2px;
+  box-shadow:0 12px 0 #430b1a,0 20px 35px #0009,0 0 35px #ff315566;
+  transition:.1s;
+}
+.buzzer:active{transform:translateY(8px);box-shadow:0 4px 0 #430b1a,0 10px 20px #0009}
+.buzzer:disabled{filter:grayscale(.8)}
+.countdown{
+  font-size:clamp(50px,10vw,90px);font-weight:900;color:var(--gold);
+  text-shadow:0 0 30px #f2c94c66;margin:8px;
+}
+.final-code{
+  background:#080a0f;border:1px solid #f2c94c66;border-radius:8px;
+  padding:18px;text-align:center;font-size:29px;letter-spacing:12px;
+  color:var(--gold);font-weight:bold;text-shadow:0 0 15px #f2c94c55;
+}
+input[type=text]{
+  background:#080a0f;border:1px solid #ffffff30;color:white;
+  padding:13px;border-radius:5px;width:100%;font-size:19px;letter-spacing:5px;
+  text-align:center;outline:none;
+}
+input:focus{border-color:var(--gold)}
+.modal{
+  display:none;position:fixed;inset:0;background:#03040aee;z-index:30;
+  align-items:center;justify-content:center;padding:18px;
+}
+.modal.show{display:flex}
+.modal-card{
+  width:min(540px,100%);background:linear-gradient(145deg,#24202d,#11131b);
+  border:1px solid #ffffff30;border-radius:12px;padding:30px;text-align:center;
+  box-shadow:0 20px 100px #000;
+}
+.modal-card h2{font-family:Georgia,serif;font-size:32px;font-weight:normal}
+.modal-card p{color:#bbb;line-height:1.7;font-size:13px}
+.modal-card .trophy{font-size:55px;color:var(--gold);margin:10px}
+.confetti{
+  position:fixed;top:-20px;width:8px;height:14px;z-index:40;
+  animation:fall 3s linear forwards;pointer-events:none;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.book-overlay{
+  position:fixed;inset:0;background:#05060bee;z-index:20;
+  display:flex;justify-content:center;align-items:center;padding:20px;
+}
+.book{
+  width:min(650px,100%);background:#e9dfc5;color:#28231c;
+  padding:34px;border:8px solid #79664a;border-radius:5px;
+  box-shadow:0 25px 100px #000;
+}
+.book h2{font-family:Georgia,serif;text-align:center;font-size:29px;margin:0 0 20px;color:#493b2a}
+.book p{font-family:Georgia,serif;font-size:16px;line-height:1.75}
+.book-foot{text-align:center;margin-top:22px}
+.book button{background:#493b2a;color:#fff;border:0;padding:12px 24px;border-radius:3px}
+#toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+  background:#242630;border:1px solid #ffffff25;padding:12px 18px;
+  border-radius:6px;color:#eee;z-index:50;opacity:0;pointer-events:none;
+  transition:.3s;font-size:12px;box-shadow:0 8px 30px #0008;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.footer-note{text-align:center;color:#656773;font-size:10px;margin-top:17px;letter-spacing:1px}
+@media(max-width:760px){
+  header{height:62px;padding:0 13px}
+  .header-right{gap:9px}
+  .header-right span{display:none}
+  .brand{font-size:13px;letter-spacing:1px}
+  .brand img{width:34px;height:34px}
+  .door-number{font-size:35px}
+  main{margin-top:19px}
+  .topline{align-items:flex-start}
+  .progress-wrap{width:120px}
+  .stage{padding:14px}
+  .grid-two{grid-template-columns:1fr}
+  .round-list{grid-template-columns:repeat(5,1fr)}
+  .round-chip{font-size:8px;padding:9px 2px}
+  .round-chip b{font-size:16px}
+  .answers{grid-template-columns:1fr}
+  .scoreboard{gap:6px}
+  .score-card{padding:10px 4px}
+  .score-card strong{font-size:21px}
+  .book{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images.png" alt="LOCKEDDOORS">
+    <div>LOCKEDDOORS<small>ONLINE ESCAPE EXPERIENCE</small></div>
+  </div>
+  <div class="header-right">
+    <span>DIE MEGA PARTY DER HITS</span>
+    <div class="door-number">10</div>
+  </div>
+</header>
+
+<main>
+  <div class="topline">
+    <div>
+      <div class="eyebrow">Tür 10 · Sonderausgabe</div>
+      <h1>Die Mega Party der Hits</h1>
+      <div class="subtitle">Fünf Runden. Ein Keller. Ein letzter Buzzer.</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Showfortschritt</span><span id="progressText">0 / 5</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="basement">
+    <div class="beam one"></div>
+    <div class="beam two"></div>
+    <div class="stage">
+      <div class="stage-top">
+        <div class="stage-title" id="stageTitle">Willkommen im Keller</div>
+        <div class="live">ON AIR</div>
+      </div>
+
+      <div class="stage-lights" id="stageLights">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span>
+      </div>
+
+      <!-- START -->
+      <section class="section active" id="startScreen">
+        <div class="show-logo">
+          <div class="small">LOCKEDDOORS PRÄSENTIERT</div>
+          <div class="big">MEGA PARTY<br>DER HITS</div>
+          <div class="sub">DIE QUIZSHOW AUS DEM KELLER</div>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Die Sendung</div>
+            <div class="host">
+              <div class="host-avatar">M</div>
+              <div>
+                <strong>Der Showmaster</strong>
+                <p>„Guten Abend, meine Damen und Herren. Willkommen zur lautesten Quizshow dieses Kellers!“</p>
+              </div>
+            </div>
+            <p class="muted">
+              Dich erwarten fünf Runden mit Fragen zu bekannten Hits,
+              Musikgeschichte und Künstlern. Beweise dein Musikgedächtnis
+              und sammle die fünf Zahlen für den Ausgang.
+            </p>
+            <div class="notice">
+              Du kannst allein spielen oder die Fragen gemeinsam mit
+              Freunden und Familie beantworten. Ein Gerät genügt.
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">Der Spielstand</div>
+            <div class="scoreboard">
+              <div class="score-card"><span>Runden</span><strong id="startRounds">0/5</strong></div>
+              <div class="score-card"><span>Punkte</span><strong id="startPoints">0</strong></div>
+              <div class="score-card"><span>Rekord</span><strong>20</strong></div>
+            </div>
+            <div class="panel-title">Der Ablauf</div>
+            <div class="round-list">
+              <div class="round-chip"><b>01</b>Warm-up</div>
+              <div class="round-chip"><b>02</b>Jahrzehnte</div>
+              <div class="round-chip"><b>03</b>Hitwissen</div>
+              <div class="round-chip"><b>04</b>Buzzer</div>
+              <div class="round-chip"><b>05</b>Finale</div>
+            </div>
+            <button class="action" style="width:100%" onclick="beginShow()">SHOW STARTEN</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="section" id="quizScreen">
+        <div class="quiz-head">
+          <div>
+            <div class="round-label" id="roundLabel">RUNDE 1</div>
+            <div class="stage-title" id="roundName">Das Warm-up</div>
+          </div>
+          <div class="question-count" id="questionCount">FRAGE 1 / 4</div>
+        </div>
+
+        <div class="scoreboard">
+          <div class="score-card"><span>Gesamtpunkte</span><strong id="totalScore">0</strong></div>
+          <div class="score-card"><span>Rundenpunkte</span><strong id="roundScore">0</strong></div>
+          <div class="score-card"><span>Richtige Antworten</span><strong id="correctCount">0</strong></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title" id="questionCategory">MUSIKWISSEN</div>
+          <div class="question" id="questionText">Frage erscheint hier.</div>
+          <div class="answers" id="answerButtons"></div>
+          <div class="timer-wrap">
+            <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+            <div class="timer-number" id="timerNumber">20</div>
+          </div>
+          <div class="quiz-bottom">
+            <div class="points">Punkte für richtige Antwort: <b>1</b></div>
+            <div class="feedback" id="questionFeedback"></div>
+          </div>
+          <button class="action" id="nextQuestionBtn" style="display:none;width:100%;margin-top:16px" onclick="nextQuestion()">WEITER</button>
+        </div>
+      </section>
+
+      <!-- BUZZER -->
+      <section class="section" id="buzzerScreen">
+        <div class="stage-title" style="text-align:center;margin-bottom:8px">Die Buzzer-Challenge</div>
+        <p class="muted" style="text-align:center">Jetzt zählt deine Reaktion. Warte auf das Signal und drücke dann so schnell wie möglich den Buzzer.</p>
+        <div class="buzzer-area">
+          <div class="panel-title">Bereit machen</div>
+          <div class="countdown" id="buzzerCountdown">3</div>
+          <button class="buzzer" id="buzzerButton" onclick="pressBuzzer()" disabled>BUZZER</button>
+          <div class="feedback" id="buzzerFeedback">Der Buzzer ist noch gesperrt.</div>
+          <div class="muted" id="buzzerInstruction">Das Signal kommt nicht sofort. Nicht schummeln.</div>
+        </div>
+        <div class="scoreboard">
+          <div class="score-card"><span>Reaktionszeit</span><strong id="reactionTime">--</strong></div>
+          <div class="score-card"><span>Bonus</span><strong id="reactionBonus">0</strong></div>
+          <div class="score-card"><span>Status</span><strong id="buzzerStatus">BEREIT</strong></div>
+        </div>
+        <button class="action" id="buzzerContinue" style="display:none;width:100%" onclick="finishBuzzer()">ZUR NÄCHSTEN RUNDE</button>
+      </section>
+
+      <!-- RUNDENENDE -->
+      <section class="section" id="roundEndScreen">
+        <div class="show-logo">
+          <div class="small" id="roundEndEyebrow">RUNDE ABGESCHLOSSEN</div>
+          <div class="big" id="roundEndTitle">STARK!</div>
+          <div class="sub" id="roundEndSubtitle">Du hast die Runde geschafft.</div>
+        </div>
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Dein Ergebnis</div>
+            <div class="scoreboard">
+              <div class="score-card"><span>Richtig</span><strong id="endCorrect">0/4</strong></div>
+              <div class="score-card"><span>Punkte</span><strong id="endPoints">0</strong></div>
+              <div class="score-card"><span>Codezahl</span><strong id="endDigit">?</strong></div>
+            </div>
+            <div class="notice" id="digitNotice">Deine Zahl wurde freigeschaltet.</div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Deine Code-Sammlung</div>
+            <div class="final-code" id="collectedCode">_ _ _ _ _</div>
+            <p class="muted">Jede bestandene Runde liefert eine Zahl. Merke dir die Reihenfolge.</p>
+            <button class="action" style="width:100%" onclick="continueAfterRound()">WEITER</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINALE -->
+      <section class="section" id="finalScreen">
+        <div class="show-logo">
+          <div class="small">DIE LETZTE RUNDE</div>
+          <div class="big">DAS FINALE</div>
+          <div class="sub">DER KELLER WARTET AUF DEINE ENTSCHEIDUNG</div>
+        </div>
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Der letzte Zahlencode</div>
+            <p class="muted">
+              Alle fünf Runden sind abgeschlossen. Auf dem Bildschirm
+              erscheinen die fünf Zahlen, die du gesammelt hast.
+              Gib sie in der Reihenfolge der Show ein.
+            </p>
+            <div class="final-code" id="finalClue">_ _ _ _ _</div>
+            <div style="margin-top:18px">
+              <input type="text" id="finalInput" maxlength="5" inputmode="numeric" placeholder="FÜNFSTELLIGER CODE">
+            </div>
+            <div class="feedback" id="finalFeedback"></div>
+            <button class="action" style="width:100%;margin-top:12px" onclick="checkFinal()">AUSGANG ÖFFNEN</button>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Die letzte Ansage</div>
+            <div class="host">
+              <div class="host-avatar">M</div>
+              <div>
+                <strong>Der Showmaster</strong>
+                <p>„Das war eine unglaubliche Show. Aber eine Sache fehlt noch: Der letzte Code. Und dann gehört die Bühne euch!“</p>
+              </div>
+            </div>
+            <div class="notice">
+              Die fünf Zahlen stammen aus den fünf Runden.
+              Die Reihenfolge ist dieselbe wie auf deinem Spielplan.
+            </div>
+            <div class="scoreboard">
+              <div class="score-card"><span>Gesamtpunkte</span><strong id="finalPoints">0</strong></div>
+              <div class="score-card"><span>Runden</span><strong>5/5</strong></div>
+              <div class="score-card"><span>Showstatus</span><strong>LIVE</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+  <div class="footer-note">LOCKEDDOORS · DIE MEGA PARTY DER HITS · SONDERAUSGABE 10</div>
+</main>
+
+<div class="book-overlay" id="bookOverlay">
+  <div class="book">
+    <h2>Die Mega Party der Hits</h2>
+    <p>
+      Du findest eine unscheinbare Kellertür. Dahinter hörst du Stimmen,
+      Applaus und das dumpfe Wummern einer Showanlage.
+    </p>
+    <p>
+      Als du den Raum betrittst, geht das Licht an. Eine kleine Bühne,
+      mehrere Scheinwerfer und ein riesiger Bildschirm warten auf dich.
+      Auf dem Bildschirm steht: „DIE MEGA PARTY DER HITS“.
+    </p>
+    <p>
+      Die Tür hinter dir ist verriegelt. Der Showmaster erklärt:
+      Nur wer die fünf Runden besteht und den letzten Code findet,
+      darf den Keller wieder verlassen.
+    </p>
+    <p>
+      Die Show beginnt. Und diesmal gibt es keine zweite Chance
+      für einen schlechten Musikgeschmack.
+    </p>
+    <div class="book-foot">
+      <button onclick="closeBook()">SHOW BETRETEN</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="successModal">
+  <div class="modal-card">
+    <div class="trophy">★</div>
+    <div class="eyebrow">SHOW BEENDET</div>
+    <h2>Das war die Mega Party!</h2>
+    <p>
+      Die Anlage fährt hoch, die Scheinwerfer leuchten und der Keller
+      verwandelt sich in eine letzte große Siegerehrung.
+      Der Ausgang öffnet sich.
+    </p>
+    <p class="good" id="finalScoreText">Du hast die Show geschafft!</p>
+    <button class="action" onclick="location.href='door11.html'">WEITER ZU TÜR 11</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* -------------------------------------------------------
+   SHOW-SOUNDS: werden lokal im Browser erzeugt
+------------------------------------------------------- */
+let audioContext=null;
+function sound(type){
+  try{
+    if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioContext.state==="suspended")audioContext.resume();
+    const now=audioContext.currentTime;
+    const osc=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    osc.connect(gain);gain.connect(audioContext.destination);
+    if(type==="correct"){
+      osc.type="sine";
+      osc.frequency.setValueAtTime(660,now);
+      osc.frequency.exponentialRampToValueAtTime(990,now+.16);
+      gain.gain.setValueAtTime(.12,now);
+      gain.gain.exponentialRampToValueAtTime(.001,now+.35);
+      osc.start(now);osc.stop(now+.36);
+    }else if(type==="wrong"){
+      osc.type="sawtooth";
+      osc.frequency.setValueAtTime(180,now);
+      osc.frequency.exponentialRampToValueAtTime(75,now+.3);
+      gain.gain.setValueAtTime(.09,now);
+      gain.gain.exponentialRampToValueAtTime(.001,now+.35);
+      osc.start(now);osc.stop(now+.36);
+    }else if(type==="tick"){
+      osc.type="square";osc.frequency.value=720;
+      gain.gain.setValueAtTime(.035,now);
+      gain.gain.exponentialRampToValueAtTime(.001,now+.07);
+      osc.start(now);osc.stop(now+.08);
+    }else if(type==="buzzer"){
+      osc.type="sawtooth";osc.frequency.value=100;
+      gain.gain.setValueAtTime(.15,now);
+      gain.gain.setValueAtTime(.15,now+.3);
+      gain.gain.exponentialRampToValueAtTime(.001,now+.7);
+      osc.start(now);osc.stop(now+.72);
+    }else if(type==="fanfare"){
+      osc.type="triangle";
+      osc.frequency.setValueAtTime(523,now);
+      osc.frequency.setValueAtTime(659,now+.14);
+      osc.frequency.setValueAtTime(784,now+.28);
+      osc.frequency.setValueAtTime(1046,now+.42);
+      gain.gain.setValueAtTime(.12,now);
+      gain.gain.exponentialRampToValueAtTime(.001,now+.9);
+      osc.start(now);osc.stop(now+.92);
+    }else if(type==="start"){
+      osc.type="square";
+      osc.frequency.setValueAtTime(220,now);
+      osc.frequency.exponentialRampToValueAtTime(880,now+.5);
+      gain.gain.setValueAtTime(.07,now);
+      gain.gain.exponentialRampToValueAtTime(.001,now+.55);
+      osc.start(now);osc.stop(now+.56);
+    }
+  }catch(e){}
+}
+
+/* -------------------------------------------------------
+   QUIZ-INHALTE
+------------------------------------------------------- */
+const rounds=[
+{
+ name:"Das große Warm-up",
+ category:"DIE KLASSIKER",
+ questions:[
+  {q:"Wer veröffentlichte den Welthit „Thriller“?",a:["Prince","Michael Jackson","Elton John","David Bowie"],c:1,why:"„Thriller“ ist ein berühmter Hit von Michael Jackson."},
+  {q:"Welche Gruppe steht hinter „Dancing Queen“?",a:["ABBA","Boney M.","Bee Gees","Queen"],c:0,why:"„Dancing Queen“ wurde von ABBA veröffentlicht."},
+  {q:"Wer war der bekannte Leadsänger der Band Queen?",a:["Mick Jagger","Freddie Mercury","Sting","Phil Collins"],c:1,why:"Freddie Mercury war der Leadsänger von Queen."},
+  {q:"Wie viele Mitglieder hatte ABBA?",a:["Drei","Vier","Fünf","Sechs"],c:1,why:"ABBA bestand aus vier Mitgliedern.",digit:"4"}
+ ],
+ digit:"4"
+},
+{
+ name:"Zurück in die Jahrzehnte",
+ category:"DIE ZEITREISE",
+ questions:[
+  {q:"Wer sang den Hit „99 Luftballons“?",a:["Nena","Nicole","Sandra","C.C. Catch"],c:0,why:"„99 Luftballons“ ist ein Hit von Nena."},
+  {q:"Welche Gruppe veröffentlichte „Wannabe“?",a:["TLC","Destiny's Child","Spice Girls","Atomic Kitten"],c:2,why:"„Wannabe“ war die Debütsingle der Spice Girls."},
+  {q:"„Smells Like Teen Spirit“ stammt von welcher Band?",a:["Oasis","Nirvana","Green Day","Blur"],c:1,why:"Der Song stammt von Nirvana."},
+  {q:"In welchem Jahr erschien „99 Luftballons“? Die letzte Ziffer des Jahres zählt.",a:["1981","1982","1983","1984"],c:2,why:"Der Song erschien 1983. Die letzte Ziffer ist 3.",digit:"3"}
+ ],
+ digit:"3"
+},
+{
+ name:"Hitwissen auf Anschlag",
+ category:"KÜNSTLER UND SONGS",
+ questions:[
+  {q:"Wer singt „Rolling in the Deep“?",a:["Adele","Rihanna","Dua Lipa","Sia"],c:0,why:"„Rolling in the Deep“ ist ein Hit von Adele."},
+  {q:"Welcher Künstler veröffentlichte „Blinding Lights“?",a:["Drake","The Weeknd","Justin Bieber","Bruno Mars"],c:1,why:"„Blinding Lights“ stammt von The Weeknd."},
+  {q:"Wer veröffentlichte „Shape of You“?",a:["Ed Sheeran","Sam Smith","Shawn Mendes","Harry Styles"],c:0,why:"„Shape of You“ ist ein Song von Ed Sheeran."},
+  {q:"Wie viele Saiten hat eine gewöhnliche sechssaitige Gitarre?",a:["Vier","Fünf","Sechs","Sieben"],c:2,why:"Eine gewöhnliche Standardgitarre hat sechs Saiten.",digit:"6"}
+ ],
+ digit:"6"
+},
+{
+ name:"Der große Buzzer",
+ category:"SCHNELL ENTSCHEIDEN",
+ questions:[
+  {q:"Welche Band veröffentlichte „Take On Me“?",a:["a-ha","Duran Duran","Tears for Fears","Depeche Mode"],c:0,why:"„Take On Me“ ist ein bekannter Song der norwegischen Band a-ha."},
+  {q:"Wer sang „Like a Prayer“?",a:["Cyndi Lauper","Madonna","Whitney Houston","Cher"],c:1,why:"„Like a Prayer“ wurde von Madonna veröffentlicht."},
+  {q:"Wer steht hinter dem Song „Y.M.C.A.“?",a:["Village People","Boney M.","The Jacksons","Earth, Wind & Fire"],c:0,why:"„Y.M.C.A.“ ist ein Hit der Village People."},
+  {q:"In welchem Jahr erschien Michael Jacksons Album „Thriller“? Die letzte Ziffer zählt.",a:["1980","1981","1982","1983"],c:2,why:"Das Album „Thriller“ erschien 1982. Die letzte Ziffer ist 2.",digit:"2"}
+ ],
+ digit:"2"
+},
+{
+ name:"Das große Finale",
+ category:"DIE LETZTEN HITS",
+ questions:[
+  {q:"Wessen berühmte Version von „I Will Always Love You“ wurde durch den Film „The Bodyguard“ bekannt?",a:["Dolly Parton","Whitney Houston","Mariah Carey","Celine Dion"],c:1,why:"Whitney Houstons Version wurde durch „The Bodyguard“ weltberühmt."},
+  {q:"Wer veröffentlichte „Poker Face“?",a:["Katy Perry","Lady Gaga","P!nk","Britney Spears"],c:1,why:"„Poker Face“ ist ein Hit von Lady Gaga."},
+  {q:"„Uptown Funk“ ist ein Hit von Mark Ronson mit welchem Sänger?",a:["Bruno Mars","The Weeknd","Pharrell Williams","Justin Timberlake"],c:0,why:"„Uptown Funk“ wurde von Mark Ronson mit Bruno Mars veröffentlicht."},
+  {q:"Wie viele Mitglieder hatte die ursprüngliche Besetzung der Village People?",a:["Vier","Fünf","Sechs","Sieben"],c:2,why:"Die ursprüngliche Besetzung der Village People bestand aus sechs Mitgliedern.",digit:"6"}
+ ],
+ digit:"6"
+}
+];
+
+/* -------------------------------------------------------
+   SPIELZUSTAND
+------------------------------------------------------- */
+let currentRound=0;
+let currentQuestion=0;
+let totalPoints=0;
+let roundPoints=0;
+let roundCorrect=0;
+let completedRounds=[];
+let codeDigits=[];
+let timerValue=20;
+let timerInterval=null;
+let answerLocked=false;
+let buzzerTimeout=null;
+let buzzerStart=0;
+let buzzerReady=false;
+let buzzerFinished=false;
+let showStarted=false;
+
+const $=id=>document.getElementById(id);
+
+function closeBook(){
+  $("bookOverlay").style.display="none";
+  sound("start");
+  lightsOn();
+}
+function lightsOn(){
+  document.querySelectorAll(".bulb").forEach((b,i)=>{
+    setTimeout(()=>b.classList.add("on"),i*75);
+  });
+}
+function switchScreen(id,title){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
+  $("stageTitle").textContent=title;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function toast(msg){
+  $("toast").textContent=msg;
+  $("toast").classList.add("show");
+  setTimeout(()=>$("toast").classList.remove("show"),2400);
+}
+function updateProgress(){
+  const n=completedRounds.length;
+  $("progressText").textContent=n+" / 5";
+  $("progressFill").style.width=(n/5*100)+"%";
+  $("startRounds").textContent=n+"/5";
+  $("startPoints").textContent=totalPoints;
+}
+function beginShow(){
+  if(showStarted)return;
+  showStarted=true;
+  sound("fanfare");
+  switchScreen("quizScreen","Die Show läuft");
+  startRound(0);
+}
+function startRound(index){
+  currentRound=index;
+  currentQuestion=0;
+  roundPoints=0;
+  roundCorrect=0;
+  updateQuizScore();
+  showQuestion();
+}
+function updateQuizScore(){
+  $("totalScore").textContent=totalPoints;
+  $("roundScore").textContent=roundPoints;
+  $("correctCount").textContent=roundCorrect;
+}
+function showQuestion(){
+  clearInterval(timerInterval);
+  answerLocked=false;
+  const round=rounds[currentRound];
+  const q=round.questions[currentQuestion];
+  $("roundLabel").textContent="RUNDE "+(currentRound+1);
+  $("roundName").textContent=round.name;
+  $("questionCount").textContent="FRAGE "+(currentQuestion+1)+" / 4";
+  $("questionCategory").textContent=round.category;
+  $("questionText").textContent=q.q;
+  $("questionFeedback").textContent="";
+  $("nextQuestionBtn").style.display="none";
+  const holder=$("answerButtons");
+  holder.innerHTML="";
+  q.a.forEach((answer,i)=>{
+    const btn=document.createElement("button");
+    btn.className="answer";
+    btn.textContent=String.fromCharCode(65+i)+")  "+answer;
+    btn.onclick=()=>chooseAnswer(i,btn);
+    holder.appendChild(btn);
+  });
+  timerValue=20;
+  $("timerNumber").textContent=timerValue;
+  $("timerFill").style.width="100%";
+  timerInterval=setInterval(()=>{
+    if(answerLocked)return;
+    timerValue--;
+    $("timerNumber").textContent=timerValue;
+    $("timerFill").style.width=(timerValue/20*100)+"%";
+    if(timerValue<=5&&timerValue>0)sound("tick");
+    if(timerValue<=0){
+      clearInterval(timerInterval);
+      chooseAnswer(-1,null);
+    }
+  },1000);
+}
+function chooseAnswer(index,button){
+  if(answerLocked)return;
+  answerLocked=true;
+  clearInterval(timerInterval);
+  const q=rounds[currentRound].questions[currentQuestion];
+  const buttons=[...$("answerButtons").children];
+  buttons.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.c)b.classList.add("correct");
+    else if(i===index)b.classList.add("wrong");
+  });
+  if(index===q.c){
+    roundCorrect++;
+    roundPoints++;
+    totalPoints++;
+    sound("correct");
+    $("questionFeedback").textContent="RICHTIG! "+q.why;
+    $("questionFeedback").className="feedback good";
+  }else{
+    sound("wrong");
+    $("questionFeedback").textContent=index===-1?"Zeit abgelaufen! "+q.why:"Leider falsch. "+q.why;
+    $("questionFeedback").className="feedback bad";
+  }
+  updateQuizScore();
+  $("nextQuestionBtn").style.display="block";
+  $("nextQuestionBtn").textContent=currentQuestion===3?"RUNDE AUSWERTEN":"NÄCHSTE FRAGE";
+}
+function nextQuestion(){
+  if(!answerLocked)return;
+  if(currentQuestion<3){
+    currentQuestion++;
+    showQuestion();
+  }else{
+    endRound();
+  }
+}
+function endRound(){
+  clearInterval(timerInterval);
+  const passed=roundCorrect>=3;
+  if(!passed){
+    $("roundEndEyebrow").textContent="NOCH NICHT GESCHAFFT";
+    $("roundEndTitle").textContent="NOCH EINE RUNDE!";
+    $("roundEndSubtitle").textContent="Du brauchst mindestens drei richtige Antworten.";
+    $("endDigit").textContent="–";
+    $("digitNotice").textContent="Die Codezahl bleibt gesperrt. Du darfst diese Runde noch einmal spielen.";
+  }else{
+    completedRounds[currentRound]=true;
+    codeDigits[currentRound]=rounds[currentRound].digit;
+    $("roundEndEyebrow").textContent="RUNDE BESTANDEN";
+    $("roundEndTitle").textContent="STARK!";
+    $("roundEndSubtitle").textContent="Der Showmaster gibt die nächste Zahl frei.";
+    $("endDigit").textContent=rounds[currentRound].digit;
+    $("digitNotice").textContent="Die Codezahl dieser Runde lautet "+rounds[currentRound].digit+". Merke sie dir für das Finale.";
+    sound("fanfare");
+    lightsOn();
+  }
+  $("endCorrect").textContent=roundCorrect+"/4";
+  $("endPoints").textContent=roundPoints;
+  $("collectedCode").textContent=codeDigits.map(v=>v||"_").join("  ");
+  updateProgress();
+  switchScreen("roundEndScreen","Rundenauswertung");
+}
+function continueAfterRound(){
+  if(!completedRounds[currentRound]){
+    startRound(currentRound);
+    toast("Die Runde startet erneut.");
+    return;
+  }
+  if(currentRound===2){
+    startBuzzer();
+    return;
+  }
+  if(currentRound<4){
+    startRound(currentRound+1);
+    switchScreen("quizScreen","Die Show läuft");
+  }else{
+    startFinal();
+  }
+}
+
+/* -------------------------------------------------------
+   BUZZER-CHALLENGE
+------------------------------------------------------- */
+function startBuzzer(){
+  switchScreen("buzzerScreen","Der große Buzzer");
+  $("buzzerButton").disabled=true;
+  $("buzzerContinue").style.display="none";
+  $("buzzerFeedback").textContent="Achtung. Das Signal kommt zufällig.";
+  $("buzzerInstruction").textContent="Drücke erst, wenn die Anzeige auf GRÜN springt.";
+  $("buzzerCountdown").textContent="...";
+  $("buzzerCountdown").style.color="var(--gold)";
+  $("reactionTime").textContent="--";
+  $("reactionBonus").textContent="0";
+  $("buzzerStatus").textContent="BEREIT";
+  buzzerReady=false;
+  buzzerFinished=false;
+  clearTimeout(buzzerTimeout);
+  let count=3;
+  $("buzzerCountdown").textContent=count;
+  const countInterval=setInterval(()=>{
+    count--;
+    if(count>0){
+      $("buzzerCountdown").textContent=count;
+      sound("tick");
+    }else{
+      clearInterval(countInterval);
+      const delay=1400+Math.random()*2800;
+      buzzerTimeout=setTimeout(()=>{
+        buzzerReady=true;
+        buzzerStart=performance.now();
+        $("buzzerCountdown").textContent="JETZT!";
+        $("buzzerCountdown").style.color="var(--green)";
+        $("buzzerButton").disabled=false;
+        $("buzzerFeedback").textContent="LOS! LOS! LOS!";
+        $("buzzerStatus").textContent="GO!";
+        sound("start");
+      },delay);
+    }
+  },1000);
+}
+function pressBuzzer(){
+  if(buzzerFinished)return;
+  if(!buzzerReady){
+    buzzerFinished=true;
+    clearTimeout(buzzerTimeout);
+    $("buzzerButton").disabled=true;
+    $("buzzerFeedback").textContent="Zu früh! Der Buzzer wurde vor dem Signal gedrückt.";
+    $("buzzerFeedback").className="feedback bad";
+    $("buzzerStatus").textContent="ZU FRÜH";
+    $("reactionTime").textContent="Fehlstart";
+    $("reactionBonus").textContent="0";
+    sound("wrong");
+    $("buzzerContinue").style.display="block";
+    $("buzzerContinue").textContent="WEITER";
+    return;
+  }
+  buzzerFinished=true;
+  const elapsed=Math.round(performance.now()-buzzerStart);
+  buzzerReady=false;
+  $("buzzerButton").disabled=true;
+  $("reactionTime").textContent=elapsed+" ms";
+  let bonus=elapsed<300?3:elapsed<500?2:elapsed<850?1:0;
+  totalPoints+=bonus;
+  $("reactionBonus").textContent="+"+bonus;
+  $("buzzerStatus").textContent="GEMESSEN";
+  $("buzzerFeedback").textContent="Reaktionszeit: "+elapsed+" Millisekunden. Bonus: "+bonus+" Punkte.";
+  $("buzzerFeedback").className="feedback good";
+  $("buzzerContinue").style.display="block";
+  $("buzzerContinue").textContent="ZUR NÄCHSTEN RUNDE";
+  $("finalPoints").textContent=totalPoints;
+  sound("correct");
+}
+function finishBuzzer(){
+  if(!buzzerFinished){
+    toast("Warte erst auf das Signal und drücke den Buzzer.");
+    return;
+  }
+  startRound(3);
+  switchScreen("quizScreen","Die Show läuft weiter");
+}
+
+/* -------------------------------------------------------
+   FINALE UND AUSGANG
+------------------------------------------------------- */
+function startFinal(){
+  $("finalClue").textContent=codeDigits.join("  ");
+  $("finalPoints").textContent=totalPoints;
+  $("finalInput").value="";
+  $("finalFeedback").textContent="";
+  switchScreen("finalScreen","Das große Finale");
+  sound("fanfare");
+  lightsOn();
+}
+function checkFinal(){
+  const code=$("finalInput").value.trim();
+  const correct=codeDigits.join("");
+  if(code.length!==5){
+    $("finalFeedback").textContent="Der Code muss aus fünf Zahlen bestehen.";
+    $("finalFeedback").className="feedback bad";
+    sound("wrong");
+    return;
+  }
+  if(code===correct){
+    $("finalFeedback").textContent="RICHTIG! Der Ausgang öffnet sich.";
+    $("finalFeedback").className="feedback good";
+    $("finalScoreText").textContent="Gesamtpunktzahl: "+totalPoints+" Punkte.";
+    sound("fanfare");
+    confetti();
+    setTimeout(()=>$("successModal").classList.add("show"),900);
+  }else{
+    $("finalFeedback").textContent="Falscher Code. Prüfe die Reihenfolge deiner fünf Runden.";
+    $("finalFeedback").className="feedback bad";
+    sound("wrong");
+  }
+}
+function confetti(){
+  const colors=["#ff4384","#f2c94c","#52baff","#52df9c","#ffffff"];
+  for(let i=0;i<100;i++){
+    const el=document.createElement("span");
+    el.className="confetti";
+    el.style.left=Math.random()*100+"vw";
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDelay=Math.random()*1.5+"s";
+    el.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),5000);
+  }
+}
+
+/* Tastatur: Enter bestätigt im Finale */
+$("finalInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")checkFinal();
+});
+</script>
+</body>
+</html>
