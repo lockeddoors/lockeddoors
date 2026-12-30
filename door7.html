@@ -1,0 +1,1046 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 7</title>
+
+<style>
+:root{
+  --red:#bf1532;
+  --gold:#f2c94c;
+  --dark:#101116;
+  --panel:#1b1d25;
+  --muted:#a9aab3;
+  --line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#101116;
+  color:#f5f4f0;
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  height:68px;
+  background:#fff;
+  color:#24242a;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  position:relative;
+  z-index:5;
+  box-shadow:0 3px 18px #0005;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.brand img{
+  width:42px;height:42px;object-fit:contain;
+}
+.brand small{
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#777;
+  margin-top:3px;
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:12px;
+  color:#777;
+}
+.door-number{
+  color:var(--gold);
+  font-size:43px;
+  font-weight:900;
+  line-height:1;
+  text-shadow:0 0 15px #f2c94c66;
+  animation:numberPulse 2.4s infinite ease-in-out;
+}
+@keyframes numberPulse{
+  0%,100%{transform:scale(1);text-shadow:0 0 10px #f2c94c44}
+  50%{transform:scale(1.09);text-shadow:0 0 25px #f2c94caa}
+}
+main{
+  width:min(1250px,94%);
+  margin:28px auto 60px;
+}
+.topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:22px;
+}
+.eyebrow{
+  color:var(--gold);
+  text-transform:uppercase;
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+h1{
+  font-family:Georgia,serif;
+  font-size:clamp(28px,5vw,46px);
+  font-weight:normal;
+  margin:7px 0;
+}
+.subtitle{color:var(--muted);font-size:13px}
+.progress-wrap{
+  width:220px;
+  max-width:35%;
+}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:#aaa;
+  margin-bottom:8px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.progress-track{
+  height:5px;
+  background:#33343b;
+  border-radius:5px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:var(--gold);
+  transition:width .5s;
+}
+.room{
+  position:relative;
+  min-height:520px;
+  overflow:hidden;
+  border:1px solid #ffffff20;
+  border-radius:12px;
+  background:
+    radial-gradient(ellipse at 50% 20%,#343448 0%,transparent 55%),
+    linear-gradient(145deg,#20212d,#111218 70%);
+  box-shadow:0 20px 70px #0008;
+}
+.room::before{
+  content:"";
+  position:absolute;inset:0;
+  opacity:.22;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%,white 100%,transparent),
+    radial-gradient(2px 2px at 70% 15%,white 100%,transparent),
+    radial-gradient(1px 1px at 35% 45%,white 100%,transparent),
+    radial-gradient(1px 1px at 85% 65%,white 100%,transparent),
+    radial-gradient(2px 2px at 20% 80%,white 100%,transparent),
+    radial-gradient(1px 1px at 55% 75%,white 100%,transparent);
+  background-size:250px 180px;
+  pointer-events:none;
+}
+.room-content{position:relative;z-index:1;padding:26px}
+.room-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);
+  padding-bottom:16px;margin-bottom:22px;
+  gap:15px;
+}
+.room-heading h2{
+  margin:0;font:normal 25px Georgia,serif;
+}
+.stage-label{
+  font-size:10px;color:var(--gold);
+  letter-spacing:2px;text-transform:uppercase;
+}
+.stage-status{
+  font-size:10px;color:#aaa;
+  border:1px solid #ffffff22;
+  padding:7px 10px;border-radius:20px;
+}
+.panel{
+  background:linear-gradient(145deg,#242630ee,#171820ee);
+  border:1px solid #ffffff1a;
+  border-radius:9px;
+  padding:20px;
+  box-shadow:0 12px 30px #0003;
+}
+.panel h3{
+  font:normal 20px Georgia,serif;
+  margin:0 0 12px;
+}
+.panel p{
+  color:#c0c0c8;
+  font-size:13px;
+  line-height:1.65;
+}
+.grid-two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.note{
+  background:#e9dfc6;
+  color:#29251f;
+  border-radius:4px;
+  padding:17px;
+  font-family:Georgia,serif;
+  box-shadow:0 8px 20px #0004;
+  transform:rotate(-.5deg);
+}
+.note h4{
+  margin:0 0 10px;
+  font-size:16px;
+  border-bottom:1px solid #9c927d;
+  padding-bottom:8px;
+}
+.note p{
+  color:#393329;
+  font-size:13px;
+  line-height:1.7;
+  margin:7px 0;
+}
+.note .stamp{
+  color:#8d2632;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:bold;
+  margin-top:14px;
+}
+.primary{
+  border:0;background:var(--red);color:white;
+  padding:12px 20px;border-radius:5px;
+  font-size:12px;font-weight:bold;letter-spacing:1px;
+  transition:.2s;
+}
+.primary:hover{background:#df2042;transform:translateY(-1px)}
+.secondary{
+  border:1px solid #ffffff30;background:#ffffff0b;
+  color:#eee;padding:11px 16px;border-radius:5px;
+  font-size:12px;
+}
+.secondary:hover{background:#ffffff18}
+.action-row{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;
+}
+.feedback{
+  min-height:22px;margin-top:13px;
+  color:var(--gold);font-size:12px;
+}
+.hidden{display:none!important}
+
+/* Sternenarchiv */
+.star-order{
+  display:flex;flex-direction:column;gap:9px;
+  margin-top:15px;
+}
+.star-card{
+  display:flex;align-items:center;gap:13px;
+  background:#ffffff0b;border:1px solid #ffffff20;
+  padding:12px 14px;border-radius:6px;
+  cursor:grab;user-select:none;
+  transition:.2s;
+}
+.star-card:active{cursor:grabbing}
+.star-card.selected{border-color:var(--gold);background:#f2c94c18}
+.star-card.dragging{opacity:.35}
+.star-symbol{
+  width:30px;text-align:center;color:var(--gold);
+  font-size:22px;
+}
+.star-card strong{font-size:13px;letter-spacing:1px}
+.star-card small{margin-left:auto;color:#999;font-size:10px}
+.sort-buttons{display:flex;gap:5px;margin-left:auto}
+.sort-buttons button{
+  width:27px;height:27px;border:1px solid #ffffff25;
+  background:#ffffff0b;color:#eee;border-radius:4px;
+}
+.sort-buttons button:hover{border-color:var(--gold)}
+.clue-list{
+  list-style:none;padding:0;margin:12px 0;
+}
+.clue-list li{
+  padding:10px 0;border-bottom:1px solid #0001;
+  font-size:13px;line-height:1.5;
+}
+.clue-list li:last-child{border:0}
+
+/* Frequenzkammer */
+.dial{
+  padding:17px 0;border-bottom:1px solid var(--line);
+}
+.dial:last-child{border:0}
+.dial-top{
+  display:flex;justify-content:space-between;
+  font-size:12px;margin-bottom:12px;
+}
+.dial-top strong{letter-spacing:1px}
+.dial-value{color:var(--gold);font-weight:bold;font-size:17px}
+input[type=range]{
+  width:100%;accent-color:var(--gold);
+}
+.scale{
+  display:flex;justify-content:space-between;
+  color:#777;font-size:9px;margin-top:4px;
+}
+.logline{
+  font-family:Georgia,serif;
+  border-bottom:1px solid #0002;
+  padding:8px 0;font-size:13px;line-height:1.5;
+}
+.logline:last-child{border:0}
+
+/* Chronik */
+.timeline-list{
+  display:flex;flex-direction:column;gap:9px;margin-top:14px;
+}
+.event-card{
+  display:flex;align-items:center;gap:12px;
+  border:1px solid #ffffff22;background:#ffffff0b;
+  border-radius:6px;padding:12px;
+  cursor:grab;user-select:none;
+}
+.event-card.dragging{opacity:.3}
+.event-card.selected{border-color:var(--gold);background:#f2c94c18}
+.event-index{
+  color:var(--gold);font-size:11px;font-weight:bold;
+  border:1px solid #f2c94c66;border-radius:50%;
+  width:25px;height:25px;display:grid;place-items:center;
+}
+.event-card span:nth-child(2){font-size:13px}
+.event-card small{margin-left:auto;color:#888;font-size:10px}
+.order-controls{display:flex;gap:5px;margin-left:auto}
+.order-controls button{
+  background:#ffffff0b;border:1px solid #ffffff22;
+  color:white;border-radius:4px;width:27px;height:27px;
+}
+
+/* Finale */
+.telescope{
+  min-height:180px;display:flex;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle,#34354a,#171820 70%);
+  border:1px solid #ffffff18;border-radius:8px;
+}
+.telescope svg{width:min(300px,80%);height:150px}
+.ring-control{
+  text-align:center;margin-top:15px;
+}
+.ring-control input{
+  width:100%;max-width:250px;
+  background:#ffffff0c;color:white;
+  border:1px solid #ffffff30;border-radius:5px;
+  padding:12px;text-align:center;font-size:20px;
+}
+.code-input{
+  width:100%;max-width:250px;
+  background:#0c0d12;color:var(--gold);
+  border:1px solid #f2c94c66;border-radius:5px;
+  padding:14px;text-align:center;
+  font-size:25px;letter-spacing:9px;
+  outline:none;
+}
+.code-input:focus{border-color:var(--gold)}
+.final-digit{
+  color:var(--gold);font-size:27px;font-weight:bold;
+}
+.result-chip{
+  display:inline-block;padding:8px 12px;
+  border:1px solid #f2c94c55;color:var(--gold);
+  border-radius:4px;font-size:12px;margin:5px;
+}
+.bottom-hint{
+  margin-top:20px;text-align:center;
+  color:#777;font-size:10px;letter-spacing:1px;
+}
+
+/* Buch */
+.book-overlay{
+  position:fixed;inset:0;background:#050609eF;
+  z-index:20;display:flex;align-items:center;
+  justify-content:center;padding:20px;
+}
+.book{
+  width:min(650px,100%);
+  background:#e9dfc6;color:#28231c;
+  padding:35px 36px 30px;
+  border-radius:4px;
+  box-shadow:0 25px 100px #000;
+  position:relative;
+  animation:bookIn .7s ease both;
+}
+@keyframes bookIn{
+  from{opacity:0;transform:translateY(25px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.book::before{
+  content:"";position:absolute;left:18px;top:0;bottom:0;
+  width:1px;background:#a99c80;
+}
+.book .book-eyebrow{
+  color:#8e2634;font-size:10px;letter-spacing:3px;
+  font-weight:bold;
+}
+.book h2{
+  font:normal 32px Georgia,serif;margin:13px 0;
+}
+.book p{
+  font:15px/1.8 Georgia,serif;color:#3e372d;
+}
+.book-rule{height:1px;background:#b8ad96;margin:20px 0}
+.book button{
+  background:var(--red);color:white;border:0;
+  padding:13px 22px;border-radius:3px;
+  font-size:11px;letter-spacing:1px;font-weight:bold;
+}
+.book-footer{
+  font-size:10px;color:#766d5e;margin-top:18px;
+  letter-spacing:1px;
+}
+
+/* Erfolg */
+.success-overlay{
+  position:fixed;inset:0;z-index:30;
+  background:#07080bed;display:flex;
+  align-items:center;justify-content:center;padding:20px;
+}
+.success-card{
+  width:min(520px,100%);text-align:center;
+  border:1px solid #f2c94c66;
+  background:linear-gradient(145deg,#252533,#111218);
+  padding:40px 30px;border-radius:10px;
+  box-shadow:0 0 80px #f2c94c15;
+  animation:successIn .7s ease both;
+}
+@keyframes successIn{
+  from{opacity:0;transform:scale(.92)}
+  to{opacity:1;transform:scale(1)}
+}
+.success-card .check{
+  font-size:45px;color:var(--gold);
+  margin-bottom:10px;
+}
+.success-card h2{
+  font:normal 29px Georgia,serif;margin:8px 0 14px;
+}
+.success-card p{color:#bbb;font-size:13px;line-height:1.7}
+.success-card button{margin-top:17px}
+@media(max-width:750px){
+  header{padding:0 14px;height:60px}
+  .brand img{width:35px;height:35px}
+  .header-right{gap:10px}
+  .door-number{font-size:36px}
+  main{margin-top:20px}
+  .room-content{padding:16px}
+  .grid-two{grid-template-columns:1fr}
+  .room{min-height:600px}
+  .progress-wrap{width:120px}
+  .book{padding:28px 25px}
+  .book h2{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images.png" alt="LOCKEDDOORS">
+    <div>
+      LOCKEDDOORS
+      <small>ONLINE ESCAPE EXPERIENCE</small>
+    </div>
+  </div>
+  <div class="header-right">
+    <span>OBSERVATORIUM</span>
+    <div class="door-number">7</div>
+  </div>
+</header>
+
+<main>
+  <div class="topline">
+    <div>
+      <div class="eyebrow">Die siebte Tür</div>
+      <h1>Das Observatorium</h1>
+      <div class="subtitle">Ein Ort, an dem die Zeit stehen geblieben ist.</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Fortschritt</span>
+        <span id="progressText">0 / 4</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="room">
+    <div class="room-content">
+
+      <!-- STUFE 1 -->
+      <section id="stage1">
+        <div class="room-heading">
+          <div>
+            <div class="stage-label">Bereich 01 · Sternenarchiv</div>
+            <h2>Die Karte des Himmels</h2>
+          </div>
+          <div class="stage-status">ARCHIV AKTIV</div>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <h3>Beobachtungsnotizen</h3>
+            <p>Der frühere Astronom hat fünf Sterne in einer bestimmten Reihenfolge dokumentiert. Die Aufzeichnungen sind durcheinandergeraten.</p>
+            <div class="note">
+              <h4>Auszug aus dem Sternenbuch</h4>
+              <ul class="clue-list">
+                <li>Rigel wurde vor Vega beobachtet.</li>
+                <li>Vega erschien unmittelbar vor Deneb.</li>
+                <li>Zwischen Deneb und Sirius lag kein weiterer Stern.</li>
+                <li>Altair wurde als letzter Stern eingetragen.</li>
+                <li>Der erste Eintrag war weder Vega noch Deneb.</li>
+              </ul>
+              <div class="stamp">OBSERVATORIUM · ARCHIV 07</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Die Sternenfolge</h3>
+            <p>Bringe die fünf Sterne in die richtige Reihenfolge. Du kannst sie ziehen oder mit den Pfeilen verschieben. Auf dem Handy kannst du die Pfeile verwenden.</p>
+
+            <div class="star-order" id="starOrder">
+              <div class="star-card" draggable="true" data-star="SIRIUS">
+                <span class="star-symbol">✦</span><strong>SIRIUS</strong>
+                <div class="sort-buttons">
+                  <button onclick="moveItem(this,-1)" aria-label="Nach oben">↑</button>
+                  <button onclick="moveItem(this,1)" aria-label="Nach unten">↓</button>
+                </div>
+              </div>
+              <div class="star-card" draggable="true" data-star="ALTAIR">
+                <span class="star-symbol">✧</span><strong>ALTAIR</strong>
+                <div class="sort-buttons">
+                  <button onclick="moveItem(this,-1)" aria-label="Nach oben">↑</button>
+                  <button onclick="moveItem(this,1)" aria-label="Nach unten">↓</button>
+                </div>
+              </div>
+              <div class="star-card" draggable="true" data-star="VEGA">
+                <span class="star-symbol">✦</span><strong>VEGA</strong>
+                <div class="sort-buttons">
+                  <button onclick="moveItem(this,-1)" aria-label="Nach oben">↑</button>
+                  <button onclick="moveItem(this,1)" aria-label="Nach unten">↓</button>
+                </div>
+              </div>
+              <div class="star-card" draggable="true" data-star="RIGEL">
+                <span class="star-symbol">✧</span><strong>RIGEL</strong>
+                <div class="sort-buttons">
+                  <button onclick="moveItem(this,-1)" aria-label="Nach oben">↑</button>
+                  <button onclick="moveItem(this,1)" aria-label="Nach unten">↓</button>
+                </div>
+              </div>
+              <div class="star-card" draggable="true" data-star="DENEB">
+                <span class="star-symbol">✦</span><strong>DENEB</strong>
+                <div class="sort-buttons">
+                  <button onclick="moveItem(this,-1)" aria-label="Nach oben">↑</button>
+                  <button onclick="moveItem(this,1)" aria-label="Nach unten">↓</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button class="primary" onclick="checkStars()">REIHENFOLGE PRÜFEN</button>
+            </div>
+            <div class="feedback" id="starFeedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUFE 2 -->
+      <section id="stage2" class="hidden">
+        <div class="room-heading">
+          <div>
+            <div class="stage-label">Bereich 02 · Frequenzkammer</div>
+            <h2>Das Signal der Sterne</h2>
+          </div>
+          <div class="stage-status">MESSGERÄTE AKTIV</div>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <h3>Messprotokoll</h3>
+            <p>Die drei Empfangskanäle wurden verstellt. Ein altes Protokoll enthält die Hinweise zur ursprünglichen Einstellung.</p>
+            <div class="note">
+              <h4>Technisches Protokoll 07-B</h4>
+              <div class="logline">Der Nordkanal liegt genau fünf Einheiten über dem Nullpunkt.</div>
+              <div class="logline">Der Ostkanal liegt zwei Einheiten über dem Nordkanal.</div>
+              <div class="logline">Der Südkanal liegt vier Einheiten unter dem Ostkanal.</div>
+              <div class="logline">Alle Messwerte liegen zwischen 0 und 9.</div>
+              <div class="stamp">MESSREIHE · 23:41 UHR</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Empfangsregler</h3>
+            <p>Stelle die drei Kanäle anhand des Protokolls ein. Jeder Regler besitzt zehn mögliche Positionen.</p>
+
+            <div class="dial">
+              <div class="dial-top">
+                <strong>NORDKANAL</strong>
+                <span class="dial-value" id="northValue">0</span>
+              </div>
+              <input type="range" min="0" max="9" value="0" id="northDial" oninput="showDialValues()">
+              <div class="scale"><span>0</span><span>9</span></div>
+            </div>
+
+            <div class="dial">
+              <div class="dial-top">
+                <strong>OSTKANAL</strong>
+                <span class="dial-value" id="eastValue">0</span>
+              </div>
+              <input type="range" min="0" max="9" value="0" id="eastDial" oninput="showDialValues()">
+              <div class="scale"><span>0</span><span>9</span></div>
+            </div>
+
+            <div class="dial">
+              <div class="dial-top">
+                <strong>SÜDKANAL</strong>
+                <span class="dial-value" id="southValue">0</span>
+              </div>
+              <input type="range" min="0" max="9" value="0" id="southDial" oninput="showDialValues()">
+              <div class="scale"><span>0</span><span>9</span></div>
+            </div>
+
+            <div class="action-row">
+              <button class="primary" onclick="checkDials()">SIGNAL ABGLEICHEN</button>
+            </div>
+            <div class="feedback" id="dialFeedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUFE 3 -->
+      <section id="stage3" class="hidden">
+        <div class="room-heading">
+          <div>
+            <div class="stage-label">Bereich 03 · Chronikraum</div>
+            <h2>Die letzte Beobachtungsnacht</h2>
+          </div>
+          <div class="stage-status">AUFZEICHNUNGEN GEFUNDEN</div>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <h3>Die Aussagen</h3>
+            <p>Vier Ereignisse wurden in den Aufzeichnungen erwähnt. Die Zeitangaben fehlen. Nur die Aussagen des Nachtwächters sind erhalten geblieben.</p>
+            <div class="note">
+              <h4>Notiz des Nachtwächters</h4>
+              <ul class="clue-list">
+                <li>Die Sternenblende wurde geöffnet, bevor die Uhr stehen blieb.</li>
+                <li>Die Linse wurde erst bewegt, nachdem die Uhr stehen geblieben war.</li>
+                <li>Das Signal wurde empfangen, nachdem die Linse bewegt worden war.</li>
+                <li>Das Signal war das letzte Ereignis der Nacht.</li>
+              </ul>
+              <div class="stamp">PERSÖNLICHE NOTIZ · NICHT ARCHIVIERT</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Rekonstruiere die Nacht</h3>
+            <p>Ordne die Ereignisse zeitlich. Beginne mit dem frühesten Ereignis.</p>
+
+            <div class="timeline-list" id="eventOrder">
+              <div class="event-card" draggable="true" data-event="SIGNAL">
+                <span class="event-index">1</span>
+                <span>Das Signal wurde empfangen</span>
+                <div class="order-controls">
+                  <button onclick="moveItem(this,-1)" aria-label="Nach oben">↑</button>
+                  <button onclick="moveItem(this,1)" aria-label="Nach unten">↓</button>
+                </div>
+              </div>
+              <div class="event-card" draggable="true" data-event="LINSE">
+                <span class="event-index">2</span>
+                <span>Die Linse wurde bewegt</span>
+                <div class="order-controls">
+                  <button onclick="moveItem(this,-1)" aria-label="Nach oben">↑</button>
+                  <button onclick="moveItem(this,1)" aria-label="Nach unten">↓</button>
+                </div>
+              </div>
+              <div class="event-card" draggable="true" data-event="BLENDE">
+                <span class="event-index">3</span>
+                <span>Die Sternenblende wurde geöffnet</span>
+                <div class="order-controls">
+                  <button onclick="moveItem(this,-1)" aria-label="Nach oben">↑</button>
+                  <button onclick="moveItem(this,1)" aria-label="Nach unten">↓</button>
+                </div>
+              </div>
+              <div class="event-card" draggable="true" data-event="UHR">
+                <span class="event-index">4</span>
+                <span>Die Uhr blieb stehen</span>
+                <div class="order-controls">
+                  <button onclick="moveItem(this,-1)" aria-label="Nach oben">↑</button>
+                  <button onclick="moveItem(this,1)" aria-label="Nach unten">↓</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button class="primary" onclick="checkEvents()">CHRONIK REKONSTRUIEREN</button>
+            </div>
+            <div class="feedback" id="eventFeedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUFE 4 -->
+      <section id="stage4" class="hidden">
+        <div class="room-heading">
+          <div>
+            <div class="stage-label">Bereich 04 · Hauptobservatorium</div>
+            <h2>Das letzte Signal</h2>
+          </div>
+          <div class="stage-status">TELESKOP GESPERRT</div>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <h3>Die gesammelten Erkenntnisse</h3>
+            <p>Die drei Systeme haben jeweils eine Kennziffer freigegeben. Das alte Handbuch verrät, wie die letzte Einstellung vorgenommen werden muss.</p>
+
+            <div class="note">
+              <h4>Handbuch des Hauptteleskops</h4>
+              <p>„Die drei Kammern geben ihre Kennziffern in der Reihenfolge ihrer Aktivierung preis.“</p>
+              <p>„Die letzte Stelle gehört zur Stellung des Meridianrings. Er muss auf die vierte Markierung ausgerichtet werden.“</p>
+              <p>„Nur wenn alle vier Stellen in der richtigen Reihenfolge eingegeben werden, öffnet sich die Kuppelsteuerung.“</p>
+              <div class="stamp">HAUPTSYSTEM · FREIGABE 07</div>
+            </div>
+
+            <div style="margin-top:17px">
+              <div class="result-chip">STERNENARCHIV: <span id="result1">–</span></div>
+              <div class="result-chip">FREQUENZ: <span id="result2">–</span></div>
+              <div class="result-chip">CHRONIK: <span id="result3">–</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Hauptteleskop</h3>
+            <div class="telescope">
+              <svg viewBox="0 0 300 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M75 48 L190 22 L220 42 L104 75 Z" fill="#77788B" stroke="#C1BFAF" stroke-width="2"/>
+                <path d="M104 75 L220 42 L220 60 L104 94 Z" fill="#343746" stroke="#9999A5" stroke-width="2"/>
+                <path d="M75 48 L104 75 L104 94 L75 67 Z" fill="#55596A" stroke="#aaa" stroke-width="2"/>
+                <path d="M148 81 L128 139 M171 75 L193 139 M148 81 L171 75" stroke="#B6A77D" stroke-width="5" stroke-linecap="round"/>
+                <path d="M109 97 L211 68" stroke="#D3B66B" stroke-width="3"/>
+                <circle cx="221" cy="50" r="13" stroke="#F2C94C" stroke-width="2"/>
+                <circle cx="221" cy="50" r="4" fill="#F2C94C"/>
+                <path d="M229 45 L257 36" stroke="#F2C94C" stroke-width="2"/>
+                <circle cx="257" cy="36" r="3" fill="#F2C94C"/>
+                <path d="M45 138 H242" stroke="#777" stroke-width="2"/>
+                <path d="M150 14 L150 3 M143 8 L157 8" stroke="#F2C94C" stroke-width="1.5"/>
+              </svg>
+            </div>
+
+            <div class="ring-control">
+              <p>Meridianring – Markierung auswählen</p>
+              <input type="number" id="meridian" min="0" max="9" value="0">
+            </div>
+
+            <div style="text-align:center;margin:20px 0 12px">
+              <div class="eyebrow">Freigabecode</div>
+              <input class="code-input" id="finalCode" type="text" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+            </div>
+
+            <div class="action-row" style="justify-content:center">
+              <button class="primary" onclick="checkFinal()">TELESKOP AKTIVIEREN</button>
+            </div>
+            <div class="feedback" id="finalFeedback" style="text-align:center"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bottom-hint">LOCKEDDOORS · OBSERVATORIUM 07</div>
+    </div>
+  </section>
+</main>
+
+<!-- BUCH-INTRO -->
+<div class="book-overlay" id="bookOverlay">
+  <div class="book">
+    <div class="book-eyebrow">LOCKEDDOORS · AUFZEICHNUNG 07</div>
+    <h2>Das Observatorium</h2>
+    <div class="book-rule"></div>
+    <p>
+      Hoch oben, weit entfernt von den Städten, steht ein altes Observatorium.
+      Seit Jahren ist die Kuppel verschlossen. Niemand weiß, weshalb die letzte
+      Beobachtung niemals beendet wurde.
+    </p>
+    <p>
+      Im Inneren sind vier Bereiche noch immer mit dem Hauptteleskop verbunden.
+      Das Sternenarchiv, die Frequenzkammer, der Chronikraum und die zentrale
+      Steuerung.
+    </p>
+    <p>
+      Die Aufzeichnungen sind unvollständig. Die Geräte verstellt. Und irgendwo
+      in diesem Raum wartet ein Signal, das nie hätte verloren gehen dürfen.
+    </p>
+    <div class="book-rule"></div>
+    <button onclick="startDoor()">DAS OBSERVATORIUM BETRETEN</button>
+    <div class="book-footer">DIE AUFZEICHNUNGEN BEGINNEN JETZT</div>
+  </div>
+</div>
+
+<!-- ERFOLG -->
+<div class="success-overlay hidden" id="successOverlay">
+  <div class="success-card">
+    <div class="check">✦</div>
+    <div class="eyebrow">SYSTEM WIEDERHERGESTELLT</div>
+    <h2>Die Kuppel öffnet sich</h2>
+    <p>
+      Das Hauptteleskop erwacht. Über dir bewegt sich die gewaltige Kuppel.
+      Ein schmaler Lichtstrahl fällt durch die Öffnung und trifft genau auf
+      die Mitte des alten Sternenatlas.
+    </p>
+    <p>Das Observatorium ist wieder aktiv. Doch das Signal scheint von weit außerhalb zu kommen.</p>
+    <button class="primary" onclick="location.href='door8.html'">WEITER ZU TÜR 8</button>
+  </div>
+</div>
+
+<audio id="backgroundMusic" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop preload="auto"></audio>
+
+<script>
+/* ------------------------------
+   MUSIK
+------------------------------ */
+const music = document.getElementById("backgroundMusic");
+music.volume = 0.32;
+
+function playMusic(){
+  if(music.paused){
+    music.play().catch(()=>{});
+  }
+}
+function startDoor(){
+  document.getElementById("bookOverlay").classList.add("hidden");
+  playMusic();
+}
+document.addEventListener("pointerdown",playMusic,{once:true});
+document.addEventListener("keydown",playMusic,{once:true});
+
+/* ------------------------------
+   FORTSCHRITT
+------------------------------ */
+let completed = [false,false,false,false];
+
+function updateProgress(){
+  const amount = completed.filter(Boolean).length;
+  document.getElementById("progressText").textContent = amount+" / 4";
+  document.getElementById("progressFill").style.width = (amount*25)+"%";
+}
+
+function unlockStage(number){
+  document.getElementById("stage"+number).classList.remove("hidden");
+  document.getElementById("stage"+number).scrollIntoView({
+    behavior:"smooth",block:"start"
+  });
+}
+
+function setComplete(index){
+  completed[index] = true;
+  updateProgress();
+}
+
+/* ------------------------------
+   SORTIERBARE KARTEN
+------------------------------ */
+function moveItem(button,direction){
+  const card = button.closest(".star-card,.event-card");
+  if(!card)return;
+  const parent = card.parentElement;
+  const items = [...parent.children];
+  const index = items.indexOf(card);
+  const target = index + direction;
+  if(target < 0 || target >= items.length)return;
+
+  if(direction < 0){
+    parent.insertBefore(card,items[target]);
+  }else{
+    parent.insertBefore(items[target],card);
+  }
+  updateEventNumbers();
+}
+
+function updateEventNumbers(){
+  document.querySelectorAll("#eventOrder .event-card").forEach((card,index)=>{
+    card.querySelector(".event-index").textContent = index+1;
+  });
+}
+
+/* Drag and drop */
+let draggedCard = null;
+
+document.querySelectorAll(".star-card,.event-card").forEach(card=>{
+  card.addEventListener("dragstart",()=>{
+    draggedCard = card;
+    card.classList.add("dragging");
+  });
+  card.addEventListener("dragend",()=>{
+    card.classList.remove("dragging");
+    draggedCard = null;
+  });
+  card.addEventListener("dragover",event=>{
+    event.preventDefault();
+  });
+  card.addEventListener("drop",event=>{
+    event.preventDefault();
+    if(!draggedCard || draggedCard===card)return;
+    const parent = card.parentElement;
+    const cards = [...parent.children];
+    const from = cards.indexOf(draggedCard);
+    const to = cards.indexOf(card);
+    if(from < to){
+      parent.insertBefore(draggedCard,card.nextSibling);
+    }else{
+      parent.insertBefore(draggedCard,card);
+    }
+    updateEventNumbers();
+  });
+});
+
+/* ------------------------------
+   STUFE 1 – STERNENARCHIV
+   Lösung:
+   RIGEL, VEGA, DENEB, SIRIUS, ALTAIR
+   Kennziffer: 6
+------------------------------ */
+function checkStars(){
+  const order = [...document.querySelectorAll("#starOrder .star-card")]
+    .map(card=>card.dataset.star);
+
+  const solution = ["RIGEL","VEGA","DENEB","SIRIUS","ALTAIR"];
+  const feedback = document.getElementById("starFeedback");
+
+  if(order.join("|") === solution.join("|")){
+    feedback.textContent = "Die Sternenkarte rastet ein. Eine Kennziffer erscheint: 6";
+    feedback.style.color="#f2c94c";
+    document.getElementById("result1").textContent="6";
+    setComplete(0);
+    setTimeout(()=>unlockStage(2),1100);
+  }else{
+    feedback.textContent = "Die Sternenkarte passt noch nicht. Prüfe die Reihenfolge der Beobachtungen.";
+    feedback.style.color="#e87583";
+  }
+}
+
+/* ------------------------------
+   STUFE 2 – FREQUENZKAMMER
+   Nord = 5
+   Ost = 7
+   Süd = 3
+   Kennziffer: 3
+------------------------------ */
+function showDialValues(){
+  ["north","east","south"].forEach(name=>{
+    document.getElementById(name+"Value").textContent =
+      document.getElementById(name+"Dial").value;
+  });
+}
+
+function checkDials(){
+  const north = Number(document.getElementById("northDial").value);
+  const east = Number(document.getElementById("eastDial").value);
+  const south = Number(document.getElementById("southDial").value);
+  const feedback = document.getElementById("dialFeedback");
+
+  if(north===5 && east===7 && south===3){
+    feedback.textContent="Alle drei Frequenzen stimmen überein. Das Signal ist stabil. Kennziffer: 3";
+    feedback.style.color="#f2c94c";
+    document.getElementById("result2").textContent="3";
+    setComplete(1);
+    setTimeout(()=>unlockStage(3),1100);
+  }else{
+    let hints=[];
+    if(north!==5)hints.push("Nordkanal");
+    if(east!==7)hints.push("Ostkanal");
+    if(south!==3)hints.push("Südkanal");
+    feedback.textContent="Abweichung festgestellt: "+hints.join(", ")+".";
+    feedback.style.color="#e87583";
+  }
+}
+
+/* ------------------------------
+   STUFE 3 – CHRONIK
+   Lösung:
+   BLENDE, UHR, LINSE, SIGNAL
+   Kennziffer: 8
+------------------------------ */
+function checkEvents(){
+  const order = [...document.querySelectorAll("#eventOrder .event-card")]
+    .map(card=>card.dataset.event);
+
+  const solution = ["BLENDE","UHR","LINSE","SIGNAL"];
+  const feedback = document.getElementById("eventFeedback");
+
+  if(order.join("|")===solution.join("|")){
+    feedback.textContent="Die Chronik ist vollständig rekonstruiert. Die letzte Kennziffer lautet: 8";
+    feedback.style.color="#f2c94c";
+    document.getElementById("result3").textContent="8";
+    setComplete(2);
+    setTimeout(()=>unlockStage(4),1100);
+  }else{
+    feedback.textContent="Die Ereignisse liegen noch nicht in der richtigen zeitlichen Reihenfolge.";
+    feedback.style.color="#e87583";
+  }
+}
+
+/* ------------------------------
+   STUFE 4 – HAUPTTELESKOP
+   Die Kennziffern der drei Bereiche
+   plus Meridianmarkierung 4:
+   6384
+------------------------------ */
+function checkFinal(){
+  const feedback = document.getElementById("finalFeedback");
+  const code = document.getElementById("finalCode").value.trim();
+  const meridian = document.getElementById("meridian").value;
+
+  if(!completed[0] || !completed[1] || !completed[2]){
+    feedback.textContent="Die drei vorherigen Systeme müssen zuerst aktiviert werden.";
+    return;
+  }
+
+  if(meridian!=="4"){
+    feedback.textContent="Der Meridianring steht nicht auf der richtigen Markierung.";
+    feedback.style.color="#e87583";
+    return;
+  }
+
+  if(code==="6384"){
+    feedback.textContent="Hauptsystem freigegeben.";
+    feedback.style.color="#f2c94c";
+    setComplete(3);
+    setTimeout(()=>{
+      document.getElementById("successOverlay").classList.remove("hidden");
+      playMusic();
+    },900);
+  }else{
+    feedback.textContent="Zugriff verweigert. Die Kennziffern müssen in der Reihenfolge ihrer Aktivierung stehen.";
+    feedback.style.color="#e87583";
+  }
+}
+
+document.getElementById("finalCode").addEventListener("keydown",event=>{
+  if(event.key==="Enter")checkFinal();
+});
+</script>
+
+</body>
+</html>
