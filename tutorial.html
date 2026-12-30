@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+
+<title>LOCKEDDOORS – Spielerklärung</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap');
+
+:root{
+ --wine:#bf1532;
+ --wine-dark:#bf1532;
+ --wine-light:#F9ECEF;
+ --yellow:#E9B92E;
+ --text:#292438;
+ --muted:#858093;
+ --border:#EAE6F0;
+}
+
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:#fff;
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+
+button{
+ font:inherit;
+ cursor:pointer;
+}
+
+/* HEADER */
+
+header{
+ height:76px;
+ padding:0 6%;
+ background:#fff;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ box-shadow:0 3px 15px rgba(100,30,45,.08);
+ border-bottom:1px solid #F3E9EB;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ color:var(--wine);
+ font-family:'Orbitron',sans-serif;
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+
+.logo img{
+ width:39px;
+ height:39px;
+ object-fit:contain;
+ image-rendering:pixelated;
+ background:white;
+ border-radius:5px;
+}
+
+.logo span{
+ color:var(--wine);
+}
+
+.header-right{
+ color:var(--wine);
+ font-size:12px;
+ letter-spacing:1px;
+}
+
+/* CONTENT */
+
+main{
+ width:min(950px,90%);
+ margin:auto;
+}
+
+.hero{
+ text-align:center;
+ padding:65px 15px 40px;
+ animation:fadeIn .7s ease;
+}
+
+.eyebrow{
+ color:var(--wine);
+ font-size:11px;
+ font-weight:800;
+ letter-spacing:3px;
+ margin-bottom:15px;
+}
+
+.hero h1{
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(34px,7vw,58px);
+ letter-spacing:clamp(1px,1vw,5px);
+ color:var(--wine);
+ margin:0;
+}
+
+.hero p{
+ max-width:650px;
+ margin:22px auto 0;
+ color:var(--muted);
+ font-size:15px;
+ line-height:1.9;
+}
+
+/* INTRO */
+
+.intro{
+ background:#FFF1AD;
+ padding:28px;
+ margin:15px 0 38px;
+ box-shadow:3px 6px 12px rgba(80,65,20,.12);
+ transform:rotate(-.5deg);
+}
+
+.intro h2{
+ margin:0 0 12px;
+ font-size:20px;
+}
+
+.intro p{
+ margin:0;
+ font-size:14px;
+ line-height:1.9;
+ color:#57491F;
+}
+
+/* SECTIONS */
+
+.section-heading{
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(20px,4vw,27px);
+ color:var(--wine);
+ margin:45px 0 20px;
+}
+
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:20px;
+}
+
+.info-card{
+ background:#FAF9FC;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:24px;
+ transition:.2s;
+}
+
+.info-card:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 20px rgba(40,30,50,.07);
+}
+
+.number{
+ font-family:'Orbitron',sans-serif;
+ font-size:25px;
+ font-weight:800;
+ color:var(--wine);
+ margin-bottom:12px;
+}
+
+.info-card h3{
+ margin:0 0 10px;
+ font-size:16px;
+}
+
+.info-card p{
+ margin:0;
+ color:#777181;
+ font-size:13px;
+ line-height:1.85;
+}
+
+/* GAME PRINCIPLE */
+
+.game-box{
+ border-left:5px solid var(--wine);
+ background:var(--wine-light);
+ padding:25px;
+ margin:25px 0;
+}
+
+.game-box h3{
+ margin:0 0 10px;
+ color:var(--wine);
+ font-size:17px;
+}
+
+.game-box p{
+ margin:0;
+ font-size:14px;
+ line-height:1.9;
+}
+
+/* DOMAIN NOTE */
+
+.domain-note{
+ position:relative;
+ background:#FFF1AD;
+ padding:28px;
+ margin:30px 0;
+ box-shadow:3px 6px 12px rgba(80,65,20,.12);
+}
+
+.domain-note::before{
+ content:"";
+ position:absolute;
+ top:-9px;
+ left:calc(50% - 32px);
+ width:64px;
+ height:18px;
+ background:rgba(255,255,255,.55);
+ transform:rotate(-3deg);
+}
+
+.domain-note h3{
+ margin:0 0 12px;
+ font-size:17px;
+}
+
+.domain-note p{
+ color:#57491F;
+ font-size:13px;
+ line-height:1.9;
+ margin:0;
+}
+
+/* END */
+
+.end-section{
+ text-align:center;
+ padding:45px 15px 65px;
+}
+
+.end-section h2{
+ font-family:'Orbitron',sans-serif;
+ color:var(--wine);
+ font-size:clamp(22px,4vw,30px);
+}
+
+.end-section p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+ max-width:550px;
+ margin:15px auto 25px;
+}
+
+.back-button{
+ display:inline-block;
+ padding:14px 25px;
+ border:0;
+ border-radius:8px;
+ background:var(--wine);
+ color:#fff;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:1px;
+ text-decoration:none;
+ transition:.2s;
+}
+
+.back-button:hover{
+ background:#9E1028;
+ transform:translateY(-2px);
+}
+
+/* FOOTER */
+
+footer{
+ border-top:1px solid var(--border);
+ padding:25px 15px;
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+ from{
+  opacity:0;
+  transform:translateY(10px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+ header{
+  height:68px;
+  padding:0 5%;
+ }
+
+ .logo{
+  font-size:15px;
+  letter-spacing:1px;
+  gap:8px;
+ }
+
+ .logo img{
+  width:33px;
+  height:33px;
+ }
+
+ .header-right{
+  font-size:9px;
+ }
+
+ .hero{
+  padding-top:45px;
+ }
+
+ .info-grid{
+  grid-template-columns:1fr;
+  gap:14px;
+ }
+
+ .intro,
+ .domain-note{
+  padding:23px 19px;
+ }
+
+ .info-card{
+  padding:21px;
+ }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,
+ *::before,
+ *::after{
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">
+  <img src="images.png" alt="LOCKEDDOORS Logo">
+  LOCKED<span>DOORS</span>
+ </div>
+
+ <div class="header-right">
+  SPIELERERKLÄRUNG
+ </div>
+
+</header>
+
+<main>
+
+ <!-- EINLEITUNG -->
+
+ <section class="hero">
+
+  <div class="eyebrow">
+   UNLOCK THE UNKNOWN
+  </div>
+
+  <h1>SPIELERKLÄRUNG</h1>
+
+  <p>
+   Willkommen bei LOCKEDDOORS. Hier erfährst du,
+   wie das Spiel funktioniert, was dich erwartet
+   und worauf du während deines Abenteuers achten solltest.
+  </p>
+
+ </section>
+
+ <!-- GRUNDIDEE -->
+
+ <section class="intro">
+
+  <h2>Was ist LOCKEDDOORS?</h2>
+
+  <p>
+   LOCKEDDOORS ist ein Online-Escape-Spiel, das Rätselspaß,
+   knifflige Aufgaben und interaktive Elemente miteinander
+   verbindet. Du kannst allein spielen oder gemeinsam mit
+   Freunden und Familie auf Entdeckungsreise gehen.
+   Dein Ziel ist es, durch das Lösen verschiedener Aufgaben
+   immer weitere Türen zu öffnen und neue Herausforderungen
+   zu meistern.
+  </p>
+
+ </section>
+
+ <!-- SPIELPRINZIP -->
+
+ <h2 class="section-heading">So funktioniert das Spiel</h2>
+
+ <div class="info-grid">
+
+  <article class="info-card">
+   <div class="number">01</div>
+   <h3>Eine Tür wartet auf dich</h3>
+   <p>
+    Jede Tür steht für eine neue Herausforderung.
+    Öffne sie und entdecke, welche Aufgaben und
+    Geheimnisse dahinter auf dich warten.
+   </p>
+  </article>
+
+  <article class="info-card">
+   <div class="number">02</div>
+   <h3>Aufgaben lösen</h3>
+   <p>
+    Untersuche Hinweise, kombiniere Informationen
+    und löse unterschiedliche Rätsel. Manchmal
+    brauchst du dafür logisches Denken, manchmal
+    Kreativität und Aufmerksamkeit.
+   </p>
+  </article>
+
+  <article class="info-card">
+   <div class="number">03</div>
+   <h3>Gemeinsam oder allein</h3>
+   <p>
+    Du kannst LOCKEDDOORS allein spielen oder
+    gemeinsam mit Freunden und Familie.
+    Ihr könnt zusammen überlegen, Hinweise
+    entdecken und Lösungen finden.
+   </p>
+  </article>
+
+  <article class="info-card">
+   <div class="number">04</div>
+   <h3>Immer neue Türen</h3>
+   <p>
+    Mit jeder geöffneten Tür erwarten dich
+    weitere Aufgaben. Die Herausforderungen
+    werden nach und nach schwieriger und
+    verlangen immer mehr von dir.
+   </p>
+  </article>
+
+ </div>
+
+ <!-- AUFGABEN -->
+
+ <h2 class="section-heading">Abwechslung ist garantiert</h2>
+
+ <div class="game-box">
+
+  <h3>Mehr als nur gewöhnliche Rätsel</h3>
+
+  <p>
+   Bei LOCKEDDOORS begegnen dir verschiedene Aufgabenbereiche.
+   Dazu gehören klassische Denkrätsel, das Entdecken und
+   Kombinieren von Hinweisen sowie interaktive Herausforderungen.
+   Teilweise benötigst du dafür auch Materialien aus deiner
+   Umgebung. So wird aus dem Spiel ein abwechslungsreiches
+   Escape-Erlebnis.
+  </p>
+
+ </div>
+
+ <!-- REGELN -->
+
+ <h2 class="section-heading">Wichtige Spielregeln</h2>
+
+ <div class="info-grid">
+
+  <article class="info-card">
+   <div class="number">01</div>
+   <h3>Spiele in der richtigen Reihenfolge</h3>
+   <p>
+    Die Türen und Aufgaben sind aufeinander abgestimmt.
+    Spiele deshalb alles in der vorgesehenen Reihenfolge
+    und überspringe keine Herausforderungen.
+   </p>
+  </article>
+
+  <article class="info-card">
+   <div class="number">02</div>
+   <h3>Spiele fair</h3>
+   <p>
+    Versuche, die Rätsel selbst zu lösen.
+    Das Erfolgserlebnis gehört zum Spiel.
+    Lösungen einfach zu überspringen nimmt
+    dir einen Teil des Abenteuers.
+   </p>
+  </article>
+
+  <article class="info-card">
+   <div class="number">03</div>
+   <h3>Achte auf jedes Detail</h3>
+   <p>
+    Hinweise können überall versteckt sein.
+    Lies aufmerksam, untersuche die Aufgaben
+    genau und denke auch einmal um die Ecke.
+   </p>
+  </article>
+
+  <article class="info-card">
+   <div class="number">04</div>
+   <h3>Nimm dir Zeit</h3>
+   <p>
+    Nicht jedes Rätsel lässt sich sofort lösen.
+    Überlege in Ruhe, probiere verschiedene
+    Ansätze aus und arbeite mit deinem Team zusammen.
+   </p>
+  </article>
+
+ </div>
+
+ <!-- DOMAIN -->
+
+ <h2 class="section-heading">Ein wichtiger technischer Hinweis</h2>
+
+ <div class="domain-note">
+
+  <h3>Verändere die Adresse im Browser nicht</h3>
+
+  <p>
+   Die Domain und die Adresse oben im Browser solltest du
+   während des Spiels nicht eigenständig verändern.
+   Sie können unter bestimmten Umständen dabei helfen,
+   zu der Seite zurückzukehren, auf der du dich zuletzt
+   befunden hast, falls dein Speicherstand gelöscht wird.
+
+   <br><br>
+
+   Diese Möglichkeit ist lediglich als zusätzliche
+   Absicherung gedacht. Sie ist nicht der vorgesehene
+   Weg, um durch das Spiel zu navigieren.
+   Spiele die Türen deshalb ganz normal in der
+   vorgesehenen Reihenfolge.
+  </p>
+
+ </div>
+
+ <!-- ABSCHLUSS -->
+
+ <section class="end-section">
+
+  <h2>Bereit für dein Abenteuer?</h2>
+
+  <p>
+   Jetzt kennst du die wichtigsten Regeln.
+   Mach dich bereit, Hinweise zu entdecken,
+   Rätsel zu lösen und Tür für Tür weiterzukommen.
+  </p>
+
+  <a class="back-button" href="index.html">
+   ZURÜCK ZUR STARTSEITE
+  </a>
+
+ </section>
+
+</main>
+
+<footer>
+ LOCKEDDOORS © 2027 · UNLOCK THE UNKNOWN.
+</footer>
+
+</body>
+</html>
