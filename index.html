@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#A94B5B">
+<meta name="theme-color" content="#FFFFFF">
 <title>LOCKEDDOORS – Online Escape Game</title>
 
 <style>
@@ -31,6 +31,7 @@ body{
  background:#fff;
  color:var(--text);
  font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
 }
 
 button,input{font:inherit}
@@ -41,18 +42,19 @@ button{cursor:pointer}
 header{
  height:76px;
  padding:0 6%;
- background:var(--wine);
+ background:#fff;
  display:flex;
  align-items:center;
  justify-content:space-between;
- box-shadow:0 3px 15px rgba(100,30,45,.15);
+ box-shadow:0 3px 15px rgba(100,30,45,.08);
+ border-bottom:1px solid #F3E9EB;
 }
 
 .logo{
  display:flex;
  align-items:center;
  gap:12px;
- color:white;
+ color:var(--wine);
  font-family:'Orbitron',sans-serif;
  font-size:19px;
  font-weight:800;
@@ -68,10 +70,10 @@ header{
  border-radius:5px;
 }
 
-.logo span{color:#FFE0E5}
+.logo span{color:var(--wine-dark)}
 
 .header-right{
- color:white;
+ color:var(--wine);
  font-size:12px;
  letter-spacing:1px;
  opacity:.95;
@@ -229,6 +231,202 @@ main{
 }
 
 .postit ul{padding-left:19px}
+
+/* SCHEREN-GEHEIMNIS */
+
+.secret-cut{
+ position:fixed;
+ right:15px;
+ top:155px;
+ width:48px;
+ height:340px;
+ z-index:50;
+ touch-action:none;
+ user-select:none;
+ -webkit-user-select:none;
+}
+
+.cut-track{
+ position:absolute;
+ left:23px;
+ top:13px;
+ bottom:12px;
+ width:2px;
+ border-left:2px dashed #C9BFC1;
+ transition:opacity .5s;
+}
+
+.cut-progress{
+ position:absolute;
+ left:23px;
+ top:13px;
+ width:2px;
+ height:0;
+ background:var(--wine);
+ z-index:1;
+ transition:height .04s linear;
+}
+
+.scissor-handle{
+ position:absolute;
+ top:0;
+ left:0;
+ width:48px;
+ height:48px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:34px;
+ color:var(--wine);
+ cursor:grab;
+ touch-action:none;
+ z-index:3;
+ filter:drop-shadow(0 3px 3px rgba(0,0,0,.15));
+ transition:transform .15s;
+}
+
+.scissor-handle:active{
+ cursor:grabbing;
+ transform:scale(1.12) rotate(-12deg);
+}
+
+.scissor-handle.cutting{
+ animation:scissorCut .16s infinite alternate;
+}
+
+@keyframes scissorCut{
+ from{transform:rotate(-13deg) scale(1.04)}
+ to{transform:rotate(13deg) scale(1.12)}
+}
+
+.cut-instruction{
+ position:absolute;
+ right:54px;
+ top:12px;
+ width:125px;
+ text-align:right;
+ color:#9B8790;
+ font-size:10px;
+ line-height:1.5;
+ letter-spacing:.3px;
+ pointer-events:none;
+}
+
+.secret-cut.finished .cut-track{
+ opacity:0;
+}
+
+.secret-cut.finished .scissor-handle{
+ animation:scissorFinish .6s ease forwards;
+ pointer-events:none;
+}
+
+@keyframes scissorFinish{
+ to{
+  transform:translateY(25px) rotate(35deg) scale(.7);
+  opacity:0;
+ }
+}
+
+/* AUFGERISSENE LINIE */
+
+.paper-tear{
+ position:fixed;
+ right:33px;
+ top:155px;
+ width:5px;
+ height:340px;
+ z-index:48;
+ pointer-events:none;
+ opacity:0;
+ background:var(--wine);
+ clip-path:polygon(
+  40% 0,100% 5%,20% 12%,90% 19%,
+  10% 27%,100% 35%,20% 44%,90% 53%,
+  10% 61%,100% 70%,20% 78%,90% 87%,
+  10% 95%,50% 100%
+ );
+}
+
+.paper-tear.open{
+ opacity:1;
+ animation:tearOpen .7s ease forwards;
+}
+
+@keyframes tearOpen{
+ 0%{transform:scaleY(.05);opacity:0}
+ 60%{transform:scaleY(1.08);opacity:1}
+ 100%{transform:scaleY(1);opacity:1}
+}
+
+/* HINWEISZETTEL */
+
+.clue-note{
+ position:fixed;
+ right:65px;
+ top:190px;
+ width:205px;
+ min-height:130px;
+ padding:24px 17px 20px;
+ background:#FFF1AD;
+ color:#57491F;
+ box-shadow:3px 8px 18px rgba(70,50,10,.2);
+ z-index:49;
+ transform:translateY(-220px) rotate(9deg);
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+.clue-note::before{
+ content:"";
+ position:absolute;
+ width:62px;
+ height:18px;
+ background:rgba(255,255,255,.5);
+ top:-8px;
+ left:calc(50% - 31px);
+ transform:rotate(-4deg);
+}
+
+.clue-note.revealed{
+ visibility:visible;
+ animation:noteFall 1.05s cubic-bezier(.2,.8,.25,1.15) forwards;
+}
+
+.clue-note strong{
+ display:block;
+ font-family:'Orbitron',sans-serif;
+ font-size:13px;
+ line-height:1.6;
+ text-align:center;
+ letter-spacing:.4px;
+}
+
+.clue-note p{
+ margin:12px 0 0;
+ text-align:center;
+ font-size:11px;
+ line-height:1.5;
+}
+
+@keyframes noteFall{
+ 0%{
+  transform:translateY(-220px) rotate(9deg);
+  opacity:0;
+ }
+ 55%{
+  transform:translateY(35px) rotate(-5deg);
+  opacity:1;
+ }
+ 72%{
+  transform:translateY(-12px) rotate(3deg);
+ }
+ 100%{
+  transform:translateY(0) rotate(-2deg);
+  opacity:1;
+ }
+}
 
 /* SPEICHERSTAND ANIMATION */
 
@@ -458,6 +656,32 @@ footer{
  .postit{min-height:auto;padding:25px 20px}
  .save-actions{flex-direction:column}
  .save-actions button{width:100%}
+
+ .secret-cut{
+  right:4px;
+  top:125px;
+  transform:scale(.88);
+  transform-origin:top right;
+ }
+
+ .cut-instruction{
+  right:48px;
+  width:105px;
+  font-size:9px;
+ }
+
+ .clue-note{
+  right:52px;
+  top:155px;
+  width:175px;
+  min-height:115px;
+  padding:22px 12px 16px;
+ }
+
+ .paper-tear{
+  right:23px;
+  top:125px;
+ }
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -588,6 +812,40 @@ footer{
 </section>
 
 </main>
+
+<!-- SCHEREN-INTERAKTION -->
+
+<div class="secret-cut" id="secretCut">
+
+ <div class="cut-instruction" id="cutInstruction">
+  Pssst...<br>
+  Hier stimmt etwas nicht.
+ </div>
+
+ <div class="cut-track"></div>
+ <div class="cut-progress" id="cutProgress"></div>
+
+ <div
+  class="scissor-handle"
+  id="scissorHandle"
+  role="button"
+  tabindex="0"
+  aria-label="Schere entlang der Linie ziehen"
+  title="Ziehe die Schere nach unten"
+ >
+  ✂
+ </div>
+
+</div>
+
+<div class="paper-tear" id="paperTear"></div>
+
+<div class="clue-note" id="clueNote">
+ <strong>ACHTE AUF ALLE HINWEISE</strong>
+ <p>
+  Auch kleine Details können wichtig sein...
+ </p>
+</div>
 
 <!-- ANIMIERTER LADEBILDSCHIRM -->
 
@@ -775,7 +1033,6 @@ function deleteSave(){
  try{
 
   localStorage.removeItem("lockeddoors_save");
-
   sessionStorage.removeItem("lockeddoors_continue");
 
   renderSave();
@@ -821,6 +1078,139 @@ function continueGame(){
  }
 
 }
+
+
+/* SCHEREN-GEHEIMNIS */
+
+const secretCut = document.getElementById("secretCut");
+const scissorHandle = document.getElementById("scissorHandle");
+const cutProgress = document.getElementById("cutProgress");
+const cutInstruction = document.getElementById("cutInstruction");
+const paperTear = document.getElementById("paperTear");
+const clueNote = document.getElementById("clueNote");
+
+let cutting = false;
+let cutFinished = false;
+let pointerOffset = 0;
+
+const cutStart = 0;
+const cutEnd = 280;
+
+function updateScissorPosition(position){
+
+ const safePosition = Math.max(
+  cutStart,
+  Math.min(cutEnd,position)
+ );
+
+ scissorHandle.style.top = safePosition + "px";
+
+ const percentage = (safePosition / cutEnd) * 100;
+
+ cutProgress.style.height = percentage + "%";
+
+ return safePosition;
+
+}
+
+scissorHandle.addEventListener("pointerdown",function(event){
+
+ if(cutFinished)return;
+
+ cutting = true;
+
+ const handleRect = scissorHandle.getBoundingClientRect();
+
+ pointerOffset = event.clientY - handleRect.top;
+
+ scissorHandle.classList.add("cutting");
+
+ scissorHandle.setPointerCapture(event.pointerId);
+
+ event.preventDefault();
+
+});
+
+scissorHandle.addEventListener("pointermove",function(event){
+
+ if(!cutting || cutFinished)return;
+
+ const containerRect = secretCut.getBoundingClientRect();
+
+ const position =
+  event.clientY -
+  containerRect.top -
+  pointerOffset;
+
+ const currentPosition = updateScissorPosition(position);
+
+ if(currentPosition >= cutEnd){
+
+  finishCut();
+
+ }
+
+});
+
+function stopCutting(){
+
+ cutting = false;
+
+ scissorHandle.classList.remove("cutting");
+
+}
+
+scissorHandle.addEventListener("pointerup",stopCutting);
+scissorHandle.addEventListener("pointercancel",stopCutting);
+
+scissorHandle.addEventListener("keydown",function(event){
+
+ if(cutFinished)return;
+
+ if(event.key === "ArrowDown" || event.key === " "){
+
+  event.preventDefault();
+
+  const current = parseFloat(scissorHandle.style.top) || 0;
+
+  const next = updateScissorPosition(current + 35);
+
+  scissorHandle.classList.add("cutting");
+
+  if(next >= cutEnd){
+   finishCut();
+  }
+
+  setTimeout(()=>{
+   scissorHandle.classList.remove("cutting");
+  },180);
+
+ }
+
+});
+
+function finishCut(){
+
+ if(cutFinished)return;
+
+ cutFinished = true;
+ cutting = false;
+
+ secretCut.classList.add("finished");
+
+ cutInstruction.style.opacity = "0";
+
+ paperTear.classList.add("open");
+
+ setTimeout(()=>{
+
+  clueNote.classList.add("revealed");
+
+ },350);
+
+}
+
+/* ENDE SCHEREN-GEHEIMNIS */
 
 
 /* HTML SICHER AUSGEBEN */
