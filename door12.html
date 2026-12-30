@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 12 | Das Hotel ohne Ausgang</title>
+<style>
+:root{
+  --red:#bf1532;--gold:#e8c477;--cream:#eadfc9;
+  --bg:#100e10;--panel:#211b1b;--muted:#a99d95;
+  --green:#65d5a0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:#eee7df;
+  font-family:Arial,Helvetica,sans-serif;min-height:100vh;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  height:68px;background:#fff;color:#252020;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;position:relative;z-index:5;
+  box-shadow:0 3px 20px #0008;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.brand img{width:42px;height:42px;object-fit:contain}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#777;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:20px;font-size:10px;color:#777;letter-spacing:1px}
+.door-number{
+  color:#e7bd45;font-size:43px;font-weight:900;
+  text-shadow:0 0 15px #e7bd4580;animation:numberPulse 2.5s infinite;
+}
+@keyframes numberPulse{50%{transform:scale(1.1);text-shadow:0 0 25px #e7bd45}}
+main{width:min(1200px,95%);margin:24px auto 50px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:bold}
+h1{font:normal clamp(30px,5vw,47px) Georgia,serif;margin:7px 0}
+.subtitle{font-size:13px;color:var(--muted)}
+.progress-wrap{width:210px;max-width:35%}
+.progress-label{display:flex;justify-content:space-between;font-size:10px;color:#b8aaa0;margin-bottom:7px}
+.progress-track{height:5px;background:#443a36;border-radius:8px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:.5s}
+.hotel{
+  position:relative;overflow:hidden;min-height:700px;border-radius:10px;
+  border:1px solid #ffffff20;
+  background:
+    radial-gradient(ellipse at 50% -10%,#75503a55,transparent 55%),
+    linear-gradient(145deg,#2c2020,#100e10 75%);
+  box-shadow:0 25px 80px #000b;
+}
+.hotel:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;
+  background:repeating-linear-gradient(90deg,transparent 0 49px,#fff 50px,transparent 51px);
+}
+.lamp{
+  position:absolute;top:-150px;width:180px;height:440px;
+  filter:blur(40px);opacity:.12;pointer-events:none;
+}
+.lamp.left{left:10%;background:#e8c477}
+.lamp.right{right:10%;background:#bf1532}
+.inner{position:relative;z-index:1;padding:23px}
+.room-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.room-title{font:normal 23px Georgia,serif}
+.status{font-size:10px;letter-spacing:2px;color:#e77b76}
+.status:before{
+  content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:#d94b4b;margin-right:8px;box-shadow:0 0 12px #d94b4b;
+  animation:blink 1.4s infinite;
+}
+@keyframes blink{50%{opacity:.25}}
+.screen{display:none;animation:appear .35s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.panel{
+  background:#211b1beF;border:1px solid #ffffff19;
+  border-radius:7px;padding:18px;box-shadow:0 12px 30px #0005;
+}
+.panel-title{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:bold;margin-bottom:13px}
+.muted{font-size:13px;line-height:1.75;color:#b8aaa0}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.action{
+  background:linear-gradient(135deg,#c72b43,#82152c);color:white;
+  border:1px solid #ff829166;border-radius:4px;padding:12px 18px;
+  font-weight:bold;transition:.2s;
+}
+.action:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.secondary{background:#39302d;color:#eee;border:1px solid #ffffff20;padding:10px 14px;border-radius:4px}
+.feedback{font-size:12px;line-height:1.6;min-height:22px;margin-top:12px;color:#e8c477}
+.good{color:var(--green)!important}.bad{color:#ff8585!important}
+.notice{
+  border-left:3px solid var(--gold);background:#e8c4770c;
+  padding:12px 14px;font-size:12px;line-height:1.7;color:#d4c7b9;margin:14px 0;
+}
+.console{
+  background:#100e0e;border:1px solid #57443a;border-radius:5px;
+  padding:14px;font:11px/1.9 "Courier New",monospace;color:#d6b98c;
+}
+.console .red{color:#f17d7d}.console .green{color:#70dca8}
+.console .gold{color:#f0d28e}
+.book-overlay{
+  position:fixed;inset:0;background:#080607ed;z-index:20;
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.book{
+  width:min(660px,100%);background:#e9dfc5;color:#29241d;
+  padding:32px;border:8px solid #79664a;border-radius:4px;
+  box-shadow:0 25px 100px #000;
+}
+.book h2{font:normal 30px Georgia,serif;text-align:center;color:#493b2a}
+.book p{font:16px/1.75 Georgia,serif}
+.book-foot{text-align:center;margin-top:20px}
+.book button{background:#493b2a;color:white;border:0;padding:12px 24px;border-radius:3px}
+.intro{text-align:center;padding:35px 10px 25px}
+.intro .tiny{font-size:10px;letter-spacing:5px;color:var(--gold)}
+.intro .big{
+  font:bold clamp(42px,8vw,76px)/1.05 Georgia,serif;
+  background:linear-gradient(90deg,#c9a16d,#f2dfb6,#a75c53,#c9a16d);
+  background-size:250%;color:transparent;background-clip:text;
+  animation:goldText 7s linear infinite;
+}
+@keyframes goldText{to{background-position:250%}}
+.intro .sub{font-size:10px;letter-spacing:4px;color:#ad9d8c;margin-top:12px}
+.guestbook{border-collapse:collapse;width:100%;font-size:12px}
+.guestbook th,.guestbook td{
+  border-bottom:1px solid #ffffff18;padding:12px 7px;text-align:left;
+}
+.guestbook th{color:var(--gold);font-size:10px;letter-spacing:1px}
+.guestbook td{color:#ded3c7}
+.guestbook tr:last-child td{border-bottom:0}
+.clue-card{
+  background:#171313;border:1px solid #ffffff18;border-radius:5px;
+  padding:12px;margin:9px 0;font-size:12px;line-height:1.6;color:#c9bdb2;
+}
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}
+.choice{
+  background:#302523;color:#e9ddd0;border:1px solid #ffffff20;
+  padding:14px;border-radius:5px;text-align:left;transition:.2s;
+}
+.choice:hover{border-color:var(--gold);background:#42302a}
+.choice.selected{border-color:var(--gold);background:#493729;color:#fff}
+.elevator{
+  background:linear-gradient(90deg,#211b19,#4b3730,#211b19);
+  border:7px solid #79604c;border-radius:7px;padding:20px;
+  box-shadow:inset 0 0 25px #0009;
+}
+.elevator-display{
+  background:#080d0c;color:#7ce6a2;text-align:center;
+  font:30px "Courier New",monospace;padding:13px;
+  border:3px solid #77624d;margin-bottom:15px;text-shadow:0 0 12px #7ce6a2;
+}
+.floor-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.floor{
+  background:linear-gradient(#514139,#211a17);border:1px solid #b39a7c;
+  color:#f1d7ae;border-radius:5px;padding:15px;font-size:18px;
+}
+.floor:hover,.floor.pressed{background:#7c513e;border-color:var(--gold)}
+.floor:disabled{opacity:.4}
+.clock-face{
+  width:190px;height:190px;border-radius:50%;margin:12px auto;
+  background:radial-gradient(circle,#e9d8b8,#b59a72);
+  border:9px solid #533d2c;position:relative;
+  box-shadow:0 0 25px #0009,inset 0 0 20px #62472d;
+}
+.clock-face:before{
+  content:"XII";position:absolute;top:10px;left:0;right:0;
+  text-align:center;color:#4a3424;font: bold 16px Georgia,serif;
+}
+.clock-face:after{
+  content:"VI";position:absolute;bottom:10px;left:0;right:0;
+  text-align:center;color:#4a3424;font:bold 16px Georgia,serif;
+}
+.clock-hand{
+  position:absolute;bottom:50%;left:calc(50% - 2px);
+  width:4px;height:62px;background:#3d2920;
+  transform-origin:bottom;border-radius:4px;
+}
+.clock-hand.minute{height:76px;width:3px}
+.clock-pin{position:absolute;width:12px;height:12px;border-radius:50%;background:#442b1d;left:calc(50% - 6px);top:calc(50% - 6px)}
+.time-controls{display:flex;justify-content:center;gap:10px;align-items:center;margin:15px 0}
+.time-controls input{
+  width:90px;background:#100e0e;color:#f3dfb8;border:1px solid #9a7957;
+  border-radius:4px;padding:12px;text-align:center;font-size:20px;letter-spacing:3px;
+}
+.luggage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.case{
+  background:linear-gradient(145deg,#49362b,#1d1715);
+  border:2px solid #795b42;border-radius:7px;padding:16px 8px;
+  text-align:center;cursor:pointer;transition:.2s;
+}
+.case:hover{transform:translateY(-3px);border-color:var(--gold)}
+.case.selected{border-color:var(--gold);background:#61452e;box-shadow:0 0 15px #e8c47733}
+.case .handle{width:30px;height:9px;border:2px solid #b49670;border-bottom:0;margin:0 auto 9px;border-radius:5px 5px 0 0}
+.case .number{font:22px Georgia,serif;color:#f0d5a7}
+.case small{display:block;color:#b9a58e;font-size:9px;margin-top:5px;letter-spacing:1px}
+input[type=text]{
+  width:100%;background:#100e0e;border:1px solid #ffffff35;
+  color:#fff;padding:13px;border-radius:4px;text-align:center;
+  font-size:19px;letter-spacing:5px;outline:none;
+}
+input:focus{border-color:var(--gold)}
+.final-display{
+  background:#0b0909;border:1px solid #a68a60;border-radius:5px;
+  text-align:center;padding:20px;color:var(--gold);
+  font:27px "Courier New",monospace;letter-spacing:9px;
+}
+.modal{
+  display:none;position:fixed;inset:0;background:#050405ee;z-index:30;
+  align-items:center;justify-content:center;padding:18px;
+}
+.modal.show{display:flex}
+.modal-card{
+  width:min(540px,100%);background:linear-gradient(145deg,#342522,#171112);
+  border:1px solid #b28a5c66;border-radius:9px;padding:30px;text-align:center;
+  box-shadow:0 20px 100px #000;
+}
+.modal-card h2{font:normal 32px Georgia,serif}
+.modal-card p{color:#c4b5a7;font-size:13px;line-height:1.7}
+#toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+  background:#302522;border:1px solid #ffffff25;padding:12px 18px;
+  border-radius:5px;color:#eee;z-index:50;opacity:0;pointer-events:none;transition:.3s;font-size:12px;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.footer{text-align:center;color:#746b65;font-size:10px;margin-top:17px;letter-spacing:1px}
+@media(max-width:720px){
+  header{height:62px;padding:0 13px}.brand{font-size:12px;letter-spacing:1px}
+  .brand img{width:34px;height:34px}.header-right span{display:none}
+  .door-number{font-size:35px}main{margin-top:17px}
+  .topline{align-items:flex-start}.progress-wrap{width:120px}
+  .inner{padding:13px}.grid-two{grid-template-columns:1fr}
+  .room-title{font-size:20px}.book{padding:22px 18px}
+  .guestbook{font-size:10px}.guestbook th,.guestbook td{padding:9px 4px}
+  .luggage-grid{gap:6px}.case{padding:13px 4px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images.png" alt="LOCKEDDOORS">
+    <div>LOCKEDDOORS<small>ONLINE ESCAPE EXPERIENCE</small></div>
+  </div>
+  <div class="header-right">
+    <span>DAS HOTEL OHNE AUSGANG</span>
+    <div class="door-number">12</div>
+  </div>
+</header>
+
+<main>
+  <div class="topline">
+    <div>
+      <div class="eyebrow">TÜR 12 · NACHTPORTIER GESUCHT</div>
+      <h1>Das Hotel ohne Ausgang</h1>
+      <div class="subtitle">Zimmer frei. Ausgang unbekannt.</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Hotelstatus</span><span id="progressText">0 / 4</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="hotel">
+    <div class="lamp left"></div><div class="lamp right"></div>
+    <div class="inner">
+      <div class="room-head">
+        <div class="room-title" id="roomTitle">Grandhotel · Empfangshalle</div>
+        <div class="status">NACHTBETRIEB</div>
+      </div>
+
+      <section class="screen active" id="startScreen">
+        <div class="intro">
+          <div class="tiny">GRANDHOTEL · SEIT 1897</div>
+          <div class="big">HOTEL<br>NO. 12</div>
+          <div class="sub">WIR WÜNSCHEN EINEN ANGENEHMEN AUFENTHALT</div>
+        </div>
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Empfang · Nachtprotokoll</div>
+            <div class="console">
+              23:58 · LETZTER GAST EINGETROFFEN<br>
+              00:14 · AUFZUG AKTIVIERT<br>
+              00:31 · REZEPTION VERLASSEN<br>
+              02:17 · <span class="red">AUSGANG NICHT AUFFINDBAR</span><br>
+              <br>
+              <span class="gold">HOTELSTATUS: BESETZT</span>
+            </div>
+            <p class="muted">
+              Du stehst in der Empfangshalle eines alten Grandhotels.
+              Die Eingangstür ist verschwunden. Hinter dem Tresen liegt
+              ein Gästebuch. Der Aufzug steht offen.
+            </p>
+            <div class="notice">
+              Vier Bereiche des Hotels müssen untersucht werden.
+              Vielleicht verrät dir das Haus selbst, wie du wieder hinauskommst.
+            </div>
+            <button class="action" style="width:100%" onclick="beginHotel()">REZEPTION UNTERSUCHEN</button>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Willkommen im Grandhotel</div>
+            <div class="console">
+              GRAND HOTEL · NACHTDIENST<br>
+              <br>
+              REZEPTION ........ BESetzt<br>
+              AUFZUG ........... BEREIT<br>
+              ZIMMER ........... UNBEKANNT<br>
+              GEPÄCKRAUM ....... VERSCHLOSSEN<br>
+              <br>
+              <span class="red">AUSGANG: NICHT VERFÜGBAR</span>
+            </div>
+            <p class="muted">
+              Ein alter Schlüssel hängt hinter dem Empfang. Daneben steht
+              eine kleine Messingglocke. Auf dem Tresen liegt eine Karte
+              mit der Aufschrift: „Jeder Gast hat seinen Platz.“
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REZEPTION -->
+      <section class="screen" id="lobbyScreen">
+        <div class="panel-title">Station 01 · Rezeption</div>
+        <div class="room-title">Das Gästebuch</div>
+        <p class="muted">
+          Im Gästebuch stehen vier Gäste. Einer von ihnen hat den Schlüssel
+          zum nächsten Bereich erhalten. Die Notizen des Nachtportiers
+          helfen dir, den richtigen Eintrag zu finden.
+        </p>
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Gästebuch · Einträge der Nacht</div>
+            <table class="guestbook">
+              <thead><tr><th>GAST</th><th>ANKUNFT</th><th>ZIMMER</th><th>VERMERK</th></tr></thead>
+              <tbody>
+                <tr><td>Frau Winter</td><td>22:10</td><td>208</td><td>Allein</td></tr>
+                <tr><td>Herr Berger</td><td>22:35</td><td>314</td><td>Mit Gepäck</td></tr>
+                <tr><td>Frau Sommer</td><td>23:05</td><td>407</td><td>Ohne Gepäck</td></tr>
+                <tr><td>Herr Nacht</td><td>23:40</td><td>126</td><td>Späte Anreise</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Notizen des Nachtportiers</div>
+            <div class="clue-card">„Der gesuchte Gast kam nach Frau Winter, aber vor Frau Sommer.“</div>
+            <div class="clue-card">„Er hatte Gepäck dabei.“</div>
+            <div class="clue-card">„Sein Zimmer liegt im dritten Stock.“</div>
+            <div class="notice">Der Gast hat seine Zimmernummer auf einem Schlüsselanhänger notiert.</div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:15px">
+          <div class="panel-title">Schlüsselanhänger zuordnen</div>
+          <p class="muted">Welche Zimmernummer gehört zum gesuchten Gast?</p>
+          <div class="choice-grid">
+            <button class="choice" onclick="selectGuest('208',this)">Zimmer 208</button>
+            <button class="choice" onclick="selectGuest('314',this)">Zimmer 314</button>
+            <button class="choice" onclick="selectGuest('407',this)">Zimmer 407</button>
+            <button class="choice" onclick="selectGuest('126',this)">Zimmer 126</button>
+          </div>
+          <button class="action" onclick="checkGuest()">SCHLÜSSEL ZUORDNEN</button>
+          <div class="feedback" id="guestFeedback"></div>
+        </div>
+      </section>
+
+      <!-- AUFZUG -->
+      <section class="screen" id="elevatorScreen">
+        <div class="panel-title">Station 02 · Aufzug</div>
+        <div class="room-title">Die Fahrt ins richtige Stockwerk</div>
+        <p class="muted">
+          Der Aufzug fährt nicht mehr automatisch. Auf dem Bedienfeld
+          blinkt eine alte Anzeige. Daneben liegt ein zerknitterter
+          Wartungszettel mit einer merkwürdigen Anweisung.
+        </p>
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Aufzugsprotokoll</div>
+            <div class="console">
+              LETZTE FAHRTEN<br>
+              <br>
+              FAHRT A: 1 → 3 → 5<br>
+              FAHRT B: 5 → 2 → 4<br>
+              FAHRT C: 4 → 1 → 2<br>
+              <br>
+              <span class="gold">ZIEL: NICHT GESPEICHERT</span>
+            </div>
+            <div class="notice">
+              Der Wartungszettel sagt: „Fahre zuerst zu dem Stockwerk,
+              das in allen drei Fahrten vorkommt. Danach musst du das
+              Stockwerk wählen, das in keiner Fahrt direkt davor steht.“
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Aufzug · Bedienfeld</div>
+            <div class="elevator">
+              <div class="elevator-display" id="elevatorDisplay">--</div>
+              <div class="floor-buttons">
+                <button class="floor" onclick="pressFloor(1)">1</button>
+                <button class="floor" onclick="pressFloor(2)">2</button>
+                <button class="floor" onclick="pressFloor(3)">3</button>
+                <button class="floor" onclick="pressFloor(4)">4</button>
+                <button class="floor" onclick="pressFloor(5)">5</button>
+                <button class="floor" onclick="pressFloor(6)">6</button>
+              </div>
+            </div>
+            <p class="muted">Wähle die beiden Stockwerke in der richtigen Reihenfolge.</p>
+            <div class="control-row">
+              <button class="secondary" onclick="resetElevator()">ZURÜCKSETZEN</button>
+              <button class="action" onclick="checkElevator()">FAHRT STARTEN</button>
+            </div>
+            <div class="feedback" id="elevatorFeedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ZIMMER -->
+      <section class="screen" id="roomScreen">
+        <div class="panel-title">Station 03 · Zimmer 207</div>
+        <div class="room-title">Die Uhr des letzten Gastes</div>
+        <p class="muted">
+          Das Zimmer ist ordentlich eingerichtet. Auf dem Nachttisch
+          steht eine alte Uhr. Daneben liegt ein Zettel mit einer
+          Nachricht des letzten Gastes.
+        </p>
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Nachttisch · Die Uhr</div>
+            <div class="clock-face">
+              <div class="clock-hand" id="hourHand"></div>
+              <div class="clock-hand minute" id="minuteHand"></div>
+              <div class="clock-pin"></div>
+            </div>
+            <div class="time-controls">
+              <input id="clockInput" type="text" maxlength="5" placeholder="00:00">
+            </div>
+            <div class="control-row">
+              <button class="secondary" onclick="setClock('00:00')">ZURÜCKSETZEN</button>
+              <button class="action" onclick="checkClock()">UHR EINSTELLEN</button>
+            </div>
+            <div class="feedback" id="clockFeedback"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Brief des letzten Gastes</div>
+            <div class="console">
+              AN DEN NACHTPORTIER<br>
+              <br>
+              „Ich bin um Mitternacht angekommen.
+              Die Uhr blieb stehen, als ich das Zimmer
+              betrat. Ich habe sie später wieder
+              eingestellt.<br><br>
+              Der große Zeiger zeigte auf die FÜNF.
+              Der kleine Zeiger stand zwischen SIEBEN
+              und ACHT, näher an der Sieben.<br><br>
+              Nur dann ließ sich die Schublade öffnen.“
+              <br><br>
+              <span class="gold">— GAST 207</span>
+            </div>
+            <div class="notice">
+              Stelle die Uhr so ein, wie sie im Brief beschrieben wird.
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:15px">
+          <div class="panel-title">Schublade des Nachttischs</div>
+          <p class="muted">Die Schublade ist mit der Uhr verbunden. Erst bei korrekter Zeit öffnet sich das Fach.</p>
+          <div class="console" id="drawerStatus">SCHUBLADENSCHLOSS: GESPERRT</div>
+        </div>
+      </section>
+
+      <!-- GEPÄCKRAUM -->
+      <section class="screen" id="luggageScreen">
+        <div class="panel-title">Station 04 · Gepäckraum</div>
+        <div class="room-title">Die Koffer ohne Besitzer</div>
+        <p class="muted">
+          Im Gepäckraum stehen sechs Koffer. An jedem hängt ein
+          Messingschild. Der letzte Hinweis liegt auf dem Empfangstresen,
+          doch du musst die Koffer richtig zuordnen.
+        </p>
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Gepäckinventar</div>
+            <div class="luggage-grid" id="luggageGrid">
+              <button class="case" onclick="selectCase(1,this)"><div class="handle"></div><div class="number">01</div><small>LEDER</small></button>
+              <button class="case" onclick="selectCase(2,this)"><div class="handle"></div><div class="number">02</div><small>HOLZ</small></button>
+              <button class="case" onclick="selectCase(3,this)"><div class="handle"></div><div class="number">03</div><small>STOFF</small></button>
+              <button class="case" onclick="selectCase(4,this)"><div class="handle"></div><div class="number">04</div><small>LEDER</small></button>
+              <button class="case" onclick="selectCase(5,this)"><div class="handle"></div><div class="number">05</div><small>HOLZ</small></button>
+              <button class="case" onclick="selectCase(6,this)"><div class="handle"></div><div class="number">06</div><small>STOFF</small></button>
+            </div>
+            <div class="feedback" id="caseFeedback"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Hinweis vom Empfang</div>
+            <div class="console">
+              GEPÄCKVERZEICHNIS<br>
+              <br>
+              „Der richtige Koffer ist nicht aus Leder.<br>
+              Er steht nicht am Anfang der Reihe.<br>
+              Seine Nummer ist gerade.<br>
+              Und er gehört zu keinem Gast aus dem ersten Stock.“
+              <br><br>
+              <span class="gold">NACHTPORTIER · 02:31</span>
+            </div>
+            <div class="notice">
+              Ein Koffer erfüllt alle vier Bedingungen. Untersuche die Schilder.
+            </div>
+            <button class="action" style="width:100%" onclick="checkCase()">KOFFER ÜBERPRÜFEN</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINALE -->
+      <section class="screen" id="finalScreen">
+        <div class="intro">
+          <div class="tiny">GRANDHOTEL · LETZTE FREIGABE</div>
+          <div class="big">CHECK<br>OUT</div>
+          <div class="sub">DER AUSGANG WARTET</div>
+        </div>
+        <div class="grid-two">
+          <div class="panel">
+            <div class="panel-title">Hotelverwaltung</div>
+            <div class="console">
+              GÄSTEBUCH ........ <span class="green">GEKLÄRT</span><br>
+              AUFZUG ........... <span class="green">AKTIV</span><br>
+              ZIMMER 207 ....... <span class="green">GEÖFFNET</span><br>
+              GEPÄCKRAUM ....... <span class="green">FREIGEGEBEN</span><br>
+              <br>
+              CHECK-OUT-CODE: ERFORDERLICH
+            </div>
+            <p class="muted">
+              Die Rezeption ist wieder beleuchtet. Hinter dem Tresen
+              hat sich eine kleine Tür geöffnet. Das Schloss verlangt
+              den vierstelligen Hotelcode.
+            </p>
+            <div class="final-display" id="finalDisplay">_ _ _ _</div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">Letzter Schlüssel</div>
+            <p class="muted">Trage die vier gefundenen Ziffern in der Reihenfolge der Hotelstationen ein.</p>
+            <input id="finalInput" type="text" maxlength="4" inputmode="numeric" placeholder="CODE">
+            <div class="feedback" id="finalFeedback"></div>
+            <button class="action" style="width:100%;margin-top:12px" onclick="checkFinal()">CHECK OUT</button>
+            <div class="notice">
+              „Vielen Dank für Ihren Aufenthalt. Wir hoffen, Sie bald wieder begrüßen zu dürfen.“
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="footer">LOCKEDDOORS · GRANDHOTEL NO. 12 · NACHTBETRIEB</div>
+</main>
+
+<div class="book-overlay" id="bookOverlay">
+  <div class="book">
+    <h2>Das Hotel ohne Ausgang</h2>
+    <p>
+      Vor dir steht ein altes Grandhotel. Die Fenster sind dunkel,
+      doch im obersten Stockwerk brennt Licht. Über dem Eingang hängt
+      ein Schild: GRANDHOTEL.
+    </p>
+    <p>
+      Du betrittst die Empfangshalle. Ein Kronleuchter flackert.
+      Auf dem Tresen liegt ein aufgeschlagenes Gästebuch.
+      Hinter dir fällt die Eingangstür ins Schloss.
+    </p>
+    <p>
+      Du drehst dich um. Dort, wo eben noch die Tür war, ist jetzt
+      nur eine Wand. Aus dem Aufzug ertönt eine Glocke.
+    </p>
+    <p>
+      Vier Bereiche des Hotels scheinen miteinander verbunden zu sein.
+      Vielleicht ist der Ausgang nicht verschwunden. Vielleicht hat
+      das Hotel nur beschlossen, ihn nicht jedem zu zeigen.
+    </p>
+    <div class="book-foot">
+      <button onclick="closeBook()">HOTEL BETRETEN</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="successModal">
+  <div class="modal-card">
+    <div class="eyebrow">CHECK-OUT ERFOLGREICH</div>
+    <h2>Vielen Dank für Ihren Aufenthalt.</h2>
+    <p>
+      Die kleine Tür hinter der Rezeption öffnet sich.
+      Dahinter liegt ein heller Gang. Der Hotelaufenthalt ist beendet.
+    </p>
+    <p class="good">Du hast das Hotel verlassen.</p>
+    <button class="action" onclick="location.href='door13.html'">WEITER ZU TÜR 13</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+let audioCtx=null;
+let backgroundAudio=null;
+
+function getAudio(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+function beep(freq=440,duration=.15,type="sine",volume=.07){
+  try{
+    const ctx=getAudio(),osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type=type;osc.frequency.value=freq;osc.connect(gain);gain.connect(ctx.destination);
+    gain.gain.setValueAtTime(volume,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
+    osc.start();osc.stop(ctx.currentTime+duration);
+  }catch(e){}
+}
+function sound(type){
+  if(type==="click")beep(470,.07,"square",.03);
+  if(type==="wrong")beep(135,.3,"sawtooth",.07);
+  if(type==="bell"){
+    beep(880,.45,"sine",.08);
+    setTimeout(()=>beep(660,.55,"sine",.045),140);
+  }
+  if(type==="success"){
+    beep(440,.18,"triangle",.08);
+    setTimeout(()=>beep(550,.18,"triangle",.08),140);
+    setTimeout(()=>beep(660,.3,"triangle",.08),280);
+  }
+}
+function startMusic(){
+  try{
+    if(!backgroundAudio){
+      backgroundAudio=new Audio("hitslab-magic-fantasy-fairy-tale-644605.mp3");
+      backgroundAudio.loop=true;backgroundAudio.volume=.22;
+    }
+    backgroundAudio.play().catch(()=>{});
+  }catch(e){}
+}
+document.addEventListener("pointerdown",()=>{getAudio();startMusic()},{once:true});
+
+const $=id=>document.getElementById(id);
+let completed=[false,false,false,false];
+let digits=["","","",""];
+let guestChoice="";
+let elevatorSequence=[];
+let selectedCase=0;
+let missionStarted=false;
+
+function toast(msg){
+  $("toast").textContent=msg;$("toast").classList.add("show");
+  setTimeout(()=>$("toast").classList.remove("show"),2200);
+}
+function showScreen(id,title){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");$("roomTitle").textContent=title;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function closeBook(){
+  $("bookOverlay").style.display="none";getAudio();startMusic();sound("bell");
+}
+function updateProgress(){
+  const n=completed.filter(Boolean).length;
+  $("progressText").textContent=n+" / 4";
+  $("progressFill").style.width=(n*25)+"%";
+}
+function complete(index,digit){
+  if(completed[index])return;
+  completed[index]=true;digits[index]=digit;updateProgress();
+}
+function beginHotel(){
+  if(missionStarted)return;
+  missionStarted=true;sound("bell");
+  showScreen("lobbyScreen","Rezeption · Gästebuch");
+}
+
+/* STATION 1 */
+function selectGuest(room,button){
+  guestChoice=room;
+  document.querySelectorAll("#lobbyScreen .choice").forEach(b=>b.classList.remove("selected"));
+  button.classList.add("selected");sound("click");
+}
+function checkGuest(){
+  if(!guestChoice){
+    $("guestFeedback").textContent="Wähle zuerst einen Eintrag aus.";
+    $("guestFeedback").className="feedback bad";sound("wrong");return;
+  }
+  if(guestChoice==="314"){
+    $("guestFeedback").textContent="Der Eintrag stimmt. Der Schlüsselanhänger trägt die Nummer 4.";
+    $("guestFeedback").className="feedback good";
+    complete(0,"4");sound("success");
+    setTimeout(()=>showScreen("elevatorScreen","Aufzug · Stockwerkssteuerung"),1000);
+  }else{
+    $("guestFeedback").textContent="Dieser Gast erfüllt nicht alle Hinweise des Nachtportiers.";
+    $("guestFeedback").className="feedback bad";sound("wrong");
+  }
+}
+
+/* STATION 2 */
+function pressFloor(n){
+  if(elevatorSequence.length>=2)return;
+  elevatorSequence.push(n);
+  $("elevatorDisplay").textContent=elevatorSequence.join(" → ");
+  sound("click");
+}
+function resetElevator(){
+  elevatorSequence=[];$("elevatorDisplay").textContent="--";
+  $("elevatorFeedback").textContent="";sound("click");
+}
+function checkElevator(){
+  if(elevatorSequence.length!==2){
+    $("elevatorFeedback").textContent="Der Aufzug benötigt zwei Ziele.";
+    $("elevatorFeedback").className="feedback bad";sound("wrong");return;
+  }
+  if(elevatorSequence.join("")==="25"){
+    $("elevatorFeedback").textContent="Die Aufzugsteuerung akzeptiert die Route. Ein Stockwerk öffnet sich.";
+    $("elevatorFeedback").className="feedback good";
+    complete(1,"2");sound("bell");
+    setTimeout(()=>showScreen("roomScreen","Zimmer 207 · Die Uhr"),1000);
+  }else{
+    $("elevatorFeedback").textContent="Der Aufzug fährt kurz an und kehrt zurück. Die Reihenfolge stimmt nicht.";
+    $("elevatorFeedback").className="feedback bad";sound("wrong");
+  }
+}
+
+/* STATION 3 */
+function setClock(value){
+  $("clockInput").value=value;
+  updateClockHands(value);
+}
+function updateClockHands(value){
+  const match=value.match(/^(\d{1,2}):(\d{2})$/);
+  if(!match)return;
+  const h=Number(match[1])%12,m=Number(match[2]);
+  $("hourHand").style.transform="rotate("+(h*30+m*.5)+"deg)";
+  $("minuteHand").style.transform="rotate("+(m*6)+"deg)";
+}
+$("clockInput").addEventListener("input",e=>{
+  updateClockHands(e.target.value);
+});
+function checkClock(){
+  const value=$("clockInput").value.trim();
+  if(value==="07:25"){
+    $("clockFeedback").textContent="Die Uhr springt an. Ein leises Klicken kommt aus der Schublade.";
+    $("clockFeedback").className="feedback good";
+    $("drawerStatus").innerHTML="SCHUBLADENSCHLOSS: <span class='green'>GEÖFFNET</span><br>INHALT: HOTELMARKE NR. 7";
+    complete(2,"7");sound("success");
+    setTimeout(()=>showScreen("luggageScreen","Gepäckraum · Kofferinventar"),1200);
+  }else{
+    $("clockFeedback").textContent="Die Uhr tickt nicht richtig. Prüfe den Brief noch einmal.";
+    $("clockFeedback").className="feedback bad";sound("wrong");
+  }
+}
+
+/* STATION 4 */
+function selectCase(number,button){
+  selectedCase=number;
+  document.querySelectorAll(".case").forEach(b=>b.classList.remove("selected"));
+  button.classList.add("selected");sound("click");
+}
+function checkCase(){
+  if(!selectedCase){
+    $("caseFeedback").textContent="Wähle zuerst einen Koffer aus.";
+    $("caseFeedback").className="feedback bad";sound("wrong");return;
+  }
+  if(selectedCase===6){
+    $("caseFeedback").textContent="Der richtige Koffer! Im Inneren liegt die letzte Hotelmarke.";
+    $("caseFeedback").className="feedback good";
+    complete(3,"6");sound("success");
+    setTimeout(()=>startFinal(),1100);
+  }else{
+    $("caseFeedback").textContent="Der Koffer passt nicht zu allen Angaben auf dem Empfangshinweis.";
+    $("caseFeedback").className="feedback bad";sound("wrong");
+  }
+}
+
+/* FINALE */
+function startFinal(){
+  if(!completed.every(Boolean)){
+    toast("Das Hotel hat noch nicht alle Bereiche freigegeben.");return;
+  }
+  $("finalDisplay").textContent=digits.map(()=>"_").join("  ");
+  $("finalInput").value="";
+  $("finalFeedback").textContent="";
+  showScreen("finalScreen","Rezeption · Check-out");
+  sound("bell");
+}
+function checkFinal(){
+  const value=$("finalInput").value.trim();
+  if(value.length!==4){
+    $("finalFeedback").textContent="Der Check-out-Code besteht aus vier Ziffern.";
+    $("finalFeedback").className="feedback bad";sound("wrong");return;
+  }
+  if(value===digits.join("")){
+    $("finalDisplay").textContent=value.split("").join("  ");
+    $("finalFeedback").textContent="Code akzeptiert. Die Ausgangstür wird geöffnet.";
+    $("finalFeedback").className="feedback good";
+    sound("success");
+    setTimeout(()=>$("successModal").classList.add("show"),900);
+  }else{
+    $("finalFeedback").textContent="Der Code ist nicht korrekt. Prüfe die Reihenfolge deiner vier Stationsergebnisse.";
+    $("finalFeedback").className="feedback bad";sound("wrong");
+  }
+}
+$("finalInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")checkFinal();
+});
+updateProgress();
+</script>
+</body>
+</html>
