@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 7</title>
+
+<style>
+:root{
+  --red:#bf1532;
+  --gold:#f2c94c;
+  --dark:#101116;
+  --panel:#1b1d25;
+  --muted:#a9aab3;
+  --line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#101116;
+  color:#f5f4f0;
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+  height:68px;
+  background:#fff;
+  color:#24242a;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  position:relative;
+  z-index:5;
+  box-shadow:0 3px 18px #0005;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.brand img{
+  width:42px;height:42px;object-fit:contain;
+}
+.brand small{
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#777;
+  margin-top:3px;
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  font-size:12px;
+  color:#777;
+}
+.door-number{
+  color:var(--gold);
+  font-size:43px;
+  font-weight:900;
+  line-height:1;
+  text-shadow:0 0 15px #f2c94c66;
+  animation:numberPulse 2.4s infinite ease-in-out;
+}
+@keyframes numberPulse{
+  0%,100%{transform:scale(1);text-shadow:0 0 10px #f2c94c44}
+  50%{transform:scale(1.09);text-shadow:0 0 25px #f2c94caa}
+}
+main{
+  width:min(1250px,94%);
+  margin:28px auto 60px;
+}
+.topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:22px;
+}
+.eyebrow{
+  color:var(--gold);
+  text-transform:uppercase;
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+h1{
+  font-family:Georgia,serif;
+  font-size:clamp(28px,5vw,46px);
+  font-weight:normal;
+  margin:7px 0;
+}
+.subtitle{color:var(--muted);font-size:13px}
+.progress-wrap{width:220px;max-width:35%}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  color:#aaa;
+  margin-bottom:8px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.progress-track{
+  height:5px;
+  background:#33343b;
+  border-radius:5px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:var(--gold);
+  transition:width .5s;
+}
+.room{
+  position:relative;
+  min-height:520px;
+  overflow:hidden;
+  border:1px solid #ffffff20;
+  border-radius:12px;
+  background:
+    radial-gradient(ellipse at 50% 20%,#343448 0%,transparent 55%),
+    linear-gradient(145deg,#20212d,#111218 70%);
+  box-shadow:0 20px 70px #0008;
+}
+.room::before{
+  content:"";
+  position:absolute;inset:0;
+  opacity:.22;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%,white 100%,transparent),
+    radial-gradient(2px 2px at 70% 15%,white 100%,transparent),
+    radial-gradient(1px 1px at 35% 45%,white
