@@ -24,22 +24,73 @@ body{
 button,input,select{font:inherit}
 button{cursor:pointer}
 header{
-  height:68px;background:#fff;color:#24242a;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 24px;position:relative;z-index:5;
-  box-shadow:0 3px 18px #0005;
+  height:70px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff;
+  border-bottom:4px solid var(--red);
+  box-shadow:0 3px 15px rgba(100,30,45,.06);
+  position:relative;
+  z-index:20;
 }
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
-.brand img{width:42px;height:42px;object-fit:contain}
-.brand small{display:block;font-size:9px;letter-spacing:3px;color:#777;margin-top:3px}
-.header-right{display:flex;align-items:center;gap:20px;font-size:12px;color:#777}
-.door-number{
-  color:var(--gold);font-size:43px;font-weight:900;line-height:1;
-  text-shadow:0 0 15px #f2c94c66;animation:numberPulse 2.4s infinite ease-in-out;
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--red);
+  font-family:'Orbitron',sans-serif;
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:2px;
 }
-@keyframes numberPulse{
-  0%,100%{transform:scale(1);text-shadow:0 0 10px #f2c94c44}
-  50%{transform:scale(1.09);text-shadow:0 0 25px #f2c94caa}
+.logo img{
+  width:36px;
+  height:36px;
+  object-fit:contain;
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:19px;
+  margin-left:auto;
+}
+.tips-qr{
+  width:35px;
+  height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:3px;
+}
+.tips-qr img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.header-door-number{
+  font-family:'Orbitron',sans-serif;
+  font-size:42px;
+  line-height:1;
+  font-weight:800;
+  color:var(--gold);
+  text-shadow:0 0 12px rgba(233,185,46,.45);
+  animation:headerNumberPulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes headerNumberPulse{
+  from{
+    transform:scale(1);
+    text-shadow:0 0 8px rgba(233,185,46,.35);
+  }
+  to{
+    transform:scale(1.09);
+    text-shadow:0 0 22px rgba(233,185,46,.75);
+  }
 }
 main{width:min(1250px,94%);margin:28px auto 60px}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
@@ -224,11 +275,10 @@ input:focus,select:focus{border-color:var(--gold)}
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:760px){
-  header{padding:0 13px;height:62px}
-  .header-right{gap:9px}
-  .brand{font-size:13px;letter-spacing:1px}
-  .brand img{width:34px;height:34px}
-  .door-number{font-size:35px}
+  header{height:58px;padding:0 12px}
+  .header-right{gap:12px}
+  .tips-qr{width:30px;height:30px}
+  .header-door-number{font-size:34px}
   main{width:94%;margin-top:20px}
   .topline{align-items:flex-start}
   .progress-wrap{width:120px}
@@ -244,7 +294,6 @@ input:focus,select:focus{border-color:var(--gold)}
   .book{padding:25px 22px}
 }
 @media(max-width:420px){
-  .header-right span:first-child{display:none}
   .progress-wrap{max-width:40%}
 }
 </style>
@@ -252,13 +301,18 @@ input:focus,select:focus{border-color:var(--gold)}
 <body>
 
 <header>
-  <div class="brand">
+  <div class="logo">
     <img src="images.png" alt="LOCKEDDOORS">
-    <div>LOCKEDDOORS<small>ONLINE ESCAPE EXPERIENCE</small></div>
+    LOCKEDDOORS
   </div>
   <div class="header-right">
-    <span>DAS MUSEUM DER VERSCHWUNDENEN ZEIT</span>
-    <div class="door-number">9</div>
+    <a class="tips-qr" href="Tipps.html" title="Tipps öffnen" aria-label="Tipps öffnen">
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Flockeddoors.github.io%2Flockeddoors%2FTipps.html"
+        alt="QR-Code zu Tipps.html"
+      >
+    </a>
+    <div class="header-door-number">9</div>
   </div>
 </header>
 
