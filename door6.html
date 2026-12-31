@@ -17,13 +17,75 @@
 *{box-sizing:border-box}
 body{margin:0;background:#101214;color:var(--text);font-family:Arial,Helvetica,sans-serif}
 button{font:inherit}
-.topbar{height:64px;background:#fff;color:#222;display:flex;align-items:center;justify-content:space-between;padding:0 22px;box-shadow:0 3px 14px #0005;position:relative;z-index:5}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
-.brand img{width:38px;height:38px;object-fit:contain}
-.brand span{color:var(--red)}
-.top-right{display:flex;align-items:center;gap:15px;color:#555;font-size:11px;letter-spacing:2px;font-weight:bold}
-.door-number{color:#d5a900;font-size:30px;font-weight:900;line-height:1;text-shadow:0 0 12px #e4bd5970;animation:numberGlow 2s ease-in-out infinite}
-@keyframes numberGlow{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.68;transform:scale(1.09)}}
+header{
+  height:70px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff;
+  border-bottom:4px solid var(--red);
+  box-shadow:0 3px 15px rgba(100,30,45,.06);
+  position:relative;
+  z-index:20;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--red);
+  font-family:'Orbitron',sans-serif;
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:2px;
+}
+.logo img{
+  width:36px;
+  height:36px;
+  object-fit:contain;
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:19px;
+  margin-left:auto;
+}
+.tips-qr{
+  width:35px;
+  height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:3px;
+}
+.tips-qr img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.header-door-number{
+  font-family:'Orbitron',sans-serif;
+  font-size:42px;
+  line-height:1;
+  font-weight:800;
+  color:var(--gold);
+  text-shadow:0 0 12px rgba(233,185,46,.45);
+  animation:headerNumberPulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes headerNumberPulse{
+  from{
+    transform:scale(1);
+    text-shadow:0 0 8px rgba(233,185,46,.35);
+  }
+  to{
+    transform:scale(1.09);
+    text-shadow:0 0 22px rgba(233,185,46,.75);
+  }
+}
 .page{max-width:1450px;margin:auto;padding:24px}
 .heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}
 .heading h1{margin:0;font-size:clamp(25px,4vw,39px);letter-spacing:2px;text-transform:uppercase}
@@ -143,27 +205,35 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .success-box p{color:#aeb8b3;line-height:1.8;margin:15px 0 25px}
 @media(max-width:900px){.game-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:600px){
+  header{height:58px;padding:0 12px}
+  .header-right{gap:12px}
+  .tips-qr{width:30px;height:30px}
+  .header-door-number{font-size:34px}
 .page{padding:12px}.room{padding:11px}.heading{align-items:flex-start;flex-direction:column}
 .room-top{align-items:flex-start;flex-direction:column}.chamber{padding:9px}.board{gap:3px}.board-wrap{padding:5px}
 .cell.source:after,.cell.exit:after{font-size:7px}.mirror-label{font-size:7px}
 .progress{gap:4px}.progress-item{padding:8px 5px;gap:5px;font-size:8px}
 .progress-item .number{width:20px;height:20px;flex-shrink:0}
 .side-panel{grid-template-columns:1fr}.book{padding:22px}.book p{font-size:13px}
-.top-right{gap:8px;font-size:9px}.door-number{font-size:26px}
 .lever-grid{gap:4px}.lever{padding:10px 2px}.lever-track{height:65px}.lever.on .lever-knob{top:42px}
 }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand">
+<header>
+  <div class="logo">
     <img src="images.png" alt="LOCKEDDOORS">
-    <div>LOCKED<span>DOORS</span></div>
+    LOCKEDDOORS
   </div>
-  <div class="top-right">
-    <span>ESCAPE EXPERIENCE · 2026</span>
-    <span class="door-number">6</span>
+  <div class="header-right">
+    <a class="tips-qr" href="Tipps.html" title="Tipps öffnen" aria-label="Tipps öffnen">
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Flockeddoors.github.io%2Flockeddoors%2FTipps.html"
+        alt="QR-Code zu Tipps.html"
+      >
+    </a>
+    <div class="header-door-number">6</div>
   </div>
 </header>
 
