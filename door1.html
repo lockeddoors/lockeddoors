@@ -130,7 +130,7 @@ header{
  align-items:center;
  justify-content:space-between;
  background:#fff;
- border-bottom:1px solid #F3E9EB;
+ border-bottom:4px solid var(--wine);
  box-shadow:0 3px 15px rgba(100,30,45,.06);
 }
 
@@ -151,11 +151,50 @@ header{
  object-fit:contain;
 }
 
-.header-label{
- color:var(--wine);
- font-size:11px;
- font-weight:700;
- letter-spacing:2px;
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:19px;
+}
+
+.tips-qr{
+ width:35px;
+ height:35px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:2px;
+ background:#fff;
+ border:1px solid #eee;
+ border-radius:3px;
+}
+
+.tips-qr img{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.header-door-number{
+ font-family:'Orbitron',sans-serif;
+ font-size:42px;
+ line-height:1;
+ font-weight:800;
+ color:var(--yellow);
+ text-shadow:0 0 12px rgba(233,185,46,.45);
+ animation:headerNumberPulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes headerNumberPulse{
+ from{
+  transform:scale(1);
+  text-shadow:0 0 8px rgba(233,185,46,.35);
+ }
+ to{
+  transform:scale(1.09);
+  text-shadow:0 0 22px rgba(233,185,46,.75);
+ }
 }
 
 /* =================================
@@ -342,9 +381,17 @@ footer{
   height:31px;
  }
 
- .header-label{
-  font-size:9px;
-  letter-spacing:1px;
+ .header-right{
+  gap:12px;
+ }
+
+ .tips-qr{
+  width:30px;
+  height:30px;
+ }
+
+ .header-door-number{
+  font-size:34px;
  }
 
  .book-area{
@@ -441,8 +488,22 @@ footer{
   LOCKEDDOORS
  </div>
 
- <div class="header-label">
-  DOOR 1
+ <div class="header-right">
+
+  <a
+   class="tips-qr"
+   href="Tipps.html"
+   title="Tipps öffnen"
+   aria-label="Tipps öffnen"
+  >
+   <img
+    src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Flockeddoors.github.io%2Flockeddoors%2FTipps.html"
+    alt="QR-Code zu Tipps.html"
+   >
+  </a>
+
+  <div class="header-door-number">1</div>
+
  </div>
 
 </header>
