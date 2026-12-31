@@ -4,13 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCKEDDOORS – Tür 18: Die Welt wartet</title>
+<title>LOCKEDDOORS – Tür 18</title>
 
 <style>
 :root {
   --red: #bf1532;
-  --gold: #e8bd62;
-  --dark: #080b10;
+  --gold: #d6ad61;
 }
 
 * {
@@ -20,26 +19,25 @@
 html, body {
   margin: 0;
   min-height: 100%;
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--dark);
+  background: #08090b;
   color: white;
-  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
-  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* KOPFBEREICH */
+/* KOPFZEILE */
 
 header {
-  height: 82px;
-  background: #fff;
+  height: 78px;
+  background: white;
   color: #171717;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 25px;
+  padding: 0 24px;
   position: relative;
   z-index: 20;
 }
@@ -51,12 +49,12 @@ header {
 }
 
 .logo img {
-  width: 58px;
-  height: 58px;
+  width: 55px;
+  height: 55px;
   object-fit: contain;
 }
 
-.logo-text {
+.logo span {
   font-size: 19px;
   font-weight: 900;
   letter-spacing: 1.5px;
@@ -65,25 +63,24 @@ header {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 17px;
 }
 
 .qr {
-  width: 49px;
-  height: 49px;
+  width: 45px;
+  height: 45px;
   object-fit: contain;
 }
 
 .door-number {
-  font-size: 42px;
+  color: #d2a344;
+  font-size: 43px;
   font-weight: 1000;
-  color: #d3a33c;
-  text-shadow: 0 2px 0 #8e671e, 0 0 15px #e8bd6266;
+  text-shadow: 0 2px 0 #89631e, 0 0 14px #e8bd6266;
   animation: numberGlow 2.5s ease-in-out infinite;
 }
 
 @keyframes numberGlow {
-  0%, 100% { transform: scale(1); }
   50% { transform: scale(1.09); }
 }
 
@@ -94,446 +91,411 @@ header {
   z-index: 20;
 }
 
-/* HAUPTBEREICH */
+/* SZENE IM LIEFERWAGEN */
 
 main {
-  min-height: calc(100vh - 89px);
+  min-height: calc(100vh - 85px);
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at center, #202a35 0%, #080b10 75%);
+    radial-gradient(ellipse at 50% 70%, #29231d, #090a0c 75%);
 }
 
-.intro {
+.van-scene {
   position: relative;
-  min-height: calc(100vh - 89px);
+  min-height: calc(100vh - 85px);
+  padding: 35px 20px 70px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  padding: 35px 20px 70px;
+  overflow: hidden;
   isolation: isolate;
 }
 
-.intro::before {
+/* Innenraum */
+
+.van-interior {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, #090a0c 0%, #171717 12%, transparent 28%, transparent 72%, #171717 88%, #090a0c 100%),
+    linear-gradient(0deg, #08090b 0%, transparent 40%, #08090b 100%);
+}
+
+.van-interior::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at center, #d6a64a18, transparent 65%),
-    linear-gradient(180deg, #080b1080, #080b10 95%);
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 65px,
+      #ffffff08 67px,
+      transparent 72px
+    );
+  opacity: .8;
+}
+
+.van-interior::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 32%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #171512,
+      #29251f 30px,
+      #100f0d 60px
+    );
+  border-top: 5px solid #39332b;
+  box-shadow: 0 -12px 40px #000;
+}
+
+/* Offene Heckklappe / Blick nach draußen */
+
+.opening {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 68%;
   z-index: -1;
-}
-
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 12px;
-  font-weight: 800;
-  margin-bottom: 15px;
-}
-
-h1 {
-  font-size: clamp(38px, 7vw, 82px);
-  line-height: .95;
-  margin: 0;
-  font-weight: 1000;
-  letter-spacing: -2px;
-  text-transform: uppercase;
-  text-shadow: 0 5px 35px #000;
-}
-
-.subtitle {
-  max-width: 650px;
-  color: #d4d7dc;
-  font-size: clamp(15px, 2vw, 19px);
-  line-height: 1.7;
-  margin: 22px auto 30px;
-}
-
-.gold {
-  color: var(--gold);
-}
-
-/* DAS TOR */
-
-.gate-scene {
-  width: min(760px, 94vw);
-  height: min(390px, 54vw);
-  min-height: 250px;
-  max-height: 390px;
-  position: relative;
-  perspective: 1300px;
-  margin: 12px auto 28px;
-  filter: drop-shadow(0 25px 35px #000b);
-}
-
-.gate-frame {
-  position: absolute;
-  inset: 0;
-  border: 12px solid #55432a;
-  border-bottom-width: 17px;
-  border-radius: 8px 8px 0 0;
-  background:
-    linear-gradient(90deg, #15191e, #42403a 50%, #15191e);
-  box-shadow:
-    inset 0 0 0 4px #a8874d,
-    0 0 0 3px #171717;
   overflow: hidden;
+  border-left: 18px solid #171717;
+  border-right: 18px solid #171717;
+  border-bottom: 22px solid #24211d;
+  box-shadow: 0 0 45px #000;
+  background: #1c1c1c;
 }
 
-.gate-opening {
-  position: absolute;
-  inset: 12px 12px 0;
-  background: #090b10;
-  overflow: hidden;
-}
-
-.gate-opening::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #fff2 0%, transparent 35%, #0008 100%);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.gate-world {
+.outside-world {
   position: absolute;
   inset: 0;
   background-image: url("Weltreise unter goldener Abendsonne.png");
   background-position: center;
   background-size: cover;
-  opacity: 0;
-  transform: scale(1.12);
-  transition: opacity 2.5s ease, transform 8s ease;
+  filter: brightness(.72) saturate(.9);
+  transform: scale(1.04);
+  animation: outsideReveal 4s ease both;
 }
 
-.gate-world.visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.gate-door {
+.opening::after {
+  content: "";
   position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0003, transparent 50%, #0007);
+}
+
+@keyframes outsideReveal {
+  from { transform: scale(1.13); filter: brightness(.2); }
+  to { transform: scale(1.04); filter: brightness(.72) saturate(.9); }
+}
+
+/* Seitenwände und Ladung */
+
+.van-side {
+  position: absolute;
+  z-index: 2;
   top: 0;
   bottom: 0;
-  width: 50%;
-  z-index: 4;
+  width: 13%;
   background:
     repeating-linear-gradient(
       90deg,
-      #302719 0px,
-      #59452b 5px,
-      #332719 13px,
-      #1d1a16 19px
+      #151515 0px,
+      #292929 12px,
+      #111 24px
     );
-  border: 5px solid #876b3c;
-  box-shadow: inset 0 0 25px #000b;
-  transition: transform 3.2s cubic-bezier(.7, 0, .2, 1);
+  box-shadow: inset 0 0 35px #000;
 }
 
-.gate-door.left {
-  left: 0;
-  transform-origin: left center;
-}
+.van-side.left { left: 0; }
+.van-side.right { right: 0; }
 
-.gate-door.right {
-  right: 0;
-  transform-origin: right center;
-}
-
-.gate-door::before {
-  content: "";
-  position: absolute;
-  top: 12%;
-  bottom: 12%;
-  left: 10%;
-  right: 10%;
-  border: 3px solid #9c7a42;
-  box-shadow: inset 0 0 15px #0008;
-}
-
-.gate-door::after {
-  content: "";
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff2b0, #b27b25 60%, #573a12);
-  top: 50%;
-}
-
-.gate-door.left::after {
-  right: 13px;
-}
-
-.gate-door.right::after {
-  left: 13px;
-}
-
-.gate-scene.open .gate-door.left {
-  transform: rotateY(-105deg);
-}
-
-.gate-scene.open .gate-door.right {
-  transform: rotateY(105deg);
-}
-
-.gate-light {
+.crate {
   position: absolute;
   z-index: 3;
-  inset: -20%;
+  bottom: 11%;
+  width: 115px;
+  height: 85px;
+  background:
+    repeating-linear-gradient(0deg, #392d20 0 18px, #51402c 19px 22px);
+  border: 5px solid #211b14;
+  box-shadow: 0 10px 20px #000;
+}
+
+.crate.left {
+  left: 3%;
+  transform: rotate(-3deg);
+}
+
+.crate.right {
+  right: 3%;
+  bottom: 15%;
+  transform: rotate(4deg) scale(.8);
+}
+
+.van-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, #ffe2a655, transparent 58%);
+  background:
+    linear-gradient(90deg, #0008, transparent 23%, transparent 77%, #0008),
+    linear-gradient(0deg, #000a, transparent 40%, #0003);
+}
+
+/* INHALT */
+
+.content {
+  position: relative;
+  z-index: 5;
+  width: min(950px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  padding-top: 15px;
+}
+
+/* ZETTEL */
+
+.paper {
+  width: min(610px, 94%);
+  color: #292016;
+  background:
+    linear-gradient(135deg, #f1e2bd, #d6c39b 75%, #c3ad80);
+  padding: 30px 35px 32px;
+  position: relative;
+  transform: rotate(-1deg) translateY(20px);
   opacity: 0;
-  transition: opacity 3s ease;
+  box-shadow:
+    0 18px 45px #000c,
+    inset 0 0 35px #8b6a3b33;
+  transition: opacity 1.2s ease, transform 1.2s ease;
 }
 
-.gate-scene.open .gate-light {
+.paper.visible {
   opacity: 1;
+  transform: rotate(-1deg) translateY(0);
 }
 
-/* START BUTTON */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #8e7650;
+  pointer-events: none;
+}
 
-.action-button {
-  appearance: none;
-  border: 1px solid #e6bd69;
-  background: linear-gradient(135deg, #f1d18c, #a8752b);
-  color: #17120a;
-  padding: 16px 34px;
-  min-width: 220px;
-  border-radius: 4px;
-  font-size: 13px;
+.paper-label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #725a36;
+  margin-bottom: 16px;
+}
+
+.paper h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 4vw, 39px);
+  line-height: 1.08;
+  margin: 0 0 18px;
+  color: #2a2117;
+}
+
+.paper p {
+  font-family: Georgia, serif;
+  font-size: clamp(15px, 2vw, 18px);
+  line-height: 1.65;
+  margin: 0 0 13px;
+}
+
+.paper strong {
+  color: #8d1c28;
+}
+
+.paper-bottom {
+  border-top: 1px solid #9a8159;
+  padding-top: 12px;
+  margin-top: 17px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #725a36;
+}
+
+/* HANDY */
+
+.phone-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+  pointer-events: none;
+}
+
+.phone-area.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.phone-image {
+  width: min(260px, 42vw);
+  max-height: 330px;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 25px #000);
+  animation: handFloat 4s ease-in-out infinite;
+}
+
+@keyframes handFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.phone-message {
+  max-width: 430px;
+  text-align: left;
+  text-shadow: 0 3px 15px #000;
+}
+
+.phone-message h2 {
+  color: #f0c66f;
+  text-transform: uppercase;
+  font-size: clamp(25px, 4vw, 39px);
+  line-height: 1.05;
+  margin: 0 0 15px;
+  letter-spacing: 1px;
+}
+
+.phone-message p {
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.highlight {
+  color: #f1c56e;
+  font-weight: 900;
+}
+
+/* BUTTON UND ÜBERGÄNGE */
+
+.continue-button {
+  border: 1px solid #d6ad61;
+  background: #bf1532;
+  color: white;
+  padding: 14px 28px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 2px;
   cursor: pointer;
-  box-shadow: 0 8px 30px #0008, 0 0 25px #d5a64a22;
-  transition: transform .2s, filter .2s;
+  box-shadow: 0 8px 25px #0008;
+  transition: .2s;
 }
 
-.action-button:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.13);
+.continue-button:hover {
+  background: #dc1c3e;
+  transform: translateY(-2px);
 }
 
-.action-button:disabled {
+.continue-button:disabled {
   opacity: .5;
   cursor: default;
   transform: none;
 }
 
-.hint {
-  color: #818995;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-top: 17px;
+.start-area {
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s ease;
 }
 
-/* WELT-ANSICHT */
-
-.world-stage {
-  display: none;
-  position: relative;
-  min-height: calc(100vh - 89px);
-  padding: 45px 5vw 80px;
-  background: #080b10;
-  animation: fadeIn 2s ease both;
+.start-area.visible {
+  opacity: 1;
 }
 
-.world-stage.active {
-  display: block;
-}
-
-.world-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: .78;
-}
-
-.world-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, #080b10d9 0%, #080b1070 45%, #080b1022 100%),
-    linear-gradient(0deg, #080b10 0%, transparent 45%);
-}
-
-.world-content {
-  position: relative;
-  z-index: 2;
-  max-width: 850px;
-  padding-top: 35px;
-}
-
-.world-content h2 {
-  font-size: clamp(42px, 7vw, 82px);
-  line-height: .98;
-  margin: 0;
-  text-transform: uppercase;
-  font-weight: 1000;
-  text-shadow: 0 5px 25px #000;
-}
-
-.world-content p {
-  color: #e1e2e4;
-  font-size: 18px;
-  line-height: 1.7;
-  max-width: 590px;
-  text-shadow: 0 2px 8px #000;
-}
-
-.world-content .eyebrow {
-  margin-bottom: 20px;
-}
-
-/* SMARTPHONE */
-
-.phone-scene {
-  display: none;
-  position: relative;
-  z-index: 3;
-  min-height: 350px;
-  margin-top: 40px;
-  align-items: center;
-  gap: 35px;
-  animation: fadeIn 1.5s ease both;
-}
-
-.phone-scene.active {
-  display: flex;
-}
-
-.phone-image {
-  width: min(330px, 38vw);
-  max-height: 410px;
-  object-fit: contain;
-  object-position: center;
-  filter: drop-shadow(0 15px 25px #000b);
-  animation: phoneFloat 4s ease-in-out infinite;
-}
-
-@keyframes phoneFloat {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-10px) rotate(1deg); }
-}
-
-.phone-text {
-  max-width: 430px;
-}
-
-.phone-text h3 {
-  color: var(--gold);
-  font-size: clamp(25px, 4vw, 42px);
-  margin: 0 0 15px;
-  text-transform: uppercase;
-}
-
-.phone-text p {
-  color: #d5d9df;
-  line-height: 1.7;
-  font-size: 16px;
-}
-
-/* UNTERER BEREICH */
-
-.footer-note {
-  position: relative;
-  z-index: 3;
-  margin-top: 45px;
-  color: #b7a47f;
-  font-size: 11px;
+.small-note {
+  color: #b7b0a5;
+  font-size: 10px;
   letter-spacing: 3px;
-  text-transform: uppercase;
+  margin-top: 13px;
 }
 
-.hidden {
-  display: none !important;
-}
+/* RESPONSIVE */
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 650px) {
+@media(max-width: 700px) {
   header {
     height: 68px;
     padding: 0 12px;
   }
 
   .logo img {
-    width: 45px;
-    height: 45px;
+    width: 44px;
+    height: 44px;
   }
 
-  .logo-text {
+  .logo span {
     font-size: 14px;
   }
 
-  .header-right {
-    gap: 10px;
-  }
-
   .qr {
-    width: 39px;
-    height: 39px;
+    width: 38px;
+    height: 38px;
   }
 
   .door-number {
     font-size: 34px;
   }
 
-  .red-strip {
-    height: 6px;
+  .van-scene {
+    padding: 25px 10px 55px;
   }
 
-  .intro {
-    min-height: calc(100vh - 74px);
-    padding-top: 50px;
+  .opening {
+    left: 8%;
+    right: 8%;
+    height: 55%;
   }
 
-  .gate-scene {
-    height: 55vw;
-    min-height: 220px;
+  .paper {
+    padding: 24px 23px;
   }
 
-  .world-stage {
-    padding: 35px 22px 65px;
-  }
-
-  .world-image {
-    object-position: 55% center;
-  }
-
-  .world-overlay {
-    background:
-      linear-gradient(90deg, #080b10d9, #080b1070),
-      linear-gradient(0deg, #080b10, transparent);
-  }
-
-  .phone-scene {
+  .phone-area {
     flex-direction: column;
+    gap: 8px;
     text-align: center;
-    gap: 12px;
   }
 
   .phone-image {
-    width: min(270px, 75vw);
-    max-height: 300px;
+    width: min(230px, 65vw);
+    max-height: 240px;
   }
 
-  .phone-text {
-    margin: auto;
+  .phone-message {
+    text-align: center;
+    padding: 0 12px;
+  }
+
+  .crate {
+    width: 75px;
+    height: 60px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
@@ -547,13 +509,14 @@ h1 {
 <header>
   <div class="logo">
     <img src="images.png" alt="LOCKEDDOORS Logo">
-    <div class="logo-text">LOCKEDDOORS</div>
+    <span>LOCKEDDOORS</span>
   </div>
 
   <div class="header-right">
-    <img class="qr"
+    <img
+      class="qr"
       src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html"
-      alt="QR-Code zu den Tipps">
+      alt="QR-Code zu Tipps">
     <div class="door-number">18</div>
   </div>
 </header>
@@ -562,205 +525,165 @@ h1 {
 
 <main>
 
-  <!-- ERSTE SZENE: DAS GESCHLOSSENE TOR -->
+  <section class="van-scene">
 
-  <section class="intro" id="intro">
+    <div class="van-interior"></div>
 
-    <div class="eyebrow">DIE EXPEDITION GEHT WEITER</div>
+    <div class="opening">
+      <div class="outside-world"></div>
+    </div>
 
-    <h1>
-      Eine Welt.<br>
-      <span class="gold">Unzählige Wege.</span>
-    </h1>
+    <div class="van-side left"></div>
+    <div class="van-side right"></div>
 
-    <p class="subtitle">
-      Eine Expedition liegt hinter uns. Wir haben es geschafft.
-      Wir sind entkommen.<br>
-      Doch jetzt beginnt etwas viel Größeres.
-    </p>
+    <div class="crate left"></div>
+    <div class="crate right"></div>
 
-    <div class="gate-scene" id="gate">
-      <div class="gate-frame">
-        <div class="gate-opening">
-          <div class="gate-world" id="gateWorld"></div>
+    <div class="van-shadow"></div>
+
+    <div class="content">
+
+      <!-- DER ZETTEL -->
+
+      <article class="paper" id="paper">
+
+        <div class="paper-label">
+          LOCKEDDOORS · EINE NACHRICHT
         </div>
-        <div class="gate-light"></div>
-        <div class="gate-door left"></div>
-        <div class="gate-door right"></div>
-      </div>
-    </div>
 
-    <button class="action-button" id="openGate">
-      DAS TOR ÖFFNEN
-    </button>
+        <h1>Wahnsinn, ihr habt es geschafft!</h1>
 
-    <div class="hint" id="hint">
-      EIN NEUES KAPITEL WARTET
-    </div>
+        <p>
+          Hinter dieser Tür verbirgt sich jedoch noch lange nicht
+          das Ende.
+        </p>
 
-  </section>
+        <p>
+          Ihr wurdet von einem schwarzen Lieferwagen mitgenommen,
+          gerade als ihr kurz die Welt und frische Luft riechen wolltet.
+        </p>
+
+        <p>
+          Doch die <strong>Wagenklappe ist noch offen ...</strong>
+        </p>
+
+        <p>
+          Schaut mal!
+        </p>
+
+        <div class="paper-bottom">
+          DIE EXPEDITION IST NOCH NICHT VORBEI
+        </div>
+
+      </article>
 
 
-  <!-- ZWEITE SZENE: DER BLICK AUF DIE WELT -->
+      <!-- HAND MIT NAVIGATION UND TEXT -->
 
-  <section class="world-stage" id="worldStage">
-
-    <img
-      class="world-image"
-      src="Weltreise unter goldener Abendsonne.png"
-      alt="Ein Blick auf die Welt mit berühmten Sehenswürdigkeiten">
-
-    <div class="world-overlay"></div>
-
-    <div class="world-content">
-
-      <div class="eyebrow">LOCKEDDOORS · EXPEDITION 018</div>
-
-      <h2>
-        WILLKOMMEN<br>
-        AUF DER <span class="gold">WELT.</span>
-      </h2>
-
-      <p>
-        Von Berlin bis Rio. Von Paris bis Hollywood.
-        Neue Orte, fremde Länder und unzählige Geheimnisse
-        warten darauf, entdeckt zu werden.
-      </p>
-
-      <p>
-        Wir haben eine Tür hinter uns gelassen.
-        Jetzt liegt die ganze Welt vor uns.
-      </p>
-
-      <button class="action-button" id="showPhone">
-        NAVIGATION ANZEIGEN
-      </button>
-
-      <div class="phone-scene" id="phoneScene">
+      <div class="phone-area" id="phoneArea">
 
         <img
           class="phone-image"
           src="Hand hält Smartphone mit Navigation.png"
-          alt="Hand hält ein Smartphone mit einer Navigationskarte">
+          alt="Hand hält ein Smartphone mit Navigation">
 
-        <div class="phone-text">
-          <div class="eyebrow">ROUTE WIRD BERECHNET</div>
-          <h3>Das nächste Ziel wartet.</h3>
+        <div class="phone-message">
+
+          <h2>Die Reise ist nicht vorbei.</h2>
+
           <p>
-            Die Karte ist geöffnet. Die Route steht noch nicht fest.
-            Ein neues Abenteuer beginnt – und diesmal führt uns
-            der Weg hinaus in die Welt.
+            Auch in echt hat <strong>LOCKEDDOORS – Das Online Escape Room Spiel</strong>
+            wahnsinnige Hinweise und Rätsel versteckt!
+            <br><br>
+            <span class="highlight">Von Online in die reale Welt.</span>
+            Schau mal, vielleicht findest du ja einen ersten Hinweis
+            auf der echten Weltkarte.
           </p>
 
-          <button class="action-button" id="beginExpedition">
-            EXPEDITION STARTEN
-          </button>
         </div>
 
       </div>
 
-      <div class="footer-note">
-        LOCKEDDOORS · DIE WELT IST GRÖSSER ALS JEDER RAUM
+
+      <div class="start-area" id="startArea">
+        <button class="continue-button" id="finishButton">
+          EXPEDITION ABSCHLIESSEN
+        </button>
+        <div class="small-note">
+          LOCKEDDOORS · VON ONLINE IN DIE REALE WELT
+        </div>
       </div>
 
     </div>
+
   </section>
 
 </main>
 
-<audio id="backgroundMusic"
+<audio
+  id="music"
   src="We are the world instrumental-trim.mp3"
+  autoplay
   loop
-  preload="auto"></audio>
+  preload="auto">
+</audio>
 
 <script>
-const gate = document.getElementById("gate");
-const gateWorld = document.getElementById("gateWorld");
-const openGateButton = document.getElementById("openGate");
-const intro = document.getElementById("intro");
-const worldStage = document.getElementById("worldStage");
-const hint = document.getElementById("hint");
-const backgroundMusic = document.getElementById("backgroundMusic");
-const showPhoneButton = document.getElementById("showPhone");
-const phoneScene = document.getElementById("phoneScene");
-const beginExpeditionButton = document.getElementById("beginExpedition");
+const music = document.getElementById("music");
+const paper = document.getElementById("paper");
+const phoneArea = document.getElementById("phoneArea");
+const startArea = document.getElementById("startArea");
+const finishButton = document.getElementById("finishButton");
 
-let gateOpened = false;
-let phoneShown = false;
+let musicStarted = false;
 
-/* MUSIK UND TORÖFFNUNG */
+/* MUSIK MÖGLICHST DIREKT BEIM SEITENSTART */
 
-openGateButton.addEventListener("click", async () => {
-  if (gateOpened) return;
-  gateOpened = true;
+music.volume = 0.13;
 
-  openGateButton.disabled = true;
-  openGateButton.textContent = "DAS TOR ÖFFNET SICH ...";
-  hint.textContent = "EIN NEUER BLICK AUF DIE WELT";
-
-  backgroundMusic.volume = 0.12;
+async function startMusic() {
+  if (musicStarted) return;
 
   try {
-    await backgroundMusic.play();
+    await music.play();
+    musicStarted = true;
   } catch (error) {
-    console.warn("Musik konnte nicht automatisch gestartet werden:", error);
+    // Browser können Autoplay mit Ton blockieren.
+    // Beim ersten Nutzerklick wird es erneut versucht.
   }
+}
 
-  // Erst wird das Licht sichtbar, dann öffnen sich die Torflügel.
-  gateWorld.classList.add("visible");
+startMusic();
 
+document.addEventListener("pointerdown", startMusic, { once: true });
+document.addEventListener("keydown", startMusic, { once: true });
+
+/* ERZÄHLUNG */
+
+window.addEventListener("load", () => {
+
+  // Zettel erscheint zuerst.
   setTimeout(() => {
-    gate.classList.add("open");
-  }, 350);
+    paper.classList.add("visible");
+  }, 650);
 
-  // Nach dem Öffnen wechselt die Szene zur großen Weltansicht.
+  // Danach erscheint die Hand mit dem Smartphone.
   setTimeout(() => {
-    intro.style.transition = "opacity 1.5s ease";
-    intro.style.opacity = "0";
+    phoneArea.classList.add("visible");
+  }, 6500);
 
-    setTimeout(() => {
-      intro.style.display = "none";
-      worldStage.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 1500);
-  }, 3900);
+  // Abschließender Button wird sichtbar.
+  setTimeout(() => {
+    startArea.classList.add("visible");
+  }, 9000);
+
 });
 
+/* ABSCHLUSS */
 
-/* SMARTPHONE EINBLENDEN */
-
-showPhoneButton.addEventListener("click", () => {
-  if (phoneShown) return;
-  phoneShown = true;
-
-  phoneScene.classList.add("active");
-  showPhoneButton.classList.add("hidden");
-
-  setTimeout(() => {
-    phoneScene.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-  }, 200);
-});
-
-
-/* EXPEDITION BEGINNEN */
-
-beginExpeditionButton.addEventListener("click", () => {
-  beginExpeditionButton.textContent = "DIE EXPEDITION BEGINNT ...";
-  beginExpeditionButton.disabled = true;
-
-  // Die eigentliche Expedition wird in diesem Abschnitt vorbereitet.
-  setTimeout(() => {
-    document.querySelector(".phone-text h3").textContent =
-      "Die Reise beginnt.";
-
-    document.querySelector(".phone-text p").textContent =
-      "Die Navigation ist bereit. Wohin uns die Route führt, werden wir herausfinden.";
-
-    beginExpeditionButton.textContent = "ROUTE BEREIT";
-  }, 900);
+finishButton.addEventListener("click", () => {
+  finishButton.textContent = "DIE EXPEDITION IST BEREIT";
+  finishButton.disabled = true;
 });
 </script>
 
