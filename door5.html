@@ -34,39 +34,83 @@ body{
 button{font:inherit}
 
 .topbar{
-  height:64px;
+  height:70px;
   background:#fff;
   color:#222;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 22px;
+  padding:0 5%;
   position:relative;
-  z-index:5;
-  box-shadow:0 3px 14px #0005;
+  z-index:20;
+  border-bottom:4px solid var(--red);
+  box-shadow:0 3px 15px rgba(100,30,45,.06);
 }
 
 .brand{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
+  color:var(--red);
+  font-family:Arial,Helvetica,sans-serif;
   font-weight:900;
+  font-size:17px;
   letter-spacing:2px;
 }
 
 .brand img{
-  width:38px;
-  height:38px;
+  width:36px;
+  height:36px;
   object-fit:contain;
 }
 
 .brand span{color:var(--red)}
 
 .top-right{
-  color:#555;
-  font-size:12px;
-  letter-spacing:2px;
-  font-weight:bold;
+  display:flex;
+  align-items:center;
+  gap:19px;
+  margin-left:auto;
+}
+
+.tips-qr{
+  width:35px;
+  height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:3px;
+}
+
+.tips-qr img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+.header-door-number{
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:42px;
+  line-height:1;
+  font-weight:900;
+  color:var(--gold);
+  text-shadow:0 0 12px rgba(233,185,46,.45);
+  animation:headerNumberPulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes headerNumberPulse{
+  from{
+    transform:scale(1);
+    text-shadow:0 0 8px rgba(233,185,46,.35);
+  }
+  to{
+    transform:scale(1.09);
+    text-shadow:0 0 22px rgba(233,185,46,.75);
+  }
 }
 
 .page{
@@ -922,6 +966,20 @@ button{font:inherit}
 }
 
 @media(max-width:600px){
+  .topbar{
+    height:58px;
+    padding:0 12px;
+  }
+
+  .top-right{gap:12px}
+
+  .tips-qr{
+    width:30px;
+    height:30px;
+  }
+
+  .header-door-number{font-size:34px}
+
   .page{padding:12px}
 
   .room{padding:12px}
@@ -1001,7 +1059,8 @@ button{font:inherit}
 @media(prefers-reduced-motion:reduce){
   .door-number,
   .success-light,
-  .machine.running{
+  .machine.running,
+  .header-door-number{
     animation:none;
   }
 }
@@ -1015,7 +1074,16 @@ button{font:inherit}
     <img src="images.png" alt="LOCKEDDOORS">
     <div>LOCKED<span>DOORS</span></div>
   </div>
-  <div class="top-right">ESCAPE EXPERIENCE · 2026</div>
+
+  <div class="top-right">
+    <a class="tips-qr" href="Tipps.html" title="Tipps öffnen" aria-label="Tipps öffnen">
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Flockeddoors.github.io%2Flockeddoors%2FTipps.html"
+        alt="QR-Code zu Tipps.html"
+      >
+    </a>
+    <div class="header-door-number">5</div>
+  </div>
 </header>
 
 <main class="page">
