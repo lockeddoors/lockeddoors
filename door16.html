@@ -4,40 +4,769 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>LOCKEDDOORS – Tür 16: BLACKOUT</title>
+<title>LOCKEDDOORS – Tür 16</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root{
+  --red:#bf1532;
+  --gold:#e4b83d;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#080807;
+  font-family:Arial,Helvetica,sans-serif;
+  user-select:none;
+  -webkit-user-select:none;
+}
+body{display:flex;flex-direction:column}
+
+/* KOPFZEILE */
+header{
+  height:70px;
+  min-height:70px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff;
+  border-bottom:4px solid var(--red);
+  box-shadow:0 3px 15px rgba(100,30,45,.06);
+  position:relative;
+  z-index:20;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--red);
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:2px;
+}
+.logo img{
+  width:36px;
+  height:36px;
+  object-fit:contain;
+  pointer-events:none;
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:19px;
+  margin-left:auto;
+}
+.tips-qr{
+  width:35px;
+  height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:3px;
+}
+.tips-qr img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  pointer-events:none;
+}
+.header-door-number{
+  font-size:42px;
+  line-height:1;
+  font-weight:800;
+  color:var(--gold);
+  text-shadow:0 0 12px rgba(233,185,46,.45);
+  animation:numberPulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes numberPulse{
+  from{transform:scale(1);text-shadow:0 0 8px rgba(233,185,46,.35)}
+  to{transform:scale(1.09);text-shadow:0 0 22px rgba(233,185,46,.75)}
 }
 
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: #000;
+/* SPIELRAUM */
+.room{
+  position:relative;
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+  background:#17120e;
+}
+.room-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  pointer-events:none;
+  -webkit-user-drag:none;
+}
+.room-shade{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.03),transparent 65%,rgba(0,0,0,.2));
+  transition:background 1s;
+}
+.room.lit .room-shade{
+  background:rgba(255,215,145,.025);
 }
 
-.room {
-    display: block;
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover;
-    object-position: center;
+/* UNSICHTBARE INTERAKTIONSFLÄCHEN */
+.hotspot{
+  position:absolute;
+  z-index:3;
+  border:0;
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+  outline:none;
+}
+.hotspot:hover{
+  background:rgba(255,205,120,.075);
+  box-shadow:inset 0 0 20px rgba(255,205,120,.12);
+}
+.hotspot:focus-visible{
+  outline:2px solid rgba(255,220,150,.7);
+}
+.hotspot.found:after{
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  right:4%;
+  top:4%;
+  border-radius:50%;
+  background:#e9c16b;
+  box-shadow:0 0 12px #e9c16b;
+}
+
+/* Bereiche passend zum hochgeladenen Raumbild */
+.hs-shelf{left:1%;top:30%;width:28%;height:51%}
+.hs-toolbox{left:9%;top:30%;width:11%;height:12%}
+.hs-lantern{left:21%;top:33%;width:7%;height:11%}
+.hs-map{left:42%;top:26%;width:19%;height:24%}
+.hs-photo-left{left:42%;top:40%;width:5%;height:10%}
+.hs-photo-top{left:57%;top:24%;width:6%;height:9%}
+.hs-photo-right{left:59%;top:33%;width:5%;height:10%}
+.hs-workbench{left:21%;top:53%;width:43%;height:31%}
+.hs-paper{left:38%;top:59%;width:14%;height:9%}
+.hs-radio{left:54%;top:52%;width:10%;height:12%}
+.hs-drawer{left:25%;top:68%;width:34%;height:13%}
+.hs-flashlight{left:51%;top:58%;width:8%;height:6%}
+.hs-fuse{left:29%;top:27%;width:13%;height:23%}
+.hs-door{left:67%;top:23%;width:16%;height:52%}
+.hs-barrel{left:81%;top:47%;width:10%;height:29%}
+.hs-locker{left:91%;top:20%;width:8%;height:70%}
+
+/* INVENTAR */
+.inventory{
+  position:absolute;
+  left:50%;
+  bottom:15px;
+  transform:translateX(-50%);
+  z-index:8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  max-width:90%;
+  flex-wrap:wrap;
+  pointer-events:none;
+}
+.inventory-item{
+  background:rgba(20,16,12,.87);
+  border:1px solid rgba(220,190,130,.5);
+  color:#e8d9b8;
+  padding:8px 12px;
+  font-size:12px;
+  border-radius:3px;
+  box-shadow:0 3px 12px #0008;
+}
+
+/* UNTERSUCHUNGSFENSTER */
+.overlay{
+  position:fixed;
+  inset:0;
+  z-index:40;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(0,0,0,.78);
+  backdrop-filter:blur(3px);
+}
+.overlay.open{display:flex}
+.dialog{
+  width:min(510px,100%);
+  max-height:85vh;
+  overflow:auto;
+  padding:26px;
+  color:#2b241b;
+  background:#e9e0cc;
+  border:7px solid #59442e;
+  box-shadow:0 15px 70px #000;
+  animation:dialogIn .22s ease-out;
+}
+@keyframes dialogIn{
+  from{opacity:0;transform:translateY(12px) scale(.98)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.dialog h2{
+  margin:0 0 13px;
+  font-family:Georgia,serif;
+  font-size:25px;
+}
+.dialog p{
+  font-family:Georgia,serif;
+  font-size:15px;
+  line-height:1.6;
+  margin:10px 0;
+}
+.dialog .paper{
+  background:#d5c6a3;
+  border:1px solid #b2a17b;
+  padding:18px;
+  margin:15px 0;
+  font-family:"Courier New",monospace;
+  line-height:1.7;
+  color:#382b1c;
+  box-shadow:2px 4px 8px #55452d55;
+}
+.dialog input{
+  width:100%;
+  padding:13px;
+  margin:12px 0;
+  background:#f7f1e4;
+  border:2px solid #79664a;
+  color:#241d15;
+  font-size:21px;
+  letter-spacing:5px;
+  text-align:center;
+  outline:none;
+}
+.dialog input:focus{border-color:#9b2638}
+.dialog-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:18px;
+}
+.dialog button{
+  padding:11px 15px;
+  border:0;
+  background:#352a20;
+  color:#f3e7d0;
+  font-weight:bold;
+  cursor:pointer;
+}
+.dialog button.primary{background:#a32338}
+.dialog button:hover{filter:brightness(1.2)}
+.dialog-message{
+  min-height:20px;
+  color:#8b2532;
+  font-size:13px;
+  margin-top:9px;
+}
+
+/* SCHALTER */
+.switches{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin:18px 0;
+}
+.switch{
+  padding:15px 4px!important;
+  border:3px solid #554b3b!important;
+  background:#77705d!important;
+  color:#fff!important;
+}
+.switch.active{
+  background:#9a352c!important;
+  box-shadow:0 0 12px #b74b37;
+}
+
+/* TÜR */
+#blackout{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#000;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 2s;
+}
+#blackout.on{opacity:1;pointer-events:auto}
+
+@media(max-width:650px){
+  header{height:58px;min-height:58px;padding:0 12px}
+  .header-right{gap:12px}
+  .tips-qr{width:30px;height:30px}
+  .header-door-number{font-size:34px}
+  .logo{font-size:14px;letter-spacing:1px}
+  .logo img{width:31px;height:31px}
+  .dialog{padding:19px;border-width:5px}
+  .dialog h2{font-size:22px}
+  .dialog p{font-size:14px}
+  .inventory{bottom:8px}
 }
 </style>
 </head>
 
-<body>
+<body oncontextmenu="return false">
 
-<img
-    class="room"
-    src="Atmosphärische Werkstatt im Keller.png"
-    alt="LOCKEDDOORS – Tür 16: BLACKOUT"
->
+<header>
+  <div class="logo">
+    <img src="images.png" alt="LOCKEDDOORS">
+    LOCKEDDOORS
+  </div>
+
+  <div class="header-right">
+    <a class="tips-qr" href="Tipps.html" title="Tipps öffnen" aria-label="Tipps öffnen">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Flockeddoors.github.io%2Flockeddoors%2FTipps.html" alt="QR-Code zu Tipps">
+    </a>
+    <div class="header-door-number">16</div>
+  </div>
+</header>
+
+<main class="room" id="room">
+
+  <img
+    class="room-image"
+    src="Atmosphärische Werkstatt im Keller.webp"
+    alt="Eine alte Werkstatt im Keller"
+    draggable="false"
+  >
+
+  <div class="room-shade"></div>
+
+  <!-- REGAL UND GEGENSTÄNDE -->
+  <button class="hotspot hs-shelf" onclick="inspect('shelf')" aria-label="Regal untersuchen"></button>
+  <button class="hotspot hs-toolbox" onclick="inspect('toolbox')" aria-label="Werkzeugkiste untersuchen"></button>
+  <button class="hotspot hs-lantern" onclick="inspect('lantern')" aria-label="Laterne untersuchen"></button>
+
+  <!-- KARTE UND FOTOS -->
+  <button class="hotspot hs-map" onclick="inspect('map')" aria-label="Karte untersuchen"></button>
+  <button class="hotspot hs-photo-left" onclick="inspect('photoLeft')" aria-label="Unteres Foto untersuchen"></button>
+  <button class="hotspot hs-photo-top" onclick="inspect('photoTop')" aria-label="Oberes Foto untersuchen"></button>
+  <button class="hotspot hs-photo-right" onclick="inspect('photoRight')" aria-label="Rechtes Foto untersuchen"></button>
+
+  <!-- WERKBANK -->
+  <button class="hotspot hs-workbench" onclick="inspect('bench')" aria-label="Werkbank untersuchen"></button>
+  <button class="hotspot hs-paper" onclick="inspect('paper')" aria-label="Papier untersuchen"></button>
+  <button class="hotspot hs-radio" onclick="inspect('radio')" aria-label="Radio untersuchen"></button>
+  <button class="hotspot hs-flashlight" onclick="inspect('flashlight')" aria-label="Taschenlampe untersuchen"></button>
+  <button class="hotspot hs-drawer" onclick="inspect('drawer')" aria-label="Schubladen untersuchen"></button>
+
+  <!-- SICHERUNG UND AUSGANG -->
+  <button class="hotspot hs-fuse" onclick="inspect('fuse')" aria-label="Sicherungskasten untersuchen"></button>
+  <button class="hotspot hs-door" onclick="inspect('door')" aria-label="Stahltür untersuchen"></button>
+  <button class="hotspot hs-barrel" onclick="inspect('barrel')" aria-label="Fass untersuchen"></button>
+  <button class="hotspot hs-locker" onclick="inspect('locker')" aria-label="Spind untersuchen"></button>
+
+  <div class="inventory" id="inventory"></div>
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="dialog">
+    <h2 id="title"></h2>
+    <div id="content"></div>
+    <div class="dialog-message" id="message"></div>
+    <div class="dialog-actions" id="actions"></div>
+  </div>
+</div>
+
+<div id="blackout"></div>
+
+<script>
+const game={
+  paper:false,
+  map:false,
+  photos:{left:false,top:false,right:false},
+  drawer:false,
+  key:false,
+  radioNote:false,
+  fuseOpen:false,
+  switches:[],
+  power:false,
+  radioSolved:false,
+  doorOpen:false,
+  lockerSeen:false
+};
+
+const inventory=[];
+
+function addItem(item){
+  if(!inventory.includes(item)){
+    inventory.push(item);
+    renderInventory();
+  }
+}
+function hasItem(item){return inventory.includes(item)}
+
+function renderInventory(){
+  document.getElementById("inventory").innerHTML=
+    inventory.map(item=>'<span class="inventory-item">'+item+'</span>').join("");
+}
+
+function show(title,html,buttons=[]){
+  document.getElementById("title").textContent=title;
+  document.getElementById("content").innerHTML=html;
+  document.getElementById("message").textContent="";
+
+  const actions=document.getElementById("actions");
+  actions.innerHTML="";
+
+  buttons.forEach(b=>{
+    const button=document.createElement("button");
+    button.textContent=b.label;
+    if(b.primary)button.classList.add("primary");
+    button.onclick=b.action;
+    actions.appendChild(button);
+  });
+
+  const close=document.createElement("button");
+  close.textContent="SCHLIESSEN";
+  close.onclick=hide;
+  actions.appendChild(close);
+
+  document.getElementById("overlay").classList.add("open");
+}
+
+function hide(){
+  document.getElementById("overlay").classList.remove("open");
+}
+function message(text){
+  document.getElementById("message").textContent=text;
+}
+function paper(text){
+  return '<div class="paper">'+text+'</div>';
+}
+
+/* GEGENSTÄNDE UNTERSUCHEN */
+
+function inspect(id){
+
+  if(id==="shelf"){
+    show("Das Regal",
+      "<p>Ein altes Metallregal. Zwischen den Kisten stehen verstaubte Gläser und ein paar Werkzeuge.</p><p>Die rote Werkzeugkiste sieht deutlich neuer aus als der Rest.</p>");
+  }
+
+  if(id==="toolbox"){
+    if(!game.drawer){
+      show("Die rote Werkzeugkiste",
+        "<p>Die Kiste ist abgeschlossen. An der Vorderseite befindet sich ein kleines Zahlenschloss mit drei Stellen.</p><p>Vielleicht hat jemand den Code irgendwo im Raum hinterlassen.</p>");
+    }else{
+      show("Die Werkzeugkiste",
+        "<p>Du hast die Kiste bereits untersucht. Darin liegen nur alte Werkzeuge.</p>");
+    }
+  }
+
+  if(id==="lantern"){
+    show("Die alte Laterne",
+      "<p>Eine alte Petroleumlampe. Das Glas ist verrußt. Sie scheint schon lange nicht mehr benutzt worden zu sein.</p>");
+  }
+
+  if(id==="bench"){
+    show("Die Werkbank",
+      "<p>Auf dem Tisch liegen eine Tasse, ein paar Papiere, eine Taschenlampe und ein altes Radio.</p><p>Unter der Tasse scheint ein Blatt Papier hervorzuschauen.</p>",
+      [{label:"Papier unter der Tasse hervorziehen",primary:true,action:()=>{
+        game.paper=true;
+        addItem("Notiz");
+        show("Eine handgeschriebene Notiz",
+          paper("DIE BILDER LÜGEN NICHT.<br><br>Folge der roten Linie.<br>Beginne beim Kreis links unten.<br><br>– M."));
+      }}]);
+  }
+
+  if(id==="paper"){
+    if(!game.paper){
+      game.paper=true;
+      addItem("Notiz");
+    }
+    show("Die Notiz",
+      paper("DIE BILDER LÜGEN NICHT.<br><br>Folge der roten Linie.<br>Beginne beim Kreis links unten.<br><br>– M."));
+  }
+
+  if(id==="map"){
+    game.map=true;
+    show("Die alte Karte",
+      "<p>Eine Karte der Umgebung. Jemand hat drei Stellen mit roter Farbe markiert und mit einer Linie verbunden.</p>"+
+      "<p>Die Linie beginnt unten links, führt nach oben und endet rechts.</p>"+
+      "<p>An der Wand hängen drei Fotografien. Vielleicht gehören sie zu den markierten Stellen.</p>");
+  }
+
+  if(id==="photoLeft"){
+    game.photos.left=true;
+    show("Das untere Foto",
+      "<p>Du nimmst das Foto vorsichtig vom Nagel. Auf der Rückseite steht mit Bleistift eine einzelne Zahl:</p>"+
+      paper("<div style='font-size:38px;text-align:center'>5</div>"));
+    checkPhotos();
+  }
+
+  if(id==="photoTop"){
+    game.photos.top=true;
+    show("Das obere Foto",
+      "<p>Auf der Rückseite wurde eine Zahl notiert. Die Handschrift ist dieselbe wie auf der Notiz.</p>"+
+      paper("<div style='font-size:38px;text-align:center'>2</div>"));
+    checkPhotos();
+  }
+
+  if(id==="photoRight"){
+    game.photos.right=true;
+    show("Das rechte Foto",
+      "<p>Du drehst das Foto um. Auch hier steht eine einzelne Zahl auf der Rückseite.</p>"+
+      paper("<div style='font-size:38px;text-align:center'>8</div>"));
+    checkPhotos();
+  }
+
+  if(id==="drawer"){
+    if(!game.drawer){
+      show("Die Schublade",
+        "<p>Die mittlere Schublade ist verschlossen. Ein kleines Zahlenschloss mit drei Stellen hält sie zu.</p>",
+        [{label:"Code eingeben",primary:true,action:drawerCode}]);
+    }else{
+      show("Die Schublade",
+        "<p>Du hast die Schublade bereits geöffnet. Sie ist leer.</p>");
+    }
+  }
+
+  if(id==="flashlight"){
+    if(!hasItem("Taschenlampe")){
+      addItem("Taschenlampe");
+      show("Die Taschenlampe",
+        "<p>Eine schwere alte Taschenlampe. Sie funktioniert noch.</p><p>Du steckst sie ein.</p>");
+    }else{
+      show("Die Taschenlampe",
+        "<p>Sie funktioniert noch. Der Lichtkegel ist überraschend hell.</p>");
+    }
+  }
+
+  if(id==="fuse"){
+    if(!game.fuseOpen){
+      show("Der Sicherungskasten",
+        "<p>Der Kasten ist nicht ganz geschlossen. Eine kleine Verriegelung hält die Klappe fest.</p><p>Du erkennst ein altes Schlüsselloch.</p>",
+        [{label:"Mit Schlüssel öffnen",primary:true,action:()=>{
+          if(!hasItem("Alter Schlüssel")){
+            message("Du brauchst einen passenden Schlüssel.");
+            return;
+          }
+          game.fuseOpen=true;
+          show("Der Sicherungskasten",
+            "<p>Der Schlüssel dreht sich. Die Metallklappe springt auf.</p><p>Vier alte Schalter sind zu sehen. Daneben steht eine handschriftliche Beschriftung:</p>"+
+            paper("N – NORDEN<br>E – OSTEN<br>S – SÜDEN<br>W – WESTEN"),
+            [{label:"Schalter untersuchen",primary:true,action:showSwitches}]);
+        }}]);
+    }else{
+      showSwitches();
+    }
+  }
+
+  if(id==="radio"){
+    if(!game.power){
+      show("Das alte Radio",
+        "<p>Du drehst am Lautstärkeregler. Nichts. Das Radio bekommt offenbar keinen Strom.</p><p>Vielleicht ist der Sicherungskasten dafür zuständig.</p>");
+    }else if(!game.radioSolved){
+      show("Das alte Radio",
+        "<p>Das Radio knistert. Der Frequenzregler lässt sich noch bewegen.</p>"+
+        "<p>Auf einem kleinen Zettel in der Schublade stand eine Frequenz. Vielleicht ist das die richtige.</p>",
+        [{label:"Frequenz einstellen",primary:true,action:radioTune}]);
+    }else{
+      show("Das Radio",
+        "<p>Das Radio rauscht leise vor sich hin. Der Funkspruch ist bereits empfangen worden.</p>"+
+        paper("... sechs ... vier ... null ... zwei ...<br><br>Wiederhole: 6402 ..."),
+      );
+    }
+  }
+
+  if(id==="door"){
+    if(game.doorOpen){
+      show("Die Stahltür",
+        "<p>Die Tür steht offen. Dahinter liegt der Weg nach draußen.</p>",
+        [{label:"Weitergehen",primary:true,action:finish}]);
+    }else{
+      show("Die Stahltür",
+        "<p>Eine schwere Stahltür. In der Mitte befindet sich ein kleines Zahlenfeld.</p><p>Vier Ziffern. Mehr nicht.</p>",
+        [{label:"Code eingeben",primary:true,action:doorCode}]);
+    }
+  }
+
+  if(id==="barrel"){
+    show("Das rote Fass",
+      "<p>Ein altes Metallfass. Das Warnsymbol ist kaum noch zu erkennen. Es ist schwer und lässt sich nicht bewegen.</p><p>Daneben steht eine kleine Holzkiste, aber sie ist leer.</p>");
+  }
+
+  if(id==="locker"){
+    show("Der Metallschrank",
+      "<p>Die Türen sind fest verschlossen. Du ziehst kurz daran. Keine Chance.</p><p>Auf dem Griff ist eine dünne Schicht Staub. Hier war schon lange niemand mehr.</p>");
+  }
+}
+
+/* FOTOS UND CODE */
+
+function checkPhotos(){
+  if(game.photos.left&&game.photos.top&&game.photos.right){
+    // Alle drei Fotos wurden untersucht.
+    setTimeout(()=>{
+      if(document.getElementById("overlay").classList.contains("open")){
+        message("Du hast alle drei Zahlen. Folge der roten Linie auf der Karte!");
+      }
+    },100);
+  }
+}
+
+function drawerCode(){
+  show("Das Zahlenschloss",
+    "<p>Du brauchst drei Ziffern. Die Reihenfolge ergibt sich aus den drei Fotos und der roten Linie auf der Karte.</p>"+
+    '<input id="drawerInput" maxlength="3" inputmode="numeric" placeholder="000">',
+    [{label:"Schloss öffnen",primary:true,action:checkDrawer}]);
+}
+
+function checkDrawer(){
+  const value=document.getElementById("drawerInput").value;
+  if(value==="528"){
+    game.drawer=true;
+    game.key=true;
+    game.radioNote=true;
+    addItem("Alter Schlüssel");
+    addItem("Frequenznotiz");
+    show("Die Schublade öffnet sich",
+      "<p>Ein leises Klicken. Die Schublade gleitet heraus.</p>"+
+      "<p>Darin liegen ein alter Schlüssel und ein zusammengefalteter Zettel.</p>"+
+      paper("RADIOFREQUENZ<br><br>91.7 MHz<br><br>Nur auf diesem Kanal ist noch jemand zu hören."),
+      [{label:"Alles einstecken",primary:true,action:()=>{
+        hide();
+        addItem("Alter Schlüssel");
+        addItem("Frequenznotiz");
+      }}]);
+  }else{
+    message("Das Schloss bewegt sich nicht. Die Reihenfolge stimmt nicht.");
+  }
+}
+
+/* SICHERUNGSKASTEN */
+
+function showSwitches(){
+  const current=game.switches.join(" → ")||"Noch keine Schalter betätigt";
+  show("Die vier Schalter",
+    "<p>Auf der Klappe stehen die vier Himmelsrichtungen. Die Schalter müssen in der Reihenfolge der Beschriftung betätigt werden.</p>"+
+    "<p><strong>Deine Reihenfolge:</strong><br>"+current+"</p>"+
+    '<div class="switches">'+
+    ["N","E","S","W"].map(x=>
+      '<button class="switch '+(game.switches.includes(x)?"active":"")+'" onclick="pressSwitch(\''+x+'\')">'+x+'</button>'
+    ).join("")+
+    "</div>"+
+    "<p style='font-size:12px'>N = Norden · E = Osten · S = Süden · W = Westen</p>");
+}
+
+function pressSwitch(x){
+  const correct=["N","E","S","W"];
+  if(game.switches.includes(x)){
+    message("Dieser Schalter wurde bereits betätigt.");
+    return;
+  }
+  game.switches.push(x);
+
+  const expected=correct[game.switches.length-1];
+  if(x!==expected){
+    game.switches=[];
+    show("Ein lautes Klacken",
+      "<p>Der falsche Schalter wurde betätigt. Eine Feder springt zurück und alle Schalter stehen wieder auf Anfang.</p>",
+      [{label:"Erneut versuchen",primary:true,action:showSwitches}]);
+    return;
+  }
+
+  if(game.switches.length===4){
+    game.power=true;
+    document.getElementById("room").classList.add("lit");
+    show("Der Strom ist zurück",
+      "<p>Klack. Klack. Klack. Klack.</p>"+
+      "<p>Ein tiefes Brummen läuft durch die Werkstatt. Die Beleuchtung flackert kurz und wird dann wieder hell.</p>"+
+      "<p>Das alte Radio auf der Werkbank knistert plötzlich.</p>");
+  }else{
+    showSwitches();
+  }
+}
+
+/* RADIO */
+
+function radioTune(){
+  show("Die Frequenz",
+    "<p>Stelle die Frequenz ein, die du auf dem Zettel gefunden hast.</p>"+
+    '<input id="frequencyInput" maxlength="4" placeholder="00.0" value="">',
+    [{label:"Einstellen",primary:true,action:checkRadio}]);
+}
+
+function checkRadio(){
+  const value=document.getElementById("frequencyInput").value.trim().replace(",",".");
+  if(value==="91.7"){
+    game.radioSolved=true;
+    show("Ein Funkspruch",
+      "<p>Das Rauschen wird leiser. Eine Stimme ist zu hören. Sie klingt weit entfernt und bricht immer wieder ab.</p>"+
+      paper("... sechs ... vier ... null ... zwei ...<br><br>Wiederhole: 6402 ..."),
+      [{label:"Funkspruch merken",primary:true,action:hide}]);
+  }else{
+    message("Nur Rauschen. Die Frequenz scheint nicht zu stimmen.");
+  }
+}
+
+/* TÜR */
+
+function doorCode(){
+  show("Das Zahlenfeld",
+    "<p>Vier Stellen. Du hast den Funkspruch gehört.</p>"+
+    '<input id="doorInput" maxlength="4" inputmode="numeric" placeholder="0000">',
+    [{label:"Tür öffnen",primary:true,action:checkDoor}]);
+}
+
+function checkDoor(){
+  const value=document.getElementById("doorInput").value;
+  if(value==="6402"&&game.radioSolved){
+    game.doorOpen=true;
+    show("Die Tür entriegelt",
+      "<p>Ein metallisches Klicken hallt durch den Raum.</p>"+
+      "<p>Das Schloss gibt nach. Die schwere Tür lässt sich öffnen.</p>",
+      [{label:"Tür öffnen",primary:true,action:finish}]);
+  }else if(!game.radioSolved){
+    message("Du hast noch keinen Funkspruch empfangen.");
+  }else{
+    message("Das Zahlenfeld leuchtet kurz rot auf. Der Code ist falsch.");
+  }
+}
+
+function finish(){
+  hide();
+  document.getElementById("blackout").classList.add("on");
+  setTimeout(()=>{
+    window.location.href="door17.html";
+  },2300);
+}
+
+/* TASTATUR UND BILDSCHUTZ */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")hide();
+  if(e.key==="Enter"){
+    const input=document.activeElement;
+    if(input&&input.tagName==="INPUT"){
+      const primary=document.querySelector(".dialog-actions .primary");
+      if(primary)primary.click();
+    }
+  }
+});
+document.addEventListener("dragstart",e=>e.preventDefault());
+document.addEventListener("selectstart",e=>e.preventDefault());
+document.querySelectorAll("img").forEach(img=>{
+  img.draggable=false;
+  img.addEventListener("dragstart",e=>e.preventDefault());
+});
+</script>
 
 </body>
 </html>
