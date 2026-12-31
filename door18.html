@@ -4,18 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCKEDDOORS – Tür 18</title>
+<title>LOCKEDDOORS – Tipps & Lösungen</title>
 
 <style>
+:root {
+  --red: #bf1532;
+  --gold: #d6ad61;
+  --dark: #151515;
+  --paper: #f5f1e9;
+}
+
 * {
   box-sizing: border-box;
 }
 
-html, body {
+body {
   margin: 0;
-  min-height: 100%;
-  background: #080808;
-  color: white;
+  background: #111;
+  color: #eee;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -23,7 +29,7 @@ html, body {
 
 header {
   height: 78px;
-  background: #fff;
+  background: white;
   color: #171717;
   display: flex;
   align-items: center;
@@ -61,96 +67,140 @@ header {
   object-fit: contain;
 }
 
-.door-number {
-  color: #d2a344;
-  font-size: 43px;
-  font-weight: 1000;
-  text-shadow: 0 2px 0 #89631e, 0 0 14px #e8bd6266;
-  animation: glow 2.5s ease-in-out infinite;
-}
-
-@keyframes glow {
-  50% { transform: scale(1.08); }
+.header-label {
+  color: #777;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
 .red-strip {
   height: 7px;
-  background: #bf1532;
+  background: var(--red);
 }
 
-/* ABSCHLUSSSZENE */
+/* SEITENINHALT */
 
 main {
-  min-height: calc(100vh - 85px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: #080808;
+  width: min(950px, 94%);
+  margin: 35px auto 70px;
 }
 
-.scene {
-  width: 100%;
-  max-width: 1500px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
-
-.image-container {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.image-container img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: calc(100vh - 205px);
-  object-fit: contain;
-  object-position: center;
-  filter: brightness(.9);
-}
-
-/* ABSCHLUSSHINWEIS */
-
-.announcement {
-  width: min(600px, 100%);
+.intro {
   text-align: center;
-  padding: 20px 24px;
-  background: linear-gradient(135deg, #171717, #24201a);
-  border-top: 2px solid #bf1532;
-  box-shadow: 0 8px 30px #0008;
-  animation: appear 1.5s ease both;
+  margin-bottom: 35px;
 }
 
-.announcement h1 {
-  margin: 0 0 9px;
-  color: #e4c17a;
+.intro h1 {
   font-family: Georgia, serif;
-  font-size: clamp(24px, 4vw, 36px);
+  font-size: clamp(30px, 5vw, 45px);
+  color: #e2bd76;
+  margin: 0 0 12px;
+}
+
+.intro p {
+  color: #bbb;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* TÜREN */
+
+.door-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.door-card {
+  background: #202020;
+  border: 1px solid #393939;
+  border-left: 5px solid var(--red);
+  overflow: hidden;
+  transition: .2s;
+}
+
+.door-card.open {
+  border-left-color: var(--gold);
+}
+
+.door-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  padding: 17px 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 12px;
+}
+
+.door-toggle:hover {
+  background: #292929;
+}
+
+.door-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.door-number {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #302719;
+  color: var(--gold);
+  border: 1px solid #9a773b;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.door-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.door-subtitle {
+  display: block;
+  margin-top: 4px;
+  color: #999;
+  font-size: 12px;
   font-weight: normal;
 }
 
-.announcement p {
-  margin: 0;
-  font-size: 16px;
-  color: #eee;
-  letter-spacing: .4px;
+.arrow {
+  color: var(--gold);
+  font-size: 22px;
+  transition: transform .25s;
 }
 
-.announcement strong {
-  color: #e4c17a;
+.door-card.open .arrow {
+  transform: rotate(180deg);
 }
 
-@keyframes appear {
+.door-content {
+  display: none;
+  padding: 0 20px 22px;
+  border-top: 1px solid #393939;
+  background: #191919;
+}
+
+.door-card.open .door-content {
+  display: block;
+  animation: showContent .25s ease;
+}
+
+@keyframes showContent {
   from {
     opacity: 0;
-    transform: translateY(15px);
+    transform: translateY(-5px);
   }
   to {
     opacity: 1;
@@ -158,17 +208,73 @@ main {
   }
 }
 
-footer {
-  padding: 12px;
-  color: #777;
-  font-size: 11px;
+.solution-heading {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 900;
   letter-spacing: 1px;
-  text-align: center;
+  margin: 20px 0 10px;
+  text-transform: uppercase;
 }
 
-/* MOBILE */
+.solution-text {
+  color: #ddd;
+  font-size: 14px;
+  line-height: 1.7;
+}
 
-@media(max-width: 650px) {
+.code {
+  display: inline-block;
+  background: #302719;
+  color: #f0d18b;
+  border: 1px solid #85652e;
+  padding: 10px 17px;
+  margin: 7px 0;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.back-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 19px;
+  background: var(--red);
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 900;
+  border: 1px solid #d94a60;
+  transition: .2s;
+}
+
+.back-button:hover {
+  background: #941027;
+}
+
+.not-available {
+  color: #aaa;
+  background: #242424;
+  border-left: 3px solid #777;
+  padding: 12px 15px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+.footer {
+  margin-top: 45px;
+  padding: 22px;
+  border-top: 1px solid #393939;
+  color: #777;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* MOBIL */
+
+@media(max-width: 600px) {
   header {
     height: 68px;
     padding: 0 12px;
@@ -188,21 +294,34 @@ footer {
     height: 38px;
   }
 
-  .door-number {
-    font-size: 34px;
+  .header-label {
+    display: none;
   }
 
   main {
-    padding: 12px;
-    justify-content: center;
+    margin-top: 25px;
   }
 
-  .image-container img {
-    max-height: none;
+  .door-toggle {
+    padding: 14px 12px;
   }
 
-  .announcement {
-    padding: 17px 12px;
+  .door-left {
+    gap: 11px;
+  }
+
+  .door-number {
+    width: 37px;
+    height: 37px;
+    font-size: 18px;
+  }
+
+  .door-title {
+    font-size: 14px;
+  }
+
+  .door-content {
+    padding: 0 14px 18px;
   }
 }
 </style>
@@ -217,11 +336,11 @@ footer {
   </div>
 
   <div class="header-right">
+    <span class="header-label">HILFE & LÖSUNGEN</span>
     <img
       class="qr"
-      src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html"
-      alt="QR-Code zu Tipps">
-    <div class="door-number">18</div>
+      src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://lockeddoors.github.io/lockeddoors/Tipps.html"
+      alt="QR-Code">
   </div>
 </header>
 
@@ -229,48 +348,304 @@ footer {
 
 <main>
 
-  <section class="scene">
-
-    <div class="image-container">
-      <img
-        src="Mysteriöse Reise im Lieferwagen.png"
-        alt="Der Innenraum des mysteriösen Lieferwagens">
-    </div>
-
-    <div class="announcement">
-      <h1>Die Reise geht weiter.</h1>
-      <p>Weitere Rätsel ab <strong>01.01.2027</strong>.</p>
-    </div>
-
+  <section class="intro">
+    <h1>Tipps & Lösungen</h1>
+    <p>
+      Du kommst bei einem Rätsel nicht weiter?
+      Wähle dein aktuelles Türchen aus und finde hier Hinweise,
+      Lösungen und Codes.
+    </p>
   </section>
+
+  <section class="door-list" id="doorList"></section>
+
+  <footer class="footer">
+    LOCKEDDOORS – DAS ONLINE ESCAPE ROOM SPIEL
+  </footer>
 
 </main>
 
-<footer>
-  LOCKEDDOORS – DAS ONLINE ESCAPE ROOM SPIEL
-</footer>
-
-<audio
-  id="music"
-  src="We are the world instrumental-trim.mp3"
-  autoplay
-  loop
-  preload="auto">
-</audio>
-
 <script>
-const music = document.getElementById("music");
 
-music.volume = 0.13;
+/*
+  LÖSUNGSARCHIV
 
-function startMusic() {
-  music.play().catch(() => {});
+  Neue Lösungen können später einfach in diesem Bereich
+  ergänzt werden. Türnummern und Rücksprungziele bleiben
+  automatisch miteinander verbunden.
+*/
+
+const doors = [
+
+  {
+    number: 1,
+    title: "Das erste Rätsel",
+    subtitle: "Tür 1",
+    solutions: `
+      <div class="solution-heading">Lösung</div>
+      <div class="solution-text">
+        Die richtige Antwort lautet:
+        <br>
+        <span class="code">BRUNNEN</span>
+      </div>
+    `
+  },
+
+  {
+    number: 2,
+    title: "Tür 2",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 3,
+    title: "Tür 3",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 4,
+    title: "Tür 4",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 5,
+    title: "Tür 5",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 6,
+    title: "Tür 6",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 7,
+    title: "Tür 7",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 8,
+    title: "Tür 8",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 9,
+    title: "Tür 9",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 10,
+    title: "Tür 10",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 11,
+    title: "Tür 11",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 12,
+    title: "Tür 12",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 13,
+    title: "Tür 13",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 14,
+    title: "Tür 14",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 15,
+    title: "Tür 15",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 16,
+    title: "Tür 16",
+    subtitle: "Hinweise und Codes",
+    solutions: null
+  },
+
+  {
+    number: 17,
+    title: "Die Uhrmacherwerkstatt",
+    subtitle: "Tür 17 – Die Uhr reparieren",
+    solutions: `
+      <div class="solution-heading">Truhe</div>
+      <div class="solution-text">
+        Die vier Hinweise ergeben in der richtigen Reihenfolge
+        den Zahlencode:
+        <br>
+        <span class="code">3142</span>
+      </div>
+
+      <div class="solution-heading">Uhr reparieren</div>
+      <div class="solution-text">
+        Für die Reparatur werden diese drei Gegenstände benötigt:
+        <ul>
+          <li>Feder</li>
+          <li>Zahnrad</li>
+          <li>Uhrzeiger</li>
+        </ul>
+        Baue die Uhr mit allen drei Teilen zusammen.
+      </div>
+
+      <div class="solution-heading">Letztes Rätsel</div>
+      <div class="solution-text">
+        Der gesprochene Satz lautet:
+        <br><br>
+        „Uhr stelle dich so schnell es geht,
+        dreh Zeiger wie ein kleines Kind“
+        <br><br>
+        Sprich den Satz über das Mikrofon aus.
+      </div>
+    `
+  },
+
+  {
+    number: 18,
+    title: "Die Reise im Lieferwagen",
+    subtitle: "Jahresabschluss 2026",
+    solutions: `
+      <div class="solution-heading">Abschluss</div>
+      <div class="solution-text">
+        Tür 18 ist die Abschlussseite des Jahres 2026.
+        Hier gibt es kein weiteres Zahlenschloss und keine
+        zusätzliche Rätselauflösung.
+        <br><br>
+        <span class="code">01.01.2027</span>
+        <br>
+        Weitere Rätsel ab diesem Datum.
+      </div>
+    `
+  }
+
+];
+
+
+/* TÜREN ERZEUGEN */
+
+const doorList = document.getElementById("doorList");
+
+doors.forEach(door => {
+
+  const card = document.createElement("article");
+  card.className = "door-card";
+  card.id = "door-" + door.number;
+
+  const toggle = document.createElement("button");
+  toggle.className = "door-toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+
+  toggle.innerHTML = `
+    <span class="door-left">
+      <span class="door-number">${door.number}</span>
+      <span>
+        <span class="door-title">${door.title}</span>
+        <span class="door-subtitle">${door.subtitle}</span>
+      </span>
+    </span>
+    <span class="arrow">⌄</span>
+  `;
+
+  const content = document.createElement("div");
+  content.className = "door-content";
+
+  if (door.solutions) {
+    content.innerHTML = `
+      ${door.solutions}
+      <a class="back-button" href="door${door.number}.html">
+        ← Zurück zu Tür ${door.number}
+      </a>
+    `;
+  } else {
+    content.innerHTML = `
+      <div class="not-available">
+        Für dieses Türchen sind die vollständigen Lösungen
+        noch nicht im Archiv hinterlegt.
+      </div>
+
+      <a class="back-button" href="door${door.number}.html">
+        ← Zurück zu Tür ${door.number}
+      </a>
+    `;
+  }
+
+  toggle.addEventListener("click", () => {
+    const isOpen = card.classList.contains("open");
+
+    document.querySelectorAll(".door-card").forEach(other => {
+      other.classList.remove("open");
+      other.querySelector(".door-toggle")
+        .setAttribute("aria-expanded", "false");
+    });
+
+    if (!isOpen) {
+      card.classList.add("open");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+
+  card.appendChild(toggle);
+  card.appendChild(content);
+  doorList.appendChild(card);
+
+});
+
+
+/* DIREKTER AUFRUF ÜBER URL */
+
+const params = new URLSearchParams(window.location.search);
+const requestedDoor = Number(params.get("door"));
+
+if (requestedDoor >= 1 && requestedDoor <= 18) {
+  const selected = document.getElementById("door-" + requestedDoor);
+
+  if (selected) {
+    selected.classList.add("open");
+    selected.querySelector(".door-toggle")
+      .setAttribute("aria-expanded", "true");
+
+    setTimeout(() => {
+      selected.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }, 300);
+  }
 }
 
-startMusic();
-
-document.addEventListener("pointerdown", startMusic, { once: true });
-document.addEventListener("keydown", startMusic, { once: true });
 </script>
 
 </body>
