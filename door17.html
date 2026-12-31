@@ -267,6 +267,20 @@ header{
 
 <body>
 
+<!-- HINTERGRUNDMUSIK UND SPANNUNGSEFFEKT -->
+<audio
+  id="backgroundMusic"
+  src="hitslab-magic-fantasy-fairy-tale-644605.mp3"
+  loop
+  preload="auto">
+</audio>
+
+<audio
+  id="horrorSound"
+  src="jonasblakewood-horror-intro-654080.mp3"
+  preload="auto">
+</audio>
+
 <header>
   <div class="logo">
     <img src="images.png" alt="LOCKEDDOORS" draggable="false">
@@ -284,7 +298,7 @@ header{
 
   <img
     class="room-image"
-    src="Düstere Uhrmacherwerkstatt im warmen Licht.webp"
+    src="Düstere Uhrmacherwerkstatt im warmen Licht.png"
     alt="Die Uhrmacherwerkstatt"
     draggable="false"
   >
@@ -344,6 +358,83 @@ const game={
 
 const inventory=[];
 
+/* MUSIKSTEUERUNG */
+const backgroundMusic=document.getElementById("backgroundMusic");
+const horrorSound=document.getElementById("horrorSound");
+
+let musicStarted=false;
+let horrorPlayed=false;
+let musicFadeTimer=null;
+let musicFadeInTimer=null;
+
+function startBackgroundMusic(){
+  if(musicStarted)return;
+
+  musicStarted=true;
+  backgroundMusic.volume=0;
+
+  backgroundMusic.play().then(()=>{
+    let volume=0;
+
+    musicFadeInTimer=setInterval(()=>{
+      volume=Math.min(volume+0.02,0.28);
+      backgroundMusic.volume=volume;
+
+      if(volume>=0.28){
+        clearInterval(musicFadeInTimer);
+        musicFadeInTimer=null;
+      }
+    },180);
+
+  }).catch(()=>{
+    musicStarted=false;
+  });
+}
+
+function playHorrorSound(){
+  if(horrorPlayed)return;
+
+  horrorPlayed=true;
+  horrorSound.volume=0.65;
+  horrorSound.currentTime=0;
+
+  horrorSound.play().catch(()=>{
+    /* Das Rätsel läuft auch ohne Sound normal weiter. */
+  });
+}
+
+function fadeOutMusic(){
+  if(musicFadeInTimer){
+    clearInterval(musicFadeInTimer);
+    musicFadeInTimer=null;
+  }
+
+  if(musicFadeTimer){
+    clearInterval(musicFadeTimer);
+  }
+
+  const startVolume=backgroundMusic.volume;
+  const duration=2000;
+  const steps=20;
+  let step=0;
+
+  musicFadeTimer=setInterval(()=>{
+    step++;
+    backgroundMusic.volume=Math.max(0,startVolume*(1-step/steps));
+
+    if(step>=steps){
+      clearInterval(musicFadeTimer);
+      musicFadeTimer=null;
+      backgroundMusic.pause();
+      backgroundMusic.currentTime=0;
+    }
+  },duration/steps);
+}
+
+/* Musik startet erst nach der ersten Spielerinteraktion */
+document.addEventListener("pointerdown",startBackgroundMusic);
+
+/* INVENTAR */
 function addItem(item){
   if(!inventory.includes(item)){
     inventory.push(item);
@@ -599,6 +690,10 @@ function assembleClock(){
         game.clockBuilt=true;
         game.clockRunning=true;
         document.getElementById("room").classList.add("activated");
+
+        /* EINMALIGER SOUND, WENN DAS UHRWERK ERWACHT */
+        playHorrorSound();
+
         show("Die Uhr erwacht",
           '<div class="mechanism running"><div class="gear">⚙</div><div class="center"></div><div class="gear">⚙</div></div>'+
           "<p>Ein tiefes Knacken. Dann beginnt ein Zahnrad nach dem anderen zu laufen.</p><p>Die große Uhr schlägt einmal. Staub rieselt vom Zifferblatt. Die Werkstatt erwacht wieder zum Leben.</p><p>Im selben Moment springt eine Schublade an der Werkbank auf.</p>");
@@ -666,6 +761,10 @@ function openDoor(){
 function finish(){
   hide();
   document.getElementById("blackout").classList.add("on");
+
+  /* MUSIK WÄHREND DES ÜBERGANGS SANFT AUSBLENDEN */
+  fadeOutMusic();
+
   setTimeout(()=>window.location.href="door18.html",2300);
 }
 
