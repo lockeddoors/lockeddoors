@@ -10,10 +10,76 @@
 *{box-sizing:border-box}
 body{margin:0;background:#e9e6df;color:#292722;font-family:Georgia,serif;overflow-x:hidden}
 button{font-family:inherit;cursor:pointer}
-header{height:65px;background:white;border-bottom:2px solid var(--red);display:flex;align-items:center;padding:0 20px;gap:12px;position:relative;z-index:20;font-family:Arial,sans-serif}
-header img{width:43px;height:43px;object-fit:contain}
-.header-title{color:var(--red);font-weight:900;letter-spacing:2px;font-size:19px}
-.header-right{margin-left:auto;color:#777;font-size:11px;letter-spacing:2px}
+
+header{
+  height:70px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff;
+  border-bottom:4px solid var(--red);
+  box-shadow:0 3px 15px rgba(100,30,45,.06);
+  position:relative;
+  z-index:20;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--red);
+  font-family:Arial,sans-serif;
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:2px;
+}
+.logo img{
+  width:36px;
+  height:36px;
+  object-fit:contain;
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:19px;
+  margin-left:auto;
+}
+.tips-qr{
+  width:35px;
+  height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2px;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:3px;
+}
+.tips-qr img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.header-door-number{
+  font-family:Arial,sans-serif;
+  font-size:42px;
+  line-height:1;
+  font-weight:800;
+  color:#f4cf43;
+  text-shadow:0 0 12px rgba(233,185,46,.45);
+  animation:headerNumberPulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes headerNumberPulse{
+  from{
+    transform:scale(1);
+    text-shadow:0 0 8px rgba(233,185,46,.35);
+  }
+  to{
+    transform:scale(1.09);
+    text-shadow:0 0 22px rgba(233,185,46,.75);
+  }
+}
 
 .intro{position:fixed;inset:0;z-index:1000;background:#f7f6f3;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:introFade 1s ease 2.7s forwards}
 .intro img{width:110px;height:110px;object-fit:contain;animation:logoZoom 2.6s ease forwards}
@@ -111,7 +177,10 @@ main{max-width:1250px;margin:auto;padding:24px 16px 55px}
 
 @media(max-width:850px){.archive-layout{grid-template-columns:1fr}.desk{min-height:320px}.safe{max-width:180px}}
 @media(max-width:500px){
-header{height:58px;padding:0 12px}.header-title{font-size:15px}.header-right{font-size:9px}
+header{height:58px;padding:0 12px}
+.header-right{gap:12px}
+.tips-qr{width:30px;height:30px}
+.header-door-number{font-size:34px}
 main{padding:14px 8px 35px}.book{padding:16px}.book p{font-size:14px}
 .archive-room{padding:9px;border-width:5px}.drawer{min-height:140px}
 .document{padding:17px}.document p{font-size:14px}
@@ -123,9 +192,19 @@ main{padding:14px 8px 35px}.book{padding:16px}.book p{font-size:14px}
 <body>
 
 <header>
-  <img src="images.png" alt="LOCKEDDOORS">
-  <div class="header-title">LOCKEDDOORS</div>
-  <div class="header-right">TÜR 04</div>
+  <div class="logo">
+    <img src="images.png" alt="LOCKEDDOORS">
+    LOCKEDDOORS
+  </div>
+  <div class="header-right">
+    <a class="tips-qr" href="Tipps.html" title="Tipps öffnen" aria-label="Tipps öffnen">
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Flockeddoors.github.io%2Flockeddoors%2FTipps.html"
+        alt="QR-Code zu Tipps.html"
+      >
+    </a>
+    <div class="header-door-number">4</div>
+  </div>
 </header>
 
 <div class="intro" id="intro">
