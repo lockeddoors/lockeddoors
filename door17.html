@@ -34,14 +34,20 @@ header{
   color:var(--red);font-weight:800;
   font-size:17px;letter-spacing:2px;
 }
-.logo img{width:36px;height:36px;object-fit:contain;pointer-events:none}
+.logo img{
+  width:36px;height:36px;object-fit:contain;
+  pointer-events:none;
+}
 .header-right{display:flex;align-items:center;gap:19px}
 .tips-qr{
   width:35px;height:35px;padding:2px;
   display:flex;align-items:center;justify-content:center;
   border:1px solid #eee;background:#fff;
 }
-.tips-qr img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.tips-qr img{
+  width:100%;height:100%;object-fit:contain;
+  pointer-events:none;
+}
 .header-door-number{
   font-size:42px;line-height:1;font-weight:800;
   color:var(--gold);
@@ -49,7 +55,10 @@ header{
   animation:numberPulse 1.6s ease-in-out infinite alternate;
 }
 @keyframes numberPulse{
-  to{transform:scale(1.09);text-shadow:0 0 22px rgba(233,185,46,.75)}
+  to{
+    transform:scale(1.09);
+    text-shadow:0 0 22px rgba(233,185,46,.75);
+  }
 }
 
 /* SPIELRAUM */
@@ -62,6 +71,7 @@ header{
   width:100%;height:100%;
   object-fit:cover;object-position:center;
   pointer-events:none;-webkit-user-drag:none;
+  transform-origin:center;
 }
 .room-light{
   position:absolute;inset:0;pointer-events:none;
@@ -69,7 +79,44 @@ header{
   transition:filter 1s;
 }
 .room.activated .room-light{
-  background:radial-gradient(ellipse at 50% 55%,rgba(255,195,95,.08),transparent 70%);
+  background:radial-gradient(
+    ellipse at 50% 55%,
+    rgba(255,195,95,.08),transparent 70%
+  );
+}
+
+/* DAS GROSSE UHR-CHAOS */
+.room.chaos .room-image{
+  animation:roomShake .075s linear infinite;
+}
+.room.chaos .room-light{
+  animation:lightning .19s steps(2) infinite;
+}
+.room.chaos .hotspot{
+  animation:hotspotShake .11s linear infinite;
+}
+.room.chaos .room-image{
+  filter:brightness(1.25) sepia(.35) saturate(1.5);
+}
+@keyframes roomShake{
+  0%{transform:translate(0,0) rotate(0deg) scale(1.02)}
+  15%{transform:translate(-9px,5px) rotate(-.5deg) scale(1.03)}
+  30%{transform:translate(8px,-6px) rotate(.6deg) scale(1.04)}
+  45%{transform:translate(-6px,-8px) rotate(-.4deg) scale(1.03)}
+  60%{transform:translate(10px,4px) rotate(.5deg) scale(1.04)}
+  75%{transform:translate(-8px,7px) rotate(-.6deg) scale(1.03)}
+  100%{transform:translate(0,0) rotate(0deg) scale(1.02)}
+}
+@keyframes hotspotShake{
+  0%{transform:translate(0,0)}
+  25%{transform:translate(3px,-3px)}
+  50%{transform:translate(-3px,3px)}
+  75%{transform:translate(3px,2px)}
+  100%{transform:translate(0,0)}
+}
+@keyframes lightning{
+  0%,100%{background:rgba(255,180,60,.02)}
+  50%{background:rgba(255,230,160,.25)}
 }
 
 /* KLICKFLÄCHEN */
@@ -84,7 +131,7 @@ header{
 }
 .hotspot:focus-visible{outline:2px solid #e6bd68}
 
-/* Bereiche des Originalbildes */
+/* BEREICHE DES ORIGINALBILDES */
 .hs-shelf{left:0;top:0;width:28%;height:100%}
 .hs-chest{left:0;top:59%;width:17%;height:23%}
 .hs-hourglass{left:9%;top:41%;width:7%;height:17%}
@@ -151,14 +198,9 @@ header{
   color:#352819;font-family:Georgia,serif;
   line-height:1.7;box-shadow:2px 4px 9px #55452d55;
 }
-.dialog input{
-  width:100%;padding:13px;margin:12px 0;
-  background:#f7f1e5;border:2px solid #79664a;
-  color:#241d15;font-size:21px;
-  letter-spacing:5px;text-align:center;outline:none;
+.actions{
+  display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;
 }
-.dialog input:focus{border-color:#a32338}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .dialog button{
   padding:11px 15px;border:0;
   background:#352a20;color:#f3e7d0;
@@ -166,7 +208,10 @@ header{
 }
 .dialog button.primary{background:#a32338}
 .dialog button:hover{filter:brightness(1.2)}
-.message{min-height:20px;color:#922338;font-size:13px;margin-top:9px}
+.message{
+  min-height:20px;color:#922338;
+  font-size:13px;margin-top:9px;
+}
 
 /* ZAHNRAD-ANIMATION */
 .gear-scene{
@@ -195,54 +240,71 @@ header{
   gap:12px;overflow:hidden;
 }
 .mechanism .gear{width:75px;height:75px;font-size:70px}
-.mechanism.running .gear{animation:spin 3s linear infinite}
-.mechanism.running .gear:nth-child(even){animation-name:spinReverse}
+.mechanism.running .gear{
+  animation:spin 3s linear infinite;
+}
+.mechanism.running .gear:nth-child(even){
+  animation-name:spinReverse;
+}
 .mechanism .center{
   width:40px;height:40px;border-radius:50%;
   background:#d7ad58;border:6px solid #6c4a22;
   box-shadow:0 0 20px #e6bd68;
 }
 
-/* FALTANLEITUNG */
-.fold-diagram{
-  background:#f4ecd9;border:1px solid #b7a47f;
-  padding:13px;margin:15px 0;
+/* MIKROFON */
+.voice-panel{
+  margin:16px 0;padding:18px;
+  background:#d8c8a6;
+  border:1px solid #b5a17a;
+  text-align:center;
 }
-.fold-step{display:flex;align-items:center;gap:12px;margin:12px 0}
-.fold-step strong{
-  flex:0 0 28px;height:28px;border-radius:50%;
-  display:grid;place-items:center;
-  color:#fff;background:#a32338;
+.mic-button{
+  width:76px;height:76px;border-radius:50%;
+  margin:12px auto;
+  display:flex;align-items:center;
+  justify-content:center;
+  background:#a32338!important;
+  font-size:32px;
+  box-shadow:0 0 0 5px rgba(163,35,56,.15);
+  transition:.2s;
 }
-.fold-step p{margin:0;font-size:13px}
-.sheet{
-  width:170px;height:120px;margin:12px auto;
-  background:#fffdf6;border:2px solid #b5a17a;
-  position:relative;display:grid;
-  grid-template-columns:1fr 1fr;
-  grid-template-rows:1fr 1fr;
-  box-shadow:2px 3px 8px #0002;
+.mic-button.listening{
+  animation:micPulse .8s infinite alternate;
+  background:#cf183b!important;
+  box-shadow:0 0 0 12px rgba(163,35,56,.15);
 }
-.sheet span{
-  display:grid;place-items:center;
-  font-family:Georgia,serif;font-weight:bold;
-  font-size:23px;color:#7b382c;
+@keyframes micPulse{
+  to{transform:scale(1.1);box-shadow:0 0 0 18px rgba(163,35,56,.05)}
 }
-.sheet:before{
-  content:"";position:absolute;left:50%;top:0;
-  height:100%;border-left:1px dashed #b32336;
+.voice-status{
+  font-family:Arial,sans-serif;
+  font-size:13px;color:#5a4730;
+  min-height:20px;margin-top:9px;
 }
-.sheet:after{
-  content:"";position:absolute;top:50%;left:0;
-  width:100%;border-top:1px dashed #b32336;
+.voice-status.error{color:#a32338}
+.voice-status.success{color:#267343}
+.voice-transcript{
+  min-height:45px;padding:10px;
+  margin-top:12px;
+  background:#eee2c9;
+  border:1px solid #c3ad83;
+  color:#493725;
+  font-family:Georgia,serif;
+  font-size:13px;line-height:1.5;
+  overflow-wrap:anywhere;
 }
-.fold-result{
-  background:#d8c8a6;padding:12px;
-  text-align:center;font-family:Georgia,serif;
-  color:#4a3421;
+.voice-hint{
+  font-size:12px!important;
+  color:#765e41;
 }
 
-/* ANIMATION AUSGANG */
+/* SCHLAG DER UHR */
+.room.clock-running .hs-wallclock{
+  cursor:pointer;
+}
+
+/* AUSGANG */
 #blackout{
   position:fixed;inset:0;z-index:100;
   background:#000;opacity:0;
@@ -267,7 +329,7 @@ header{
 
 <body>
 
-<!-- HINTERGRUNDMUSIK UND SPANNUNGSEFFEKT -->
+<!-- HINTERGRUNDMUSIK -->
 <audio
   id="backgroundMusic"
   src="hitslab-magic-fantasy-fairy-tale-644605.mp3"
@@ -286,9 +348,16 @@ header{
     <img src="images.png" alt="LOCKEDDOORS" draggable="false">
     LOCKEDDOORS
   </div>
+
   <div class="header-right">
-    <a class="tips-qr" href="Tipps.html" title="Tipps öffnen" aria-label="Tipps öffnen">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Flockeddoors.github.io%2Flockeddoors%2FTipps.html" alt="QR-Code zu Tipps" draggable="false">
+    <a class="tips-qr"
+       href="Tipps.html"
+       title="Tipps öffnen"
+       aria-label="Tipps öffnen">
+      <img
+        src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Flockeddoors.github.io%2Flockeddoors%2FTipps.html"
+        alt="QR-Code zu Tipps"
+        draggable="false">
     </a>
     <div class="header-door-number">17</div>
   </div>
@@ -300,11 +369,11 @@ header{
     class="room-image"
     src="Düstere Uhrmacherwerkstatt im warmen Licht.png"
     alt="Die Uhrmacherwerkstatt"
-    draggable="false"
-  >
+    draggable="false">
+
   <div class="room-light"></div>
 
-  <!-- REGAL UND GEGENSTÄNDE -->
+  <!-- REGAL -->
   <button class="hotspot hs-shelf" onclick="inspect('shelf')" aria-label="Regal untersuchen"></button>
   <button class="hotspot hs-chest" onclick="inspect('chest')" aria-label="Truhe untersuchen"></button>
   <button class="hotspot hs-hourglass" onclick="inspect('hourglass')" aria-label="Sanduhr untersuchen"></button>
@@ -330,6 +399,7 @@ header{
   <div class="inventory" id="inventory"></div>
 </main>
 
+<!-- DIALOG -->
 <div class="overlay" id="overlay">
   <div class="dialog">
     <h2 id="title"></h2>
@@ -342,25 +412,50 @@ header{
 <div id="blackout"></div>
 
 <script>
+/* =====================================
+   SPIELSTATUS
+===================================== */
+
 const game={
-  clues:{sand:false,small:false,wall:false,standing:false},
+  clues:{
+    sand:false,
+    small:false,
+    wall:false,
+    standing:false
+  },
+
   drawerOpen:false,
   paperFound:false,
   keyFound:false,
   gearFound:false,
   springFound:false,
   handFound:false,
+
   clockBuilt:false,
   clockRunning:false,
-  foldSolved:false,
+
+  voiceSolved:false,
   doorOpen:false
 };
 
 const inventory=[];
 
-/* MUSIKSTEUERUNG */
-const backgroundMusic=document.getElementById("backgroundMusic");
-const horrorSound=document.getElementById("horrorSound");
+const SECRET_PHRASE=
+  "uhr stelle dich so schnell es geht dreh zeiger wie ein kleines kind";
+
+let recognition=null;
+let listening=false;
+let recognitionFinished=false;
+
+/* =====================================
+   MUSIKSTEUERUNG
+===================================== */
+
+const backgroundMusic=
+  document.getElementById("backgroundMusic");
+
+const horrorSound=
+  document.getElementById("horrorSound");
 
 let musicStarted=false;
 let horrorPlayed=false;
@@ -368,15 +463,18 @@ let musicFadeTimer=null;
 let musicFadeInTimer=null;
 
 function startBackgroundMusic(){
+
   if(musicStarted)return;
 
   musicStarted=true;
   backgroundMusic.volume=0;
 
   backgroundMusic.play().then(()=>{
+
     let volume=0;
 
     musicFadeInTimer=setInterval(()=>{
+
       volume=Math.min(volume+0.02,0.28);
       backgroundMusic.volume=volume;
 
@@ -384,6 +482,7 @@ function startBackgroundMusic(){
         clearInterval(musicFadeInTimer);
         musicFadeInTimer=null;
       }
+
     },180);
 
   }).catch(()=>{
@@ -392,18 +491,21 @@ function startBackgroundMusic(){
 }
 
 function playHorrorSound(){
+
   if(horrorPlayed)return;
 
   horrorPlayed=true;
+
   horrorSound.volume=0.65;
   horrorSound.currentTime=0;
 
   horrorSound.play().catch(()=>{
-    /* Das Rätsel läuft auch ohne Sound normal weiter. */
+    /* Spiel funktioniert auch ohne Sound. */
   });
 }
 
 function fadeOutMusic(){
+
   if(musicFadeInTimer){
     clearInterval(musicFadeInTimer);
     musicFadeInTimer=null;
@@ -419,365 +521,1082 @@ function fadeOutMusic(){
   let step=0;
 
   musicFadeTimer=setInterval(()=>{
+
     step++;
-    backgroundMusic.volume=Math.max(0,startVolume*(1-step/steps));
+
+    backgroundMusic.volume=
+      Math.max(0,startVolume*(1-step/steps));
 
     if(step>=steps){
+
       clearInterval(musicFadeTimer);
       musicFadeTimer=null;
+
       backgroundMusic.pause();
       backgroundMusic.currentTime=0;
     }
+
   },duration/steps);
 }
 
-/* Musik startet erst nach der ersten Spielerinteraktion */
+/* Musik startet nach erster Interaktion. */
 document.addEventListener("pointerdown",startBackgroundMusic);
 
-/* INVENTAR */
+
+/* =====================================
+   INVENTAR
+===================================== */
+
 function addItem(item){
+
   if(!inventory.includes(item)){
     inventory.push(item);
     renderInventory();
   }
 }
-function hasItem(item){return inventory.includes(item)}
 
-function renderInventory(){
-  document.getElementById("inventory").innerHTML=
-    inventory.map(item=>'<span class="inventory-item">'+item+'</span>').join("");
+function hasItem(item){
+  return inventory.includes(item);
 }
 
+function renderInventory(){
+
+  document.getElementById("inventory").innerHTML=
+    inventory.map(item=>
+      '<span class="inventory-item">'+item+'</span>'
+    ).join("");
+}
+
+
+/* =====================================
+   DIALOGSYSTEM
+===================================== */
+
 function show(title,html,buttons=[]){
+
   document.getElementById("title").textContent=title;
+
   document.getElementById("content").innerHTML=html;
+
   document.getElementById("message").textContent="";
+
   const actions=document.getElementById("actions");
+
   actions.innerHTML="";
 
   buttons.forEach(b=>{
+
     const button=document.createElement("button");
+
     button.textContent=b.label;
-    if(b.primary)button.classList.add("primary");
+
+    if(b.primary){
+      button.classList.add("primary");
+    }
+
     button.onclick=b.action;
+
     actions.appendChild(button);
   });
 
   const close=document.createElement("button");
+
   close.textContent="SCHLIESSEN";
+
   close.onclick=hide;
+
   actions.appendChild(close);
 
   document.getElementById("overlay").classList.add("open");
 }
 
 function hide(){
+
+  stopRecognition();
+
   document.getElementById("overlay").classList.remove("open");
 }
+
 function message(text){
+
   document.getElementById("message").textContent=text;
 }
+
 function paper(text){
+
   return '<div class="paper">'+text+'</div>';
 }
 
-/* GEGENSTÄNDE UNTERSUCHEN */
+
+/* =====================================
+   GEGENSTÄNDE UNTERSUCHEN
+===================================== */
 
 function inspect(id){
 
+  /* REGAL */
   if(id==="shelf"){
+
     show("Das alte Regal",
-      "<p>Staub liegt auf den Metallböden. Zwischen den Kisten stehen eine Sanduhr, eine kleine Tischuhr und mehrere alte Werkzeuge.</p><p>Auf einer Kiste ist ein winziges Zeichen eingeritzt: vier kleine Striche, die sich in der Mitte treffen.</p>");
+
+      "<p>Staub liegt auf den Metallböden. Zwischen den Kisten stehen eine Sanduhr, eine kleine Tischuhr und mehrere alte Werkzeuge.</p>"+
+      "<p>Auf einer Kiste ist ein winziges Zeichen eingeritzt: vier kleine Striche, die sich in der Mitte treffen.</p>"
+    );
   }
 
+  /* SANDUHR */
   if(id==="hourglass"){
+
     game.clues.sand=true;
+
     show("Die Sanduhr",
+
       "<p>Du drehst die Sanduhr um. Der Sand rieselt langsam nach unten.</p>"+
-      paper("<div style='text-align:center;font-size:34px'>3</div><div style='text-align:center'>Auf dem Glas steht eine kleine Drei.</div>")+
-      "<p>Du merkst dir die Zahl.</p>");
+
+      paper(
+        '<div style="text-align:center;font-size:34px">3</div>'+
+        '<div style="text-align:center">Auf dem Glas steht eine kleine Drei.</div>'
+      )+
+
+      "<p>Du merkst dir die Zahl.</p>"
+    );
   }
 
+  /* TISCHUHR */
   if(id==="smallclock"){
+
     game.clues.small=true;
+
     show("Die kleine Tischuhr",
+
       "<p>Die Uhr ist stehen geblieben. Du drehst sie vorsichtig um.</p>"+
-      paper("<div style='text-align:center;font-size:34px'>1</div><div style='text-align:center'>Auf der Rückseite eingeritzt.</div>")+
-      "<p>Die Eins sieht absichtlich dort platziert aus.</p>");
+
+      paper(
+        '<div style="text-align:center;font-size:34px">1</div>'+
+        '<div style="text-align:center">Auf der Rückseite eingeritzt.</div>'
+      )+
+
+      "<p>Die Eins sieht absichtlich dort platziert aus.</p>"
+    );
   }
 
+  /* TRUHE */
   if(id==="chest"){
+
     if(!game.drawerOpen){
+
       show("Die alte Truhe",
-        "<p>Eine schwere Truhe mit einem Zahlenschloss. Vier kleine Ziffernräder sitzen nebeneinander.</p><p>Auf dem Deckel steht: „Die Zeit erzählt in der richtigen Reihenfolge.“</p>",
-        [{label:"Zahlenschloss ansehen",primary:true,action:chestCode}]);
+
+        "<p>Eine schwere Truhe mit einem Zahlenschloss. Vier kleine Ziffernräder sitzen nebeneinander.</p>"+
+        "<p>Auf dem Deckel steht: „Die Zeit erzählt in der richtigen Reihenfolge.“</p>",
+
+        [{
+          label:"Zahlenschloss ansehen",
+          primary:true,
+          action:chestCode
+        }]
+      );
+
     }else{
+
       show("Die geöffnete Truhe",
-        "<p>Die Truhe ist leer. Du hast alles Wichtige herausgenommen.</p>");
+
+        "<p>Die Truhe ist leer. Du hast alles Wichtige herausgenommen.</p>"
+      );
     }
   }
 
+  /* SCHUBLADENWAND */
   if(id==="drawers"){
+
     show("Die Schubladenwand",
-      "<p>Viele kleine Schubladen. Auf den Messingschildern sind keine Namen, sondern Symbole: Mond, Sonne, Stern und Zahnrad.</p><p>Eine Schublade ist einen Spalt geöffnet. Darin liegt ein kleines Stück Papier.</p>",
-      [{label:"Papier herausziehen",primary:true,action:()=>{
-        game.paperFound=true;
-        addItem("Faltanleitung");
-        show("Eine seltsame Notiz",
-          paper("EIN UHRWERK HAT VIER ECKEN.<br><br>Doch nur wer sie zusammenführt, erkennt die Zeit.<br><br>Du brauchst ein echtes DIN-A4-Blatt.<br>Falte es genau nach der Zeichnung."));
-      }}]);
+
+      "<p>Viele kleine Schubladen. Auf den Messingschildern sind keine Namen, sondern Symbole: Mond, Sonne, Stern und Zahnrad.</p>"+
+      "<p>Eine Schublade ist einen Spalt geöffnet. Darin liegt ein kleines Stück Papier.</p>",
+
+      [{
+        label:"Papier herausziehen",
+        primary:true,
+        action:()=>{
+
+          game.paperFound=true;
+
+          addItem("Uhrmacher-Notiz");
+
+          show("Eine seltsame Notiz",
+
+            paper(
+              "EIN UHRWERK HAT VIER ECKEN.<br><br>"+
+              "Doch nur wer sie zusammenführt, erkennt die Zeit.<br><br>"+
+              "Die große Uhr schläft nicht ohne Grund.<br>"+
+              "Manchmal muss man ihr sagen, was sie tun soll.<br><br>"+
+              "<strong>Der Uhrmacher liebte ungewöhnliche Befehle.</strong>"
+            )
+          );
+        }
+      }]
+    );
   }
 
+  /* ZEICHNUNG */
   if(id==="blueprint"){
+
     show("Die technische Zeichnung",
+
       "<p>Die Zeichnung zeigt das Innenleben der großen Wanduhr. Drei Teile fehlen: ein Zahnrad, eine Feder und ein Zeiger.</p>"+
-      paper("<strong>NOTIZ DES UHRMACHERS</strong><br><br>„Das Herz der Uhr besteht aus drei Teilen. Erst wenn alle drei an ihrem Platz sitzen, kann sie wieder schlagen.“<br><br>Die Reihenfolge auf der Zeichnung lautet:<br><strong>Feder – Zahnrad – Zeiger</strong>"));
+
+      paper(
+        "<strong>NOTIZ DES UHRMACHERS</strong><br><br>"+
+        "„Das Herz der Uhr besteht aus drei Teilen. Erst wenn alle drei an ihrem Platz sitzen, kann sie wieder schlagen.“<br><br>"+
+        "Die Reihenfolge auf der Zeichnung lautet:<br>"+
+        "<strong>Feder – Zahnrad – Zeiger</strong>"
+      )
+    );
   }
 
+  /* WANDUHR */
   if(id==="wallclock"){
+
     game.clues.wall=true;
+
     if(!game.clockRunning){
+
       show("Die große Wanduhr",
+
         "<p>Die Zeiger stehen still. Hinter dem Zifferblatt sieht man mehrere leere Halterungen.</p>"+
         "<p>Die römische Zahl IV ist mit einem kleinen goldenen Punkt markiert.</p>"+
-        paper("<div style='text-align:center;font-size:34px'>4</div><div style='text-align:center'>Die markierte Zahl.</div>"));
+
+        paper(
+          '<div style="text-align:center;font-size:34px">4</div>'+
+          '<div style="text-align:center">Die markierte Zahl.</div>'
+        )
+      );
+
     }else{
+
       show("Die große Wanduhr",
-        "<p>Die Zahnräder bewegen sich. Ein tiefes, gleichmäßiges Ticken erfüllt den Raum.</p>");
+
+        '<div class="gear-scene">'+
+        '<div class="gear spin">⚙</div>'+
+        '<div class="gear reverse small">⚙</div>'+
+        '</div>'+
+
+        "<p>Die Zahnräder bewegen sich. Ein tiefes, gleichmäßiges Ticken erfüllt den Raum.</p>"+
+        "<p>Die Uhr läuft wieder. Ihre Zeiger bewegen sich gleichmäßig weiter.</p>"
+      );
     }
   }
 
+  /* STANDUHR */
   if(id==="standclock"){
+
     game.clues.standing=true;
+
     show("Die Standuhr",
+
       "<p>Du öffnest vorsichtig die kleine Klappe. Das Pendel hängt schief. Dahinter ist eine Zahl in das Holz geritzt.</p>"+
-      paper("<div style='text-align:center;font-size:34px'>2</div>"));
+
+      paper(
+        '<div style="text-align:center;font-size:34px">2</div>'
+      )
+    );
   }
 
+  /* WERKBANK */
   if(id==="bench"){
+
     show("Die Werkbank",
-      "<p>Überall liegen kleine Teile, Werkzeuge und Metallspäne. Hier wurde offenbar an der großen Uhr gearbeitet.</p><p>Einige Teile sehen noch brauchbar aus.</p>");
+
+      "<p>Überall liegen kleine Teile, Werkzeuge und Metallspäne. Hier wurde offenbar an der großen Uhr gearbeitet.</p>"+
+      "<p>Einige Teile sehen noch brauchbar aus.</p>"
+    );
   }
 
+  /* FEDER */
   if(id==="tray"){
+
     if(!game.springFound){
+
       game.springFound=true;
+
       addItem("Uhrfeder");
+
       show("Der Sortierkasten",
+
         "<p>Du schiebst die kleinen Fächer auf. Zwischen Schrauben und winzigen Muttern liegt eine spiralförmige Feder.</p>"+
+
         '<div class="gear-scene"><div class="gear">↝</div></div>'+
-        "<p>Du nimmst die Uhrfeder an dich.</p>");
+
+        "<p>Du nimmst die Uhrfeder an dich.</p>"
+      );
+
     }else{
-      show("Der Sortierkasten","<p>Du hast die Feder bereits mitgenommen.</p>");
+
+      show("Der Sortierkasten",
+
+        "<p>Du hast die Feder bereits mitgenommen.</p>"
+      );
     }
   }
 
+  /* ZEIGER */
   if(id==="parts"){
+
     if(!game.handFound){
+
       game.handFound=true;
+
       addItem("Uhrzeiger");
+
       show("Lose Uhrenteile",
-        "<p>Zwischen den Metallteilen liegt ein langer, schmaler Zeiger. Er passt genau zu der Zeichnung.</p><p>Du steckst ihn ein.</p>");
+
+        "<p>Zwischen den Metallteilen liegt ein langer, schmaler Zeiger. Er passt genau zu der Zeichnung.</p>"+
+        "<p>Du steckst ihn ein.</p>"
+      );
+
     }else{
-      show("Lose Uhrenteile","<p>Hier liegen nur noch Schrauben und kleine Metallreste.</p>");
+
+      show("Lose Uhrenteile",
+
+        "<p>Hier liegen nur noch Schrauben und kleine Metallreste.</p>"
+      );
     }
   }
 
+  /* ZAHNRAD */
   if(id==="gear"){
+
     if(!game.gearFound){
+
       game.gearFound=true;
+
       addItem("Messingzahnrad");
+
       show("Das Messingzahnrad",
+
         "<p>Ein schweres Zahnrad liegt neben dem Blumentopf. Es ist staubig, aber nicht beschädigt.</p>"+
+
         '<div class="gear-scene"><div class="gear spin">⚙</div></div>'+
-        "<p>Du hebst es auf.</p>");
+
+        "<p>Du hebst es auf.</p>"
+      );
+
     }else{
-      show("Das Zahnrad","<p>Das Zahnrad hast du bereits eingesteckt.</p>");
+
+      show("Das Zahnrad",
+
+        "<p>Das Zahnrad hast du bereits eingesteckt.</p>"
+      );
     }
   }
 
+  /* WERKZEUG */
   if(id==="tool"){
+
     show("Das Uhrmacherwerkzeug",
-      "<p>Eine kleine Pinzette und ein Schraubendreher. Beides ist noch brauchbar.</p><p>Du könntest damit die Teile der großen Uhr zusammensetzen.</p>",
-      [{label:"Große Uhr reparieren",primary:true,action:assembleClock}]);
+
+      "<p>Eine kleine Pinzette und ein Schraubendreher. Beides ist noch brauchbar.</p>"+
+      "<p>Du könntest damit die Teile der großen Uhr zusammensetzen.</p>",
+
+      [{
+        label:"Große Uhr reparieren",
+        primary:true,
+        action:assembleClock
+      }]
+    );
   }
 
+  /* WERKBANK-SCHUBLADEN */
   if(id==="workdrawers"){
+
     if(!game.clockBuilt){
+
       show("Die Werkbank-Schubladen",
-        "<p>Eine der Schubladen ist verklemmt. Sie lässt sich nicht öffnen.</p><p>Vielleicht ist es besser, erst die fehlenden Teile der großen Uhr zu finden.</p>");
+
+        "<p>Eine der Schubladen ist verklemmt. Sie lässt sich nicht öffnen.</p>"+
+        "<p>Vielleicht ist es besser, erst die fehlenden Teile der großen Uhr zu finden.</p>"
+      );
+
     }else{
+
       show("Die Werkbank-Schubladen",
+
         "<p>Durch das Ticken der Uhr hat sich etwas gelöst. Die untere Schublade steht jetzt einen Spalt offen.</p>",
-        [{label:"Schublade öffnen",primary:true,action:()=>{
-          show("Ein letzter Hinweis",
-            paper("DIE UHR ZEIGT DIR DIE ZEIT.<br><br>ABER DAS PAPIER ZEIGT DIR DEN WEG.<br><br>Falte das DIN-A4-Blatt. Lies die vier Ecken im Uhrzeigersinn."));
-        }}]);
+
+        [{
+          label:"Schublade öffnen",
+          primary:true,
+          action:()=>{
+
+            show("Ein letzter Hinweis",
+
+              paper(
+                "DIE UHR ZEIGT DIR DIE ZEIT.<br><br>"+
+                "ABER DIE STILLE IST IHR GEFÄNGNIS.<br><br>"+
+                "Der alte Uhrmacher schrieb einen Befehl auf, "+
+                "mit dem er seine Uhr wieder zum Leben erwecken konnte.<br><br>"+
+                "<strong>„Uhr stelle dich so schnell es geht, dreh Zeiger wie ein kleines Kind“</strong><br><br>"+
+                "Vielleicht solltest du es selbst versuchen."
+              )
+            );
+          }
+        }]
+      );
     }
   }
 
+  /* AUSGANG */
   if(id==="door"){
+
     if(game.doorOpen){
+
       show("Die Tür",
+
         "<p>Das Schloss ist entriegelt. Die schwere Tür lässt sich öffnen.</p>",
-        [{label:"Weitergehen",primary:true,action:finish}]);
+
+        [{
+          label:"Weitergehen",
+          primary:true,
+          action:finish
+        }]
+      );
+
     }else{
+
       show("Die Ausgangstür",
-        "<p>Die Tür ist verschlossen. Neben dem Griff befindet sich ein vierstelliges Zahlenschloss.</p><p>Auf dem Metall ist ein kleiner Schriftzug zu erkennen:</p>"+
-        paper("„Falte die Zeit.“"),
-        [{label:"Code eingeben",primary:true,action:foldPuzzle}]);
+
+        "<p>Die Tür ist verschlossen. Neben dem Griff befindet sich ein ungewöhnliches Schloss.</p>"+
+        "<p>Auf dem Metall ist ein kleiner Schriftzug zu erkennen:</p>"+
+
+        paper("„Erwecke die Zeit.“"),
+
+        [{
+          label:"Uhr aktivieren",
+          primary:true,
+          action:voicePuzzle
+        }]
+      );
     }
   }
 }
 
-/* ERSTES RÄTSEL: DIE VIER ZAHLEN */
+
+/* =====================================
+   ERSTES RÄTSEL: VIER ZAHLEN
+===================================== */
 
 function chestCode(){
+
   show("Das Zahlenschloss der Truhe",
+
     "<p>Du hast im Raum mehrere Zahlen entdeckt. Die Zeichnung auf dem Deckel gibt die Reihenfolge vor:</p>"+
-    paper("SANDUHR → TISCHUHR → WANDUHR → STANDUHR"),
-    [{label:"Zahlen eingeben",primary:true,action:()=>{
-      show("Vier Ziffern",
-        '<p>Gib die Zahlen in der richtigen Reihenfolge ein.</p><input id="chestInput" maxlength="4" inputmode="numeric" placeholder="0000">',
-        [{label:"Truhe öffnen",primary:true,action:checkChest}]);
-    }}]);
+
+    paper(
+      "SANDUHR → TISCHUHR → WANDUHR → STANDUHR"
+    ),
+
+    [{
+      label:"Zahlen eingeben",
+      primary:true,
+      action:()=>{
+
+        show("Vier Ziffern",
+
+          '<p>Gib die Zahlen in der richtigen Reihenfolge ein.</p>'+
+          '<input id="chestInput" maxlength="4" inputmode="numeric" placeholder="0000">',
+
+          [{
+            label:"Truhe öffnen",
+            primary:true,
+            action:checkChest
+          }]
+        );
+      }
+    }]
+  );
 }
 
 function checkChest(){
-  if(!game.clues.sand||!game.clues.small||!game.clues.wall||!game.clues.standing){
+
+  if(
+    !game.clues.sand||
+    !game.clues.small||
+    !game.clues.wall||
+    !game.clues.standing
+  ){
+
     message("Du hast noch nicht alle vier Uhren und Hinweise untersucht.");
     return;
   }
-  const value=document.getElementById("chestInput").value.trim();
+
+  const input=document.getElementById("chestInput");
+
+  const value=input?input.value.trim():"";
+
   if(value==="3142"){
+
     game.drawerOpen=true;
     game.keyFound=true;
+
     addItem("Messingschlüssel");
+
     show("Die Truhe springt auf",
+
       "<p>Ein sattes Klicken. Der Deckel hebt sich langsam an.</p>"+
-      '<div class="gear-scene"><div class="gear spin">⚙</div><div class="gear reverse small">⚙</div></div>'+
-      "<p>In der Truhe liegt ein Messingschlüssel. Auf seiner Rückseite ist ein winziges Uhrsymbol eingraviert.</p>");
+
+      '<div class="gear-scene">'+
+      '<div class="gear spin">⚙</div>'+
+      '<div class="gear reverse small">⚙</div>'+
+      '</div>'+
+
+      "<p>In der Truhe liegt ein Messingschlüssel. Auf seiner Rückseite ist ein winziges Uhrsymbol eingraviert.</p>"
+    );
+
   }else{
+
     message("Die Räder blockieren. Die Reihenfolge stimmt nicht.");
   }
 }
 
-/* ZAHNRAD UND UHR ZUSAMMENBAUEN */
+
+/* =====================================
+   UHR ZUSAMMENBAUEN
+===================================== */
 
 function assembleClock(){
-  if(!game.springFound||!game.gearFound||!game.handFound){
+
+  if(
+    !game.springFound||
+    !game.gearFound||
+    !game.handFound
+  ){
+
     message("Es fehlen noch Teile. Du brauchst Feder, Zahnrad und Zeiger.");
     return;
   }
 
   if(game.clockBuilt){
+
     show("Das Uhrwerk",
+
       "<p>Die drei Teile sitzen bereits an ihrem Platz.</p>"+
-      '<div class="mechanism running"><div class="gear">⚙</div><div class="center"></div><div class="gear">⚙</div></div>');
+
+      '<div class="mechanism running">'+
+      '<div class="gear">⚙</div>'+
+      '<div class="center"></div>'+
+      '<div class="gear">⚙</div>'+
+      '</div>'
+    );
+
     return;
   }
 
   show("Die große Uhr reparieren",
+
     "<p>Du legst die Feder, das Zahnrad und den Zeiger auf die Werkbank.</p>"+
+
     '<div class="mechanism" id="assembly">'+
-    '<div class="gear">⚙</div><div class="center"></div><div class="gear">⚙</div>'+
+    '<div class="gear">⚙</div>'+
+    '<div class="center"></div>'+
+    '<div class="gear">⚙</div>'+
     '</div>'+
+
     "<p>Du setzt die Feder ein, schiebst das Zahnrad auf die Achse und befestigst den Zeiger.</p>",
-    [{label:"Uhrwerk zusammensetzen",primary:true,action:()=>{
-      const scene=document.getElementById("assembly");
-      scene.classList.add("running");
-      setTimeout(()=>{
-        game.clockBuilt=true;
-        game.clockRunning=true;
-        document.getElementById("room").classList.add("activated");
 
-        /* EINMALIGER SOUND, WENN DAS UHRWERK ERWACHT */
-        playHorrorSound();
+    [{
+      label:"Uhrwerk zusammensetzen",
+      primary:true,
+      action:()=>{
 
-        show("Die Uhr erwacht",
-          '<div class="mechanism running"><div class="gear">⚙</div><div class="center"></div><div class="gear">⚙</div></div>'+
-          "<p>Ein tiefes Knacken. Dann beginnt ein Zahnrad nach dem anderen zu laufen.</p><p>Die große Uhr schlägt einmal. Staub rieselt vom Zifferblatt. Die Werkstatt erwacht wieder zum Leben.</p><p>Im selben Moment springt eine Schublade an der Werkbank auf.</p>");
-      },1900);
-    }}]);
+        const scene=document.getElementById("assembly");
+
+        if(scene){
+          scene.classList.add("running");
+        }
+
+        setTimeout(()=>{
+
+          game.clockBuilt=true;
+          game.clockRunning=true;
+
+          document.getElementById("room").classList.add("activated");
+          document.getElementById("room").classList.add("clock-running");
+
+          playHorrorSound();
+
+          show("Die Uhr erwacht",
+
+            '<div class="mechanism running">'+
+            '<div class="gear">⚙</div>'+
+            '<div class="center"></div>'+
+            '<div class="gear">⚙</div>'+
+            '</div>'+
+
+            "<p>Ein tiefes Knacken. Dann beginnt ein Zahnrad nach dem anderen zu laufen.</p>"+
+            "<p>Die große Uhr schlägt einmal. Staub rieselt vom Zifferblatt. Die Werkstatt erwacht wieder zum Leben.</p>"+
+            "<p>Im selben Moment springt eine Schublade an der Werkbank auf.</p>"
+          );
+
+        },1900);
+      }
+    }]
+  );
 }
 
-/* DIN-A4-FALTRÄTSEL */
 
-function foldPuzzle(){
+/* =====================================
+   MIKROFON-SPRACHRÄTSEL
+===================================== */
+
+function voicePuzzle(){
+
   if(!game.clockBuilt){
+
     show("Das Schloss",
-      "<p>Du kannst den Code noch nicht erkennen. Die große Uhr muss erst wieder laufen.</p>");
+
+      "<p>Die große Uhr ist noch nicht repariert.</p>"+
+      "<p>Ohne ein funktionierendes Uhrwerk lässt sich der Mechanismus nicht aktivieren.</p>"
+    );
+
     return;
   }
 
   if(!game.paperFound){
-    show("Die Faltanleitung",
-      "<p>Du hast die Anleitung noch nicht gefunden. Untersuche die Schubladenwand links im Raum.</p>");
+
+    show("Ein fehlender Hinweis",
+
+      "<p>Du hast noch nicht alle Hinweise der Werkstatt untersucht.</p>"+
+      "<p>Untersuche die Schubladenwand links im Raum.</p>"
+    );
+
     return;
   }
 
-  show("Das echte DIN-A4-Falträtsel",
-    "<p>Du brauchst ein echtes DIN-A4-Blatt. Nimm ein Blatt Papier und lege es hochkant vor dich.</p>"+
-    '<div class="fold-diagram">'+
-      '<div class="sheet"><span>7</span><span>2</span><span>1</span><span>4</span></div>'+
-      '<div class="fold-step"><strong>1</strong><p>Lege das Blatt hochkant vor dich. Merke dir die vier Zahlen in den Ecken.</p></div>'+
-      '<div class="fold-step"><strong>2</strong><p>Falte die linke Kante genau auf die rechte Kante. Öffne das Blatt wieder.</p></div>'+
-      '<div class="fold-step"><strong>3</strong><p>Falte die obere Kante genau auf die untere Kante. Öffne das Blatt wieder.</p></div>'+
-      '<div class="fold-step"><strong>4</strong><p>Falte nun alle vier Ecken nacheinander zur Mitte. Die vier Zahlen treffen sich in der Mitte.</p></div>'+
-      '<div class="fold-result">Lies die Zahlen im Uhrzeigersinn:<br><strong>oben links → oben rechts → unten rechts → unten links</strong></div>'+
-    '</div>'+
-    "<p>Wenn dein Blatt genauso gefaltet ist, gib die vier Zahlen in der Reihenfolge ein.</p>"+
-    '<input id="foldInput" maxlength="4" inputmode="numeric" placeholder="0000">',
-    [{label:"Faltung überprüfen",primary:true,action:checkFold}]);
+  if(!game.keyFound){
+
+    show("Der Mechanismus",
+
+      "<p>Ein kleiner Messingschlitz befindet sich neben dem Schloss.</p>"+
+      "<p>Du brauchst offenbar noch einen passenden Schlüssel.</p>"
+    );
+
+    return;
+  }
+
+  if(game.voiceSolved){
+
+    show("Die Uhr läuft",
+
+      "<p>Die Uhr ist bereits erwacht. Ihre Zeiger bewegen sich ununterbrochen.</p>",
+
+      [{
+        label:"Tür öffnen",
+        primary:true,
+        action:openDoor
+      }]
+    );
+
+    return;
+  }
+
+  show("Die Stimme des Uhrmachers",
+
+    "<p>Du entdeckst ein kleines Mikrofon am Gehäuse der Tür.</p>"+
+    "<p>Daneben befindet sich eine alte Inschrift:</p>"+
+
+    paper(
+      "DIE ZEIT HÖRT ZU.<br><br>"+
+      "Doch nur der richtige Befehl kann sie aus ihrem Schlaf wecken."
+    )+
+
+    '<div class="voice-panel">'+
+
+      '<div style="font-size:12px;font-weight:bold;letter-spacing:2px;color:#795d39">SPRACHERKENNUNG</div>'+
+
+      '<button class="mic-button" id="micButton" onclick="startRecognition()">🎙</button>'+
+
+      '<div class="voice-status" id="voiceStatus">Mikrofon noch nicht aktiviert.</div>'+
+
+      '<div class="voice-transcript" id="voiceTranscript">Hier erscheint deine erkannte Sprache.</div>'+
+
+      '<p class="voice-hint">Erlaube den Mikrofonzugriff und sprich den vollständigen Befehl deutlich aus.</p>'+
+
+    '</div>',
+
+    [{
+      label:"Mikrofon schließen",
+      action:hide
+    }]
+  );
 }
 
-function checkFold(){
-  const value=document.getElementById("foldInput").value.trim();
-  if(value==="7214"){
-    game.foldSolved=true;
-    show("Die Faltung stimmt!",
-      "<p>Du hast das Blatt richtig gefaltet. Die vier Zahlen liegen genau in der Reihenfolge, die der Uhrmacher vorgesehen hat.</p>"+
-      '<div class="gear-scene"><div class="gear spin">⚙</div><div class="gear reverse small">⚙</div></div>'+
-      "<p>Du gibst den Code am Schloss ein. Im Inneren der Tür beginnt ein Mechanismus zu arbeiten.</p>",
-      [{label:"Tür entriegeln",primary:true,action:openDoor}]);
-  }else{
-    message("Die Zahlen stimmen nicht. Prüfe die Faltung und lies die vier Ecken im Uhrzeigersinn.");
+
+/* =====================================
+   SPRACHERKENNUNG INITIALISIEREN
+===================================== */
+
+function normalizeSpeech(text){
+
+  return text
+    .toLocaleLowerCase("de-DE")
+    .replace(/[.,!?;:"„“‚‘'()[\]{}]/g," ")
+    .replace(/-/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+function setVoiceStatus(text,type=""){
+
+  const status=document.getElementById("voiceStatus");
+
+  if(!status)return;
+
+  status.textContent=text;
+  status.className="voice-status "+type;
+}
+
+function stopRecognition(){
+
+  if(!recognition)return;
+
+  try{
+    recognition.onresult=null;
+    recognition.onerror=null;
+    recognition.onend=null;
+    recognition.stop();
+  }catch(e){}
+
+  recognition=null;
+  listening=false;
+}
+
+function startRecognition(){
+
+  if(game.voiceSolved)return;
+
+  const SpeechRecognition=
+    window.SpeechRecognition||
+    window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+
+    setVoiceStatus(
+      "Dein Browser unterstützt leider keine Spracherkennung. Bitte verwende Chrome oder Edge.",
+      "error"
+    );
+
+    return;
+  }
+
+  if(listening)return;
+
+  stopRecognition();
+
+  recognition=new SpeechRecognition();
+
+  recognition.lang="de-DE";
+  recognition.continuous=false;
+  recognition.interimResults=false;
+  recognition.maxAlternatives=1;
+
+  listening=true;
+  recognitionFinished=false;
+
+  const micButton=document.getElementById("micButton");
+
+  if(micButton){
+    micButton.classList.add("listening");
+    micButton.textContent="🎙";
+  }
+
+  setVoiceStatus("Ich höre zu. Sprich jetzt den Befehl ...");
+
+  const transcript=document.getElementById("voiceTranscript");
+
+  if(transcript){
+    transcript.textContent="Warte auf deine Stimme ...";
+  }
+
+  recognition.onresult=(event)=>{
+
+    const result=event.results[0];
+
+    if(!result||!result[0])return;
+
+    const spokenText=result[0].transcript;
+
+    const normalized=normalizeSpeech(spokenText);
+
+    const transcriptElement=
+      document.getElementById("voiceTranscript");
+
+    if(transcriptElement){
+      transcriptElement.textContent="Erkannt: „"+spokenText+"“";
+    }
+
+    recognitionFinished=true;
+    listening=false;
+
+    if(micButton){
+      micButton.classList.remove("listening");
+    }
+
+    if(normalized===SECRET_PHRASE){
+
+      setVoiceStatus(
+        "Befehl exakt erkannt!",
+        "success"
+      );
+
+      setTimeout(()=>{
+        activateClockChaos();
+      },650);
+
+    }else{
+
+      setVoiceStatus(
+        "Der Befehl stimmt nicht. Die Uhr reagiert nicht.",
+        "error"
+      );
+
+      if(micButton){
+        micButton.textContent="🎙";
+      }
+    }
+  };
+
+  recognition.onerror=(event)=>{
+
+    listening=false;
+
+    if(micButton){
+      micButton.classList.remove("listening");
+      micButton.textContent="🎙";
+    }
+
+    if(event.error==="not-allowed"||
+       event.error==="service-not-allowed"){
+
+      setVoiceStatus(
+        "Mikrofonzugriff verweigert. Bitte erlaube den Zugriff in deinem Browser.",
+        "error"
+      );
+
+    }else if(event.error==="no-speech"){
+
+      setVoiceStatus(
+        "Ich habe nichts gehört. Versuche es erneut.",
+        "error"
+      );
+
+    }else if(event.error==="network"){
+
+      setVoiceStatus(
+        "Der Spracherkennungsdienst ist momentan nicht erreichbar.",
+        "error"
+      );
+
+    }else{
+
+      setVoiceStatus(
+        "Spracherkennung fehlgeschlagen: "+event.error,
+        "error"
+      );
+    }
+  };
+
+  recognition.onend=()=>{
+
+    listening=false;
+
+    if(micButton){
+      micButton.classList.remove("listening");
+    }
+
+    if(!recognitionFinished&&!game.voiceSolved){
+
+      setVoiceStatus(
+        "Aufnahme beendet. Du kannst es erneut versuchen."
+      );
+
+      if(micButton){
+        micButton.textContent="🎙";
+      }
+    }
+  };
+
+  try{
+
+    recognition.start();
+
+  }catch(error){
+
+    listening=false;
+
+    if(micButton){
+      micButton.classList.remove("listening");
+    }
+
+    setVoiceStatus(
+      "Das Mikrofon konnte nicht gestartet werden. Bitte versuche es erneut.",
+      "error"
+    );
   }
 }
 
-/* TÜRÖFFNUNG */
+
+/* =====================================
+   DAS GROSSE UHR-CHAOS
+===================================== */
+
+function activateClockChaos(){
+
+  if(game.voiceSolved)return;
+
+  game.voiceSolved=true;
+  game.clockRunning=true;
+
+  stopRecognition();
+
+  /* Dialog schließen */
+  document.getElementById("overlay").classList.remove("open");
+
+  const room=document.getElementById("room");
+
+  /* Die gesamte Werkstatt wird aktiviert */
+  room.classList.add("activated");
+  room.classList.add("clock-running");
+  room.classList.add("chaos");
+
+  /* Dramatischer Sound */
+  playHorrorSound();
+
+  /* Alle Zahnräder drehen durch */
+  const chaosDuration=6500;
+
+  /* Währenddessen läuft die Uhr weiter */
+  setTimeout(()=>{
+
+    room.classList.remove("chaos");
+
+    room.classList.add("activated");
+    room.classList.add("clock-running");
+
+    /* Die Uhr läuft dauerhaft weiter. */
+    game.clockRunning=true;
+
+    show("DIE ZEIT IST ERWACHT",
+
+      '<div class="mechanism running">'+
+      '<div class="gear">⚙</div>'+
+      '<div class="center"></div>'+
+      '<div class="gear">⚙</div>'+
+      '</div>'+
+
+      "<p>Ein ohrenbetäubendes Knacken hallt durch die Werkstatt.</p>"+
+
+      "<p>Die Zeiger der großen Uhr drehen sich rasend schnell. Die Zahnräder geraten außer Kontrolle. Das Licht flackert, der gesamte Raum bebt.</p>"+
+
+      "<p>Dann, nach einigen Sekunden, wird es plötzlich still.</p>"+
+
+      "<p>Die Zeiger kommen zur Ruhe. Die Uhr tickt wieder gleichmäßig.</p>"+
+
+      "<p><strong>Der Mechanismus der Ausgangstür hat sich entriegelt.</strong></p>",
+
+      [{
+        label:"Zur Ausgangstür",
+        primary:true,
+        action:()=>{
+          hide();
+          openDoor();
+        }
+      }]
+    );
+
+  },chaosDuration);
+}
+
+
+/* =====================================
+   TÜRÖFFNUNG
+===================================== */
 
 function openDoor(){
-  if(!game.foldSolved)return;
+
+  if(!game.voiceSolved)return;
+
   game.doorOpen=true;
+
   show("Die Uhrmacherwerkstatt öffnet sich",
+
     "<p>Ein tiefes metallisches Geräusch hallt durch den Raum.</p>"+
     "<p>Das Schloss dreht sich. Ein Riegel nach dem anderen zieht sich zurück.</p>"+
-    '<div class="gear-scene"><div class="gear spin">⚙</div><div class="gear reverse small">⚙</div><div class="gear spin">⚙</div></div>'+
+
+    '<div class="gear-scene">'+
+    '<div class="gear spin">⚙</div>'+
+    '<div class="gear reverse small">⚙</div>'+
+    '<div class="gear spin">⚙</div>'+
+    '</div>'+
+
     "<p>Die schwere Tür lässt sich jetzt öffnen.</p>",
-    [{label:"Weiter zu Tür 18",primary:true,action:finish}]);
+
+    [{
+      label:"Weiter zu Tür 18",
+      primary:true,
+      action:finish
+    }]
+  );
 }
+
+
+/* =====================================
+   ÜBERGANG ZU TÜR 18
+===================================== */
 
 function finish(){
+
   hide();
+
   document.getElementById("blackout").classList.add("on");
 
-  /* MUSIK WÄHREND DES ÜBERGANGS SANFT AUSBLENDEN */
   fadeOutMusic();
 
-  setTimeout(()=>window.location.href="door18.html",2300);
+  setTimeout(()=>{
+    window.location.href="door18.html";
+  },2300);
 }
 
-/* TASTATUR UND SCHUTZ */
+
+/* =====================================
+   TASTATUR UND SCHUTZ
+===================================== */
+
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape")hide();
-  if(e.key==="Enter"&&document.activeElement?.tagName==="INPUT"){
+
+  if(e.key==="Escape"){
+    hide();
+  }
+
+  if(
+    e.key==="Enter"&&
+    document.activeElement?.tagName==="INPUT"
+  ){
     document.querySelector(".actions .primary")?.click();
   }
 });
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("dragstart",e=>e.preventDefault());
-document.addEventListener("selectstart",e=>e.preventDefault());
+
+document.addEventListener("contextmenu",e=>{
+  e.preventDefault();
+});
+
+document.addEventListener("dragstart",e=>{
+  e.preventDefault();
+});
+
+document.addEventListener("selectstart",e=>{
+  e.preventDefault();
+});
+
 </script>
 
 </body>
