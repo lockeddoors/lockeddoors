@@ -7,19 +7,20 @@
 <title>LOCKEDDOORS – Tür 18</title>
 
 <style>
+:root {
+  --red: #bf1532;
+  --gold: #d6ad61;
+}
+
 * {
   box-sizing: border-box;
 }
 
-html, body {
+body {
   margin: 0;
-  min-height: 100%;
   background: #080808;
   color: white;
   font-family: Arial, Helvetica, sans-serif;
-}
-
-body {
   overflow-x: hidden;
 }
 
@@ -27,14 +28,14 @@ body {
 
 header {
   height: 78px;
-  background: #fff;
+  background: white;
   color: #171717;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
   position: relative;
-  z-index: 10;
+  z-index: 20;
 }
 
 .logo {
@@ -64,7 +65,6 @@ header {
 .qr {
   width: 45px;
   height: 45px;
-  object-fit: contain;
 }
 
 .door-number {
@@ -81,205 +81,134 @@ header {
 
 .red-strip {
   height: 7px;
-  background: #bf1532;
+  background: var(--red);
 }
 
-/* LADERAUM */
+/* RAUM */
 
 main {
   min-height: calc(100vh - 85px);
   position: relative;
-  overflow: hidden;
-  background: #111;
+  background: #101010;
 }
 
-.van {
+.room {
   min-height: calc(100vh - 85px);
   position: relative;
-  padding: 45px 20px 70px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  isolation: isolate;
-}
-
-/* Blick aus der offenen Heckklappe */
-
-.outside {
-  position: absolute;
-  z-index: -3;
-  top: 0;
-  left: 10%;
-  right: 10%;
-  height: 66%;
   overflow: hidden;
-  background: #25211c;
+  background-image:
+    linear-gradient(#0005, #0008),
+    url("Mysteriöse Reise im Lieferwagen.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  padding: 25px 20px 125px;
 }
 
-.outside img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: brightness(.7) saturate(.85);
-}
+/* LEICHTE BEWEGUNG DER SZENE */
 
-/* Metallwände */
-
-.wall {
-  position: absolute;
-  z-index: -2;
-  top: 0;
-  bottom: 0;
-  width: 11%;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      #111 0,
-      #292929 8px,
-      #171717 17px,
-      #303030 23px
-    );
-  box-shadow: inset 0 0 35px #000;
-}
-
-.wall.left { left: 0; }
-.wall.right { right: 0; }
-
-/* Dach und Boden */
-
-.roof {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 55px;
-  background: linear-gradient(#080808, #242424);
-  border-bottom: 5px solid #373737;
-}
-
-.floor {
-  position: absolute;
-  z-index: -1;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 28%;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      #171513 0,
-      #29251f 35px,
-      #11100e 70px
-    );
-  border-top: 6px solid #37322b;
-  box-shadow: 0 -12px 35px #000;
-}
-
-/* Heckklappenrahmen */
-
-.frame-top,
-.frame-left,
-.frame-right,
-.frame-bottom {
-  position: absolute;
-  z-index: 1;
-  background: linear-gradient(90deg, #101010, #3b3b3b, #151515);
-  box-shadow: 0 0 15px #000;
-}
-
-.frame-top {
-  top: 0;
-  left: 8%;
-  right: 8%;
-  height: 24px;
-}
-
-.frame-left {
-  top: 0;
-  bottom: 26%;
-  left: 8%;
-  width: 19px;
-}
-
-.frame-right {
-  top: 0;
-  bottom: 26%;
-  right: 8%;
-  width: 19px;
-}
-
-.frame-bottom {
-  bottom: 26%;
-  left: 8%;
-  right: 8%;
-  height: 22px;
-}
-
-/* Ladung */
-
-.box {
-  position: absolute;
-  z-index: 2;
-  bottom: 10%;
-  width: 110px;
-  height: 80px;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      #493a29 0 17px,
-      #30271d 18px 21px
-    );
-  border: 5px solid #211b14;
-  box-shadow: 0 10px 20px #000;
-}
-
-.box.left {
-  left: 2%;
-  transform: rotate(-3deg);
-}
-
-.box.right {
-  right: 2%;
-  bottom: 15%;
-  transform: rotate(4deg) scale(.8);
-}
-
-/* Licht und Schatten */
-
-.shadows {
+.room::after {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: 3;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, #0009, transparent 22%, transparent 78%, #0009),
-    linear-gradient(0deg, #000b, transparent 45%, #0004);
+  background: linear-gradient(
+    90deg,
+    #0004,
+    transparent 25%,
+    transparent 75%,
+    #0005
+  );
+}
+
+/* ANKLICKBARE GEGENSTÄNDE */
+
+.hotspot {
+  position: absolute;
+  z-index: 4;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: .2s;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  border-color: #e4bd70;
+  background: #e4bd701c;
+  box-shadow: 0 0 20px #e4bd7044;
+  outline: none;
+}
+
+.hotspot::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e4bd70;
+  box-shadow: 0 0 12px #e4bd70;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  transition: .2s;
+}
+
+.hotspot:hover::after {
+  opacity: 1;
+}
+
+/* Positionen beziehen sich auf die Hintergrundszene */
+
+.map-hotspot {
+  left: 10%;
+  top: 12%;
+  width: 29%;
+  height: 35%;
+}
+
+.case-hotspot {
+  left: 4%;
+  bottom: 13%;
+  width: 28%;
+  height: 24%;
+}
+
+.envelope-hotspot {
+  right: 8%;
+  bottom: 19%;
+  width: 24%;
+  height: 17%;
+}
+
+.device-hotspot {
+  left: 5%;
+  bottom: 36%;
+  width: 22%;
+  height: 12%;
+}
+
+.back-hotspot {
+  right: 10%;
+  top: 13%;
+  width: 23%;
+  height: 29%;
 }
 
 /* ZETTEL */
 
 .paper {
   position: relative;
-  z-index: 5;
-  width: min(590px, 94%);
-  margin-top: 15px;
-  padding: 32px 35px;
+  z-index: 6;
+  width: min(570px, 94%);
+  margin: 0 auto 30px;
+  padding: 27px 32px;
   color: #282116;
-  background:
-    linear-gradient(135deg, #eee1c2, #d5c39c);
-  box-shadow:
-    0 15px 40px #000c,
-    inset 0 0 25px #80623b33;
-  transform: rotate(-1deg) translateY(20px);
-  opacity: 0;
-  transition: opacity 1.2s ease, transform 1.2s ease;
-}
-
-.paper.visible {
-  opacity: 1;
-  transform: rotate(-1deg) translateY(0);
+  background: linear-gradient(135deg, #eee1c2, #d5c39c);
+  box-shadow: 0 15px 40px #000b, inset 0 0 25px #80623b33;
+  transform: rotate(-1deg);
+  animation: paperAppear 1.2s ease both;
 }
 
 .paper::before {
@@ -292,83 +221,202 @@ main {
 
 .paper h1 {
   font-family: Georgia, serif;
-  font-size: clamp(26px, 4vw, 37px);
+  font-size: clamp(25px, 4vw, 36px);
   line-height: 1.1;
-  margin: 0 0 22px;
-  color: #282116;
+  margin: 0 0 18px;
 }
 
 .paper p {
   font-family: Georgia, serif;
-  font-size: clamp(15px, 2vw, 18px);
-  line-height: 1.65;
-  margin: 0 0 13px;
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0 0 12px;
 }
 
 .paper strong {
   color: #8d1c28;
 }
 
-/* HANDY UND NACHRICHT */
+@keyframes paperAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg);
+  }
+}
 
-.phone-section {
-  position: relative;
-  z-index: 5;
-  width: min(850px, 100%);
-  display: flex;
-  justify-content: center;
+/* HINWEISFENSTER */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000c;
   align-items: center;
-  gap: 30px;
-  margin-top: 35px;
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity 1.5s ease, transform 1.5s ease;
+  justify-content: center;
+  padding: 20px;
 }
 
-.phone-section.visible {
-  opacity: 1;
-  transform: translateY(0);
+.modal.open {
+  display: flex;
 }
 
-.phone-image {
-  width: min(270px, 38vw);
-  max-height: 350px;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 20px #000);
-  animation: naturalMovement 5s ease-in-out infinite;
+.modal-content {
+  position: relative;
+  width: min(480px, 100%);
+  padding: 28px;
+  background: #e5d5b5;
+  color: #241d15;
+  box-shadow: 0 20px 70px #000;
+  border: 5px solid #6c5638;
+  animation: modalIn .25s ease;
 }
 
-@keyframes naturalMovement {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-.message {
-  max-width: 470px;
-  text-shadow: 0 2px 10px #000;
+.modal-content h2 {
+  margin-top: 0;
+  font-family: Georgia, serif;
 }
 
-.message h2 {
-  font-size: clamp(25px, 4vw, 39px);
-  line-height: 1.1;
-  margin: 0 0 16px;
-  color: #f0c66f;
+.modal-content p {
+  line-height: 1.65;
 }
 
-.message p {
-  font-size: 16px;
+.close-modal {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  border: none;
+  background: transparent;
+  color: #241d15;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* SPRACHSTEUERUNG */
+
+.voice-panel {
+  position: fixed;
+  z-index: 30;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #101010ed;
+  border-top: 2px solid #bf1532;
+  padding: 13px 18px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  backdrop-filter: blur(8px);
+}
+
+.voice-button {
+  background: #bf1532;
+  color: white;
+  border: 1px solid #e34b62;
+  padding: 12px 19px;
+  font-weight: 900;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.voice-button.active {
+  background: #276c42;
+  border-color: #5ab77a;
+}
+
+.voice-status {
+  color: #ddd;
+  font-size: 13px;
+  min-width: 180px;
+}
+
+.voice-status.active {
+  color: #8ee4a7;
+}
+
+.voice-input {
+  width: min(210px, 45vw);
+  background: #252525;
+  color: white;
+  border: 1px solid #666;
+  padding: 11px;
+  border-radius: 4px;
+  outline: none;
+}
+
+.voice-input:focus {
+  border-color: var(--gold);
+}
+
+.voice-send {
+  background: #333;
+  color: white;
+  border: 1px solid #777;
+  padding: 11px 15px;
+  cursor: pointer;
+}
+
+/* ERFOLG */
+
+.success-screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #050505;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+}
+
+.success-screen.open {
+  display: flex;
+  animation: fadeIn .8s ease;
+}
+
+.success-screen h1 {
+  color: #e4bd70;
+  font-size: clamp(40px, 8vw, 75px);
+  margin: 0 0 15px;
+}
+
+.success-screen p {
+  color: #ddd;
   line-height: 1.7;
-  margin: 0;
-  color: #f0f0f0;
 }
 
-.message strong {
-  color: #f0c66f;
+.next-button {
+  margin-top: 22px;
+  background: #bf1532;
+  border: 1px solid #e45b6d;
+  color: white;
+  padding: 16px 35px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
 }
 
-/* MOBILE */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
-@media(max-width: 700px) {
+/* MOBIL */
+
+@media(max-width: 650px) {
   header {
     height: 68px;
     padding: 0 12px;
@@ -392,51 +440,31 @@ main {
     font-size: 34px;
   }
 
-  .van {
-    padding: 35px 10px 55px;
+  .room {
+    padding: 20px 10px 150px;
+    background-position: center;
   }
-
-  .outside {
-    left: 5%;
-    right: 5%;
-    height: 52%;
-  }
-
-  .frame-left { left: 4%; }
-  .frame-right { right: 4%; }
-  .frame-top { left: 4%; right: 4%; }
-  .frame-bottom { left: 4%; right: 4%; }
 
   .paper {
-    padding: 25px 24px;
+    padding: 24px;
   }
 
-  .phone-section {
-    flex-direction: column;
+  .paper p {
+    font-size: 15px;
+  }
+
+  .voice-panel {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .voice-status {
+    width: 100%;
     text-align: center;
-    gap: 10px;
-    margin-top: 25px;
   }
 
-  .phone-image {
-    width: min(235px, 65vw);
-    max-height: 260px;
-  }
-
-  .message {
-    padding: 0 12px;
-  }
-
-  .box {
-    width: 70px;
-    height: 58px;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+  .voice-button {
+    padding: 10px 13px;
   }
 }
 </style>
@@ -463,83 +491,132 @@ main {
 
 <main>
 
-  <section class="van">
+<section class="room" id="room">
 
-    <div class="outside">
-      <img
-        src="Weltreise unter goldener Abendsonne.png"
-        alt="Blick aus der offenen Heckklappe">
-    </div>
+  <!-- ZETTEL -->
 
-    <div class="wall left"></div>
-    <div class="wall right"></div>
-    <div class="roof"></div>
-    <div class="floor"></div>
+  <article class="paper">
+    <h1>Wahnsinn, ihr habt es geschafft!</h1>
 
-    <div class="frame-top"></div>
-    <div class="frame-left"></div>
-    <div class="frame-right"></div>
-    <div class="frame-bottom"></div>
+    <p>
+      Hinter dieser Tür verbirgt sich jedoch noch lange nicht
+      das Ende.
+    </p>
 
-    <div class="box left"></div>
-    <div class="box right"></div>
+    <p>
+      Ihr wurdet von einem schwarzen Lieferwagen mitgenommen,
+      gerade als ihr kurz die Welt und frische Luft riechen wolltet.
+    </p>
 
-    <div class="shadows"></div>
+    <p>
+      Doch die Wagenklappe ist noch offen ...
+    </p>
 
-    <!-- DER ZETTEL -->
+    <p>Schaut mal!</p>
+  </article>
 
-    <article class="paper" id="paper">
 
-      <h1>Wahnsinn, ihr habt es geschafft!</h1>
+  <!-- ANKLICKBARER WELTKARTENBEREICH -->
 
-      <p>
-        Hinter dieser Tür verbirgt sich jedoch noch lange nicht
-        das Ende.
-      </p>
+  <button
+    class="hotspot map-hotspot"
+    aria-label="Weltkarte untersuchen"
+    title="Weltkarte untersuchen"
+    onclick="showClue('map')">
+  </button>
 
-      <p>
-        Ihr wurdet von einem schwarzen Lieferwagen mitgenommen,
-        gerade als ihr kurz die Welt und frische Luft riechen wolltet.
-      </p>
+  <!-- KISTE -->
 
-      <p>
-        Doch die Wagenklappe ist noch offen ...
-      </p>
+  <button
+    class="hotspot case-hotspot"
+    aria-label="Kiste untersuchen"
+    title="Kiste untersuchen"
+    onclick="showClue('case')">
+  </button>
 
-      <p>
-        Schaut mal!
-      </p>
+  <!-- UMSCHLAG -->
 
-    </article>
+  <button
+    class="hotspot envelope-hotspot"
+    aria-label="Umschlag untersuchen"
+    title="Umschlag untersuchen"
+    onclick="showClue('envelope')">
+  </button>
 
-    <!-- HAND UND SMARTPHONE -->
+  <!-- GERÄT -->
 
-    <div class="phone-section" id="phoneSection">
+  <button
+    class="hotspot device-hotspot"
+    aria-label="Gerät untersuchen"
+    title="Gerät untersuchen"
+    onclick="showClue('device')">
+  </button>
 
-      <img
-        class="phone-image"
-        src="Hand hält Smartphone mit Navigation.png"
-        alt="Hand hält ein Smartphone mit Navigation">
+  <!-- REGALE -->
 
-      <div class="message">
+  <button
+    class="hotspot back-hotspot"
+    aria-label="Regal untersuchen"
+    title="Regal untersuchen"
+    onclick="showClue('shelf')">
+  </button>
 
-        <h2>Die Reise ist nicht vorbei.</h2>
-
-        <p>
-          Auch in echt hat <strong>LOCKEDDOORS – Das Online Escape Room Spiel</strong>
-          wahnsinnige Hinweise und Rätsel versteckt!
-          <br><br>
-          Von Online in die reale Welt, schau mal vllt findest du ja
-          einen ersten Hinweis auf der echten Weltkarte.
-        </p>
-
-      </div>
-
-    </div>
-
-  </section>
+</section>
 
 </main>
+
+
+<!-- GEGENSTANDS-FENSTER -->
+
+<div class="modal" id="clueModal">
+  <div class="modal-content">
+    <button class="close-modal" onclick="closeClue()">×</button>
+    <h2 id="clueTitle">Untersuchung</h2>
+    <p id="clueText"></p>
+  </div>
+</div>
+
+
+<!-- SPRACHSTEUERUNG -->
+
+<div class="voice-panel">
+
+  <button class="voice-button" id="voiceButton" onclick="toggleVoice()">
+    <span id="micIcon">🎙</span>
+    Mikrofon aktivieren
+  </button>
+
+  <div class="voice-status" id="voiceStatus">
+    Mikrofon ist ausgeschaltet.
+  </div>
+
+  <input
+    class="voice-input"
+    id="commandInput"
+    type="text"
+    placeholder="Befehl eingeben ...">
+
+  <button class="voice-send" onclick="submitTypedCommand()">
+    Senden
+  </button>
+
+</div>
+
+
+<!-- TÜR 19 FREIGESCHALTET -->
+
+<div class="success-screen" id="successScreen">
+  <h1>126</h1>
+  <p>
+    Der Code wurde erkannt.<br>
+    Der Weg zur nächsten Tür ist frei.
+  </p>
+
+  <button class="next-button" onclick="goNextDoor()">
+    WEITER ZU TÜR 19
+  </button>
+</div>
+
 
 <audio
   id="music"
@@ -549,21 +626,17 @@ main {
   preload="auto">
 </audio>
 
-<script>
-const music = document.getElementById("music");
-const paper = document.getElementById("paper");
-const phoneSection = document.getElementById("phoneSection");
 
+<script>
+
+/* MUSIK */
+
+const music = document.getElementById("music");
 music.volume = 0.13;
 
-let musicStarted = false;
-
 async function startMusic() {
-  if (musicStarted) return;
-
   try {
     await music.play();
-    musicStarted = true;
   } catch (error) {
     // Der Browser kann Autoplay mit Ton blockieren.
   }
@@ -574,19 +647,239 @@ startMusic();
 document.addEventListener("pointerdown", startMusic, { once: true });
 document.addEventListener("keydown", startMusic, { once: true });
 
-window.addEventListener("load", () => {
 
-  // Zuerst wird der Zettel sichtbar.
-  setTimeout(() => {
-    paper.classList.add("visible");
-  }, 700);
+/* GEGENSTÄNDE */
 
-  // Danach erscheint die Hand mit dem Smartphone.
-  setTimeout(() => {
-    phoneSection.classList.add("visible");
-  }, 6500);
+const clues = {
+  map: {
+    title: "Die Weltkarte",
+    text: "Eine alte Weltkarte hängt an der Wand. Mehrere Orte sind mit roten Linien verbunden. An einer Stelle ist ein kleiner Kreis eingezeichnet."
+  },
 
-});
+  case: {
+    title: "Die Metallkiste",
+    text: "Die Kiste ist verschlossen. Auf der Vorderseite ist eine verblasste Markierung zu sehen: 126."
+  },
+
+  envelope: {
+    title: "Der Umschlag",
+    text: "Der Umschlag ist leer. Auf der Innenseite steht mit Kugelschreiber: Hört genau hin."
+  },
+
+  device: {
+    title: "Das Gerät",
+    text: "Das kleine Gerät gibt ein leises Signal von sich. Auf dem Display blinkt eine Zahlenfolge: 1 – 2 – 6."
+  },
+
+  shelf: {
+    title: "Das Regal",
+    text: "Zwischen alten Gegenständen liegt ein Notizzettel. Darauf steht nur ein Wort: Hilfe."
+  }
+};
+
+function showClue(name) {
+  const clue = clues[name];
+
+  document.getElementById("clueTitle").textContent = clue.title;
+  document.getElementById("clueText").textContent = clue.text;
+  document.getElementById("clueModal").classList.add("open");
+}
+
+function closeClue() {
+  document.getElementById("clueModal").classList.remove("open");
+}
+
+
+/* SPRACHERKENNUNG */
+
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition = null;
+let listening = false;
+let restarting = false;
+
+const voiceButton = document.getElementById("voiceButton");
+const voiceStatus = document.getElementById("voiceStatus");
+const micIcon = document.getElementById("micIcon");
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = "de-DE";
+  recognition.continuous = true;
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = () => {
+    listening = true;
+    restarting = false;
+
+    voiceButton.classList.add("active");
+    voiceButton.innerHTML = "🎙 Mikrofon ausschalten";
+
+    voiceStatus.textContent = "Mikrofon aktiv – ich höre zu.";
+    voiceStatus.classList.add("active");
+  };
+
+  recognition.onresult = (event) => {
+    const result =
+      event.results[event.results.length - 1][0].transcript;
+
+    handleCommand(result);
+  };
+
+  recognition.onerror = (event) => {
+    if (event.error === "not-allowed" ||
+        event.error === "service-not-allowed") {
+      listening = false;
+      voiceStatus.textContent =
+        "Mikrofonzugriff wurde nicht erlaubt.";
+      voiceButton.classList.remove("active");
+      voiceButton.textContent = "🎙 Mikrofon aktivieren";
+    } else if (event.error === "no-speech") {
+      voiceStatus.textContent =
+        "Ich höre zu. Sag einen der Befehle.";
+    } else {
+      voiceStatus.textContent =
+        "Spracherkennung gerade nicht verfügbar.";
+    }
+  };
+
+  recognition.onend = () => {
+    if (listening && !restarting) {
+      restarting = true;
+
+      setTimeout(() => {
+        if (listening && recognition) {
+          try {
+            recognition.start();
+          } catch (error) {
+            restarting = false;
+          }
+        }
+      }, 500);
+    }
+  };
+
+} else {
+  voiceStatus.textContent =
+    "Dieser Browser unterstützt keine Spracherkennung. Nutze die Texteingabe.";
+  voiceButton.disabled = true;
+}
+
+
+/* MIKROFON AN / AUS */
+
+function toggleVoice() {
+  if (!recognition) return;
+
+  if (listening) {
+    listening = false;
+    restarting = false;
+
+    recognition.stop();
+
+    voiceButton.classList.remove("active");
+    voiceButton.textContent = "🎙 Mikrofon aktivieren";
+
+    voiceStatus.textContent = "Mikrofon ist ausgeschaltet.";
+    voiceStatus.classList.remove("active");
+
+  } else {
+    try {
+      recognition.start();
+    } catch (error) {
+      voiceStatus.textContent =
+        "Mikrofon konnte nicht gestartet werden.";
+    }
+  }
+}
+
+
+/* SPRACHBEFEHLE */
+
+function normalizeCommand(value) {
+  return value
+    .toLowerCase()
+    .replace(/[.,!?;:]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function handleCommand(rawCommand) {
+  const command = normalizeCommand(rawCommand);
+
+  voiceStatus.textContent = "Erkannt: " + rawCommand;
+
+  if (command.includes("hilfe")) {
+    showClue("shelf");
+    return;
+  }
+
+  if (
+    command.includes("wo sind wir") ||
+    command.includes("wo befinden wir uns")
+  ) {
+    showClue("map");
+    return;
+  }
+
+  const numberCommand = command
+    .replace(/eins/g, "1")
+    .replace(/zwei/g, "2")
+    .replace(/sechs/g, "6")
+    .replace(/ein/g, "1");
+
+  if (
+    numberCommand.includes("1 2 6") ||
+    numberCommand.includes("126") ||
+    numberCommand.includes("1-2-6")
+  ) {
+    unlockNextDoor();
+    return;
+  }
+}
+
+
+/* TEXTEINGABE ALS ALTERNATIVE */
+
+function submitTypedCommand() {
+  const input = document.getElementById("commandInput");
+  const value = input.value;
+
+  if (!value.trim()) return;
+
+  handleCommand(value);
+  input.value = "";
+}
+
+document
+  .getElementById("commandInput")
+  .addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      submitTypedCommand();
+    }
+  });
+
+
+/* NÄCHSTE TÜR */
+
+function unlockNextDoor() {
+  listening = false;
+
+  if (recognition) {
+    try {
+      recognition.stop();
+    } catch (error) {}
+  }
+
+  document.getElementById("successScreen").classList.add("open");
+}
+
+function goNextDoor() {
+  window.location.href = "door19.html";
+}
+
 </script>
 
 </body>
