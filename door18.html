@@ -7,34 +7,28 @@
 <title>LOCKEDDOORS – Tür 18</title>
 
 <style>
-:root {
-  --red: #bf1532;
-  --gold: #d6ad61;
-  --dark: #101010;
-}
-
 * {
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
+  min-height: 100%;
   background: #080808;
   color: white;
   font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
 }
+
+/* KOPFZEILE */
 
 header {
   height: 78px;
-  background: white;
+  background: #fff;
   color: #171717;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 24px;
-  position: relative;
-  z-index: 20;
 }
 
 .logo {
@@ -81,386 +75,98 @@ header {
 
 .red-strip {
   height: 7px;
-  background: var(--red);
+  background: #bf1532;
 }
+
+/* ABSCHLUSSSZENE */
 
 main {
   min-height: calc(100vh - 85px);
-  position: relative;
-}
-
-.room {
-  min-height: calc(100vh - 85px);
-  position: relative;
-  overflow: hidden;
-  background-image:
-    linear-gradient(#0003, #0005),
-    url("Mysteriöse Reise im Lieferwagen.png");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  padding: 20px 20px 100px;
-}
-
-.room::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    #0003,
-    transparent 25%,
-    transparent 75%,
-    #0004
-  );
-}
-
-/* UNSICHTBARE INTERAKTIONSFLÄCHEN */
-
-.hotspot {
-  position: absolute;
-  z-index: 5;
-  border: 2px solid transparent;
-  background: transparent;
-  cursor: pointer;
-  border-radius: 8px;
-  transition: .2s;
-}
-
-.hotspot:hover,
-.hotspot:focus-visible {
-  border-color: #e4bd70;
-  background: #e4bd701c;
-  box-shadow: 0 0 20px #e4bd7044;
-  outline: none;
-}
-
-.hotspot::after {
-  content: "";
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 12px var(--gold);
-  top: 8px;
-  right: 8px;
-  opacity: 0;
-}
-
-.hotspot:hover::after {
-  opacity: 1;
-}
-
-/* Positionen auf dem Hintergrundbild */
-
-.map-hotspot {
-  left: 10%;
-  top: 12%;
-  width: 29%;
-  height: 35%;
-}
-
-.case-hotspot {
-  left: 4%;
-  bottom: 13%;
-  width: 28%;
-  height: 24%;
-}
-
-.envelope-hotspot {
-  right: 8%;
-  bottom: 19%;
-  width: 24%;
-  height: 17%;
-}
-
-.device-hotspot {
-  left: 5%;
-  bottom: 36%;
-  width: 22%;
-  height: 12%;
-}
-
-.shelf-hotspot {
-  right: 10%;
-  top: 13%;
-  width: 23%;
-  height: 29%;
-}
-
-/* UNTERSUCHUNGSFENSTER */
-
-.modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background: #000c;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.modal.open {
-  display: flex;
-}
-
-.modal-content {
-  position: relative;
-  width: min(520px, 100%);
-  max-height: 85vh;
-  overflow-y: auto;
-  padding: 30px;
-  background: linear-gradient(135deg, #e8d8b8, #cbb58e);
-  color: #241d15;
-  box-shadow: 0 20px 70px #000;
-  border: 5px solid #6c5638;
-  animation: modalIn .25s ease;
-}
-
-@keyframes modalIn {
-  from { opacity: 0; transform: scale(.94); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.modal-content h2 {
-  margin: 0 35px 15px 0;
-  font-family: Georgia, serif;
-  font-size: 27px;
-}
-
-.modal-content p {
-  line-height: 1.65;
-  font-family: Georgia, serif;
-  font-size: 16px;
-}
-
-.close-modal {
-  position: absolute;
-  right: 12px;
-  top: 9px;
-  border: none;
-  background: transparent;
-  color: #241d15;
-  font-size: 27px;
-  cursor: pointer;
-}
-
-.puzzle-buttons {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.puzzle-button {
-  border: 1px solid #8e7650;
-  background: #342b20;
-  color: white;
-  padding: 14px 12px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: .2s;
-  border-radius: 3px;
-}
-
-.puzzle-button:hover {
-  background: #59452d;
-}
-
-.puzzle-button:disabled {
-  opacity: .5;
-  cursor: default;
-}
-
-.puzzle-button.correct {
-  background: #276c42;
-  border-color: #276c42;
-}
-
-.puzzle-button.wrong {
-  background: #8d1c28;
-  border-color: #8d1c28;
-}
-
-.puzzle-result {
-  min-height: 25px;
-  margin-top: 17px;
-  font-weight: bold;
-  color: #533d20;
-  line-height: 1.5;
-}
-
-.number-pad {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
-  margin-top: 20px;
-}
-
-.number-key {
-  padding: 17px;
-  font-size: 20px;
-  font-weight: 900;
-  background: #342b20;
-  color: white;
-  border: 1px solid #8e7650;
-  cursor: pointer;
-}
-
-.number-key:hover {
-  background: #59452d;
-}
-
-.number-display {
-  padding: 14px;
-  background: #29231b;
-  color: #f0d18b;
-  text-align: center;
-  font-size: 25px;
-  letter-spacing: 9px;
-  min-height: 53px;
-  margin-top: 15px;
-}
-
-/* INVENTAR UND SPIELFORTSCHRITT */
-
-.inventory {
-  position: fixed;
-  left: 15px;
-  top: 100px;
-  z-index: 25;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  pointer-events: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #080808;
 }
 
-.inventory-item {
-  display: none;
-  background: #101010d9;
-  border-left: 3px solid var(--gold);
-  color: #f1dfbd;
-  padding: 9px 12px;
-  font-size: 12px;
-  box-shadow: 0 3px 12px #0008;
+.scene {
+  width: 100%;
+  max-width: 1500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
 }
 
-.inventory-item.visible {
+.image-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-container img {
   display: block;
-  animation: fadeIn .3s ease;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 205px);
+  object-fit: contain;
+  object-position: center;
+  filter: brightness(.9);
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+/* ABSCHLUSSHINWEIS */
 
-/* MIKROFON */
-
-.voice-panel {
-  position: fixed;
-  z-index: 30;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: #101010ed;
-  border-top: 2px solid var(--red);
-  padding: 12px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-  backdrop-filter: blur(8px);
-}
-
-.voice-button {
-  background: var(--red);
-  color: white;
-  border: 1px solid #e34b62;
-  padding: 12px 20px;
-  font-weight: 900;
-  cursor: pointer;
-  border-radius: 4px;
-}
-
-.voice-button.active {
-  background: #276c42;
-  border-color: #5ab77a;
-}
-
-.mic-indicator {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #888;
-  flex-shrink: 0;
-}
-
-.mic-indicator.active {
-  background: #59d47e;
-  box-shadow: 0 0 10px #59d47e;
-  animation: micPulse 1.5s infinite;
-}
-
-@keyframes micPulse {
-  50% { opacity: .4; }
-}
-
-.voice-status {
-  color: #ddd;
-  font-size: 12px;
-}
-
-.voice-status.active {
-  color: #8ee4a7;
-}
-
-/* ERFOLG */
-
-.success-screen {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: #050505;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
+.announcement {
+  width: min(600px, 100%);
   text-align: center;
-  padding: 25px;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #171717, #24201a);
+  border-top: 2px solid #bf1532;
+  box-shadow: 0 8px 30px #0008;
+  animation: appear 1.5s ease both;
 }
 
-.success-screen.open {
-  display: flex;
-  animation: fadeIn .8s ease;
+.announcement h1 {
+  margin: 0 0 9px;
+  color: #e4c17a;
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: normal;
 }
 
-.success-screen h1 {
-  color: var(--gold);
-  font-size: clamp(40px, 8vw, 75px);
-  margin: 0 0 15px;
+.announcement p {
+  margin: 0;
+  font-size: 16px;
+  color: #eee;
+  letter-spacing: .4px;
 }
 
-.success-screen p {
-  color: #ddd;
-  line-height: 1.7;
+.announcement strong {
+  color: #e4c17a;
 }
 
-.next-button {
-  margin-top: 22px;
-  background: var(--red);
-  border: 1px solid #e45b6d;
-  color: white;
-  padding: 16px 35px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  cursor: pointer;
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* MOBIL */
+footer {
+  padding: 12px;
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* MOBILE */
 
 @media(max-width: 650px) {
   header {
@@ -486,37 +192,17 @@ main {
     font-size: 34px;
   }
 
-  .room {
-    padding: 20px 10px 130px;
-    background-position: center;
+  main {
+    padding: 12px;
+    justify-content: center;
   }
 
-  .voice-panel {
-    gap: 9px;
-    padding: 10px;
+  .image-container img {
+    max-height: none;
   }
 
-  .voice-button {
-    padding: 10px 13px;
-    font-size: 12px;
-  }
-
-  .voice-status {
-    font-size: 11px;
-  }
-
-  .inventory {
-    top: 80px;
-    left: 7px;
-  }
-
-  .inventory-item {
-    font-size: 10px;
-    padding: 7px 9px;
-  }
-
-  .modal-content {
-    padding: 25px 20px;
+  .announcement {
+    padding: 17px 12px;
   }
 }
 </style>
@@ -543,83 +229,26 @@ main {
 
 <main>
 
-<section class="room" id="room">
+  <section class="scene">
 
-  <!-- KEIN ZWEITER ZETTEL: DER ZETTEL IST IM HINTERGRUNDBILD -->
+    <div class="image-container">
+      <img
+        src="Mysteriöse Reise im Lieferwagen.png"
+        alt="Der Innenraum des mysteriösen Lieferwagens">
+    </div>
 
-  <button class="hotspot map-hotspot"
-    aria-label="Weltkarte untersuchen"
-    title="Weltkarte untersuchen"
-    onclick="showClue('map')"></button>
+    <div class="announcement">
+      <h1>Die Reise geht weiter.</h1>
+      <p>Weitere Rätsel ab <strong>01.01.2027</strong>.</p>
+    </div>
 
-  <button class="hotspot case-hotspot"
-    aria-label="Metallkiste untersuchen"
-    title="Metallkiste untersuchen"
-    onclick="showClue('case')"></button>
-
-  <button class="hotspot envelope-hotspot"
-    aria-label="Umschlag untersuchen"
-    title="Umschlag untersuchen"
-    onclick="showClue('envelope')"></button>
-
-  <button class="hotspot device-hotspot"
-    aria-label="Navigationsgerät untersuchen"
-    title="Navigationsgerät untersuchen"
-    onclick="showClue('device')"></button>
-
-  <button class="hotspot shelf-hotspot"
-    aria-label="Regal untersuchen"
-    title="Regal untersuchen"
-    onclick="showClue('shelf')"></button>
-
-</section>
+  </section>
 
 </main>
 
-<!-- INVENTAR -->
-
-<div class="inventory">
-  <div class="inventory-item" id="invKey">🔑 Schlüssel gefunden</div>
-  <div class="inventory-item" id="invRoute">🗺️ Route entschlüsselt</div>
-  <div class="inventory-item" id="invCode">🔢 Zahlencode gefunden</div>
-</div>
-
-<!-- GEGENSTANDS- UND RÄTSELFENSTER -->
-
-<div class="modal" id="clueModal">
-  <div class="modal-content">
-    <button class="close-modal" onclick="closeClue()" aria-label="Schließen">×</button>
-    <h2 id="clueTitle">Untersuchung</h2>
-    <p id="clueText"></p>
-    <div id="puzzleArea"></div>
-    <div class="puzzle-result" id="puzzleResult"></div>
-  </div>
-</div>
-
-<!-- MIKROFON: KEINE TEXTEINGABE -->
-
-<div class="voice-panel">
-  <button class="voice-button" id="voiceButton" onclick="startVoice()">
-    🎙 Mikrofon aktivieren
-  </button>
-  <span class="mic-indicator" id="micIndicator"></span>
-  <div class="voice-status" id="voiceStatus">
-    Mikrofon noch nicht freigegeben
-  </div>
-</div>
-
-<!-- TÜR 19 -->
-
-<div class="success-screen" id="successScreen">
-  <h1>126</h1>
-  <p>
-    Der Code wurde erkannt.<br>
-    Der Weg zur nächsten Tür ist frei.
-  </p>
-  <button class="next-button" onclick="goNextDoor()">
-    WEITER ZU TÜR 19
-  </button>
-</div>
+<footer>
+  LOCKEDDOORS – DAS ONLINE ESCAPE ROOM SPIEL
+</footer>
 
 <audio
   id="music"
@@ -630,9 +259,8 @@ main {
 </audio>
 
 <script>
-/* MUSIK */
-
 const music = document.getElementById("music");
+
 music.volume = 0.13;
 
 function startMusic() {
@@ -640,413 +268,9 @@ function startMusic() {
 }
 
 startMusic();
+
 document.addEventListener("pointerdown", startMusic, { once: true });
 document.addEventListener("keydown", startMusic, { once: true });
-
-
-/* SPIELSTAND */
-
-const game = {
-  keyFound: false,
-  routeSolved: false,
-  codeFound: false,
-  caseOpened: false,
-  envelopeRead: false,
-  deviceInspected: false
-};
-
-function updateInventory() {
-  document.getElementById("invKey").classList.toggle("visible", game.keyFound);
-  document.getElementById("invRoute").classList.toggle("visible", game.routeSolved);
-  document.getElementById("invCode").classList.toggle("visible", game.codeFound);
-}
-
-function showModal(title, text, html = "") {
-  document.getElementById("clueTitle").textContent = title;
-  document.getElementById("clueText").textContent = text;
-  document.getElementById("puzzleArea").innerHTML = html;
-  document.getElementById("puzzleResult").textContent = "";
-  document.getElementById("clueModal").classList.add("open");
-}
-
-function closeClue() {
-  document.getElementById("clueModal").classList.remove("open");
-}
-
-
-/* REGAL: SCHLÜSSEL SUCHEN */
-
-function showClue(name) {
-  if (name === "shelf") {
-    if (game.keyFound) {
-      showModal("Das Regal",
-        "Du hast das Regal bereits durchsucht. Der kleine Schlüssel befindet sich in deinem Inventar.");
-      return;
-    }
-
-    showModal(
-      "Das Regal",
-      "Zwischen alten Gegenständen liegen drei kleine Behälter. In einem davon könnte etwas versteckt sein.",
-      `<div class="puzzle-buttons">
-        <button class="puzzle-button" onclick="findKey(1)">Linke Kiste</button>
-        <button class="puzzle-button" onclick="findKey(2)">Mittlere Kiste</button>
-        <button class="puzzle-button" onclick="findKey(3)">Rechte Kiste</button>
-      </div>`
-    );
-    return;
-  }
-
-  if (name === "map") {
-    if (game.routeSolved) {
-      showModal("Die Weltkarte",
-        "Die Route ist bereits entschlüsselt. Die Markierungen zeigen auf einen bestimmten Weg.");
-      return;
-    }
-
-    showModal(
-      "Die Weltkarte",
-      "Drei Markierungen sind miteinander verbunden. Das Navigationsgerät gibt einen Hinweis: „Weiter geradeaus“. Welche Route passt dazu?",
-      `<div class="puzzle-buttons">
-        <button class="puzzle-button" onclick="solveRoute('links')">Links abbiegen</button>
-        <button class="puzzle-button" onclick="solveRoute('geradeaus')">Geradeaus</button>
-        <button class="puzzle-button" onclick="solveRoute('rechts')">Rechts abbiegen</button>
-        <button class="puzzle-button" onclick="solveRoute('zurueck')">Umkehren</button>
-      </div>`
-    );
-    return;
-  }
-
-  if (name === "case") {
-    if (!game.keyFound) {
-      showModal("Die Metallkiste",
-        "Die Kiste ist verschlossen. Ein kleines Schlüsselloch befindet sich an der Vorderseite. Du brauchst erst einen Schlüssel.");
-      return;
-    }
-
-    if (game.caseOpened) {
-      showModal("Die Metallkiste",
-        "Die Kiste ist bereits geöffnet. Darin hast du eine kleine Zahlenkarte gefunden.");
-      return;
-    }
-
-    showModal(
-      "Die Metallkiste",
-      "Der Schlüssel passt. In der Kiste befindet sich ein Zahlenschloss. Gib den dreistelligen Code ein.",
-      `<div class="number-display" id="numberDisplay">---</div>
-       <div class="number-pad">
-         ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="number-key" onclick="pressNumber('${n}')">${n}</button>`).join("")}
-         <button class="number-key" onclick="clearNumber()">C</button>
-         <button class="number-key" onclick="pressNumber('0')">0</button>
-         <button class="number-key" onclick="checkNumber()">✓</button>
-       </div>`
-    );
-    return;
-  }
-
-  if (name === "envelope") {
-    if (!game.caseOpened) {
-      showModal("Der Umschlag",
-        "Der Umschlag steckt unter einer Kiste. Er lässt sich noch nicht öffnen. Vielleicht befindet sich etwas Wichtiges im verschlossenen Behälter.");
-      return;
-    }
-
-    game.envelopeRead = true;
-    showModal(
-      "Der Umschlag",
-      "Im Umschlag liegt ein kleiner Zettel. Darauf steht: „Wenn ihr den Weg gefunden habt, sagt laut, was ihr braucht. Die letzte Zahl öffnet den Ausgang.“"
-    );
-    return;
-  }
-
-  if (name === "device") {
-    game.deviceInspected = true;
-
-    showModal(
-      "Das Navigationsgerät",
-      "Auf dem Display steht: „Weiter geradeaus“. Darunter blinkt eine Zahlenfolge: 1 – 2 – 6. Das Gerät scheint den nächsten Schritt zu kennen."
-    );
-    return;
-  }
-}
-
-
-/* SCHLÜSSEL FINDEN */
-
-function findKey(number) {
-  const buttons = document.querySelectorAll("#puzzleArea .puzzle-button");
-
-  if (number === 2) {
-    game.keyFound = true;
-    updateInventory();
-
-    buttons[1].classList.add("correct");
-    buttons.forEach((button, index) => {
-      if (index !== 1) button.disabled = true;
-    });
-
-    document.getElementById("puzzleResult").textContent =
-      "Du findest einen kleinen Metallschlüssel zwischen den Gegenständen.";
-
-    document.getElementById("clueText").textContent =
-      "Der Schlüssel könnte zur verschlossenen Metallkiste passen.";
-  } else {
-    buttons[number - 1].classList.add("wrong");
-    document.getElementById("puzzleResult").textContent =
-      "Hier liegt nur alter Kram. Schau dir die anderen Behälter an.";
-  }
-}
-
-
-/* WELTKARTEN-RÄTSEL */
-
-function solveRoute(answer) {
-  const buttons = document.querySelectorAll("#puzzleArea .puzzle-button");
-
-  if (answer === "geradeaus") {
-    game.routeSolved = true;
-    updateInventory();
-
-    buttons.forEach(button => button.disabled = true);
-    event.target.classList.add("correct");
-
-    document.getElementById("puzzleResult").textContent =
-      "Die Route stimmt. Die Markierungen ergeben einen durchgehenden Weg.";
-  } else {
-    event.target.classList.add("wrong");
-    document.getElementById("puzzleResult").textContent =
-      "Diese Richtung passt nicht zum Hinweis des Navigationsgeräts.";
-  }
-}
-
-
-/* ZAHLENSCHLOSS */
-
-let enteredNumber = "";
-
-function pressNumber(number) {
-  if (enteredNumber.length >= 3) return;
-
-  enteredNumber += number;
-  document.getElementById("numberDisplay").textContent =
-    enteredNumber.padEnd(3, "—");
-}
-
-function clearNumber() {
-  enteredNumber = "";
-  document.getElementById("numberDisplay").textContent = "---";
-}
-
-function checkNumber() {
-  if (enteredNumber === "126") {
-    game.caseOpened = true;
-    game.codeFound = true;
-    updateInventory();
-
-    document.getElementById("puzzleResult").textContent =
-      "Das Schloss klickt. Die Kiste öffnet sich. Darin liegt eine kleine Karte mit der Aufschrift: 126.";
-
-    document.getElementById("puzzleArea").innerHTML = "";
-    document.getElementById("clueText").textContent =
-      "In der Kiste liegt eine Karte. Darauf steht deutlich die Zahlenfolge 1 – 2 – 6.";
-  } else {
-    document.getElementById("puzzleResult").textContent =
-      "Falscher Code. Überprüfe die Hinweise.";
-    clearNumber();
-  }
-}
-
-
-/* SPRACHERKENNUNG */
-
-const SpeechRecognition =
-  window.SpeechRecognition || window.webkitSpeechRecognition;
-
-let recognition = null;
-let listening = false;
-let restartTimer = null;
-
-const voiceButton = document.getElementById("voiceButton");
-const voiceStatus = document.getElementById("voiceStatus");
-const micIndicator = document.getElementById("micIndicator");
-
-function setMicStatus(active, message) {
-  micIndicator.classList.toggle("active", active);
-  voiceButton.classList.toggle("active", active);
-  voiceStatus.classList.toggle("active", active);
-  voiceStatus.textContent = message;
-
-  voiceButton.textContent = active
-    ? "🎙 Mikrofon aktiv"
-    : "🎙 Mikrofon aktivieren";
-}
-
-function createRecognition() {
-  if (!SpeechRecognition) {
-    setMicStatus(false,
-      "Dieser Browser unterstützt keine Spracherkennung.");
-    voiceButton.disabled = true;
-    return;
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = "de-DE";
-  recognition.continuous = true;
-  recognition.interimResults = false;
-  recognition.maxAlternatives = 3;
-
-  recognition.onstart = () => {
-    listening = true;
-    setMicStatus(true, "Mikrofon aktiv – Sprachbefehle werden erkannt.");
-  };
-
-  recognition.onresult = (event) => {
-    for (let i = event.resultIndex; i < event.results.length; i++) {
-      if (event.results[i].isFinal) {
-        const transcript = event.results[i][0].transcript;
-        handleCommand(transcript);
-      }
-    }
-  };
-
-  recognition.onerror = (event) => {
-    if (event.error === "not-allowed" ||
-        event.error === "service-not-allowed") {
-      listening = false;
-      setMicStatus(false, "Mikrofonzugriff wurde nicht erlaubt.");
-    } else if (event.error !== "no-speech" &&
-               event.error !== "aborted") {
-      voiceStatus.textContent = "Spracherkennung wird neu gestartet ...";
-    }
-  };
-
-  recognition.onend = () => {
-    if (listening) {
-      clearTimeout(restartTimer);
-      restartTimer = setTimeout(() => {
-        if (!listening || !recognition) return;
-
-        try {
-          recognition.start();
-        } catch (error) {
-          // Ein bereits laufender Erkennungsprozess wird nicht doppelt gestartet.
-        }
-      }, 700);
-    }
-  };
-}
-
-function startVoice() {
-  if (!SpeechRecognition) {
-    setMicStatus(false, "Bitte Chrome oder Edge verwenden.");
-    return;
-  }
-
-  if (listening) return;
-
-  createRecognition();
-
-  try {
-    recognition.start();
-    voiceStatus.textContent = "Mikrofon wird gestartet ...";
-  } catch (error) {
-    setMicStatus(false, "Mikrofon konnte nicht gestartet werden.");
-  }
-}
-
-
-/* SPRACHBEFEHLE */
-
-function normalizeCommand(value) {
-  return value
-    .toLowerCase()
-    .replace(/[.,!?;:]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function handleCommand(rawCommand) {
-  const command = normalizeCommand(rawCommand);
-
-  if (command.includes("hilfe")) {
-    showModal(
-      "Hinweis",
-      "Durchsuche das Regal. Zwischen den Gegenständen könnte sich etwas befinden, das dir beim Öffnen der Metallkiste hilft."
-    );
-    return;
-  }
-
-  if (
-    command.includes("wo sind wir") ||
-    command.includes("wo befinden wir uns")
-  ) {
-    showClue("map");
-    return;
-  }
-
-  const numberCommand = command
-    .replace(/eins/g, "1")
-    .replace(/zwei/g, "2")
-    .replace(/sechs/g, "6")
-    .replace(/ein/g, "1")
-    .replace(/strich/g, " ")
-    .replace(/und/g, " ");
-
-  const is126 =
-    /\b1\s*2\s*6\b/.test(numberCommand) ||
-    /\b126\b/.test(numberCommand);
-
-  if (is126) {
-    if (
-      game.keyFound &&
-      game.routeSolved &&
-      game.caseOpened &&
-      game.envelopeRead &&
-      game.deviceInspected
-    ) {
-      unlockNextDoor();
-    } else {
-      showModal(
-        "Noch nicht",
-        "Der Code ist richtig, aber im Lieferwagen sind noch nicht alle Hinweise untersucht. Schau dich weiter um."
-      );
-    }
-  }
-}
-
-
-/* NÄCHSTE TÜR */
-
-function unlockNextDoor() {
-  listening = false;
-  clearTimeout(restartTimer);
-
-  if (recognition) {
-    try {
-      recognition.stop();
-    } catch (error) {}
-  }
-
-  document.getElementById("successScreen").classList.add("open");
-}
-
-function goNextDoor() {
-  window.location.href = "door19.html";
-}
-
-
-/* ESC-TASTE SCHLIESST FENSTER */
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeClue();
-});
-
-
-/* MUSIK UND MIKROFON-VORBEREITUNG */
-
-if (!SpeechRecognition) {
-  setMicStatus(false, "Bitte Chrome oder Edge verwenden.");
-}
-
 </script>
 
 </body>
