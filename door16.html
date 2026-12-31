@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOOR 16 – BLACKOUT</title>
+<style>
+:root{
+  --red:#bf1532;
+  --gold:#e9b92e;
+  --bg:#080b12;
+  --panel:#111925;
+  --panel2:#172333;
+  --cyan:#39e6ed;
+  --green:#42e69b;
+  --text:#edf5ff;
+  --muted:#91a1b5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+}
+header{
+  height:70px;
+  padding:0 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff;
+  border-bottom:4px solid var(--red);
+  box-shadow:0 3px 15px rgba(100,30,45,.06);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--red);
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:2px;
+}
+.logo img{width:36px;height:36px;object-fit:contain}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:19px;
+  margin-left:auto;
+}
+.tips-qr{
+  width:35px;height:35px;
+  display:flex;align-items:center;justify-content:center;
+  padding:2px;background:#fff;border:1px solid #eee;border-radius:3px;
+}
+.tips-qr img{display:block;width:100%;height:100%;object-fit:contain}
+.header-door-number{
+  font-size:42px;line-height:1;font-weight:800;
+  color:var(--gold);
+  text-shadow:0 0 12px rgba(233,185,46,.45);
+  animation:headerNumberPulse 1.6s ease-in-out infinite alternate;
+}
+@keyframes headerNumberPulse{
+  from{transform:scale(1);text-shadow:0 0 8px rgba(233,185,46,.35)}
+  to{transform:scale(1.09);text-shadow:0 0 22px rgba(233,185,46,.75)}
+}
+main{max-width:1120px;margin:auto;padding:25px 20px 70px}
+.topline{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:15px;flex-wrap:wrap;margin-bottom:17px;
+}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:bold}
+.status{
+  border:1px solid #713042;color:#ff718b;
+  padding:8px 12px;border-radius:5px;font-size:11px;
+  letter-spacing:1px;font-weight:bold;background:#25111a;
+}
+h1{
+  font-size:clamp(35px,7vw,68px);
+  letter-spacing:3px;margin:8px 0;
+  line-height:1;font-weight:900;
+}
+h1 span{color:var(--cyan)}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.6}
+.hero{
+  position:relative;overflow:hidden;
+  border:1px solid #263a4d;border-radius:12px;
+  padding:clamp(20px,4vw,36px);
+  background:
+    radial-gradient(ellipse at 80% 10%,rgba(26,146,170,.15),transparent 40%),
+    linear-gradient(135deg,#111c2a,#0b111b 70%);
+}
+.hero:after{
+  content:"";position:absolute;right:-60px;bottom:-130px;
+  width:300px;height:300px;border:1px solid rgba(57,230,237,.12);
+  border-radius:50%;box-shadow:0 0 0 25px rgba(57,230,237,.025),0 0 0 50px rgba(57,230,237,.02);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1}
+.mission{
+  margin-top:23px;padding:15px 17px;
+  border-left:3px solid var(--cyan);
+  background:rgba(57,230,237,.06);
+  color:#c8d9e8;font-size:13px;line-height:1.7;
+  max-width:700px;
+}
+.progress-wrap{margin:23px 0 8px}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px}
+.progress-track{height:7px;background:#202c3a;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#20a8c4,var(--green));transition:width .5s}
+.system-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:11px;margin:20px 0 27px;
+}
+.system-card{
+  border:1px solid #273747;background:#101923;
+  border-radius:8px;padding:14px 12px;min-height:90px;
+  transition:.25s;
+}
+.system-card.done{border-color:var(--green);background:#10231f}
+.system-card .num{font-size:10px;color:var(--muted);letter-spacing:2px}
+.system-card strong{display:block;font-size:12px;margin:9px 0 5px}
+.system-card small{color:#ff718b;font-size:10px}
+.system-card.done small{color:var(--green)}
+.panel{
+  border:1px solid #293b4d;border-radius:11px;
+  background:var(--panel);padding:clamp(18px,3vw,28px);
+  margin:16px 0;box-shadow:0 12px 30px rgba(0,0,0,.15);
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-bottom:17px;
+}
+.panel h2{font-size:19px;letter-spacing:1px;margin:0}
+.module-tag{font-size:10px;color:var(--cyan);letter-spacing:2px}
+.description{font-size:13px;color:var(--muted);line-height:1.7}
+.console{
+  background:#050a10;border:1px solid #253d4d;
+  border-radius:7px;padding:15px;margin:15px 0;
+  font-family:Consolas,monospace;font-size:12px;
+  line-height:1.8;color:#8cecf0;
+}
+.console .warning{color:#ff758b}
+.console .success{color:var(--green)}
+button{
+  border:0;border-radius:5px;padding:12px 17px;
+  font-size:12px;font-weight:800;letter-spacing:.7px;
+  cursor:pointer;transition:.18s;
+}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.primary{background:var(--cyan);color:#061116}
+.secondary{background:#26384a;color:#e5f1ff;border:1px solid #40556a}
+.danger{background:#451a27;color:#ff9bad;border:1px solid #82344b}
+input{font:inherit}
+input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer}
+.range-value{
+  text-align:center;font-family:Consolas,monospace;
+  color:var(--cyan);font-size:34px;font-weight:bold;margin:10px;
+}
+.range-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.memory-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(90px,130px));
+  gap:12px;justify-content:center;margin:20px auto;
+}
+.memory-tile{
+  aspect-ratio:1;border:2px solid #34495c;
+  border-radius:10px;background:#1a2938;
+  color:white;font-size:25px;font-weight:bold;
+  box-shadow:inset 0 0 15px rgba(0,0,0,.2);
+}
+.memory-tile.lit{
+  background:var(--cyan);color:#07141a;
+  border-color:#c8ffff;box-shadow:0 0 25px rgba(57,230,237,.6);
+}
+.memory-tile:disabled{opacity:1;cursor:default}
+.power-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:9px;max-width:440px;margin:20px auto;
+}
+.power-switch{
+  min-height:65px;background:#1c2936;
+  color:#8193a6;border:1px solid #394b5e;
+  font-size:22px;border-radius:7px;
+}
+.power-switch.on{
+  background:#174c3d;color:#8effc8;
+  border-color:var(--green);box-shadow:0 0 13px rgba(66,230,155,.2);
+}
+.cipher{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:7px;max-width:500px;margin:17px auto;
+}
+.cipher span{
+  background:#08131c;border:1px solid #275064;
+  padding:13px 3px;text-align:center;
+  color:var(--cyan);font-family:Consolas,monospace;
+  font-size:clamp(15px,3vw,23px);font-weight:bold;
+}
+.answer-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.answer-input{
+  width:150px;padding:12px;border-radius:5px;
+  border:1px solid #42576a;background:#07101a;
+  color:white;text-align:center;font-size:17px;
+  letter-spacing:3px;text-transform:uppercase;
+}
+.feedback{min-height:22px;text-align:center;font-size:12px;margin:13px 0 0;color:var(--muted)}
+.feedback.good{color:var(--green)}
+.feedback.bad{color:#ff718b}
+.lock-screen{
+  text-align:center;padding:25px 10px;
+}
+.lock-display{
+  font-family:Consolas,monospace;letter-spacing:12px;
+  font-size:clamp(30px,7vw,52px);color:var(--cyan);
+  margin:20px 0;text-shadow:0 0 18px rgba(57,230,237,.3);
+}
+.code-input{
+  width:190px;text-align:center;letter-spacing:9px;
+  font-family:Consolas,monospace;font-size:24px;
+  color:white;background:#060c13;border:1px solid #3d6575;
+  border-radius:6px;padding:13px;
+}
+.hidden{display:none!important}
+.complete{
+  border:1px solid var(--green);
+  background:linear-gradient(135deg,#10251f,#101b20);
+  border-radius:12px;padding:30px;text-align:center;
+}
+.complete h2{font-size:clamp(24px,5vw,39px);color:var(--green)}
+.complete p{color:#b4c8c0;line-height:1.7;font-size:14px}
+.next-door{
+  display:inline-block;text-decoration:none;
+  background:var(--gold);color:#17130a;
+  padding:15px 25px;border-radius:5px;
+  font-weight:900;font-size:13px;margin-top:13px;
+}
+.footer-note{text-align:center;color:#536477;font-size:10px;margin-top:35px;letter-spacing:1px}
+.scanline{
+  height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+  opacity:.6;animation:scan 3s linear infinite;margin:20px 0;
+}
+@keyframes scan{0%{transform:translateX(-50%)}100%{transform:translateX(50%)}}
+.shake{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:650px){
+  header{height:58px;padding:0 12px}
+  .header-right{gap:12px}
+  .tips-qr{width:30px;height:30px}
+  .header-door-number{font-size:34px}
+  .logo{font-size:14px;letter-spacing:1px}
+  .logo img{width:31px;height:31px}
+  .system-grid{grid-template-columns:repeat(2,1fr)}
+  .power-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="images.png" alt="LOCKEDDOORS">
+    LOCKEDDOORS
+  </div>
+  <div class="header-right">
+    <a class="tips-qr" href="Tipps.html" title="Tipps öffnen" aria-label="Tipps öffnen">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https%3A%2F%2Flockeddoors.github.io%2Flockeddoors%2FTipps.html" alt="QR-Code zu Tipps.html">
+    </a>
+    <div class="header-door-number">16</div>
+  </div>
+</header>
+
+<main>
+  <div class="topline">
+    <div class="eyebrow">LOCKEDDOORS // CLASSIFIED FACILITY</div>
+    <div class="status" id="globalStatus">● SYSTEM FAILURE</div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">MISSION 016 — EMERGENCY PROTOCOL</div>
+      <h1>BLACK<span>OUT</span></h1>
+      <div class="subtitle">SYSTEM FAILURE · FACILITY CONTROL CENTER</div>
+      <div class="scanline"></div>
+      <p class="description">
+        Die Anlage ist offline. Die Energieversorgung ist zusammengebrochen.
+        Vier Sicherheitssysteme müssen manuell wiederhergestellt werden,
+        bevor der Hauptzugang wieder freigegeben wird.
+      </p>
+      <div class="mission">
+        <strong>DEIN AUFTRAG:</strong><br>
+        Aktiviere alle vier Systeme. Jedes erfolgreiche System liefert
+        eine Ziffer. Setze die vier Ziffern zusammen und öffne damit
+        die Hauptschleuse.
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>WIEDERHERSTELLUNG</span>
+          <span id="progressText">0 / 4 SYSTEME</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="system-grid">
+    <div class="system-card" id="card1">
+      <div class="num">SYSTEM 01</div><strong>SIGNALSTATION</strong><small>OFFLINE</small>
+    </div>
+    <div class="system-card" id="card2">
+      <div class="num">SYSTEM 02</div><strong>MEMORY CORE</strong><small>OFFLINE</small>
+    </div>
+    <div class="system-card" id="card3">
+      <div class="num">SYSTEM 03</div><strong>POWER GRID</strong><small>OFFLINE</small>
+    </div>
+    <div class="system-card" id="card4">
+      <div class="num">SYSTEM 04</div><strong>CIPHER TERMINAL</strong><small>OFFLINE</small>
+    </div>
+  </div>
+
+  <!-- SYSTEM 01 -->
+  <section class="panel" id="module1">
+    <div class="panel-head">
+      <h2>01 // SIGNALSTATION</h2>
+      <span class="module-tag">FREQUENCY CALIBRATION</span>
+    </div>
+    <p class="description">
+      Das Empfangssystem empfängt nur noch Rauschen. Die alte Wartungsnotiz
+      verrät, auf welcher Frequenz das Signal stabilisiert werden muss.
+    </p>
+    <div class="console">
+      &gt; SIGNAL INPUT: UNSTABLE<br>
+      &gt; FREQUENCY RANGE: 0–100<br>
+      &gt; MAINTENANCE NOTE: "Der stabile Kanal liegt bei 73."<br>
+      <span class="warning">&gt; MANUAL CALIBRATION REQUIRED</span>
+    </div>
+    <p class="description">Stelle den Regler exakt auf den angegebenen Wert.</p>
+    <div class="range-value" id="frequencyValue">50</div>
+    <input id="frequency" type="range" min="0" max="100" value="50">
+    <div class="range-scale"><span>0</span><span>50</span><span>100</span></div>
+    <div class="answer-row">
+      <button class="primary" onclick="checkFrequency()">SIGNAL KALIBRIEREN</button>
+    </div>
+    <div class="feedback" id="frequencyFeedback"></div>
+  </section>
+
+  <!-- SYSTEM 02 -->
+  <section class="panel" id="module2">
+    <div class="panel-head">
+      <h2>02 // MEMORY CORE</h2>
+      <span class="module-tag">NEURAL RECALL</span>
+    </div>
+    <p class="description">
+      Der Speicherchip hat seine Daten verloren. Eine letzte Lichtsequenz
+      wurde im Notfallspeicher abgelegt. Beobachte die Reihenfolge und
+      wiederhole sie anschließend.
+    </p>
+    <div class="console">
+      &gt; MEMORY BUFFER: DAMAGED<br>
+      &gt; RECOVERED SEQUENCE: 4 SIGNALS<br>
+      &gt; OBSERVE CAREFULLY<br>
+      <span class="warning">&gt; INPUT LOCKED DURING PLAYBACK</span>
+    </div>
+    <div style="text-align:center">
+      <button class="secondary" id="memoryStart" onclick="startMemory()">SEQUENZ ANZEIGEN</button>
+      <div class="description" id="memoryInstruction" style="margin-top:13px">Bereit für die Übertragung.</div>
+    </div>
+    <div class="memory-grid">
+      <button class="memory-tile" data-tile="1" onclick="memoryClick(1)">01</button>
+      <button class="memory-tile" data-tile="2" onclick="memoryClick(2)">02</button>
+      <button class="memory-tile" data-tile="3" onclick="memoryClick(3)">03</button>
+      <button class="memory-tile" data-tile="4" onclick="memoryClick(4)">04</button>
+    </div>
+    <div class="feedback" id="memoryFeedback"></div>
+  </section>
+
+  <!-- SYSTEM 03 -->
+  <section class="panel" id="module3">
+    <div class="panel-head">
+      <h2>03 // POWER GRID</h2>
+      <span class="module-tag">ENERGY ROUTING</span>
+    </div>
+    <p class="description">
+      Die Energieverteilung ist unterbrochen. Vier Schalter steuern die
+      Leitungen. Laut Schaltplan müssen genau die beiden äußeren Leitungen
+      aktiviert werden. Die inneren Leitungen bleiben ausgeschaltet.
+    </p>
+    <div class="console">
+      &gt; GRID CONNECTION: 0%<br>
+      &gt; REQUIRED ROUTE: OUTER CHANNELS<br>
+      &gt; INNER CHANNELS: DISABLED<br>
+      <span class="warning">&gt; SELECT THE CORRECT SWITCHES</span>
+    </div>
+    <div class="power-grid" id="powerGrid">
+      <button class="power-switch" data-switch="1" onclick="toggleSwitch(1)">01</button>
+      <button class="power-switch" data-switch="2" onclick="toggleSwitch(2)">02</button>
+      <button class="power-switch" data-switch="3" onclick="toggleSwitch(3)">03</button>
+      <button class="power-switch" data-switch="4" onclick="toggleSwitch(4)">04</button>
+    </div>
+    <div style="text-align:center">
+      <p class="description" id="switchCount">0 von 4 Schaltern aktiviert</p>
+      <button class="primary" onclick="checkPower()">ENERGIE ZUSCHALTEN</button>
+    </div>
+    <div class="feedback" id="powerFeedback"></div>
+  </section>
+
+  <!-- SYSTEM 04 -->
+  <section class="panel" id="module4">
+    <div class="panel-head">
+      <h2>04 // CIPHER TERMINAL</h2>
+      <span class="module-tag">ENCRYPTED DATA</span>
+    </div>
+    <p class="description">
+      Das letzte System ist geschützt. Die Nachricht wurde mit einer
+      einfachen Buchstabenverschiebung verschlüsselt. Jeder Buchstabe
+      wurde im Alphabet um eine Stelle nach vorne verschoben.
+      Verschiebe ihn gedanklich eine Stelle zurück, um das Lösungswort zu finden.
+    </p>
+    <div class="console">
+      &gt; ENCRYPTED MESSAGE RECEIVED<br>
+      &gt; ENCRYPTION: +1 ALPHABET POSITION<br>
+      &gt; DECRYPTION KEY: -1<br>
+      <span class="warning">&gt; ENTER THE ORIGINAL WORD</span>
+    </div>
+    <div class="cipher" aria-label="Verschlüsselte Buchstaben">
+      <span>O</span><span>B</span><span>D</span><span>I</span><span>U</span>
+    </div>
+    <p class="description" style="text-align:center">
+      Hinweis: A wird zu Z, B wird zu A, C wird zu B usw.
+    </p>
+    <div class="answer-row">
+      <input class="answer-input" id="cipherAnswer" maxlength="5" placeholder="WORT" autocomplete="off">
+      <button class="primary" onclick="checkCipher()">ENTSCHLÜSSELN</button>
+    </div>
+    <div class="feedback" id="cipherFeedback"></div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="panel" id="finalPanel">
+    <div class="panel-head">
+      <h2>FINAL // MAIN AIRLOCK</h2>
+      <span class="module-tag">SECURITY LEVEL OMEGA</span>
+    </div>
+    <div class="lock-screen" id="lockedScreen">
+      <div style="font-size:38px">🔒</div>
+      <h2 style="margin:10px 0">HAUPTSCHLEUSE GESPERRT</h2>
+      <p class="description">
+        Zuerst müssen alle vier Systeme wiederhergestellt werden.
+        Die Hauptschleuse wartet auf den vierstelligen Sicherheitscode.
+      </p>
+      <div class="lock-display">_ _ _ _</div>
+      <div class="feedback" id="finalHint">4 Systeme noch nicht vollständig aktiviert.</div>
+    </div>
+
+    <div class="lock-screen hidden" id="unlockedScreen">
+      <div style="font-size:38px">⌨️</div>
+      <h2>ALLE SYSTEME ONLINE</h2>
+      <p class="description">
+        Die vier Sicherheitsziffern wurden gesammelt.
+        Gib den Hauptcode ein, um die Schleuse zu öffnen.
+      </p>
+      <div class="lock-display" id="codeDisplay">_ _ _ _</div>
+      <input class="code-input" id="finalCode" maxlength="4" inputmode="numeric" placeholder="0000" autocomplete="off">
+      <div class="answer-row">
+        <button class="primary" onclick="checkFinalCode()">SCHLEUSE ÖFFNEN</button>
+      </div>
+      <div class="feedback" id="finalFeedback"></div>
+    </div>
+  </section>
+
+  <section class="complete hidden" id="completeScreen">
+    <div style="font-size:55px">⚡</div>
+    <div class="eyebrow">FACILITY RESTORED</div>
+    <h2>BLACKOUT BEENDET.</h2>
+    <p>
+      Energieversorgung wiederhergestellt.<br>
+      Sicherheitssysteme online.<br>
+      Hauptschleuse erfolgreich entriegelt.
+    </p>
+    <p>Du hast DOOR 16 erfolgreich abgeschlossen.</p>
+    <a class="next-door" href="door17.html">WEITER ZU DOOR 17 →</a>
+  </section>
+
+  <div class="footer-note">LOCKEDDOORS // FACILITY CONTROL CENTER // ACCESS LOG 016</div>
+</main>
+
+<script>
+const completed=[false,false,false,false];
+let audioContext=null;
+let memorySequence=[2,4,1,3];
+let memoryPosition=0;
+let memoryActive=false;
+let memoryStarted=false;
+let switches=new Set();
+
+function sound(freq=440,duration=.12,type="sine"){
+  try{
+    audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioContext.state==="suspended")audioContext.resume();
+    const osc=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    osc.type=type;
+    osc.frequency.value=freq;
+    gain.gain.setValueAtTime(.07,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+    osc.connect(gain);gain.connect(audioContext.destination);
+    osc.start();osc.stop(audioContext.currentTime+duration);
+  }catch(e){}
+}
+function successSound(){
+  sound(520,.12);setTimeout(()=>sound(660,.15),120);setTimeout(()=>sound(880,.2),240);
+}
+function failSound(){sound(160,.25,"sawtooth");}
+function feedback(id,message,type){
+  const el=document.getElementById(id);
+  el.textContent=message;
+  el.className="feedback "+(type||"");
+}
+function completeModule(index,digit){
+  if(completed[index-1])return;
+  completed[index-1]=true;
+  const card=document.getElementById("card"+index);
+  card.classList.add("done");
+  card.querySelector("small").textContent="✓ ONLINE";
+  card.querySelector("small").dataset.digit=digit;
+  const count=completed.filter(Boolean).length;
+  document.getElementById("progressText").textContent=count+" / 4 SYSTEME";
+  document.getElementById("progressFill").style.width=(count*25)+"%";
+  document.getElementById("globalStatus").textContent="● SYSTEMS RESTORING";
+  successSound();
+  if(count===4){
+    document.getElementById("globalStatus").textContent="● ALL SYSTEMS ONLINE";
+    document.getElementById("lockedScreen").classList.add("hidden");
+    document.getElementById("unlockedScreen").classList.remove("hidden");
+    document.getElementById("finalHint").textContent="Alle Systeme online. Hauptcode freigegeben.";
+    document.getElementById("codeDisplay").textContent="_ _ _ _";
+    document.getElementById("finalCode").focus();
+    document.getElementById("finalPanel").scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+function getCode(){
+  return [1,2,3,4].map(i=>document.querySelector("#card"+i+" small").dataset.digit||"").join("");
+}
+
+/* SYSTEM 01 */
+const frequency=document.getElementById("frequency");
+frequency.addEventListener("input",()=>{
+  document.getElementById("frequencyValue").textContent=frequency.value;
+});
+function checkFrequency(){
+  if(completed[0])return;
+  if(Number(frequency.value)===73){
+    feedback("frequencyFeedback","SIGNAL STABILISIERT. ZIFFER 7 GESICHERT.","good");
+    completeModule(1,"7");
+    frequency.disabled=true;
+  }else{
+    feedback("frequencyFeedback","Frequenz instabil. Prüfe die Wartungsnotiz noch einmal.","bad");
+    failSound();
+  }
+}
+
+/* SYSTEM 02 */
+function lightTile(n){
+  const tile=document.querySelector('[data-tile="'+n+'"]');
+  tile.classList.add("lit");
+  sound(250+n*110,.13);
+  setTimeout(()=>tile.classList.remove("lit"),330);
+}
+function startMemory(){
+  if(completed[1]||memoryActive)return;
+  memoryStarted=true;
+  memoryActive=true;
+  memoryPosition=0;
+  document.getElementById("memoryStart").disabled=true;
+  document.getElementById("memoryInstruction").textContent="AUFPASSEN! Sequenz wird abgespielt ...";
+  document.querySelectorAll(".memory-tile").forEach(b=>b.disabled=true);
+  let i=0;
+  const play=()=>{
+    if(i>=memorySequence.length){
+      memoryActive=false;
+      document.querySelectorAll(".memory-tile").forEach(b=>b.disabled=false);
+      document.getElementById("memoryInstruction").textContent="Jetzt bist du dran. Wiederhole die Reihenfolge!";
+      return;
+    }
+    lightTile(memorySequence[i]);
+    i++;
+    setTimeout(play,700);
+  };
+  setTimeout(play,500);
+}
+function memoryClick(n){
+  if(!memoryStarted||memoryActive||completed[1])return;
+  lightTile(n);
+  if(n!==memorySequence[memoryPosition]){
+    feedback("memoryFeedback","Falsche Reihenfolge. Starte die Sequenz erneut.","bad");
+    failSound();
+    memoryStarted=false;
+    memoryActive=false;
+    memoryPosition=0;
+    document.getElementById("memoryStart").disabled=false;
+    document.getElementById("memoryInstruction").textContent="Noch einmal versuchen.";
+    document.querySelectorAll(".memory-tile").forEach(b=>b.disabled=true);
+    return;
+  }
+  memoryPosition++;
+  if(memoryPosition===memorySequence.length){
+    feedback("memoryFeedback","SEQUENZ KORREKT. ZIFFER 4 GESICHERT.","good");
+    completeModule(2,"4");
+    document.querySelectorAll(".memory-tile").forEach(b=>b.disabled=true);
+  }else{
+    feedback("memoryFeedback","Richtig! "+memoryPosition+" von 4 Signalen.","good");
+  }
+}
+
+/* SYSTEM 03 */
+function toggleSwitch(n){
+  if(completed[2])return;
+  if(switches.has(n))switches.delete(n);else switches.add(n);
+  const btn=document.querySelector('[data-switch="'+n+'"]');
+  btn.classList.toggle("on",switches.has(n));
+  document.getElementById("switchCount").textContent=switches.size+" von 4 Schaltern aktiviert";
+  sound(switches.has(n)?440:220,.08);
+}
+function checkPower(){
+  if(completed[2])return;
+  if(switches.size===2&&switches.has(1)&&switches.has(4)){
+    feedback("powerFeedback","ENERGIEFLUSS WIEDERHERGESTELLT. ZIFFER 2 GESICHERT.","good");
+    completeModule(3,"2");
+    document.querySelectorAll(".power-switch").forEach(b=>b.disabled=true);
+  }else{
+    feedback("powerFeedback","ÜBERLASTUNG VERMIEDEN. Prüfe den Schaltplan: Nur die äußeren Kanäle gehören dazu.","bad");
+    failSound();
+  }
+}
+
+/* SYSTEM 04 */
+function checkCipher(){
+  if(completed[3])return;
+  const answer=document.getElementById("cipherAnswer").value.trim().toUpperCase();
+  if(answer==="NACHT"){
+    feedback("cipherFeedback","NACHRICHT ENTSCHLÜSSELT. ZIFFER 9 GESICHERT.","good");
+    completeModule(4,"9");
+    document.getElementById("cipherAnswer").disabled=true;
+  }else{
+    feedback("cipherFeedback","Entschlüsselung fehlgeschlagen. Jeder Buchstabe muss eine Position zurück.","bad");
+    failSound();
+  }
+}
+document.getElementById("cipherAnswer").addEventListener("keydown",e=>{
+  if(e.key==="Enter")checkCipher();
+});
+
+/* FINAL */
+function checkFinalCode(){
+  const input=document.getElementById("finalCode");
+  const code=input.value.trim();
+  if(completed.some(x=>!x)){
+    feedback("finalFeedback","Noch nicht alle Systeme online.","bad");
+    return;
+  }
+  if(code===getCode()){
+    document.getElementById("unlockedScreen").classList.add("hidden");
+    document.getElementById("completeScreen").classList.remove("hidden");
+    document.getElementById("globalStatus").textContent="● AIRLOCK UNLOCKED";
+    successSound();
+    setTimeout(()=>successSound(),500);
+    document.getElementById("completeScreen").scrollIntoView({behavior:"smooth",block:"center"});
+  }else{
+    feedback("finalFeedback","ZUGRIFF VERWEIGERT. Prüfe deine vier gesammelten Ziffern.","bad");
+    input.value="";
+    input.classList.remove("shake");
+    void input.offsetWidth;
+    input.classList.add("shake");
+    failSound();
+  }
+}
+document.getElementById("finalCode").addEventListener("keydown",e=>{
+  if(e.key==="Enter")checkFinalCode();
+});
+</script>
+</body>
+</html>
