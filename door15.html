@@ -268,6 +268,10 @@ input{padding:11px;border:1px solid #a9957d;background:#fffdf8;width:125px;text-
 </head>
 <body>
 
+<!-- MUSIK -->
+<audio id="backgroundMusic" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop preload="auto"></audio>
+<audio id="horrorSound" src="jonasblakewood-horror-intro-654080.mp3" preload="auto"></audio>
+
 <header>
  <div class="logo"><img src="images.png" alt="LOCKEDDOORS">LOCKEDDOORS</div>
  <div class="header-right">
@@ -340,6 +344,53 @@ let drawerOpen=false,uvOn=false,safeOpen=false,keyFound=false;
 let uvAnimationStarted=false;
 let transitionStarted=false;
 
+/* MUSIKSTEUERUNG */
+const backgroundMusic=document.getElementById("backgroundMusic");
+const horrorSound=document.getElementById("horrorSound");
+let musicStarted=false;
+let horrorPlayed=false;
+let fadeTimer=null;
+
+function startBackgroundMusic(){
+ if(musicStarted)return;
+ musicStarted=true;
+ backgroundMusic.volume=0;
+ backgroundMusic.play().then(()=>{
+  let volume=0;
+  const fade=setInterval(()=>{
+   volume=Math.min(volume+0.025,0.28);
+   backgroundMusic.volume=volume;
+   if(volume>=0.28)clearInterval(fade);
+  },180);
+ }).catch(()=>{
+  musicStarted=false;
+ });
+}
+
+function playHorrorSound(){
+ if(horrorPlayed)return;
+ horrorPlayed=true;
+ horrorSound.volume=0.65;
+ horrorSound.currentTime=0;
+ horrorSound.play().catch(()=>{});
+}
+
+function fadeOutMusic(){
+ if(fadeTimer)clearInterval(fadeTimer);
+ fadeTimer=setInterval(()=>{
+  backgroundMusic.volume=Math.max(0,backgroundMusic.volume-0.025);
+  if(backgroundMusic.volume<=0){
+   clearInterval(fadeTimer);
+   backgroundMusic.pause();
+   backgroundMusic.currentTime=0;
+  }
+ },100);
+}
+
+/* Musik startet beim ersten Spieler-Klick */
+document.addEventListener("click",startBackgroundMusic,{once:true});
+
+/* Bestehende Rätsel */
 const descriptions={
  window:["Das Fenster","Es ist von innen verriegelt. Auf der Fensterbank liegt nur Staub. Jemand hat mit dem Finger eine kleine Linie hineingezogen: „Nicht alles steht dort, wo es hingehört.“"],
  clock:["Die Uhr","Die Uhr steht auf 07:25. Sie scheint genau in dem Moment stehen geblieben zu sein, als der Strom ausfiel."],
@@ -414,6 +465,10 @@ function showUV(){
  const button=document.getElementById("uvButton");
  stage.classList.add("active");
  document.querySelector(".picture").classList.add("uv-glow");
+
+ /* Einmaliger Spannungseffekt bei der UV-Enthüllung */
+ playHorrorSound();
+
  setTimeout(()=>{
   document.getElementById("uvFeedback").textContent="Die verborgene Zahlenfolge lautet: 4813.";
   button.disabled=false;
@@ -474,6 +529,7 @@ function unlockDoor(){
   document.getElementById("blackout").classList.add("active");
  },2100);
  setTimeout(()=>{
+  fadeOutMusic();
   window.location.href="door16.html";
  },3900);
 }
