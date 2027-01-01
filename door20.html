@@ -1,386 +1,116 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCKEDDOORS – Tür 20: Die Kryo-Kammer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCKEDDOORS – 20: Die vergessene Wäscherei</title>
 <style>
-:root{
- --bg:#07121b;--panel:#102431;--line:#294b5b;
- --text:#e7f5fa;--muted:#91aebc;--accent:#66c9ef;
- --red:#bf1532;--gold:#e5bd58;
-}
 *{box-sizing:border-box}
-body{
- margin:0;background:radial-gradient(ellipse at 50% 0%,#153b50,#07121b 68%);
- color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
-}
-header{
- height:78px;background:#fff;color:#222;display:flex;
- align-items:center;justify-content:space-between;padding:0 25px;
-}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
-.brand img{width:45px;height:45px;object-fit:contain}
-.header-right{display:flex;align-items:center;gap:17px}
-.qr-top{width:48px;height:48px}
-.door-no{font-size:48px;font-weight:900;color:#d4a72e;text-shadow:1px 2px 0 #80601b}
-.red-strip{height:8px;background:#bf1532}
-main{max-width:1180px;margin:auto;padding:25px 20px 60px}
-.topline{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:2px}
-h1{font-size:clamp(30px,5vw,48px);margin:18px 0 5px;letter-spacing:2px}
-.subtitle{color:var(--muted);margin:0 0 18px}
-.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-button{
- background:#183746;color:var(--text);border:1px solid #416879;
- border-radius:8px;padding:12px 17px;font-weight:800;cursor:pointer;transition:.2s;
-}
-button:hover{border-color:var(--accent);background:#244e60;transform:translateY(-1px)}
-button:active{transform:scale(.97)}
-.primary{background:var(--accent);color:#071513;border:0}
-.ghost{background:transparent}
-.progress{height:7px;background:#1a303d;border-radius:20px;margin:18px 0 22px;overflow:hidden}
-#progressBar{height:100%;width:0;background:linear-gradient(90deg,#66c9ef,#e5bd58);transition:.5s}
-.lab-layout{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
-.scene,.side,.stage,.finish{
- background:linear-gradient(145deg,#132b39,#0a1922);
- border:1px solid var(--line);border-radius:14px;padding:19px;
-}
-.scene{min-height:280px;position:relative;overflow:hidden}
-.scene-head{display:flex;justify-content:space-between;align-items:center}
-.live{color:#65e8ae;font-size:11px}
-.cold-scene{
- height:205px;position:relative;display:flex;align-items:center;
- justify-content:center;gap:35px;
- background:linear-gradient(180deg,#0d2635aa,#07151d55);
-}
-.tank{
- width:105px;height:150px;border:3px solid #9de7ff99;
- border-radius:35px 35px 15px 15px;position:relative;overflow:hidden;
- background:#a4e9ff0b;box-shadow:0 0 30px #66c9ef33;
-}
-.tank:before{
- content:"";position:absolute;top:8px;left:8px;right:8px;height:10px;
- border:1px solid #a4e9ff66;border-radius:50%;
-}
-.ice{
- position:absolute;bottom:0;width:100%;height:65%;
- background:linear-gradient(180deg,#a8efff88,#42a6d6aa);
- animation:freeze 4s ease-in-out infinite alternate;
-}
-@keyframes freeze{from{height:53%}to{height:78%}}
-.pipe{
- width:75px;height:12px;background:#527c8d;border-radius:10px;
- box-shadow:0 0 12px #66c9ef66;position:relative;
-}
-.pipe:after{
- content:"";position:absolute;right:25px;top:-35px;width:12px;height:45px;
- background:#527c8d;border-radius:5px;
-}
-.cold-core{
- width:105px;height:105px;border:4px solid #83dcf5;border-radius:50%;
- display:grid;place-items:center;position:relative;
- box-shadow:0 0 25px #66c9ef55,inset 0 0 20px #66c9ef33;
- animation:corePulse 3s infinite alternate;
-}
-.cold-core:before,.cold-core:after{
- content:"";position:absolute;width:135px;height:135px;
- border:1px solid #66c9ef55;border-radius:50%;
-}
-.cold-core:after{width:155px;height:155px;border-style:dashed;animation:spin 18s linear infinite}
-.snow{font-size:42px;color:#b8efff;text-shadow:0 0 20px #66c9ef}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes corePulse{to{box-shadow:0 0 50px #66c9ef99,inset 0 0 35px #66c9ef66}}
-.snowflake{
- position:absolute;color:#c5f3ff;font-size:17px;opacity:.65;
- animation:fall 5s linear infinite;
-}
-@keyframes fall{from{transform:translateY(-25px);opacity:0}20%{opacity:.7}to{transform:translateY(200px);opacity:0}}
-.side h3{margin:0 0 16px;font-size:13px;letter-spacing:2px}
-.status-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #263f4c;font-size:12px}
-.status-row b{color:var(--accent)}
-.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#55d9a3;margin-right:8px}
-.qr-card{display:flex;gap:12px;align-items:center;margin-top:18px;padding:12px;background:#071116;border:1px solid #2b444c;border-radius:10px}
-.qr-card img{width:76px;height:76px;background:white;padding:3px}
-.qr-card small{display:block;color:var(--muted);line-height:1.5;margin-top:6px}
-.stage{margin-top:17px}
-.stage-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.stage h2{font-size:18px;margin:0}
-.stage-tag{font-size:10px;color:var(--accent);letter-spacing:1.5px}
-.stage p{color:#a9bec0;line-height:1.6;font-size:14px}
-.tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
-.knob,.pulse-btn{
- min-height:65px;font-size:25px;background:#0a1a24;border:1px solid #345b6a;
-}
-.knob{border-radius:50%;width:65px;height:65px;padding:0}
-.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px}
-input[type=range]{accent-color:var(--accent);flex:1;min-width:130px}
-.feedback{min-height:24px;color:#ff9e86;font-size:13px;margin-top:12px}
-.feedback.good{color:#70e8b3}
-.readout{font-size:22px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
-.finish{text-align:center;margin-top:20px;border-color:#66c9ef;box-shadow:0 0 35px #66c9ef22}
-.finish h2{font-size:30px;color:var(--accent)}
-.hidden{display:none!important}
-.footer{text-align:center;margin-top:35px;color:#526c73;font-size:10px;letter-spacing:2px}
-.overlay{
- position:fixed;inset:0;background:#03090deF;z-index:10;
- display:grid;place-items:center;padding:20px;
-}
-.start-card{
- max-width:550px;width:100%;padding:35px;text-align:center;
- background:#102431;border:1px solid #3c6670;border-radius:16px;
- box-shadow:0 0 80px #66c9ef22;
-}
-.start-card h1{font-size:34px}
-.start-card p{color:#a9bec0;line-height:1.7}
-.mark{font-size:11px;color:var(--accent);letter-spacing:3px}
-@media(max-width:720px){
- .lab-layout{grid-template-columns:1fr}
- .cold-scene{gap:18px}
- .tank{width:75px;height:125px}
- .cold-core{width:80px;height:80px}
- .cold-core:before{width:105px;height:105px}
- .cold-core:after{width:125px;height:125px}
- main{padding:18px 12px 45px}
- header{padding:0 13px}
-}
+body{margin:0;background:#11100f;color:#e8dfd3;font-family:Georgia,serif}
+header{height:76px;background:#fff;color:#222;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-family:Arial}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px}
+.brand img{width:44px;height:44px;object-fit:contain}
+.headright{display:flex;align-items:center;gap:20px}
+.qr{width:48px;height:48px;object-fit:contain}
+.num{font-size:48px;color:#a78c47;font-weight:900;animation:glow 2s infinite}
+.strip{height:8px;background:#bf1532}
+@keyframes glow{50%{text-shadow:0 0 15px #b18b40}}
+main{max-width:950px;margin:auto;padding:22px 15px 60px}
+h1{font-size:clamp(35px,7vw,60px);margin:12px 0;color:#e7d4b8}
+.eyebrow{font:11px Arial;letter-spacing:3px;color:#b58d69}
+p{font:14px/1.7 Arial;color:#c0b5a8}
+.room{height:300px;position:relative;overflow:hidden;border:1px solid #625143;background:linear-gradient(#252322 0 65%,#171412 65%);margin:20px 0}
+.pipe{position:absolute;top:0;left:15%;width:12px;height:100%;background:#51483e;box-shadow:0 0 10px #000}
+.pipe:after{content:"";position:absolute;top:45px;left:-15px;width:40px;height:12px;background:#51483e}
+.washer{position:absolute;bottom:25px;width:110px;height:145px;background:linear-gradient(90deg,#77736b,#373532);border:8px solid #292724;border-radius:5px}
+.washer:before{content:"";position:absolute;left:15px;top:35px;width:62px;height:62px;border:7px solid #aaa49a;border-radius:50%;background:radial-gradient(circle,#263c3d,#111)}
+.w1{left:25%}.w2{left:58%}
+.lamp{position:absolute;top:15px;right:20%;width:65px;height:12px;background:#c9b58b;box-shadow:0 0 30px #c9b58b;animation:flicker 3s infinite}
+@keyframes flicker{0%,90%,100%{opacity:1}92%{opacity:.2}95%{opacity:.7}}
+.object{position:absolute;bottom:18px;left:45%;font-size:42px;filter:drop-shadow(0 0 8px #000)}
+.panel{background:#1c1916;border:1px solid #554438;padding:18px;margin:14px 0}
+.panel h2{margin:0 0 8px;font-size:21px;color:#e5cda9}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+button{background:#30251f;color:#eadac7;border:1px solid #8a674d;padding:13px 10px;cursor:pointer;font-weight:bold}
+button:hover{background:#59402f}
+.readout{font:23px monospace;letter-spacing:7px;color:#d9b77d;margin-top:12px}
+.msg{font:13px Arial;color:#d98e7e;min-height:20px;margin-top:10px}
+.ok{color:#9ed6a0}
+.bar{height:5px;background:#302720;margin:18px 0}
+.fill{height:5px;background:#c69a62;width:0;transition:.5s}
+.next{display:none;text-align:center;padding:25px;background:#211812;border:1px solid #b18a57}
+.next button{margin-top:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.room{height:230px}.washer{transform:scale(.8);transform-origin:bottom}.headright{gap:10px}.qr{width:40px;height:40px}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">
-  <img src="images.png" alt="LOCKEDDOORS">
-  <span>LOCKEDDOORS</span>
- </div>
- <div class="header-right">
-  <img class="qr-top" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html" alt="Tipps QR">
-  <div class="door-no">20</div>
- </div>
+<div class="brand"><img src="images.png" alt="">LOCKEDDOORS</div>
+<div class="headright"><a href="Tipps.html"><img class="qr" id="qr" alt="QR-Code für Tipps"></a><div class="num">20</div></div>
 </header>
-<div class="red-strip"></div>
+<div class="strip"></div>
 <main>
- <div class="topline">
-  <span>LOCKEDDOORS · FORSCHUNGSKOMPLEX E-09</span>
-  <span id="clock">SYSTEMZEIT 02:18:00</span>
- </div>
- <h1>DIE KRYO-KAMMER</h1>
- <p class="subtitle">Die Kühlung ist ausgefallen. Stelle den Kreislauf wieder her, bevor die Probe auftaut.</p>
-
- <div class="toolbar">
-  <button class="ghost" id="soundToggle" onclick="toggleSound()">♫ MUSIK AN</button>
-  <span class="tiny" id="soundState">SOUNDTRACK BEREIT</span>
-  <button class="ghost" onclick="showHint()">TECHNIKERNOTIZ</button>
- </div>
- <div class="progress"><div id="progressBar"></div></div>
-
- <div class="lab-layout">
-  <section class="scene">
-   <div class="scene-head">
-    <span class="tiny">LIVE-KAMERAS · 20-B</span>
-    <span class="live" id="sceneStatus">● KÜHLUNG KRITISCH</span>
-   </div>
-   <div class="cold-scene">
-    <div class="tank"><div class="ice"></div></div>
-    <div class="cold-core"><span class="snow">❄</span></div>
-    <div class="tank"><div class="ice" style="height:35%"></div></div>
-    <span class="snowflake" style="left:13%;animation-delay:.2s">❄</span>
-    <span class="snowflake" style="left:82%;animation-delay:1.4s">❄</span>
-    <span class="snowflake" style="left:55%;animation-delay:2.2s">✦</span>
-   </div>
-  </section>
-  <aside class="side">
-   <h3>KRYO-STATUS</h3>
-   <div class="status-row"><span><i class="status-dot"></i>Kühlkreislauf</span><b id="reactorStatus">GESTÖRT</b></div>
-   <div class="status-row"><span><i class="status-dot"></i>Kammerdruck</span><b id="pressureStatus">50 BAR</b></div>
-   <div class="status-row"><span><i class="status-dot"></i>Module</span><b id="sampleStatus">0 / 3</b></div>
-   <div class="qr-card">
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=TECHNIKERKRITZELEI%3A%20Die%20Leitung%20beginnt%20mit%20einem%20Rechtsknick.%20Danach%20l%C3%A4uft%20sie%20%C3%BCber%20den%20oberen%20Bogen%2C%20taucht%20unten%20ab%20und%20f%C3%BChrt%20zuletzt%20nach%20links.%20Der%20Druckregler%20soll%20auf%2068%20bar%20stehen." alt="Geheime QR-Notiz">
-    <div><b>TECHNIKERNOTIZ #20</b><small>Der letzte Techniker hat seine Notizen offenbar lieber versteckt als ordentlich abgeheftet.</small></div>
-   </div>
-  </aside>
- </div>
-
- <section class="stage">
-  <div class="stage-head">
-   <h2>01 · Leitungsnetz</h2>
-   <span class="stage-tag">KÜHLKREISLAUF</span>
-  </div>
-  <p>Drehe die vier Ventile. Das Kühlmittel muss vom Einlass bis zum Auslass durchlaufen. Die versteckte Techniker-Notiz enthält einen Hinweis auf den Leitungsverlauf.</p>
-  <div class="tile-grid" id="valves">
-   <button class="knob" onclick="turnValve(0)">↑</button>
-   <button class="knob" onclick="turnValve(1)">↑</button>
-   <button class="knob" onclick="turnValve(2)">↑</button>
-   <button class="knob" onclick="turnValve(3)">↑</button>
-  </div>
-  <div class="controls">
-   <span class="tiny">EINLASS → VENTIL 1 → 2 → 3 → 4 → AUSLASS</span>
-   <button onclick="checkValves()">KREISLAUF PRÜFEN</button>
-  </div>
-  <div class="feedback" id="f1"></div>
- </section>
-
- <section class="stage">
-  <div class="stage-head">
-   <h2>02 · Druckregler</h2>
-   <span class="stage-tag">KAMMERDRUCK</span>
-  </div>
-  <p>Die Anzeige flackert. Bring den Druck in den grünen Arbeitsbereich, ohne die Sicherheitsgrenze zu überschreiten. Die Techniker-Notiz verrät den Sollwert.</p>
-  <div class="controls">
-   <input id="pressure" type="range" min="20" max="100" value="50" oninput="showPressure()">
-   <span class="readout" id="pressureVal">50 bar</span>
-   <button onclick="checkPressure()">DRUCK HALTEN</button>
-  </div>
-  <div class="feedback" id="f2"></div>
- </section>
-
- <section class="stage">
-  <div class="stage-head">
-   <h2>03 · Kühlsequenz</h2>
-   <span class="stage-tag">NOTFALLKÜHLUNG</span>
-  </div>
-  <p>Vier Kühlmodule müssen von der niedrigsten zur höchsten Temperatur aktiviert werden. Achte auf die Temperaturanzeigen der Module.</p>
-  <div class="tile-grid" id="coolers">
-   <button class="pulse-btn" onclick="cool(0)">❄<small> −8°</small></button>
-   <button class="pulse-btn" onclick="cool(1)">❄<small> +3°</small></button>
-   <button class="pulse-btn" onclick="cool(2)">❄<small> −2°</small></button>
-   <button class="pulse-btn" onclick="cool(3)">❄<small> +9°</small></button>
-  </div>
-  <div class="feedback" id="f3"></div>
- </section>
-
- <section class="finish hidden" id="finish">
-  <div class="tiny">KRYO-SYSTEM STABILISIERT</div>
-  <h2>TÜR 20 ENTRIEGELT</h2>
-  <p>Die Probe ist gerettet. Das Zellarchiv wird freigegeben.</p>
-  <button class="primary" onclick="location.href='door21.html'">WEITER ZU TÜR 21</button>
- </section>
- <div class="footer">E-09 · ZUGRIFF NUR FÜR AUTORISIERTES PERSONAL</div>
-</main>
-
-<div class="overlay" id="startOverlay">
- <div class="start-card">
-  <div class="mark">GEHEIMLABOR E-09 · SICHERHEITSSTUFE 20</div>
-  <h1>DIE KRYO-KAMMER</h1>
-  <p>Die Kühlung ist ausgefallen. Die Probe im Inneren darf nicht auftauen. Stelle die Anlage wieder her und finde heraus, was der letzte Techniker verschwiegen hat.</p>
-  <button class="primary" onclick="enterLab()">KRYO-KAMMER BETRETEN</button>
-  <span class="tiny" style="display:block;margin-top:14px">Beim Betreten startet die Musik. Lautstärke jederzeit abschaltbar.</span>
- </div>
+<div class="eyebrow">RAUM 20 · UNTERGESCHOSS</div>
+<h1>Die vergessene Wäscherei</h1>
+<p>Der Raum riecht nach feuchtem Beton. Eine Maschine läuft noch, obwohl der Strom längst abgeschaltet sein müsste. Auf einem Tisch liegen alte Wäschemarken.</p>
+<div class="bar"><div class="fill" id="bar"></div></div>
+<div class="room">
+<div class="pipe"></div><div class="lamp"></div>
+<div class="washer w1"></div><div class="washer w2"></div>
+<div class="object">🧺</div>
 </div>
 
+<section class="panel">
+<h2>01 · Die Wäschemarken</h2>
+<p>Auf vier Marken stehen Namen und Nummern. Eine Notiz sagt: „Zuerst kommt der älteste Eintrag. Danach folgen die Jahre aufsteigend.“ Wähle die Marken in der richtigen Reihenfolge.</p>
+<p>Marke A: 1986 · Marke B: 1972 · Marke C: 1994 · Marke D: 1980</p>
+<div class="grid">
+<button onclick="pick(0)">A · 1986</button>
+<button onclick="pick(1)">B · 1972</button>
+<button onclick="pick(2)">C · 1994</button>
+<button onclick="pick(3)">D · 1980</button>
+</div>
+<div class="readout" id="r1">_ _ _ _</div><div class="msg" id="m1"></div>
+</section>
+
+<section class="panel">
+<h2>02 · Die Wasserleitungen</h2>
+<p>Vier Ventile sind beschriftet. Auf dem Rohr steht: „Der Weg des Wassers beginnt am Tank, läuft durch den Filter, dann zur Trommel und endet am Abfluss.“</p>
+<p>Die Ventile tragen diese Zeichen: Tank = ◉ · Filter = △ · Trommel = □ · Abfluss = ✕</p>
+<div class="grid">
+<button onclick="valve(0)">◉ TANK</button>
+<button onclick="valve(1)">△ FILTER</button>
+<button onclick="valve(2)">□ TROMMEL</button>
+<button onclick="valve(3)">✕ ABFLUSS</button>
+</div>
+<div class="readout" id="r2">_ _ _ _</div><div class="msg" id="m2"></div>
+</section>
+
+<section class="panel">
+<h2>03 · Die letzte Maschine</h2>
+<p>Auf dem Waschmittelkasten steht: „Die Maschine nimmt nur die Temperatur, die zwischen Kaltwäsche und Kochwäsche liegt.“</p>
+<p>Die Auswahl: 30° · 40° · 60° · 90°</p>
+<div class="grid">
+<button onclick="temp(30)">30°</button><button onclick="temp(40)">40°</button>
+<button onclick="temp(60)">60°</button><button onclick="temp(90)">90°</button>
+</div>
+<div class="msg" id="m3"></div>
+</section>
+
+<div class="next" id="next">
+<h2>Die Tür ist entriegelt.</h2>
+<p>Hinter dir springt die Waschmaschine plötzlich wieder an. Vor dir wartet der nächste Raum.</p>
+<button onclick="location.href='door21.html'">WEITER ZU TÜR 21</button>
+</div>
+</main>
 <script>
-let audioCtx=null,master=null,musicTimer=null,soundOn=false,noteIndex=0;
-const track={
- scale:[49,58.27,65.41,73.42,87.31,98,116.54],
- seq:[0,3,1,4,2,5,3,1],
- wave:'triangle',speed:1100
-};
-function startSound(){
- if(!audioCtx){
-  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-  master=audioCtx.createGain();master.gain.value=.12;master.connect(audioCtx.destination);
- }
- if(audioCtx.state==='suspended')audioCtx.resume();
- if(musicTimer)return;
- const scale=track.scale,seq=track.seq;
- musicTimer=setInterval(()=>{
-  if(!soundOn||!audioCtx)return;
-  const t=audioCtx.currentTime;
-  const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
-  o.type=track.wave;o.frequency.value=scale[seq[noteIndex%seq.length]]*(noteIndex%4===0?2:1);
-  f.type='lowpass';f.frequency.value=390;
-  g.gain.setValueAtTime(.0001,t);
-  g.gain.exponentialRampToValueAtTime(.04,t+.45);
-  g.gain.exponentialRampToValueAtTime(.0001,t+2.6);
-  o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+2.7);
-  if(noteIndex%4===0){
-   const bass=audioCtx.createOscillator(),bg=audioCtx.createGain();
-   bass.type='sine';bass.frequency.value=scale[(noteIndex/4|0)%scale.length]/2;
-   bg.gain.setValueAtTime(.0001,t);
-   bg.gain.exponentialRampToValueAtTime(.025,t+.25);
-   bg.gain.exponentialRampToValueAtTime(.0001,t+1.8);
-   bass.connect(bg);bg.connect(master);bass.start(t);bass.stop(t+1.9);
-  }
-  noteIndex++;
- },track.speed);
-}
-function toggleSound(){
- soundOn=!soundOn;
- if(soundOn){startSound();master.gain.setTargetAtTime(.12,audioCtx.currentTime,.15);}
- else if(audioCtx)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.15);
- document.getElementById('soundToggle').textContent=soundOn?'♫ MUSIK AUS':'♫ MUSIK AN';
- document.getElementById('soundState').textContent=soundOn?'SOUNDTRACK LÄUFT':'SOUNDTRACK PAUSIERT';
-}
-function sfx(freq=440,dur=.16,type='sine'){
- if(!audioCtx||!soundOn)return;
- const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
- o.type=type;o.frequency.value=freq;
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.055,t+.015);
- g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02);
-}
-function enterLab(){
- document.getElementById('startOverlay').classList.add('hidden');
- soundOn=true;startSound();master.gain.setTargetAtTime(.12,audioCtx.currentTime,.2);
- document.getElementById('soundToggle').textContent='♫ MUSIK AUS';
- document.getElementById('soundState').textContent='SOUNDTRACK LÄUFT';sfx(540,.3);
-}
-function updateProgress(n){
- document.getElementById('progressBar').style.width=(n*100/3)+'%';
- document.getElementById('sampleStatus').textContent=n+' / 3';
- if(n===3){
-  document.getElementById('reactorStatus').textContent='STABIL';
-  document.getElementById('sceneStatus').textContent='● KÜHLUNG ONLINE';
-  document.getElementById('finish').classList.remove('hidden');sfx(740,.45);
- }
-}
-function feedback(id,msg,ok=false){
- const e=document.getElementById(id);e.textContent=msg;e.className='feedback'+(ok?' good':'');
- sfx(ok?650:150,.18,ok?'sine':'square');
-}
-let seconds=0;
-setInterval(()=>{seconds++;document.getElementById('clock').textContent='SYSTEMZEIT 02:18:'+String(seconds%60).padStart(2,'0');},1000);
-
-// 01 – Leitungsnetz
-let valve=[0,0,0,0],valveDone=false,pressureDone=false,coolSeq=[];
-function turnValve(i){
- valve[i]=(valve[i]+1)%4;
- document.querySelectorAll('#valves button')[i].textContent=['↑','→','↓','←'][valve[i]];
- sfx(240+valve[i]*55,.12);
-}
-function checkValves(){
- if(valve.join('')==='1023'){
-  valveDone=true;feedback('f1','Durchfluss hergestellt. Alle Leitungen sind verbunden.',true);updateProgress(1);
- }else feedback('f1','Kein durchgehender Fluss. Prüfe die Abzweigungen.');
-}
-
-// 02 – Druckregler
-function showPressure(){
- const p=document.getElementById('pressure').value;
- document.getElementById('pressureVal').textContent=p+' bar';
- document.getElementById('pressureStatus').textContent=p+' BAR';
-}
-function checkPressure(){
- let p=Number(document.getElementById('pressure').value);
- if(valveDone&&p>=66&&p<=70){
-  pressureDone=true;feedback('f2','Druck stabil. Die Anzeige bleibt im grünen Bereich.',true);updateProgress(2);
- }else feedback('f2','Druck außerhalb des optimalen Fensters.');
-}
-
-// 03 – Kühlsequenz
-function cool(i){
- if(!pressureDone){feedback('f3','Erst den Kammerdruck stabilisieren.');return;}
- coolSeq.push(i);sfx(340+i*70,.15);
- if(coolSeq.length===4){
-  if(coolSeq.join('')==='0213'){
-   feedback('f3','Kühlung synchronisiert. Die Kammer ist stabil.',true);updateProgress(3);
-  }else{
-   feedback('f3','Temperaturfolge falsch. Module zurückgesetzt.');coolSeq=[];
-  }
- }
-}
-function showHint(){
- alert('TECHNIKERNOTIZ: Die Leitung beginnt mit einem Rechtsknick. Danach läuft sie über den oberen Bogen, taucht unten ab und führt zuletzt nach links. Der Druckregler soll auf 68 bar stehen.');
-}
+let stage=[false,false,false],a=[],b=[];
+const $=id=>document.getElementById(id);
+function progress(){let n=stage.filter(Boolean).length;$('bar').style.width=n/3*100+'%';if(n===3)$('next').style.display='block'}
+function pick(i){if(stage[0])return;a.push(i);$('r1').textContent=a.map(x=>'ABCD'[x]).join(' ');if(a.length===4){if(a.join('')==='1302'){stage[0]=true;$('m1').textContent='Die Marken sind richtig sortiert.';$('m1').className='msg ok';progress()}else{a=[];$('r1').textContent='_ _ _ _';$('m1').textContent='Die Reihenfolge stimmt nicht.'}}}
+function valve(i){if(!stage[0]){$('m2').textContent='Zuerst die Wäschemarken ordnen.';return}if(stage[1])return;b.push(i);$('r2').textContent=b.map(x=>['◉','△','□','✕'][x]).join(' ');if(b.length===4){if(b.join('')==='0123'){stage[1]=true;$('m2').textContent='Das Wasser fließt durch alle Leitungen.';$('m2').className='msg ok';progress()}else{b=[];$('r2').textContent='_ _ _ _';$('m2').textContent='Die Ventilfolge ist falsch.'}}}
+function temp(t){if(!stage[1]){$('m3').textContent='Die Leitungen sind noch nicht richtig eingestellt.';return}if(t===60){stage[2]=true;$('m3').textContent='60 Grad. Die Maschine entriegelt.';$('m3').className='msg ok';progress()}else $('m3').textContent='Diese Temperatur passt nicht.'}
+$('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data='+encodeURIComponent(new URL('Tipps.html',location.href).href);
 </script>
 </body>
 </html>
