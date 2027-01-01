@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCKEDDOORS – 30: Die letzte Schicht</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --red:#bf1532;
+ --gold:#e4bd59;
+ --dark:#0b0e12;
+ --panel:#171d24;
+ --line:#39434e;
+ --green:#77d6a5;
+}
+body{
+ margin:0;background:var(--dark);color:#e8e5df;
+ font-family:Georgia,serif;overflow-x:hidden
+}
+header{
+ min-height:92px;background:#fff;color:#222;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:10px 22px;gap:12px
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{height:62px;width:62px;object-fit:contain}
+.brandname{
+ font:bold 25px Arial,sans-serif;
+ letter-spacing:1px;color:#242424
+}
+.headright{display:flex;align-items:center;gap:18px}
+.qr{width:55px;height:55px}
+.number{
+ font:bold 50px Arial,sans-serif;color:#d5a52b;
+ text-shadow:0 2px 0 #89620e;
+ animation:numberGlow 2s infinite
+}
+@keyframes numberGlow{
+ 50%{transform:translateY(-4px);text-shadow:0 0 19px #e7c55b}
+}
+.strip{height:8px;background:var(--red)}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 70px}
+h1{font-size:clamp(32px,5vw,48px);color:var(--gold);margin-bottom:8px}
+h2{color:var(--gold);margin-top:0}
+h3{color:#e8d5a6}
+p{line-height:1.65}
+.subtitle{color:#aab1b9;margin-top:0}
+.intro{
+ position:relative;overflow:hidden;
+ background:linear-gradient(120deg,#202933,#10151b 70%);
+ border:1px solid #394653;border-radius:13px;
+ padding:26px;margin:22px 0
+}
+.intro:after{
+ content:"";position:absolute;top:0;left:-80%;
+ width:45%;height:100%;
+ background:linear-gradient(90deg,transparent,#ffffff0b,transparent);
+ transform:skewX(-20deg);animation:scan 7s infinite
+}
+@keyframes scan{to{left:140%}}
+.statusline{
+ display:flex;flex-wrap:wrap;gap:10px;margin-top:18px
+}
+.status{
+ border:1px solid #46515c;background:#111820;
+ padding:8px 12px;border-radius:5px;
+ color:#b9c3cb;font:12px Arial,sans-serif;
+ letter-spacing:1px
+}
+.status span{color:var(--green)}
+.section{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:12px;padding:23px;margin:24px 0;
+ box-shadow:0 10px 30px #0003
+}
+.section.locked{opacity:.52}
+.section.locked .lockmessage{display:block}
+.lockmessage{display:none;color:#e5a5a5}
+.roomgrid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:13px;margin:22px 0
+}
+.room{
+ min-height:145px;background:linear-gradient(145deg,#29333d,#151b22);
+ border:1px solid #46515d;border-radius:9px;
+ padding:16px;cursor:pointer;transition:.3s;
+ text-align:left;color:#eee
+}
+.room:hover{transform:translateY(-5px);border-color:var(--gold);background:#303c47}
+.room .symbol{font-size:32px;display:block;margin-bottom:12px}
+.room strong{display:block;color:var(--gold);font-size:18px}
+.room small{display:block;color:#aab3bb;margin-top:7px;line-height:1.4}
+.detail{
+ display:none;background:#0f151b;border:1px solid #3b4854;
+ border-left:4px solid var(--red);padding:19px;
+ border-radius:7px;margin:15px 0;animation:reveal .45s
+}
+@keyframes reveal{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.paper{
+ background:#e9dfc9;color:#29251f;padding:20px;
+ margin:14px 0;box-shadow:0 7px 17px #0007;
+ transform:rotate(-.4deg)
+}
+.paper p{line-height:1.45}
+.paper small{color:#625b4f}
+.hiddenText{
+ color:transparent;transition:color .5s;
+ cursor:help;user-select:text
+}
+.hiddenText:hover{color:var(--red)}
+.uvmode .hiddenText{color:#ffdc7b;text-shadow:0 0 8px #ffbd38}
+.uvmode .secretMark{color:#ffdf80}
+.secretMark{color:#202a33;transition:.4s}
+button,input{
+ font:inherit;border-radius:5px;padding:12px 15px
+}
+button{
+ background:var(--red);color:white;border:1px solid #d43b55;
+ cursor:pointer;transition:.2s
+}
+button:hover{background:#941027;transform:translateY(-1px)}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+input{
+ background:#0a0e12;border:1px solid #64717e;
+ color:white;width:min(230px,100%);outline:none
+}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 2px #e4bd5922}
+.actionrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.feedback{min-height:28px;margin-top:13px;color:var(--gold)}
+.good{color:var(--green)!important}
+.bad{color:#ff8b8b!important}
+.uvbutton{background:#39465c;border-color:#637b9b}
+.progress{
+ height:7px;background:#303943;border-radius:10px;
+ overflow:hidden;margin:15px 0
+}
+.progressbar{
+ width:0;height:100%;background:var(--gold);
+ transition:width .6s
+}
+.stagehead{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;flex-wrap:wrap
+}
+.stagebadge{
+ font:12px Arial,sans-serif;letter-spacing:1px;
+ border:1px solid #586575;color:#c5cbd1;
+ padding:7px 10px;border-radius:4px
+}
+.keypad{
+ display:grid;grid-template-columns:repeat(3,65px);
+ gap:8px;margin:18px 0
+}
+.keypad button{
+ height:48px;background:#293440;border-color:#546273;
+ font:bold 18px Arial
+}
+.keypad button:hover{background:#526274}
+.display{
+ background:#05080b;border:1px solid #687482;
+ border-radius:5px;padding:14px;min-height:48px;
+ width:210px;color:var(--green);
+ font:22px monospace;letter-spacing:6px
+}
+.mapgrid{
+ display:grid;grid-template-columns:repeat(3,minmax(65px,110px));
+ gap:8px;margin:22px 0
+}
+.mapcell{
+ min-height:80px;background:#18232c;border:1px solid #4d6170;
+ border-radius:7px;display:flex;align-items:center;
+ justify-content:center;text-align:center;padding:8px;
+ color:#d7e0e6;cursor:pointer;transition:.3s
+}
+.mapcell:hover{background:#334653;border-color:var(--gold)}
+.mapcell.visited{background:#3a3321;border-color:var(--gold);color:#ffe09a}
+.mapcell.start{border-color:var(--green);color:var(--green)}
+.switchboard{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:12px;margin:22px 0
+}
+.switch{
+ background:#0c1116;border:1px solid #4c5965;
+ border-radius:8px;padding:18px;text-align:center
+}
+.switch button{
+ width:100%;margin-top:12px;background:#38434d;
+ border-color:#586875
+}
+.switch button.on{background:#266548;border-color:#63c18d}
+.light{
+ width:18px;height:18px;border-radius:50%;
+ background:#424b54;margin:0 auto 10px;
+ box-shadow:0 0 0 transparent;transition:.3s
+}
+.light.on{background:#8ff0b5;box-shadow:0 0 18px #65e69b}
+.sequence{
+ display:flex;gap:12px;flex-wrap:wrap;margin:20px 0
+}
+.signal{
+ min-width:125px;min-height:95px;
+ border:1px solid #586575;background:#111820;
+ border-radius:8px;padding:15px;color:#eee;
+}
+.signal b{display:block;font-size:19px;margin-bottom:8px}
+.signal.yellow{border-color:#b99539}
+.signal.blue{border-color:#5793be}
+.signal.green{border-color:#5aaf80}
+.signal.done{background:#214332;border-color:var(--green)}
+.finaldoor{
+ display:none;position:relative;overflow:hidden;
+ min-height:330px;background:linear-gradient(90deg,#14191f,#252d36,#11161c);
+ border:1px solid #64717d;border-radius:12px;
+ align-items:center;justify-content:center;flex-direction:column;
+ text-align:center;padding:25px
+}
+.doorvisual{
+ width:150px;height:245px;border:7px solid #8a7547;
+ background:linear-gradient(90deg,#493c2a,#30271e);
+ border-radius:8px 8px 0 0;position:relative;
+ box-shadow:0 0 35px #d5a52b22;
+ transform-origin:left;transition:transform 2s
+}
+.doorvisual:before{
+ content:"";position:absolute;inset:15px;
+ border:2px solid #b79b5f
+}
+.doorvisual:after{
+ content:"";position:absolute;right:13px;top:50%;
+ width:12px;height:12px;background:#d6b65d;border-radius:50%
+}
+.doorvisual.open{transform:perspective(700px) rotateY(-72deg)}
+.finalglow{
+ position:absolute;inset:0;background:#e4bd59;
+ opacity:0;pointer-events:none;transition:opacity 2s
+}
+.finalglow.show{opacity:.16}
+#next{display:none;margin-top:20px}
+.footerNote{color:#7f8993;font-size:13px;margin-top:30px}
+@media(max-width:750px){
+ .roomgrid{grid-template-columns:repeat(2,1fr)}
+ .switchboard{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+ header{padding:9px 12px}
+ .brandname{font-size:18px}
+ .logo{height:48px;width:48px}
+ .qr{width:43px;height:43px}
+ .number{font-size:39px}
+ main{padding:18px 13px 50px}
+ .roomgrid{grid-template-columns:1fr 1fr}
+ .room{padding:12px;min-height:125px}
+ .section{padding:17px}
+ .mapcell{min-height:65px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <img class="logo" src="images.png" alt="LOCKEDDOORS Logo">
+  <div class="brandname">LOCKEDDOORS</div>
+ </div>
+ <div class="headright">
+  <img class="qr" id="qr" alt="QR-Code Tipps">
+  <div class="number">30</div>
+ </div>
+</header>
+<div class="strip"></div>
+
+<main>
+
+<h1>DIE LETZTE SCHICHT</h1>
+<p class="subtitle">Sondermission 030 · Zugang nur für autorisiertes Personal</p>
+
+<div class="intro">
+ <div style="font:12px Arial,sans-serif;letter-spacing:3px;color:#e5c16c">
+  LOCKEDDOORS · UNTERIRDISCHER KOMPLEX
+ </div>
+ <h2 style="font-size:27px;color:#f0d99c">23:47 Uhr. Anlage K-30.</h2>
+ <p>
+  Du hast eine Tür gefunden, die auf keinem Gebäudeplan verzeichnet ist.
+  Dahinter liegt eine unterirdische Anlage. Die Beleuchtung ist ausgefallen.
+  Ein alter Lautsprecher knistert.
+ </p>
+ <p><i>„Achtung. Die letzte Schicht wurde nicht ordnungsgemäß beendet.
+ Alle Systeme befinden sich im Wartemodus. Die Anlage wird in Kürze verriegelt.“</i></p>
+ <p>
+  Auf einem Monitor erscheint eine Nachricht:
+  <strong>„Wenn du das hier liest, bist du bereits Teil des Systems.“</strong>
+ </p>
+ <div class="statusline">
+  <div class="status">ANLAGE: <span>AKTIV</span></div>
+  <div class="status">SICHERHEIT: <span>GESPERRT</span></div>
+  <div class="status">ZEIT: <span id="timer">23:47:00</span></div>
+ </div>
+</div>
+
+<div class="section">
+ <div class="stagehead">
+  <h2>Erkundung: Der Kontrollraum</h2>
+  <span class="stagebadge">PHASE 01 · UNTERSUCHEN</span>
+ </div>
+ <p>
+  Vier Bereiche sind zugänglich. Untersuche alles sorgfältig.
+  Manche Informationen sind nicht sofort sichtbar.
+ </p>
+
+ <div class="roomgrid">
+  <button class="room" onclick="showRoom('desk')">
+   <span class="symbol">📁</span>
+   <strong>Schreibtisch</strong>
+   <small>Akten, Notizen und ein alter Kalender</small>
+  </button>
+  <button class="room" onclick="showRoom('wall')">
+   <span class="symbol">🔦</span>
+   <strong>Wandtafel</strong>
+   <small>Eine Karte und seltsame Markierungen</small>
+  </button>
+  <button class="room" onclick="showRoom('cabinet')">
+   <span class="symbol">🗄️</span>
+   <strong>Metallschrank</strong>
+   <small>Ein Fach mit einem Zahlenschloss</small>
+  </button>
+  <button class="room" onclick="showRoom('window')">
+   <span class="symbol">🪟</span>
+   <strong>Beobachtungsfenster</strong>
+   <small>Etwas bewegt sich im Gang</small>
+  </button>
+ </div>
+
+ <div class="detail" id="desk">
+  <h3>Der Schreibtisch</h3>
+  <div class="paper">
+   <strong>PERSONALAKTE – SCHICHTPROTOKOLL</strong>
+   <p>Dokument A: 18.04. – Kennziffer 7</p>
+   <p>Dokument B: 03.04. – Kennziffer 2</p>
+   <p>Dokument C: 26.04. – Kennziffer 9</p>
+   <p>Dokument D: 11.04. – Kennziffer 4</p>
+   <small>Die Dokumente wurden durcheinander abgelegt.</small>
+  </div>
+  <p>
+   Auf der Rückseite eines Blattes steht:
+   „Die Schicht begann nicht mit dem Dokument, das oben liegt.“
+  </p>
+  <p class="hiddenText">
+   Sortiere die Dokumente nach dem Datum – vom frühesten zum spätesten.
+  </p>
+ </div>
+
+ <div class="detail" id="wall">
+  <h3>Die Wandtafel</h3>
+  <p>Eine alte Skizze zeigt vier Richtungen. In der Mitte steht ein Aufzug.</p>
+  <div class="paper">
+   <strong>NOTIZ DES TECHNIKERS</strong>
+   <p>„Der Aufzug ist ausgefallen. Ich musste den Kontrollgang zu Fuß machen.“</p>
+   <p>Norden – Osten – Süden – Westen.</p>
+   <p class="hiddenText">Die Reihenfolge ist kein Zufall. Beginne oben auf der Karte.</p>
+  </div>
+  <p>Am Rand der Tafel ist ein kleiner Kreis eingeritzt.</p>
+ </div>
+
+ <div class="detail" id="cabinet">
+  <h3>Der Metallschrank</h3>
+  <p>Das Schloss besitzt vier Zahlenfelder.</p>
+  <p>Ein Aufkleber zeigt: „Die Vergangenheit ist der Schlüssel zur Gegenwart.“</p>
+  <p class="hiddenText">
+   Das Datum in der Personalakte bestimmt die Reihenfolge der Kennziffern.
+  </p>
+ </div>
+
+ <div class="detail" id="window">
+  <h3>Das Beobachtungsfenster</h3>
+  <p>Hinter dem Glas liegt ein dunkler Gang. Eine rote Lampe blinkt dreimal.</p>
+  <p>Auf dem Rahmen steht:</p>
+  <div class="paper">
+   „Wer nur auf das Licht schaut, übersieht die Nachricht darunter.“
+   <p class="hiddenText">Die UV-Lampe an der Wandtafel kann verborgene Schrift sichtbar machen.</p>
+  </div>
+ </div>
+
+ <div class="actionrow">
+  <button class="uvbutton" onclick="toggleUV()">🔦 UV-Licht einschalten</button>
+  <span id="uvstatus" style="color:#9ba8b5">UV-Licht: AUS</span>
+ </div>
+</div>
+
+<div class="section" id="stage1">
+ <div class="stagehead">
+  <h2>System 01 – Das Schichtprotokoll</h2>
+  <span class="stagebadge">SICHERHEITSCODE</span>
+ </div>
+ <p>
+  Das erste Sicherheitssystem verlangt vier Ziffern.
+  Du hast vier Dokumente gefunden. Sortiere sie nach ihrem Datum,
+  beginnend mit dem frühesten. Setze anschließend die Kennziffern
+  in dieser Reihenfolge zusammen.
+ </p>
+ <div class="actionrow">
+  <input id="code1" maxlength="4" inputmode="numeric" placeholder="Vierstelliger Code">
+  <button onclick="checkCode1()">Code eingeben</button>
+ </div>
+ <div class="feedback" id="feedback1"></div>
+ <div class="progress"><div class="progressbar" id="progress1"></div></div>
+</div>
+
+<div class="section locked" id="stage2">
+ <div class="stagehead">
+  <h2>System 02 – Der Kontrollgang</h2>
+  <span class="stagebadge">NAVIGATION</span>
+ </div>
+ <p class="lockmessage"> <icon name="lock"/> Dieses System ist noch gesperrt.</p>
+ <div id="stage2content" style="display:none">
+  <p>
+   Der Metallschrank öffnet sich. Darin liegt ein kleiner Lageplan.
+   Du musst den Kontrollgang in der richtigen Reihenfolge ablaufen.
+  </p>
+  <div class="paper">
+   <strong>LETZTE NOTIZ DES TECHNIKERS</strong>
+   <p>„Ich begann am Aufzug. Zuerst ging ich nach Norden.
+   Danach nach Osten. Anschließend nach Süden und zuletzt nach Westen.“</p>
+   <p class="hiddenText">Die Zahlen stehen an den vier Stationen des Lageplans.</p>
+  </div>
+  <p>Untersuche die vier Stationen auf der Karte. Tippe sie in der beschriebenen Reihenfolge an.</p>
+  <div class="mapgrid">
+   <div class="mapcell" onclick="mapVisit('N')">NORDEN<br>6</div>
+   <div class="mapcell" onclick="mapVisit('X')">LEERER<br>GANG</div>
+   <div class="mapcell" onclick="mapVisit('E')">OSTEN<br>1</div>
+   <div class="mapcell" onclick="mapVisit('W')">WESTEN<br>3</div>
+   <div class="mapcell start">AUFZUG<br>START</div>
+   <div class="mapcell" onclick="mapVisit('S')">SÜDEN<br>8</div>
+   <div class="mapcell" onclick="mapVisit('X')">LAGER<br>RAUM</div>
+   <div class="mapcell" onclick="mapVisit('X')">NOTAUSGANG</div>
+   <div class="mapcell" onclick="mapVisit('X')">TECHNIK<br>RAUM</div>
+  </div>
+  <p id="mapstatus" class="feedback">Bisher besucht: noch keine Station.</p>
+  <div class="actionrow">
+   <button onclick="resetMap()">Route zurücksetzen</button>
+  </div>
+  <p>Wenn du alle vier richtigen Stationen in der korrekten Reihenfolge gefunden hast, erscheint der Code.</p>
+  <div class="display" id="mapcode">----</div>
+  <div class="actionrow" style="margin-top:12px">
+   <input id="code2" maxlength="4" inputmode="numeric" placeholder="Vierstelliger Code">
+   <button onclick="checkCode2()">Bestätigen</button>
+  </div>
+  <div class="feedback" id="feedback2"></div>
+ </div>
+</div>
+
+<div class="section locked" id="stage3">
+ <div class="stagehead">
+  <h2>System 03 – Der Hauptverteiler</h2>
+  <span class="stagebadge">ENERGIEVERSORGUNG</span>
+ </div>
+ <p class="lockmessage">Dieses System ist noch gesperrt.</p>
+ <div id="stage3content" style="display:none">
+  <p>
+   Du erreichst den Hauptverteiler. Vier Schalter versorgen verschiedene
+   Bereiche. Die Anlage zeigt eine letzte technische Notiz.
+  </p>
+  <div class="paper">
+   <strong>WARTUNGSPROTOKOLL</strong>
+   <p>„Die rote Leitung darf nicht aktiv sein.“</p>
+   <p>„Die blaue Leitung muss eingeschaltet bleiben.“</p>
+   <p>„Die goldene Leitung versorgt die Notbeleuchtung.“</p>
+   <p>„Die weiße Leitung wurde bei der letzten Wartung abgeschaltet.“</p>
+   <p class="hiddenText">Nicht raten. Prüfe jede Leitung einzeln.</p>
+  </div>
+
+  <div class="switchboard">
+   <div class="switch">
+    <div class="light" id="light0"></div>
+    <strong>ROT</strong>
+    <button id="switch0" onclick="toggleSwitch(0)">AUS</button>
+   </div>
+   <div class="switch">
+    <div class="light" id="light1"></div>
+    <strong>BLAU</strong>
+    <button id="switch1" onclick="toggleSwitch(1)">AUS</button>
+   </div>
+   <div class="switch">
+    <div class="light" id="light2"></div>
+    <strong>GOLD</strong>
+    <button id="switch2" onclick="toggleSwitch(2)">AUS</button>
+   </div>
+   <div class="switch">
+    <div class="light" id="light3"></div>
+    <strong>WEISS</strong>
+    <button id="switch3" onclick="toggleSwitch(3)">AUS</button>
+   </div>
+  </div>
+  <div class="actionrow">
+   <button onclick="checkSwitches()">Verteiler prüfen</button>
+   <button onclick="resetSwitches()" style="background:#3a4651">Alle zurücksetzen</button>
+  </div>
+  <div class="feedback" id="feedback3"></div>
+ </div>
+</div>
+
+<div class="section locked" id="stage4">
+ <div class="stagehead">
+  <h2>System 04 – Die letzte Sequenz</h2>
+  <span class="stagebadge">ABSCHLUSS</span>
+ </div>
+ <p class="lockmessage">Die finale Steuerung ist noch gesperrt.</p>
+ <div id="stage4content" style="display:none">
+  <p>
+   Die Notbeleuchtung springt an. Ein letzter Bildschirm fährt aus
+   der Wand. Drei Signale müssen in der richtigen Reihenfolge
+   aktiviert werden.
+  </p>
+  <div class="paper">
+   <strong>LETZTE ANWEISUNG</strong>
+   <p>„Ohne Licht siehst du nichts.</p>
+   <p>Ohne Energie funktioniert nichts.</p>
+   <p>Ohne Wasser bleibt die Anlage still.“</p>
+   <p class="hiddenText">Die Reihenfolge dieser drei Sätze ist entscheidend.</p>
+  </div>
+  <p>Aktiviere die drei Signale in der Reihenfolge, in der sie in der Nachricht genannt werden.</p>
+  <div class="sequence">
+   <button class="signal yellow" onclick="signalPress('L')">
+    <b>☀ LICHT</b>
+    <span>Signal A</span>
+   </button>
+   <button class="signal blue" onclick="signalPress('E')">
+    <b>⚡ ENERGIE</b>
+    <span>Signal B</span>
+   </button>
+   <button class="signal green" onclick="signalPress('W')">
+    <b>💧 WASSER</b>
+    <span>Signal C</span>
+   </button>
+  </div>
+  <p id="signalstatus" class="feedback">Sequenz: – – –</p>
+  <button onclick="resetSignals()" style="background:#3a4651">Sequenz zurücksetzen</button>
+ </div>
+</div>
+
+<div class="finaldoor" id="finaldoor">
+ <div class="finalglow" id="finalglow"></div>
+ <h2 style="position:relative;z-index:2">SYSTEM FREIGESCHALTET</h2>
+ <p style="position:relative;z-index:2">
+  Die Anlage erwacht. Tief unter deinen Füßen beginnt ein Motor zu laufen.
+  Eine bisher unsichtbare Tür wird sichtbar.
+ </p>
+ <div class="doorvisual" id="doorvisual"></div>
+ <p id="finalmessage" style="color:var(--gold);position:relative;z-index:2">
+  Die letzte Schicht ist beendet.
+ </p>
+ <button id="next" onclick="location.href='door31.html'">
+  Weiter zu Tür 31 →
+ </button>
+</div>
+
+<p class="footerNote">
+ LOCKEDDOORS · Sondermission 030 · Die Geschichte geht weiter.
+</p>
+
+</main>
+
+<audio id="music" src="hitslab-magic-fantasy-fairy-tale-644605.mp3"
+ loop preload="auto"></audio>
+
+<script>
+/* MUSIK */
+let musicStarted=false;
+function startMusic(){
+ if(musicStarted)return;
+ musicStarted=true;
+ const music=document.getElementById('music');
+ music.volume=.22;
+ music.play().catch(()=>{musicStarted=false});
+}
+document.addEventListener('pointerdown',startMusic,{once:true});
+document.addEventListener('keydown',startMusic,{once:true});
+
+/* QR-CODE */
+document.getElementById('qr').src=
+ 'https://api.qrserver.com/v1/create-qr-code/?size=120x120&data='+
+ encodeURIComponent(location.href.replace(/[^/]*$/,'')+'Tipps.html');
+
+/* SPIELZEIT-ATMOSPHÄRE */
+let seconds=0;
+setInterval(()=>{
+ seconds++;
+ const total=47*60+seconds;
+ const h=String(Math.floor(total/3600)%24).padStart(2,'0');
+ const m=String(Math.floor((total%3600)/60)).padStart(2,'0');
+ const s=String(total%60).padStart(2,'0');
+ document.getElementById('timer').textContent=h+':'+m+':'+s;
+},1000);
+
+/* ERKUNDUNG */
+function showRoom(id){
+ document.getElementById(id).style.display='block';
+}
+function toggleUV(){
+ document.body.classList.toggle('uvmode');
+ const active=document.body.classList.contains('uvmode');
+ document.getElementById('uvstatus').textContent=
+  active?'UV-Licht: AKTIV':'UV-Licht: AUS';
+}
+
+/* PHASE 1 */
+function unlockStage(number){
+ const section=document.getElementById('stage'+number);
+ section.classList.remove('locked');
+ const content=document.getElementById('stage'+number+'content');
+ if(content)content.style.display='block';
+ const message=section.querySelector('.lockmessage');
+ if(message)message.style.display='none';
+}
+function checkCode1(){
+ const value=document.getElementById('code1').value.trim();
+ const feedback=document.getElementById('feedback1');
+ if(value==='2479'){
+  feedback.textContent='ZUGANG BESTÄTIGT. Der Metallschrank entriegelt sich.';
+  feedback.className='feedback good';
+  document.getElementById('progress1').style.width='100%';
+  unlockStage(2);
+  document.getElementById('stage2').scrollIntoView({behavior:'smooth',block:'center'});
+ }else{
+  feedback.textContent='ZUGANG VERWEIGERT. Prüfe die Daten und sortiere sie chronologisch.';
+  feedback.className='feedback bad';
+ }
+}
+
+/* PHASE 2: ROUTE */
+let route=[];
+const correctRoute=['N','E','S','W'];
+const routeDigits={N:'6',E:'1',S:'8',W:'3'};
+function mapVisit(direction){
+ const status=document.getElementById('mapstatus');
+ if(route.length>=4)return;
+ const expected=correctRoute[route.length];
+ if(direction==='X'){
+  status.textContent='Sackgasse. Diese Station gehört nicht zum Kontrollgang.';
+  status.className='feedback bad';
+  return;
+ }
+ if(direction!==expected){
+  status.textContent='Falsche Richtung. Der Kontrollgang muss neu begonnen werden.';
+  status.className='feedback bad';
+  resetMap();
+  return;
+ }
+ route.push(direction);
+ const code=route.map(x=>routeDigits[x]).join('');
+ status.textContent='Richtige Station! Bisher besucht: '+route.join(' → ');
+ status.className='feedback good';
+ document.getElementById('mapcode').textContent=code.padEnd(4,'–');
+ if(route.length===4){
+  status.textContent='Kontrollgang vollständig. Alle vier Stationen wurden korrekt besucht.';
+ }
+}
+function resetMap(){
+ route=[];
+ document.getElementById('mapstatus').textContent='Bisher besucht: noch keine Station.';
+ document.getElementById('mapstatus').className='feedback';
+ document.getElementById('mapcode').textContent='----';
+}
+function checkCode2(){
+ const feedback=document.getElementById('feedback2');
+ if(route.length!==4){
+  feedback.textContent='Du musst zuerst alle vier Stationen besuchen.';
+  feedback.className='feedback bad';
+  return;
+ }
+ if(document.getElementById('code2').value.trim()==='6183'){
+  feedback.textContent='ROUTE BESTÄTIGT. Der Hauptverteiler wird freigegeben.';
+  feedback.className='feedback good';
+  unlockStage(3);
+  document.getElementById('stage3').scrollIntoView({behavior:'smooth',block:'center'});
+ }else{
+  feedback.textContent='Falscher Code. Prüfe die Zahlen deiner Route.';
+  feedback.className='feedback bad';
+ }
+}
+
+/* PHASE 3: SCHALTER */
+let switches=[false,false,false,false];
+function toggleSwitch(i){
+ switches[i]=!switches[i];
+ updateSwitches();
+}
+function updateSwitches(){
+ switches.forEach((on,i)=>{
+  const button=document.getElementById('switch'+i);
+  const light=document.getElementById('light'+i);
+  button.textContent=on?'AN':'AUS';
+  button.classList.toggle('on',on);
+  light.classList.toggle('on',on);
+ });
+}
+function resetSwitches(){
+ switches=[false,false,false,false];
+ updateSwitches();
+ document.getElementById('feedback3').textContent='Alle Leitungen sind ausgeschaltet.';
+ document.getElementById('feedback3').className='feedback';
+}
+function checkSwitches(){
+ const correct=
+  switches[0]===false &&
+  switches[1]===true &&
+  switches[2]===true &&
+  switches[3]===false;
+ const feedback=document.getElementById('feedback3');
+ if(correct){
+  feedback.textContent='ENERGIEVERSORGUNG STABIL. Die finale Steuerung wird aktiviert.';
+  feedback.className='feedback good';
+  unlockStage(4);
+  document.getElementById('stage4').scrollIntoView({behavior:'smooth',block:'center'});
+ }else{
+  feedback.textContent='FEHLER IM VERTEILER. Vergleiche jeden Schalter mit dem Wartungsprotokoll.';
+  feedback.className='feedback bad';
+ }
+}
+
+/* PHASE 4: FINALE SEQUENZ */
+let signals=[];
+const correctSignals=['L','E','W'];
+const signalNames={L:'LICHT',E:'ENERGIE',W:'WASSER'};
+function signalPress(value){
+ if(signals.length>=3)return;
+ signals.push(value);
+ const status=document.getElementById('signalstatus');
+ status.textContent='Sequenz: '+signals.map(x=>signalNames[x]).join(' → ');
+ if(signals.length===3){
+  if(signals.every((x,i)=>x===correctSignals[i])){
+   status.textContent='SEQUENZ KORREKT. ALLE SYSTEME ONLINE.';
+   status.className='feedback good';
+   finishMission();
+  }else{
+   status.textContent='FALSCHE SEQUENZ. Das System setzt sich zurück.';
+   status.className='feedback bad';
+   setTimeout(resetSignals,1200);
+  }
+ }
+}
+function resetSignals(){
+ signals=[];
+ document.getElementById('signalstatus').textContent='Sequenz: – – –';
+ document.getElementById('signalstatus').className='feedback';
+}
+
+/* ABSCHLUSS – NICHT DAS ENDE DES SPIELS */
+function finishMission(){
+ document.getElementById('finaldoor').style.display='flex';
+ document.getElementById('finalglow').classList.add('show');
+ document.getElementById('finaldoor').scrollIntoView({behavior:'smooth',block:'center'});
+ setTimeout(()=>{
+  document.getElementById('doorvisual').classList.add('open');
+ },900);
+ setTimeout(()=>{
+  document.getElementById('finalmessage').textContent=
+   'Auf der anderen Seite leuchtet eine Zahl: 31. Die nächste Tür wartet.';
+  document.getElementById('next').style.display='inline-block';
+ },2800);
+}
+</script>
+</body>
+</html>
