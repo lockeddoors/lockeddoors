@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCKEDDOORS – 29: Das Kartenhaus</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111719;color:#e8e7df;font-family:Georgia,serif}
+header{height:92px;background:#fff;color:#222;display:flex;align-items:center;justify-content:space-between;padding:10px 22px}
+.logo{height:65px;max-width:180px;object-fit:contain}
+.headright{display:flex;align-items:center;gap:18px}
+.qr{width:55px;height:55px}
+.number{font-size:48px;color:#bf1532;animation:float 2s infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.strip{height:8px;background:#bf1532}
+main{max-width:1050px;margin:35px auto;padding:20px}
+h1{font-size:36px;color:#9fd6c1}
+.map{background:#1b2929;border:1px solid #55736b;border-radius:12px;padding:25px;position:relative}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}
+.room{min-height:130px;background:#243634;border:1px solid #638077;border-radius:8px;padding:18px;cursor:pointer;transition:.4s}
+.room:hover{background:#35524a;transform:scale(1.03)}
+.room b{display:block;font-size:22px;color:#a8ddc5;margin-bottom:8px}
+.room small{color:#c1d0c8}
+.detail{display:none;background:#101b1a;padding:18px;border-left:4px solid #9fd6c1;margin:15px 0;animation:reveal .6s}
+@keyframes reveal{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+.card{background:#e6ddc9;color:#292820;padding:18px;margin:15px 0;box-shadow:0 6px 15px #0008}
+.secret{filter:blur(4px);transition:.5s}
+.secret:hover{filter:none}
+input{padding:12px;background:#101b1a;border:1px solid #638077;color:white;width:190px}
+button{padding:12px 17px;background:#bf1532;color:white;border:0;cursor:pointer}
+#next{display:none;margin-top:20px}
+@media(max-width:650px){.rooms{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<img class="logo" src="images.png" alt="LOCKEDDOORS">
+<div class="headright">
+<img class="qr" id="qr" alt="QR-Code Tipps">
+<div class="number">29</div>
+</div>
+</header>
+<div class="strip"></div>
+<main>
+<h1>Das Kartenhaus</h1>
+<p>Ein Raum ohne Fenster. An den Wänden hängen Karten. Manche zeigen Orte, andere Wege, die es nicht geben dürfte.</p>
+<div class="map">
+<h2>Die Raumkarte</h2>
+<p>Du kannst die Räume in beliebiger Reihenfolge untersuchen.</p>
+<div class="rooms">
+<div class="room" onclick="show('a')"><b>Raum A</b><small>Die Bibliothek</small></div>
+<div class="room" onclick="show('b')"><b>Raum B</b><small>Der Innenhof</small></div>
+<div class="room" onclick="show('c')"><b>Raum C</b><small>Der Kartensaal</small></div>
+<div class="room" onclick="show('d')"><b>Raum D</b><small>Der Korridor</small></div>
+<div class="room" onclick="show('e')"><b>Raum E</b><small>Das Treppenhaus</small></div>
+<div class="room" onclick="show('f')"><b>Raum F</b><small>Der verschlossene Ausgang</small></div>
+</div>
+
+<div class="detail" id="a">
+<h3>Die Bibliothek</h3>
+<div class="card">
+<p>Ein Buch liegt offen auf dem Tisch:</p>
+<p>„Wer den Weg sucht, muss zuerst wissen, wo er beginnt.“</p>
+<p>Auf der nächsten Seite steht: A → C → E</p>
+</div>
+</div>
+
+<div class="detail" id="b">
+<h3>Der Innenhof</h3>
+<p>Auf dem Boden sind vier Pfeile zu sehen: ↑ → ↓ ←</p>
+<p>Eine Inschrift: „Der Weg führt immer weiter, niemals zurück.“</p>
+</div>
+
+<div class="detail" id="c">
+<h3>Der Kartensaal</h3>
+<div class="card">
+<p>Eine Karte zeigt die Verbindungen:</p>
+<p>A ist mit C verbunden.</p>
+<p>C ist mit E verbunden.</p>
+<p>E ist mit F verbunden.</p>
+<p class="secret">Der kürzeste Weg ist nicht immer der richtige. Suche die Folge aus dem Buch.</p>
+</div>
+</div>
+
+<div class="detail" id="d">
+<h3>Der Korridor</h3>
+<p>Vier Türen. Drei sind mit einem Kreuz markiert. Eine trägt einen kleinen Stern.</p>
+<p>Auf dem Stern steht: „Nicht jeder Raum gehört zum Weg.“</p>
+</div>
+
+<div class="detail" id="e">
+<h3>Das Treppenhaus</h3>
+<p>Auf der Wand stehen drei Buchstaben: A – C – E.</p>
+<p>Darunter: „Jeder Schritt überspringt einen Raum.“</p>
+</div>
+
+<div class="detail" id="f">
+<h3>Der Ausgang</h3>
+<p>Das Schloss besitzt drei Felder. Daneben steht: „Der richtige Weg wird zur Kombination.“</p>
+<p>Die Raumkarte zeigt jedem Raum eine Zahl:</p>
+<p>A = 2, C = 4, E = 6.</p>
+</div>
+</div>
+
+<h2>Das letzte Schloss</h2>
+<p>Folge dem Weg aus dem Buch. Verwende die Zahlen der drei Räume in genau dieser Reihenfolge.</p>
+<input id="answer" maxlength="3" placeholder="3-stelliger Code">
+<button onclick="check()">Schloss öffnen</button>
+<div id="result"></div>
+<button id="next" onclick="location.href='door30.html'">Weiter zu Tür 30 →</button>
+</main>
+<script>
+function show(id){document.getElementById(id).style.display='block'}
+function check(){
+if(document.getElementById('answer').value.trim()==='246'){
+document.getElementById('result').textContent='Die Karten fallen von der Wand. Dahinter erscheint eine neue Tür. Auf ihr steht: 30.';
+document.getElementById('next').style.display='inline-block';
+}else{
+document.getElementById('result').textContent='Der Weg stimmt noch nicht. Untersuche die Karte und das Buch.';
+}
+}
+document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data='+encodeURIComponent(location.href.replace(/[^/]*$/,'')+'Tipps.html');
+</script>
+</body>
+</html>
