@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCKEDDOORS – 24: Überwachungsarchiv</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b0b;color:#c6d0c8;font-family:"Courier New",monospace}
+header{height:76px;background:#eee;color:#222;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-family:Arial}
+header img{width:45px;height:45px;object-fit:contain}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.num{font-size:48px;color:#a78c47;font-weight:900}.strip{height:8px;background:#bf1532}
+main{max-width:1050px;margin:auto;padding:24px 16px 60px}.eyebrow{font-size:11px;letter-spacing:3px;color:#719b83}
+h1{font-size:clamp(32px,6vw,56px);margin:14px 0 4px;color:#dce7dc;text-shadow:0 0 15px #83d99a33}
+.sub{color:#8b9b8e;font-size:14px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:#80958a}
+button{background:#17231d;color:#d7e6da;border:1px solid #496451;padding:12px 15px;cursor:pointer;font-family:inherit;font-weight:bold}
+button:hover{background:#294234}
+.monitors{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.cam{height:160px;background:#0e1712;border:1px solid #425448;position:relative;overflow:hidden;padding:10px;color:#6b9b77}
+.cam:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,#b8ffd008 4px);pointer-events:none}
+.cam b{font-size:11px;letter-spacing:2px}.timestamp{position:absolute;bottom:9px;left:10px;font-size:10px}
+.figure{position:absolute;left:50%;top:35%;width:20px;height:20px;border-radius:50%;background:#83958a;box-shadow:0 25px 0 7px #64746a;opacity:.5}
+.cam:nth-child(2) .figure{left:25%;top:50%}.cam:nth-child(3) .figure{left:75%;top:25%;opacity:.18}.cam:nth-child(4) .figure{left:50%;top:65%;opacity:.8}
+.static{animation:static 2s steps(2) infinite}@keyframes static{0%,100%{filter:brightness(.7)}50%{filter:brightness(1.4) contrast(1.5)}}
+.panel{margin-top:16px;background:#101813;border:1px solid #354a3b;padding:18px}
+.panel h2{margin:0 0 8px;font-size:19px;color:#c9e0ce}.panel p{font-size:14px;line-height:1.6;color:#9eb0a2}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.msg{min-height:22px;margin-top:12px;font-size:13px;color:#d58e83}.ok{color:#8fdda3}
+.bar{height:5px;background:#203127;margin-top:18px}.fill{height:5px;width:0;background:#80bd91;transition:.4s}
+.finish{margin-top:20px;padding:25px;text-align:center;background:#15241a;border:1px solid #8cc39b}.finish h2{font-size:30px;color:#a8e1b5}
+.hide{display:none!important}.overlay{position:fixed;inset:0;background:#020604f2;display:grid;place-items:center;z-index:5;padding:20px}
+.start{max-width:500px;background:#142019;border:1px solid #57715e;padding:32px;text-align:center}.start p{color:#a4b4a7;line-height:1.7}
+.readout{font-size:24px;color:#9ee3ac}.memory{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:600px){.monitors{grid-template-columns:1fr}.cam{height:130px}.grid{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+<header><div class="brand"><img src="images.png" alt="">LOCKEDDOORS</div><div class="num">24</div></header><div class="strip"></div>
+<main>
+<div class="top"><span>ARCHIVSERVER · KELLER −2</span><span id="clock">03:33:00</span></div>
+<div class="eyebrow">AUFZEICHNUNG 24 / NICHT LÖSCHEN</div>
+<h1>DAS ÜBERWACHUNGSARCHIV</h1><p class="sub">Vier Kameras. Drei Aufnahmen. Eine Person, die auf keiner Kamera sein dürfte.</p>
+<div class="top"><button onclick="toggleSound()">♫ TON AN / AUS</button><span id="soundState">TON AUS</span><span>DATENSTATUS: BESCHÄDIGT</span></div>
+<div class="bar"><div class="fill" id="bar"></div></div>
+<div class="monitors">
+ <div class="cam static"><b>CAM 01 · HAUPTFLUR</b><div class="figure"></div><span class="timestamp">03:32:14 REC</span></div>
+ <div class="cam static"><b>CAM 02 · ARCHIVRAUM</b><div class="figure"></div><span class="timestamp">03:32:14 REC</span></div>
+ <div class="cam static"><b>CAM 03 · TREPPENHAUS</b><div class="figure"></div><span class="timestamp">03:32:14 REC</span></div>
+ <div class="cam static"><b>CAM 04 · TÜR 25</b><div class="figure"></div><span class="timestamp">03:32:14 REC</span></div>
+</div>
+<section class="panel"><h2>01 · Die fehlende Aufnahme</h2><p>Die Archivliste zeigt vier Clips. Nur einer wurde exakt eine Minute vor dem Systemausfall gespeichert. Welcher Clip passt?</p>
+<p>CLIP A: 03:30:14 · CLIP B: 03:31:14 · CLIP C: 03:32:14 · CLIP D: 03:29:14</p>
+<div class="grid"><button onclick="clip('A')">CLIP A</button><button onclick="clip('B')">CLIP B</button><button onclick="clip('C')">CLIP C</button><button onclick="clip('D')">CLIP D</button></div><div class="msg" id="m1"></div></section>
+<section class="panel"><h2>02 · Bewegungsanalyse</h2><p>Eine Person wurde auf mehreren Kameras erfasst. Ihre Positionen wurden als Zonen gespeichert. Rekonstruiere den Weg: Sie beginnt im Treppenhaus, geht danach in den Hauptflur und endet im Archivraum.</p>
+<div class="grid"><button onclick="zone(0)">TREPPENHAUS</button><button onclick="zone(1)">HAUPTFLUR</button><button onclick="zone(2)">ARCHIVRAUM</button><button onclick="zone(3)">AUSSEN</button></div><div class="memory" id="memory"></div><div class="msg" id="m2"></div></section>
+<section class="panel"><h2>03 · Serverfreigabe</h2><p>Der Server verlangt drei Ziffern. Auf dem alten Wartungszettel steht: „Die erste Zahl ist die Anzahl der aktiven Kameras. Die zweite ist die Zahl der gelöschten Clips. Die letzte ist die Anzahl der Türen im Flur.“</p>
+<div class="top"><span>AKTIVE KAMERAS: 4</span><span>GELÖSCHTE CLIPS: 2</span><span>TÜREN IM FLUR: 5</span></div>
+<div class="grid"><button onclick="digit(0)">0</button><button onclick="digit(1)">1</button><button onclick="digit(2)">2</button><button onclick="digit(3)">3</button><button onclick="digit(4)">4</button><button onclick="digit(5)">5</button><button onclick="digit(6)">6</button><button onclick="digit(7)">7</button><button onclick="digit(8)">8</button><button onclick="digit(9)">9</button><button onclick="clearCode()">LÖSCHEN</button><button onclick="checkCode()">BESTÄTIGEN</button></div>
+<div class="readout" id="code">_ _ _</div><div class="msg" id="m3"></div></section>
+<div class="finish hide" id="finish"><h2>ARCHIVFREIGABE ERTEILT</h2><p>Auf Kamera 04 steht plötzlich jemand direkt vor der Linse.</p><button onclick="location.href='door25.html'">WEITER ZU TÜR 25</button></div>
+</main>
+<div class="overlay" id="intro"><div class="start"><div class="eyebrow">SYSTEMMELDUNG · 03:33</div><h2>DU WIRST AUFGEZEICHNET.</h2><p>Der Serverraum ist dunkel. Auf einem Bildschirm läuft ein Livebild von dir – aufgenommen aus einem Winkel, in dem keine Kamera hängt.</p><button onclick="enter()">AUFZEICHNUNG ÖFFNEN</button></div></div>
+<audio id="horror" src="jonasblakewood-horror-intro-654080.mp3" preload="auto"></audio>
+<script>
+let ctx,master,music=false,done=[false,false,false],path=[],digits='';
+function enter(){document.getElementById('intro').classList.add('hide');toggleSound();document.getElementById('horror').volume=.65;document.getElementById('horror').play().catch(()=>{});}
+function toggleSound(){music=!music;document.getElementById('soundState').textContent=music?'AMBIENT AN':'TON AUS';if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination);}master.gain.setTargetAtTime(music?.035:0,ctx.currentTime,.4);if(music)drone();}
+function drone(){if(!music)return;let o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=31;g.gain.value=.18;o.connect(g);g.connect(master);o.start();setTimeout(()=>{try{o.stop()}catch(e){}},4200);setTimeout(drone,4400);}
+function progress(){let n=done.filter(Boolean).length;document.getElementById('bar').style.width=n/3*100+'%';if(n===3)document.getElementById('finish').classList.remove('hide');}
+function clip(x){if(x==='B'){done[0]=true;document.getElementById('m1').textContent='Aufnahme gefunden. Im letzten Bild bewegt sich etwas hinter der Kamera.';document.getElementById('m1').className='msg ok';progress();}else document.getElementById('m1').textContent='Zeitstempel stimmt nicht.';}
+function zone(i){if(!done[0]){document.getElementById('m2').textContent='Zuerst die fehlende Aufnahme finden.';return;}path.push(i);document.getElementById('memory').textContent='Erfasster Weg: '+path.map(x=>['TREPPENHAUS','HAUPTFLUR','ARCHIVRAUM','AUSSEN'][x]).join(' → ');if(path.length===3){if(path.join('')==='012'){done[1]=true;document.getElementById('m2').textContent='Bewegungsweg rekonstruiert. Die Person war im Gebäude.';document.getElementById('m2').className='msg ok';progress();}else{path=[];document.getElementById('memory').textContent='';document.getElementById('m2').textContent='Weg unmöglich. Die Aufzeichnung wurde zurückgesetzt.';}}}
+function digit(n){if(digits.length<3)digits+=n;document.getElementById('code').textContent=digits.padEnd(3,'_').split('').join(' ');}
+function clearCode(){digits='';document.getElementById('code').textContent='_ _ _';}
+function checkCode(){if(!done[1]){document.getElementById('m3').textContent='Die Bewegungsanalyse fehlt noch.';return;}if(digits==='425'){done[2]=true;document.getElementById('m3').textContent='Server entsperrt. Datei 25 wird geöffnet.';document.getElementById('m3').className='msg ok';progress();document.getElementById('horror').currentTime=0;document.getElementById('horror').play().catch(()=>{});}else{document.getElementById('m3').textContent='Zugriff verweigert.';clearCode();}}
+let s=0;setInterval(()=>{s++;document.getElementById('clock').textContent='03:33:'+String(s%60).padStart(2,'0')},1000);
+</script></body></html>
