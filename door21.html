@@ -1,408 +1,102 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCKEDDOORS – Tür 21: Das Zellarchiv</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCKEDDOORS – 21: Der letzte Kinofilm</title>
 <style>
-:root{
- --bg:#100d1c;--panel:#211a32;--line:#493b65;
- --text:#f2ecff;--muted:#a99bbd;--accent:#b88cff;
- --red:#bf1532;--gold:#e5bd58;
-}
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;color:var(--text);
- background:radial-gradient(ellipse at 50% 0%,#38264d,#100d1c 68%);
- font-family:Arial,sans-serif;
-}
-header{
- height:78px;background:#fff;color:#222;display:flex;
- align-items:center;justify-content:space-between;padding:0 25px;
-}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
-.brand img{width:45px;height:45px;object-fit:contain}
-.header-right{display:flex;align-items:center;gap:17px}
-.qr-top{width:48px;height:48px}
-.door-no{font-size:48px;font-weight:900;color:#d4a72e;text-shadow:1px 2px 0 #80601b}
-.red-strip{height:8px;background:#bf1532}
-main{max-width:1180px;margin:auto;padding:25px 20px 60px}
-.topline{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:2px}
-h1{font-size:clamp(30px,5vw,48px);margin:18px 0 5px;letter-spacing:2px}
-.subtitle{color:var(--muted);margin:0 0 18px}
-.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-button{
- background:#302344;color:var(--text);border:1px solid #665184;
- border-radius:8px;padding:12px 17px;font-weight:800;cursor:pointer;transition:.2s;
-}
-button:hover{border-color:var(--accent);background:#49365f;transform:translateY(-1px)}
-button:active{transform:scale(.97)}
-.primary{background:var(--accent);color:#160e20;border:0}
-.ghost{background:transparent}
-.progress{height:7px;background:#30243c;border-radius:20px;margin:18px 0 22px;overflow:hidden}
-#progressBar{height:100%;width:0;background:linear-gradient(90deg,#b88cff,#f2c8ff);transition:.5s}
-.layout{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
-.scene,.side,.stage,.finish{
- background:linear-gradient(145deg,#241a36,#151020);
- border:1px solid var(--line);border-radius:14px;padding:19px;
-}
-.scene{min-height:280px;position:relative;overflow:hidden}
-.scene-head{display:flex;justify-content:space-between;align-items:center}
-.live{color:#75e3b2;font-size:11px}
-.lab-visual{
- height:205px;display:flex;align-items:center;justify-content:center;
- position:relative;background:radial-gradient(ellipse,#61417b33,transparent 70%);
-}
-.microscope{
- width:125px;height:155px;position:relative;display:flex;align-items:center;justify-content:center;
-}
-.scope-base{position:absolute;bottom:7px;width:95px;height:13px;border-radius:10px;background:#77628c}
-.scope-arm{
- position:absolute;width:60px;height:100px;border:13px solid #927ca6;
- border-left:0;border-bottom:0;border-radius:0 45px 0 0;
- transform:rotate(-25deg);top:20px;left:35px;
-}
-.scope-lens{position:absolute;top:7px;left:30px;width:25px;height:45px;background:#b9a2d0;border-radius:7px;transform:rotate(-25deg)}
-.scope-foot{position:absolute;bottom:20px;left:48px;width:18px;height:50px;background:#927ca6;transform:rotate(25deg)}
-.sample{
- width:125px;height:125px;border-radius:50%;border:2px solid #d5b6ff99;
- position:absolute;right:13%;display:grid;place-items:center;
- box-shadow:0 0 35px #b88cff33,inset 0 0 20px #b88cff22;
- background:radial-gradient(circle,#a57bc844,#241a36 70%);
-}
-.cell{
- width:66px;height:66px;border:2px solid #e4caff;border-radius:48% 52% 42% 58%;
- position:relative;box-shadow:0 0 20px #cba1ff66;animation:cell 5s ease-in-out infinite alternate;
-}
-.cell:before,.cell:after{
- content:"";position:absolute;border:1px solid #e4caff88;border-radius:50%;
-}
-.cell:before{width:22px;height:22px;top:18px;left:19px;background:#cda8ff55}
-.cell:after{width:8px;height:8px;top:8px;right:5px}
-@keyframes cell{to{transform:rotate(25deg) scale(1.12)}}
-.scanline{
- position:absolute;left:0;right:0;height:2px;background:#d9b8ff99;
- box-shadow:0 0 12px #d9b8ff;animation:scan 4s linear infinite;
-}
-@keyframes scan{from{top:0}to{top:100%}}
-.side h3{margin:0 0 16px;font-size:13px;letter-spacing:2px}
-.status-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #40334f;font-size:12px}
-.status-row b{color:var(--accent)}
-.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c78aff;margin-right:8px}
-.qr-card{display:flex;gap:12px;align-items:center;margin-top:18px;padding:12px;background:#120d1b;border:1px solid #493b65;border-radius:10px}
-.qr-card img{width:76px;height:76px;background:white;padding:3px}
-.qr-card small{display:block;color:var(--muted);line-height:1.5;margin-top:6px}
-.stage{margin-top:17px}
-.stage-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.stage h2{font-size:18px;margin:0}
-.stage-tag{font-size:10px;color:var(--accent);letter-spacing:1.5px}
-.stage p{color:#b6a9c7;line-height:1.6;font-size:14px}
-.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px}
-input[type=range]{accent-color:var(--accent);flex:1;min-width:140px}
-.readout{font-size:22px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
-.focus-window{
- height:120px;border:1px solid #5b4775;border-radius:10px;
- background:#0f0b18;display:grid;place-items:center;margin:15px 0;overflow:hidden;
-}
-.focus-glyph{font-size:65px;color:#d8baff;transition:filter .2s;text-shadow:0 0 20px #b88cff}
-.fragment-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-.fragment{
- height:95px;background:#120d1b;border:1px solid #5d4778;
- display:grid;place-items:center;font-size:40px;color:#d9bdff;
-}
-.fragment span{display:inline-block;transition:transform .3s}
-.pulse-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-.pulse-btn{min-height:75px;font-size:25px;background:#160f22}
-.pulse-btn.active{background:#b88cff;color:#1b1024;box-shadow:0 0 25px #b88cff88}
-.feedback{min-height:24px;color:#ff9e86;font-size:13px;margin-top:12px}
-.feedback.good{color:#7de8b5}
-.finish{text-align:center;margin-top:20px;border-color:#b88cff;box-shadow:0 0 35px #b88cff22}
-.finish h2{font-size:30px;color:var(--accent)}
-.hidden{display:none!important}
-.footer{text-align:center;margin-top:35px;color:#6b5b7c;font-size:10px;letter-spacing:2px}
-.overlay{position:fixed;inset:0;background:#08050eee;z-index:10;display:grid;place-items:center;padding:20px}
-.start-card{max-width:550px;width:100%;padding:35px;text-align:center;background:#211a32;border:1px solid #70548e;border-radius:16px;box-shadow:0 0 80px #b88cff22}
-.start-card h1{font-size:34px}
-.start-card p{color:#b6a9c7;line-height:1.7}
-.mark{font-size:11px;color:var(--accent);letter-spacing:3px}
-@media(max-width:720px){
- .layout{grid-template-columns:1fr}
- .sample{right:5%;width:100px;height:100px}
- .fragment{height:75px;font-size:32px}
- main{padding:18px 12px 45px}
- header{padding:0 13px}
-}
+body{margin:0;background:#100d0d;color:#e8dfd3;font-family:Georgia,serif}
+header{height:76px;background:#fff;color:#222;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-family:Arial}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px}.brand img{width:44px;height:44px;object-fit:contain}
+.headright{display:flex;align-items:center;gap:20px}.qr{width:48px;height:48px;object-fit:contain}
+.num{font-size:48px;color:#a78c47;font-weight:900;animation:glow 2s infinite}
+.strip{height:8px;background:#bf1532}@keyframes glow{50%{text-shadow:0 0 15px #b18b40}}
+main{max-width:950px;margin:auto;padding:22px 15px 60px}
+.eyebrow{font:11px Arial;letter-spacing:3px;color:#c39b6c}
+h1{font-size:clamp(35px,7vw,60px);margin:12px 0;color:#e8d5b9}
+p{font:14px/1.7 Arial;color:#c0b5a8}
+.room{height:300px;margin:20px 0;border:1px solid #634b36;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#44352c,#171111 70%)}
+.screen{position:absolute;top:25px;left:20%;width:60%;height:130px;background:#080808;border:9px solid #332a24;box-shadow:0 0 35px #d1b27b22;display:grid;place-items:center;color:#a99b84;font:18px monospace}
+.seat{position:absolute;bottom:18px;width:75px;height:90px;background:#612b2b;border-radius:18px 18px 5px 5px;box-shadow:inset 0 0 15px #160909}
+.s1{left:20%}.s2{left:43%}.s3{left:66%}
+.beam{position:absolute;top:60px;left:0;width:100%;height:150px;background:linear-gradient(90deg,transparent,#d5c18b11,transparent);transform:skewY(-8deg)}
+.panel{background:#1e1816;border:1px solid #5b4535;padding:18px;margin:14px 0}
+.panel h2{margin:0 0 8px;color:#e7cda5;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+button{background:#30231f;color:#eadac7;border:1px solid #8a674d;padding:13px 10px;cursor:pointer;font-weight:bold}
+button:hover{background:#59402f}
+.readout{font:23px monospace;letter-spacing:7px;color:#d9b77d;margin-top:12px}
+.msg{font:13px Arial;color:#d98e7e;min-height:20px;margin-top:10px}.ok{color:#9ed6a0}
+.bar{height:5px;background:#302720;margin:18px 0}.fill{height:5px;background:#c69a62;width:0;transition:.5s}
+.next{display:none;text-align:center;padding:25px;background:#211812;border:1px solid #b18a57}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.room{height:230px}.headright{gap:10px}.qr{width:40px;height:40px}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">
-  <img src="images.png" alt="LOCKEDDOORS">
-  <span>LOCKEDDOORS</span>
- </div>
- <div class="header-right">
-  <img class="qr-top" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html" alt="Tipps QR">
-  <div class="door-no">21</div>
- </div>
+<div class="brand"><img src="images.png" alt="">LOCKEDDOORS</div>
+<div class="headright"><a href="Tipps.html"><img class="qr" id="qr" alt="QR-Code für Tipps"></a><div class="num">21</div></div>
 </header>
-<div class="red-strip"></div>
-
+<div class="strip"></div>
 <main>
- <div class="topline">
-  <span>LOCKEDDOORS · BIOLOGISCHES ARCHIV</span>
-  <span id="clock">SYSTEMZEIT 03:41:00</span>
- </div>
- <h1>DAS ZELLARCHIV</h1>
- <p class="subtitle">Eine unbekannte Probe blockiert den Zugang. Analysiere sie und aktiviere das Archiv.</p>
-
- <div class="toolbar">
-  <button class="ghost" id="soundToggle" onclick="toggleSound()">♫ MUSIK AN</button>
-  <span id="soundState" class="tiny">SOUNDTRACK BEREIT</span>
-  <button class="ghost" onclick="showHint()">ARCHIVNOTIZ</button>
- </div>
- <div class="progress"><div id="progressBar"></div></div>
-
- <div class="layout">
-  <section class="scene">
-   <div class="scene-head">
-    <span class="tiny">MIKROSKOP-KAMERA · ZELLE 21-A</span>
-    <span class="live" id="sceneStatus">● ANALYSE AUSSTEHEND</span>
-   </div>
-   <div class="lab-visual">
-    <div class="microscope">
-     <div class="scope-arm"></div><div class="scope-lens"></div>
-     <div class="scope-foot"></div><div class="scope-base"></div>
-    </div>
-    <div class="sample"><div class="cell"></div></div>
-    <div class="scanline"></div>
-   </div>
-  </section>
-  <aside class="side">
-   <h3>ARCHIV-STATUS</h3>
-   <div class="status-row"><span><i class="status-dot"></i>Probenfokus</span><b id="focusStatus">UNSCHARF</b></div>
-   <div class="status-row"><span><i class="status-dot"></i>Fragmentanalyse</span><b id="fragmentStatus">OFFEN</b></div>
-   <div class="status-row"><span><i class="status-dot"></i>Impuls</span><b id="pulseStatus">INAKTIV</b></div>
-   <div class="qr-card">
-    <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=ARCHIVNOTIZ%3A%20Der%20Fokus%20liegt%20knapp%20%C3%BCber%20siebzig.%20Die%20Fragmente%20m%C3%BCssen%20so%20gedreht%20werden%2C%20dass%20ihre%20Bruchkanten%20zusammenpassen.%20Beim%20Impuls%20ist%20die%20Reihenfolge%20nicht%20zuf%C3%A4llig." alt="Archiv QR-Notiz">
-    <div><b>ARCHIVNOTIZ #21</b><small>Ein alter Laborzettel. Die Handschrift ist miserabel, die Information hoffentlich besser.</small></div>
-   </div>
-  </aside>
- </div>
-
- <section class="stage">
-  <div class="stage-head">
-   <h2>01 · Mikroskop-Fokus</h2>
-   <span class="stage-tag">OPTISCHE ANALYSE</span>
-  </div>
-  <p>Stelle den Fokus ein, bis die Zellstruktur klar erkennbar wird. Beobachte, wie sich das Bild verändert.</p>
-  <div class="focus-window">
-   <div class="focus-glyph" id="focusGlyph">✺</div>
-  </div>
-  <div class="controls">
-   <input type="range" min="0" max="100" value="30" id="focus" oninput="showFocus()">
-   <span class="readout" id="focusValue">30</span>
-   <button onclick="checkFocus()">FOKUS SPEICHERN</button>
-  </div>
-  <div class="feedback" id="f1"></div>
- </section>
-
- <section class="stage">
-  <div class="stage-head">
-   <h2>02 · Fragmentanalyse</h2>
-   <span class="stage-tag">ZELLSTRUKTUR</span>
-  </div>
-  <p>Vier Fragmente wurden getrennt. Drehe jedes Fragment, bis die Bruchkanten der Zellstruktur zusammenpassen.</p>
-  <div class="fragment-grid">
-   <div class="fragment"><span id="frag0">◢</span></div>
-   <div class="fragment"><span id="frag1">◣</span></div>
-   <div class="fragment"><span id="frag2">◤</span></div>
-   <div class="fragment"><span id="frag3">◥</span></div>
-  </div>
-  <div class="controls">
-   <button onclick="rotateFrag(0)">FRAGMENT 1 DREHEN</button>
-   <button onclick="rotateFrag(1)">FRAGMENT 2 DREHEN</button>
-   <button onclick="rotateFrag(2)">FRAGMENT 3 DREHEN</button>
-   <button onclick="rotateFrag(3)">FRAGMENT 4 DREHEN</button>
-   <button class="primary" onclick="checkFragments()">STRUKTUR PRÜFEN</button>
-  </div>
-  <div class="feedback" id="f2"></div>
- </section>
-
- <section class="stage">
-  <div class="stage-head">
-   <h2>03 · Zellimpuls</h2>
-   <span class="stage-tag">ARCHIVFREIGABE</span>
-  </div>
-  <p>Aktiviere die vier Impulsfelder in der richtigen Reihenfolge. Die Archivnotiz enthält einen Hinweis. Ein falscher Impuls setzt die Eingabe zurück.</p>
-  <div class="pulse-grid">
-   <button class="pulse-btn" onclick="pressPulse(0)">01</button>
-   <button class="pulse-btn" onclick="pressPulse(1)">02</button>
-   <button class="pulse-btn" onclick="pressPulse(2)">03</button>
-   <button class="pulse-btn" onclick="pressPulse(3)">04</button>
-  </div>
-  <div class="feedback" id="f3"></div>
- </section>
-
- <section class="finish hidden" id="finish">
-  <div class="tiny">ARCHIVZUGRIFF WIEDERHERGESTELLT</div>
-  <h2>TÜR 21 ENTRIEGELT</h2>
-  <p>Die Probe ist entschlüsselt. Der letzte Kontrollraum wartet.</p>
-  <button class="primary" onclick="location.href='door22.html'">WEITER ZU TÜR 22</button>
- </section>
- <div class="footer">BIOLOGISCHES ARCHIV · DATENKLASSE 21-A</div>
-</main>
-
-<div class="overlay" id="startOverlay">
- <div class="start-card">
-  <div class="mark">BIOLOGISCHES ARCHIV · ZUGRIFF 21</div>
-  <h1>DAS ZELLARCHIV</h1>
-  <p>Eine Probe wurde aus dem Archiv entfernt und in Fragmente zerlegt. Das Sicherheitssystem erkennt nur eine vollständige Zellstruktur. Stelle sie wieder her.</p>
-  <button class="primary" onclick="enterLab()">ANALYSE STARTEN</button>
-  <span class="tiny" style="display:block;margin-top:14px">Sound startet nach dem Betreten.</span>
- </div>
+<div class="eyebrow">RAUM 21 · DAS ALTE LICHTSPIELHAUS</div>
+<h1>Der letzte Kinofilm</h1>
+<p>Die Sitze sind mit Staub bedeckt. Auf der Leinwand läuft ein Film, obwohl der Projektor ausgeschaltet ist. Neben dem Vorführraum liegt eine Filmrolle.</p>
+<div class="bar"><div class="fill" id="bar"></div></div>
+<div class="room">
+<div class="beam"></div><div class="screen" id="screen">KEIN SIGNAL</div>
+<div class="seat s1"></div><div class="seat s2"></div><div class="seat s3"></div>
 </div>
 
+<section class="panel">
+<h2>01 · Die Sitzplatzkarten</h2>
+<p>Vier Karten liegen am Eingang. Auf dem Zettel steht: „Die erste Reihe ist ganz vorne. Die letzte Reihe ist ganz hinten.“ Ordne die Sitzplatznummern von vorne nach hinten.</p>
+<p>Karte A: Reihe 3 · Karte B: Reihe 1 · Karte C: Reihe 4 · Karte D: Reihe 2</p>
+<div class="grid">
+<button onclick="seat(0)">A · REIHE 3</button>
+<button onclick="seat(1)">B · REIHE 1</button>
+<button onclick="seat(2)">C · REIHE 4</button>
+<button onclick="seat(3)">D · REIHE 2</button>
+</div>
+<div class="readout" id="r1">_ _ _ _</div><div class="msg" id="m1"></div>
+</section>
+
+<section class="panel">
+<h2>02 · Die Filmrolle</h2>
+<p>Auf der Filmrolle sind vier Szenen markiert. Der Vorführer schrieb: „Erst der Morgen, dann der Mittag, danach der Abend und zuletzt die Nacht.“</p>
+<p>Die Symbole: ☀ Morgen · ◷ Mittag · ☾ Abend · ★ Nacht</p>
+<div class="grid">
+<button onclick="film(0)">☀ MORGEN</button><button onclick="film(1)">◷ MITTAG</button>
+<button onclick="film(2)">☾ ABEND</button><button onclick="film(3)">★ NACHT</button>
+</div>
+<div class="readout" id="r2">_ _ _ _</div><div class="msg" id="m2"></div>
+</section>
+
+<section class="panel">
+<h2>03 · Der Projektor</h2>
+<p>Am Projektor klebt ein Hinweis: „Die richtige Bildfrequenz ist die einzige, die weder zu langsam noch zu schnell ist.“</p>
+<div class="grid">
+<button onclick="speed(12)">12 BILDER</button><button onclick="speed(18)">18 BILDER</button>
+<button onclick="speed(24)">24 BILDER</button><button onclick="speed(30)">30 BILDER</button>
+</div>
+<div class="msg" id="m3"></div>
+</section>
+
+<div class="next" id="next">
+<h2>Der Projektor stoppt.</h2>
+<p>Auf der Leinwand erscheint eine Türnummer. Der Film ist noch lange nicht zu Ende.</p>
+<button onclick="location.href='door22.html'">WEITER ZU TÜR 22</button>
+</div>
+</main>
 <script>
-let audioCtx=null,master=null,musicTimer=null,soundOn=false,noteIndex=0;
-const track={
- scale:[65.41,77.78,87.31,103.83,116.54,130.81,155.56],
- seq:[0,2,1,5,3,4,2,0],
- wave:'sine',speed:720
-};
-function startSound(){
- if(!audioCtx){
-  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-  master=audioCtx.createGain();master.gain.value=.12;master.connect(audioCtx.destination);
- }
- if(audioCtx.state==='suspended')audioCtx.resume();
- if(musicTimer)return;
- musicTimer=setInterval(()=>{
-  if(!soundOn||!audioCtx)return;
-  const t=audioCtx.currentTime;
-  const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
-  o.type=track.wave;
-  o.frequency.value=track.scale[track.seq[noteIndex%track.seq.length]]*(noteIndex%4===0?2:1);
-  f.type='lowpass';f.frequency.value=600;
-  g.gain.setValueAtTime(.0001,t);
-  g.gain.exponentialRampToValueAtTime(.035,t+.25);
-  g.gain.exponentialRampToValueAtTime(.0001,t+1.9);
-  o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+2);
-  if(noteIndex%4===0){
-   const b=audioCtx.createOscillator(),bg=audioCtx.createGain();
-   b.type='triangle';b.frequency.value=track.scale[(noteIndex/4|0)%track.scale.length]/2;
-   bg.gain.setValueAtTime(.0001,t);bg.gain.exponentialRampToValueAtTime(.025,t+.2);
-   bg.gain.exponentialRampToValueAtTime(.0001,t+1.5);
-   b.connect(bg);bg.connect(master);b.start(t);b.stop(t+1.6);
-  }
-  noteIndex++;
- },track.speed);
-}
-function toggleSound(){
- soundOn=!soundOn;
- if(soundOn){startSound();master.gain.setTargetAtTime(.12,audioCtx.currentTime,.15);}
- else if(audioCtx)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.15);
- document.getElementById('soundToggle').textContent=soundOn?'♫ MUSIK AUS':'♫ MUSIK AN';
- document.getElementById('soundState').textContent=soundOn?'SOUNDTRACK LÄUFT':'SOUNDTRACK PAUSIERT';
-}
-function sfx(freq=440,dur=.16,type='sine'){
- if(!audioCtx||!soundOn)return;
- const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
- o.type=type;o.frequency.value=freq;
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.015);
- g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02);
-}
-function enterLab(){
- document.getElementById('startOverlay').classList.add('hidden');
- soundOn=true;startSound();master.gain.setTargetAtTime(.12,audioCtx.currentTime,.2);
- document.getElementById('soundToggle').textContent='♫ MUSIK AUS';
- document.getElementById('soundState').textContent='SOUNDTRACK LÄUFT';
- sfx(520,.3);
-}
-function updateProgress(n){
- document.getElementById('progressBar').style.width=(n*100/3)+'%';
- if(n===3){
-  document.getElementById('sceneStatus').textContent='● ARCHIV ONLINE';
-  document.getElementById('finish').classList.remove('hidden');
-  sfx(820,.5);
- }
-}
-function feedback(id,msg,ok=false){
- const e=document.getElementById(id);
- e.textContent=msg;e.className='feedback'+(ok?' good':'');
- sfx(ok?700:160,.18,ok?'sine':'square');
-}
-let seconds=0;
-setInterval(()=>{
- seconds++;
- document.getElementById('clock').textContent='SYSTEMZEIT 03:41:'+String(seconds%60).padStart(2,'0');
-},1000);
-
-// 01 – Mikroskop-Fokus
-let focusDone=false,fragmentDone=false,pulseDone=false;
-function showFocus(){
- const v=Number(document.getElementById('focus').value);
- document.getElementById('focusValue').textContent=v;
- const blur=Math.abs(v-72)/5;
- document.getElementById('focusGlyph').style.filter='blur('+blur+'px)';
-}
-function checkFocus(){
- const v=Number(document.getElementById('focus').value);
- if(v>=70&&v<=74){
-  focusDone=true;
-  document.getElementById('focusStatus').textContent='SCHARF';
-  feedback('f1','Zellstruktur klar erkennbar. Fokus gespeichert.',true);
-  updateProgress(1);
- }else feedback('f1','Das Bild ist noch nicht scharf genug.');
-}
-
-// 02 – Fragmente
-let rotations=[0,0,0,0];
-const symbols=['◢','◣','◤','◥'];
-function rotateFrag(i){
- if(!focusDone){feedback('f2','Erst die Probe scharfstellen.');return;}
- rotations[i]=(rotations[i]+1)%4;
- document.getElementById('frag'+i).style.transform='rotate('+(rotations[i]*90)+'deg)';
- sfx(280+rotations[i]*45,.12);
-}
-function checkFragments(){
- if(!focusDone){feedback('f2','Die optische Analyse fehlt noch.');return;}
- if(rotations.join('')==='1302'){
-  fragmentDone=true;
-  document.getElementById('fragmentStatus').textContent='VOLLSTÄNDIG';
-  feedback('f2','Die Bruchkanten passen. Zellstruktur rekonstruiert.',true);
-  updateProgress(2);
- }else feedback('f2','Die Zellstruktur ist noch nicht geschlossen. Prüfe die Bruchkanten.');
-}
-
-// 03 – Zellimpuls
-let pulseSequence=[];
-function pressPulse(i){
- if(!fragmentDone){feedback('f3','Zuerst die Fragmente zusammensetzen.');return;}
- if(pulseDone)return;
- pulseSequence.push(i);
- const btn=document.querySelectorAll('.pulse-btn')[i];
- btn.classList.add('active');
- sfx(300+i*100,.18);
- setTimeout(()=>btn.classList.remove('active'),350);
- const target=[3,0,2,1];
- const current=pulseSequence.length-1;
- if(pulseSequence[current]!==target[current]){
-  pulseSequence=[];
-  feedback('f3','Impulsfolge nicht erkannt. Das Archiv hat zurückgesetzt.');
-  return;
- }
- if(pulseSequence.length===4){
-  pulseDone=true;
-  document.getElementById('pulseStatus').textContent='AKTIV';
-  feedback('f3','Impulsfolge akzeptiert. Archivzugriff freigegeben.',true);
-  updateProgress(3);
- }
-}
-function showHint(){
- alert('ARCHIVNOTIZ: Der Fokus liegt knapp über siebzig. Die Fragmente müssen so gedreht werden, dass ihre Bruchkanten zusammenpassen. Beim Impuls ist die Reihenfolge nicht zufällig.');
-}
+let done=[false,false,false],a=[],b=[];
+const $=id=>document.getElementById(id);
+function progress(){let n=done.filter(Boolean).length;$('bar').style.width=n/3*100+'%';if(n===3)$('next').style.display='block'}
+function seat(i){if(done[0])return;a.push(i);$('r1').textContent=a.map(x=>'ABCD'[x]).join(' ');if(a.length===4){if(a.join('')==='1302'){done[0]=true;$('m1').textContent='Die Reihenfolge stimmt.';$('m1').className='msg ok';progress()}else{a=[];$('r1').textContent='_ _ _ _';$('m1').textContent='Die Plätze sind falsch sortiert.'}}}
+function film(i){if(!done[0]){$('m2').textContent='Zuerst die Sitzplätze ordnen.';return}if(done[1])return;b.push(i);$('r2').textContent=b.map(x=>['☀','◷','☾','★'][x]).join(' ');if(b.length===4){if(b.join('')==='0123'){done[1]=true;$('m2').textContent='Die Filmrolle ist richtig eingelegt.';$('m2').className='msg ok';$('screen').textContent='FILM WIRD ABGESPIELT';progress()}else{b=[];$('r2').textContent='_ _ _ _';$('m2').textContent='Die Szenenfolge stimmt nicht.'}}}
+function speed(n){if(!done[1]){$('m3').textContent='Der Film ist noch nicht richtig eingelegt.';return}if(n===24){done[2]=true;$('m3').textContent='24 Bilder pro Sekunde. Der Projektor läuft.';$('m3').className='msg ok';progress()}else $('m3').textContent='Das Bild läuft nicht flüssig.'}
+$('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data='+encodeURIComponent(new URL('Tipps.html',location.href).href);
 </script>
 </body>
 </html>
