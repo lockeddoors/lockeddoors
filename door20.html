@@ -4,25 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCKEDDOORS – Tür 20</title>
+<title>LOCKEDDOORS – Tür 20: Die Nachtschicht</title>
+
 <style>
 :root{
   --red:#bf1532;
-  --dark:#171719;
-  --panel:#242428;
-  --panel2:#2e2e33;
   --gold:#e8bd54;
+  --green:#58c58a;
+  --bg:#101012;
+  --panel:#202024;
+  --panel2:#2b2a2f;
   --text:#f4f1ed;
   --muted:#aaa6a2;
-  --green:#58c58a;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:#111113;
+  min-height:100vh;
+  background:var(--bg);
   color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
 }
 header{
   background:#fff;
@@ -34,288 +35,184 @@ header{
   justify-content:space-between;
   gap:20px;
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  font-weight:900;
-  font-size:22px;
-  letter-spacing:1px;
-}
-.brand img{
-  width:58px;
-  height:58px;
-  object-fit:contain;
-}
-.header-right{
-  display:flex;
-  align-items:center;
-  gap:18px;
-}
+.brand{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:900;letter-spacing:1px}
+.brand img{width:58px;height:58px;object-fit:contain}
+.header-right{display:flex;align-items:center;gap:18px}
 .qr{width:55px;height:55px}
 .door-number{
-  font-size:42px;
-  font-weight:900;
-  color:#bd8d25;
+  font-size:42px;font-weight:900;color:#bd8d25;
   text-shadow:1px 2px 0 #755315;
   animation:numberPulse 2.5s infinite;
 }
-@keyframes numberPulse{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.08)}
-}
+@keyframes numberPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .red-strip{height:8px;background:var(--red)}
-main{
-  width:min(1050px,94%);
-  margin:30px auto 70px;
-}
-.eyebrow{
-  color:var(--gold);
-  font-size:12px;
-  letter-spacing:3px;
-  font-weight:bold;
-  text-transform:uppercase;
-}
-h1{
-  font-size:clamp(34px,6vw,58px);
-  margin:10px 0;
-  letter-spacing:1px;
-}
+main{width:min(1100px,94%);margin:30px auto 70px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(35px,6vw,60px);margin:10px 0;letter-spacing:1px}
+h2{margin:0}
 .subtitle{color:var(--muted);line-height:1.6}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin:20px 0 8px;
+}
+.sound-control{
+  display:flex;align-items:center;gap:9px;
+  background:#242328;border:1px solid #444148;border-radius:30px;
+  padding:8px 13px;font-size:12px;color:#ddd;
+}
+.sound-control button{padding:7px 11px;font-size:12px}
+.progress-wrap{height:7px;background:#333;border-radius:20px;overflow:hidden;margin:18px 0 12px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s}
+.stage-label{color:var(--muted);font-size:12px;letter-spacing:2px;font-weight:bold}
 .scene{
-  margin-top:25px;
-  border:1px solid #3a393b;
-  border-radius:15px;
-  overflow:hidden;
-  background:#1b1b1e;
+  margin-top:22px;border:1px solid #3a393b;border-radius:15px;
+  overflow:hidden;background:#1b1b1e;box-shadow:0 15px 45px #0005;
 }
 .scene-art{
-  min-height:190px;
+  min-height:205px;padding:25px;display:flex;align-items:end;position:relative;
+  overflow:hidden;
   background:
-    linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.25)),
-    radial-gradient(ellipse at 70% 40%,#65533b 0%,#30291f 30%,#171719 75%);
-  display:flex;
-  align-items:end;
-  padding:25px;
-  position:relative;
+    linear-gradient(90deg,#09090be8,#09090b35),
+    radial-gradient(ellipse at 75% 30%,#82704c 0%,#393025 25%,#171719 70%);
+}
+.scene-art:before{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(90deg,transparent 0 95px,#ffffff0a 96px 98px);
 }
 .scene-art:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:repeating-linear-gradient(90deg,transparent 0 90px,rgba(255,255,255,.025) 91px 93px);
-  pointer-events:none;
+  content:"";position:absolute;left:0;right:0;bottom:0;height:35px;
+  background:linear-gradient(transparent,#09090b99);
 }
-.scene-art h2{
-  position:relative;
-  z-index:1;
-  font-size:clamp(25px,4vw,38px);
-  margin:0;
-  text-shadow:0 3px 12px #000;
-}
+.scene-art h2{position:relative;z-index:1;font-size:clamp(25px,4vw,38px);text-shadow:0 3px 15px #000}
 .scene-content{padding:24px}
-.story{
-  color:#d5d0ca;
-  line-height:1.75;
-  font-size:15px;
-}
+.story{color:#d5d0ca;line-height:1.75;font-size:15px}
 .note{
-  background:#302b20;
-  border-left:4px solid var(--gold);
-  padding:15px 17px;
-  border-radius:7px;
-  margin:18px 0;
-  color:#f1dfb6;
-  line-height:1.6;
+  background:#302b20;border-left:4px solid var(--gold);
+  padding:15px 17px;border-radius:7px;margin:18px 0;
+  color:#f1dfb6;line-height:1.65;
 }
-.grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  margin:20px 0;
-}
-.item{
-  background:var(--panel2);
-  border:1px solid #49484b;
-  border-radius:10px;
-  padding:15px 10px;
-  text-align:center;
-  min-height:112px;
-  cursor:pointer;
-  transition:.18s;
-  color:var(--text);
-}
-.item:hover{border-color:var(--gold);transform:translateY(-2px)}
-.item.selected{
-  border:2px solid var(--green);
-  background:#20352b;
-}
-.item .emoji{font-size:30px;display:block;margin-bottom:8px}
-.item strong{font-size:14px}
-.item small{display:block;color:#b9b4ae;margin-top:5px}
 button{
-  border:0;
-  border-radius:8px;
-  padding:13px 19px;
-  background:var(--red);
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-  font-size:14px;
-  transition:.18s;
+  border:0;border-radius:8px;padding:13px 19px;
+  background:var(--red);color:white;font-weight:bold;
+  cursor:pointer;font-size:14px;transition:.18s;
 }
 button:hover{filter:brightness(1.15);transform:translateY(-1px)}
 button:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .secondary{background:#454449}
-.button-row{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:20px;
-}
-.feedback{
-  min-height:25px;
-  margin-top:15px;
-  font-weight:bold;
-  line-height:1.5;
-}
-.good{color:var(--green)}
-.bad{color:#ff8585}
-.progress-wrap{
-  height:7px;
-  background:#333;
-  border-radius:20px;
-  overflow:hidden;
-  margin:22px 0;
-}
-.progress{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,var(--red),var(--gold));
-  transition:width .5s;
-}
-.stage-label{
-  color:var(--muted);
-  font-size:12px;
-  letter-spacing:2px;
-  font-weight:bold;
-}
-hr{border:0;border-top:1px solid #414044;margin:22px 0}
-.receipt{
-  background:#e9e3d5;
-  color:#25221e;
-  max-width:440px;
-  margin:20px auto;
-  padding:23px;
-  font-family:"Courier New",monospace;
-  box-shadow:0 8px 22px #0008;
-  transform:rotate(-.5deg);
-}
-.receipt h3{text-align:center;margin:0 0 8px}
-.receipt .line{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  padding:7px 0;
-  border-bottom:1px dashed #aaa;
-}
-.receipt .total{font-weight:bold;font-size:19px;border-top:2px solid #333;margin-top:8px}
-input,select{
-  background:#111;
-  color:#fff;
-  border:1px solid #68666a;
-  border-radius:7px;
-  padding:13px;
-  font-size:16px;
-  width:100%;
-  max-width:260px;
-}
-.input-line{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:18px;
-}
-.box-list{display:grid;gap:12px;margin:20px 0}
-.crate{
-  background:#343238;
-  border:1px solid #555;
-  border-radius:9px;
-  padding:15px;
-  display:grid;
-  grid-template-columns:1fr 150px;
-  gap:12px;
-  align-items:center;
-}
-.crate p{margin:5px 0;color:#c5c0ba;font-size:13px;line-height:1.5}
-.crate select{max-width:none}
-.map{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:7px;
-  max-width:520px;
-  margin:22px auto;
-}
-.tile{
-  aspect-ratio:1;
-  background:#343238;
-  border:1px solid #57545a;
-  border-radius:7px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:23px;
-  cursor:pointer;
-  user-select:none;
-}
-.tile:hover{border-color:var(--gold)}
-.tile.wall{background:#111;border-color:#29282b;cursor:not-allowed}
-.tile.path{background:#594a2a;border-color:var(--gold)}
-.tile.start{background:#244b37}
-.tile.finish{background:#4b2730}
-.evidence{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-  margin:20px 0;
-}
-.evidence-card{
-  padding:15px;
-  border-radius:9px;
-  background:#302f34;
-  border:1px solid #514f54;
-}
-.evidence-card strong{display:block;margin-bottom:8px}
-.evidence-card p{color:#c6c1bc;font-size:13px;line-height:1.5}
-.hidden{display:none!important}
-.final-screen{
-  text-align:center;
-  padding:30px 10px;
-}
-.final-icon{font-size:70px;margin:15px}
+.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.feedback{min-height:25px;margin-top:15px;font-weight:bold;line-height:1.5}
+.good{color:var(--green)}.bad{color:#ff8585}
 .muted{color:var(--muted)}
-.footer{
-  text-align:center;
-  color:#777;
-  font-size:12px;
-  margin-top:35px;
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid #414044;margin:22px 0}
+.panel{
+  background:var(--panel2);border:1px solid #49474d;
+  border-radius:11px;padding:17px;margin:14px 0;
+}
+.panel-title{font-size:13px;color:var(--gold);font-weight:bold;letter-spacing:1.5px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.switch-card{
+  background:#29282d;border:1px solid #514f55;border-radius:10px;
+  padding:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.switch-card strong{display:block;margin-bottom:5px}
+.switch-card small{color:#aaa;font-size:12px}
+.toggle{
+  width:54px;height:30px;border-radius:20px;background:#555;
+  padding:4px;cursor:pointer;flex-shrink:0;transition:.2s;
+}
+.toggle:after{
+  content:"";display:block;width:22px;height:22px;background:#eee;
+  border-radius:50%;transition:.2s;
+}
+.toggle.on{background:#277c51}
+.toggle.on:after{transform:translateX(24px)}
+.status-light{width:9px;height:9px;border-radius:50%;background:#666;display:inline-block;margin-right:7px}
+.status-light.on{background:#58c58a;box-shadow:0 0 10px #58c58a}
+.camera-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:18px 0}
+.camera{
+  text-align:left;padding:0;overflow:hidden;background:#111;
+  border:1px solid #555;border-radius:10px;color:white;
+}
+.camera:hover{border-color:var(--gold)}
+.camera.selected{border:2px solid var(--gold)}
+.camera-screen{
+  min-height:130px;padding:12px;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#29332c,#111815);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.camera-screen:before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent 0 4px,#ffffff0a 5px 6px);
+  pointer-events:none;
+}
+.camera-screen span{position:relative;font-size:35px;filter:grayscale(1);opacity:.8}
+.camera-meta{padding:12px;background:#252429;font-size:13px}
+.camera-meta small{display:block;color:#aaa;margin-top:5px}
+.camera-label{font-size:10px;color:var(--green);letter-spacing:1px}
+.thermal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px auto;max-width:560px}
+.thermal-cell{
+  aspect-ratio:1;background:#343238;border:1px solid #555;
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:23px;cursor:pointer;transition:.2s;user-select:none;
+}
+.thermal-cell:hover{border-color:var(--gold)}
+.thermal-cell.revealed{background:#453725;border-color:var(--gold);box-shadow:inset 0 0 18px #e8bd5425}
+.thermal-cell.marked{background:#244b37;border-color:var(--green)}
+.frequency-wrap{background:#111;border:1px solid #555;border-radius:12px;padding:20px;margin:18px 0}
+.frequency-display{
+  font-family:"Courier New",monospace;font-size:clamp(32px,7vw,52px);
+  color:#75e3a2;text-align:center;text-shadow:0 0 15px #58c58a66;
+  background:#07110b;padding:15px;border-radius:8px;letter-spacing:3px;
+}
+input[type=range]{width:100%;accent-color:var(--gold);margin:20px 0}
+.frequency-scale{display:flex;justify-content:space-between;color:#999;font-size:11px}
+.lift{
+  max-width:500px;margin:20px auto;background:#111;border:3px solid #65616a;
+  border-radius:12px;padding:18px;
+}
+.lift-display{
+  background:#090e0a;color:#65e69b;text-align:center;
+  font-family:"Courier New",monospace;font-size:38px;padding:15px;
+  border:1px solid #34523e;border-radius:6px;margin-bottom:14px;
+}
+.floor-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.floor-buttons button{background:#3a383e;border:1px solid #666;padding:15px}
+.floor-buttons button.active{background:#725a26;border-color:var(--gold)}
+.floor-buttons button.pressed{background:#275c40;border-color:var(--green)}
+.evidence{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0;
+}
+.evidence-card{padding:14px;border-radius:9px;background:#302f34;border:1px solid #514f54}
+.evidence-card strong{display:block;margin-bottom:7px;color:var(--gold)}
+.evidence-card p{color:#c6c1bc;font-size:13px;line-height:1.5;margin:0}
+.final-code{
+  display:flex;justify-content:center;gap:9px;margin:24px 0;
+}
+.final-code input{
+  width:55px;height:65px;text-align:center;font-size:30px;
+  font-family:"Courier New",monospace;border:1px solid #68666a;
+  background:#09090b;color:var(--gold);border-radius:8px;
+}
+.final-screen{text-align:center;padding:30px 10px}
+.final-icon{font-size:70px;margin:15px}
+.footer{text-align:center;color:#777;font-size:12px;margin-top:35px}
+.ambient{
+  position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.25;
+  background:radial-gradient(ellipse at 50% 0%,#6b57301c,transparent 65%);
 }
 @media(max-width:650px){
-  header{padding:10px 14px}
-  .brand{font-size:16px}
-  .brand img{width:45px;height:45px}
-  .qr{width:42px;height:42px}
-  .door-number{font-size:34px}
-  .scene-content{padding:17px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .crate{grid-template-columns:1fr}
-  .evidence{grid-template-columns:1fr}
-  .price-grid{grid-template-columns:1fr 1fr}
+  header{padding:10px 14px}.brand{font-size:16px}.brand img{width:45px;height:45px}
+  .qr{width:42px;height:42px}.door-number{font-size:34px}
+  .scene-content{padding:17px}.grid,.camera-grid,.evidence{grid-template-columns:1fr}
+  .thermal-grid{gap:5px}.thermal-cell{font-size:18px}
+  .switch-card{padding:13px}.scene-art{min-height:170px}
 }
 </style>
 </head>
+
 <body>
+<div class="ambient"></div>
 
 <header>
   <div class="brand">
@@ -330,270 +227,327 @@ input,select{
 <div class="red-strip"></div>
 
 <main>
-  <div class="eyebrow">Ein neues Kapitel beginnt</div>
+  <div class="eyebrow">LOCKEDDOORS · NACHTBETRIEB</div>
   <h1>DIE NACHTSCHICHT</h1>
-  <p class="subtitle">Ein verlassener Supermarkt. Eine seltsame Einkaufsliste. Und eine Nacht, die offenbar niemand vergessen sollte.</p>
+  <p class="subtitle">Markt 24 ist seit Jahren geschlossen. Heute Nacht läuft dort trotzdem noch jemand herum.</p>
 
+  <div class="topbar">
+    <div class="stage-label" id="stageLabel">EINSTIEG · MARKT 24</div>
+    <div class="sound-control">
+      <span id="soundStatus">TON AUS</span>
+      <button class="secondary" id="soundButton" onclick="toggleSound()">TON AKTIVIEREN</button>
+    </div>
+  </div>
   <div class="progress-wrap"><div class="progress" id="progress"></div></div>
-  <div class="stage-label" id="stageLabel">EINSTIEG · DER SUPERMARKT</div>
 
+  <!-- INTRO -->
   <section class="scene" id="intro">
     <div class="scene-art">
-      <h2>Willkommen im Markt 24</h2>
+      <h2>MARKT 24 · 02:41 UHR</h2>
     </div>
     <div class="scene-content">
       <p class="story">
-        Es ist spät. Vor dir steht ein Supermarkt, der schon seit Jahren geschlossen sein müsste.
-        Das große Schild über dem Eingang flackert. Nur das Wort <b>MARKT</b> ist noch zu erkennen.
-        Die Eingangstür steht einen Spalt offen.
+        Regen schlägt gegen die Schaufenster. Das alte Supermarktschild flackert,
+        obwohl der Stromanschluss des Gebäudes angeblich vor Jahren entfernt wurde.
+        Durch die Glastür erkennst du schwaches Licht im Inneren.
       </p>
       <p class="story">
-        Im Inneren riecht es nach Staub und altem Papier. Einige Lampen funktionieren noch.
-        Ein Einkaufswagen steht mitten im Gang. Auf dem Boden liegen einzelne Waren, als hätte
-        jemand mitten beim Einkaufen alles stehen und liegen gelassen.
+        Du drückst die Tür auf. Ein Einkaufswagen rollt langsam ein Stück nach vorne.
+        Aus den Lautsprechern ertönt ein kurzes Knacken.
       </p>
       <div class="note">
-        Auf einem kleinen Zettel an der Eingangstür steht:<br>
-        „Wenn du wissen willst, was hier passiert ist, fang dort an, wo jeder Einkauf beginnt.“
+        <b>Durchsage:</b><br>
+        „Guten Abend. Der Markt ist geschlossen. Mitarbeiter melden sich bitte an der Kasse.“
       </div>
-      <p class="story">Du gehst hinein. Hinter dir fällt die Eingangstür langsam ins Schloss.</p>
+      <p class="story">
+        Die Tür fällt hinter dir ins Schloss. Auf dem Empfangstresen liegt ein Schlüsselbund.
+        Daneben blinkt ein kleines Bedienfeld.
+      </p>
       <div class="button-row">
-        <button onclick="startGame()">SUPERMARKT BETRETEN</button>
+        <button onclick="startGame()">NACHTSCHICHT BEGINNEN</button>
       </div>
+      <p class="muted" style="font-size:12px;margin-top:14px">
+        Hinweis: Der Ton startet nach deiner ersten Aktivierung und läuft während des Spiels weiter.
+      </p>
     </div>
   </section>
 
+  <!-- STAGE 1 -->
   <section class="scene hidden" id="stage1">
     <div class="scene-art">
-      <h2>Kapitel 1 – Die Einkaufsliste</h2>
+      <h2>Kapitel 1 – Stromausfall</h2>
     </div>
     <div class="scene-content">
       <p class="story">
-        Direkt neben dem Eingang steht ein Einkaufswagen. Darin liegt eine zerknitterte Einkaufsliste.
-        Fünf Dinge wurden darauf notiert – allerdings hat jemand die Namen entfernt und nur die
-        Beschreibungen stehen lassen.
+        Das Bedienfeld gehört zur alten Stromverteilung. Im Markt funktionieren nur noch
+        einzelne Notleuchten. Du musst die wichtigsten Bereiche wieder mit Strom versorgen,
+        um Zugang zum Überwachungssystem zu bekommen.
       </p>
       <div class="note">
-        <b>Die Liste:</b><br>
-        1. Etwas, das man morgens trinken kann und das aus einer Kühlung kommt.<br>
-        2. Eine Frucht, die außen rot sein kann und einen grünen oberen Teil besitzt.<br>
-        3. Etwas, das man zum Backen braucht und das häufig in einer Papiertüte verkauft wird.<br>
-        4. Etwas, das keinen Hunger stillt, aber eine Taschenlampe wieder zum Leuchten bringen kann.<br>
-        5. Ein Getränk, das häufig heiß getrunken wird und aus getrockneten Blättern bestehen kann.
+        <b>Notiz des letzten Hausmeisters:</b><br>
+        „Bei einem Neustart dürfen nur drei Kreise aktiv sein. Die Kühlung muss laufen.
+        Das Lager braucht Licht. Und die Notbeleuchtung darf niemals ausgeschaltet bleiben.
+        Das Kassenband bleibt bei Wartungsarbeiten vom Netz.“
       </div>
-      <p class="story">
-        Im Einkaufswagen liegen zwölf verschiedene Waren. Wähle genau die fünf Gegenstände aus,
-        die zur Liste passen.
-      </p>
-      <div class="grid" id="shoppingGrid"></div>
+      <div class="panel">
+        <div class="panel-title">HAUPTVERTEILUNG · SCHALTKREISE</div>
+        <div class="grid" id="breakerGrid">
+          <div class="switch-card">
+            <div><strong>Kühlung</strong><small>Schaltkreis K-01</small></div>
+            <div class="toggle" data-id="cooling" onclick="toggleBreaker(this)"></div>
+          </div>
+          <div class="switch-card">
+            <div><strong>Lagerbeleuchtung</strong><small>Schaltkreis L-02</small></div>
+            <div class="toggle" data-id="storage" onclick="toggleBreaker(this)"></div>
+          </div>
+          <div class="switch-card">
+            <div><strong>Notbeleuchtung</strong><small>Schaltkreis N-03</small></div>
+            <div class="toggle" data-id="emergency" onclick="toggleBreaker(this)"></div>
+          </div>
+          <div class="switch-card">
+            <div><strong>Kassenband</strong><small>Schaltkreis C-04</small></div>
+            <div class="toggle" data-id="checkout" onclick="toggleBreaker(this)"></div>
+          </div>
+        </div>
+        <div class="muted" style="font-size:12px">
+          <span class="status-light" id="powerLamp"></span>
+          <span id="powerText">HAUPTSTROM NICHT FREIGEGEBEN</span>
+        </div>
+      </div>
       <div class="button-row">
-        <button onclick="checkShopping()">EINKAUF PRÜFEN</button>
-        <button class="secondary" onclick="clearShopping()">AUSWAHL ZURÜCKSETZEN</button>
+        <button onclick="checkBreakers()">STROMVERSORGUNG STARTEN</button>
+        <button class="secondary" onclick="resetBreakers()">ZURÜCKSETZEN</button>
       </div>
-      <div class="feedback" id="shoppingFeedback"></div>
+      <div class="feedback" id="breakerFeedback"></div>
     </div>
   </section>
 
+  <!-- STAGE 2 -->
   <section class="scene hidden" id="stage2">
     <div class="scene-art">
-      <h2>Kapitel 2 – Die Kasse</h2>
+      <h2>Kapitel 2 – Die Überwachung</h2>
     </div>
     <div class="scene-content">
       <p class="story">
-        Mit den fünf richtigen Waren gehst du zur Kasse. Der Bildschirm ist noch eingeschaltet.
-        Darauf steht: „Letzter Einkauf – Vorgang unterbrochen.“
+        Der Bildschirm an der Kasse fährt hoch. Vier Kameras liefern noch ein Bild.
+        Die Aufnahmen stammen aus der letzten Nacht, in der der Markt geöffnet war.
       </p>
       <p class="story">
-        Neben dem Bildschirm liegt ein Kassenbon. Einige Zahlen sind verwischt. Die Kasse verlangt
-        den korrekten Gesamtbetrag, bevor sie den alten Vorgang freigibt.
+        Auf dem Bedienpult liegt ein halb verbrannter Bericht. Eine Zeile ist noch lesbar:
       </p>
-      <div class="receipt">
-        <h3>MARKT 24</h3>
-        <div style="text-align:center;font-size:12px">Kassenbon · Vorgang 0081</div>
-        <hr style="border-color:#aaa">
-        <div class="line"><span>Milch</span><span>1,29 €</span></div>
-        <div class="line"><span>Erdbeeren</span><span>2,49 €</span></div>
-        <div class="line"><span>Mehl</span><span>1,19 €</span></div>
-        <div class="line"><span>Batterien</span><span>4,29 €</span></div>
-        <div class="line"><span>Tee</span><span>2,79 €</span></div>
-        <div class="line"><span>Pfand</span><span>0,25 €</span></div>
-        <div class="line"><span>Rabatt</span><span>−0,50 €</span></div>
-        <div class="line total"><span>GESAMT</span><span>?</span></div>
-        <p style="font-size:11px;text-align:center;margin-top:15px">Vielen Dank für Ihren Einkauf.</p>
-      </div>
       <div class="note">
-        <b>Hinweis auf dem Display:</b><br>
-        „Der Rabatt wurde bereits abgezogen. Das Pfand gehört zum Zahlbetrag.
-        Addiere alle Waren, addiere das Pfand und ziehe anschließend den Rabatt ab.“
+        „Der Mitarbeiter mit dem Generalschlüssel wurde zuletzt dort gesehen,
+        wo die Warenannahme beginnt. Die Kamera zeigt den Bereich direkt vor dem
+        Zugang zum Lager.“
       </div>
-      <p class="story">Wie hoch war der tatsächlich zu zahlende Betrag?</p>
-      <div class="input-line">
-        <input id="receiptAnswer" type="text" placeholder="z. B. 12,34">
-        <button onclick="checkReceipt()">BON ABSCHLIESSEN</button>
+      <div class="panel">
+        <div class="panel-title">KAMERAÜBERSICHT · LETZTE AUFZEICHNUNG</div>
+        <div class="camera-grid">
+          <button class="camera" onclick="selectCamera(1,this)">
+            <div class="camera-screen"><span>🛒</span></div>
+            <div class="camera-meta">
+              <span class="camera-label">CAM 01</span><br>
+              Haupteingang
+              <small>Aufnahme 01:12:08</small>
+            </div>
+          </button>
+          <button class="camera" onclick="selectCamera(2,this)">
+            <div class="camera-screen" style="background:linear-gradient(145deg,#4b4130,#17130f)"><span>🥫</span></div>
+            <div class="camera-meta">
+              <span class="camera-label">CAM 02</span><br>
+              Verkaufsfläche
+              <small>Aufnahme 01:14:32</small>
+            </div>
+          </button>
+          <button class="camera" onclick="selectCamera(3,this)">
+            <div class="camera-screen" style="background:linear-gradient(145deg,#253b35,#101b17)"><span>📦</span></div>
+            <div class="camera-meta">
+              <span class="camera-label">CAM 03</span><br>
+              Warenannahme
+              <small>Aufnahme 01:16:51</small>
+            </div>
+          </button>
+          <button class="camera" onclick="selectCamera(4,this)">
+            <div class="camera-screen" style="background:linear-gradient(145deg,#34313e,#111016)"><span>🧊</span></div>
+            <div class="camera-meta">
+              <span class="camera-label">CAM 04</span><br>
+              Kühlraum
+              <small>Aufnahme 01:18:03</small>
+            </div>
+          </button>
+        </div>
+        <div class="feedback" id="cameraFeedback">Wähle die Kamera, die zum Bericht passt.</div>
       </div>
-      <div class="feedback" id="receiptFeedback"></div>
+      <div class="button-row">
+        <button onclick="checkCamera()">AUFNAHME UNTERSUCHEN</button>
+      </div>
     </div>
   </section>
 
+  <!-- STAGE 3 -->
   <section class="scene hidden" id="stage3">
     <div class="scene-art">
-      <h2>Kapitel 3 – Das Lager</h2>
+      <h2>Kapitel 3 – Der Kühlraum</h2>
     </div>
     <div class="scene-content">
       <p class="story">
-        Die Kasse piept. Ein kleines Fach öffnet sich und gibt einen Messingschlüssel frei.
-        Er passt in eine Tür hinter dem Kassenbereich.
+        Hinter der Warenannahme findest du eine schwere Kühltür. Das Schloss ist vereist.
+        Auf der Scheibe sind nur undeutliche Linien zu erkennen.
       </p>
       <p class="story">
-        Dahinter befindet sich das Lager. Vier Lieferkisten stehen vor einem Regal.
-        Auf jeder Kiste ist ein Teil des alten Lageretiketts zu erkennen. Daneben hängt ein
-        beschädigter Lagerplan.
+        Du findest eine kleine Wartungslampe mit Wärmefunktion. Damit kannst du die
+        beschlagene Scheibe Stück für Stück freilegen.
       </p>
       <div class="note">
-        <b>Auf dem Lagerplan steht:</b><br>
-        „Die Kisten wurden falsch einsortiert. Bringe sie in die richtige Reihenfolge.
-        Beginne mit der Ware, die gekühlt werden muss. Danach kommt die Ware, die trocken
-        gelagert wird. An dritter Stelle steht die Ware, die vor Licht geschützt werden muss.
-        Zuletzt kommt die Ware, die im normalen Regal stehen kann.“
+        <b>Auf dem Wartungszettel:</b><br>
+        „Die Markierung wurde in vier Reihen hinterlassen. Nicht jede Stelle ist Teil
+        der Nachricht. Die alten Prüfzeichen sitzen nur auf den Feldern mit einem
+        kleinen Stern.“
+      </div>
+      <div class="panel">
+        <div class="panel-title">VEREISTE SCHEIBE · WÄRMEFELD</div>
+        <p class="muted" style="font-size:12px">Aktiviere die einzelnen Bereiche der Scheibe.</p>
+        <div class="thermal-grid" id="thermalGrid"></div>
+        <div class="muted" style="font-size:12px;text-align:center" id="thermalStatus">0 / 16 BEREICHE UNTERSUCHT</div>
       </div>
       <p class="story">
-        Jede Kiste trägt einen Buchstaben. Ordne die vier Kisten anhand ihrer Lagerhinweise
-        in die richtige Reihenfolge. Die Buchstaben ergeben ein sinnvolles Wort.
+        Auf den freigelegten Feldern erscheinen alte Prüfzeichen. Die Sternfelder
+        tragen jeweils einen Buchstaben. Lies die Zeichen in der Reihenfolge von
+        links nach rechts und von oben nach unten.
       </p>
-
-      <div class="box-list">
-        <div class="crate">
-          <div>
-            <b>Kiste A – Buchstabe E</b>
-            <p>Enthält Ware, die trocken und gut belüftet gelagert werden muss. Feuchtigkeit ist zu vermeiden.</p>
-          </div>
-          <select id="crateA">
-            <option value="">Lagerplatz wählen</option>
-            <option value="1">Platz 1</option>
-            <option value="2">Platz 2</option>
-            <option value="3">Platz 3</option>
-            <option value="4">Platz 4</option>
-          </select>
-        </div>
-
-        <div class="crate">
-          <div>
-            <b>Kiste B – Buchstabe W</b>
-            <p>Enthält Ware, die kühl gelagert werden muss. Sie darf nicht lange bei Raumtemperatur stehen.</p>
-          </div>
-          <select id="crateB">
-            <option value="">Lagerplatz wählen</option>
-            <option value="1">Platz 1</option>
-            <option value="2">Platz 2</option>
-            <option value="3">Platz 3</option>
-            <option value="4">Platz 4</option>
-          </select>
-        </div>
-
-        <div class="crate">
-          <div>
-            <b>Kiste C – Buchstabe G</b>
-            <p>Enthält empfindliche Ware. Direkte Beleuchtung muss vermieden werden.</p>
-          </div>
-          <select id="crateC">
-            <option value="">Lagerplatz wählen</option>
-            <option value="1">Platz 1</option>
-            <option value="2">Platz 2</option>
-            <option value="3">Platz 3</option>
-            <option value="4">Platz 4</option>
-          </select>
-        </div>
-
-        <div class="crate">
-          <div>
-            <b>Kiste D – Buchstabe E</b>
-            <p>Enthält unempfindliche Ware, die bei normaler Raumtemperatur im Regal gelagert werden kann.</p>
-          </div>
-          <select id="crateD">
-            <option value="">Lagerplatz wählen</option>
-            <option value="1">Platz 1</option>
-            <option value="2">Platz 2</option>
-            <option value="3">Platz 3</option>
-            <option value="4">Platz 4</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="note">
-        <b>Die vier Lagerplätze:</b><br>
-        Platz 1: Kühlraum<br>
-        Platz 2: Trockenlager<br>
-        Platz 3: Dunkelschrank<br>
-        Platz 4: Normales Regal
-      </div>
-
       <div class="input-line">
-        <input id="crateWord" type="text" maxlength="4" placeholder="Wort aus 4 Buchstaben">
-        <button onclick="checkCrates()">LAGERPLAN BESTÄTIGEN</button>
+        <input id="thermalAnswer" type="text" maxlength="4" placeholder="Vier Buchstaben">
+        <button onclick="checkThermal()">TÜR ENTRIEGELN</button>
       </div>
-      <div class="feedback" id="crateFeedback"></div>
+      <div class="feedback" id="thermalFeedback"></div>
     </div>
   </section>
 
+  <!-- STAGE 4 -->
   <section class="scene hidden" id="stage4">
     <div class="scene-art">
-      <h2>Kapitel 4 – Der Hinterausgang</h2>
+      <h2>Kapitel 4 – Der Warenaufzug</h2>
     </div>
     <div class="scene-content">
       <p class="story">
-        Das Wort öffnet eine kleine Schublade im Lager. Darin liegt ein Schlüssel und ein
-        gefalteter Grundriss des Supermarktes.
-      </p>
-      <p class="story">
-        Auf der Rückseite steht: „Der Hinterausgang ist nicht direkt erreichbar.
-        Der Weg führt durch den Warenbereich. Meide die abgesperrten Flächen.“
+        Im Kühlraum findest du einen schmalen Gang. Am Ende steht ein alter Warenaufzug.
+        Er hat drei Tasten und eine Anzeige, die immer wieder zwischen verschiedenen
+        Stockwerken springt.
       </p>
       <div class="note">
-        <b>Deine Aufgabe:</b><br>
-        Finde einen Weg vom Eingang zum Hinterausgang. Du darfst nur waagerecht oder senkrecht
-        gehen. Diagonale Schritte sind nicht erlaubt. Schwarze Felder sind versperrt.
-        Klicke die Felder deines Weges in der richtigen Reihenfolge an.
+        <b>Eintrag im Wartungsbuch:</b><br>
+        „Der Aufzug wurde zuletzt in einer festen Reihenfolge benutzt.
+        Zuerst ging es in den Keller. Danach wurde das Erdgeschoss angefahren.
+        Der letzte Halt war die obere Etage. Wer die Reihenfolge kennt,
+        kann den Aufzug wieder freischalten.“
       </div>
-      <div class="map" id="map"></div>
+      <div class="lift">
+        <div class="panel-title">WARENAUFZUG · STEUERUNG</div>
+        <div class="lift-display" id="liftDisplay">--</div>
+        <div class="floor-buttons">
+          <button onclick="pressFloor('K')">KELLER</button>
+          <button onclick="pressFloor('E')">ERDGESCHOSS</button>
+          <button onclick="pressFloor('O')">OBERE ETAGE</button>
+        </div>
+        <div class="muted" style="font-size:12px;text-align:center;margin-top:12px" id="liftStatus">
+          WÄHLE DIE HALTE IN DER RICHTIGEN REIHENFOLGE
+        </div>
+      </div>
       <div class="button-row">
-        <button onclick="checkPath()">WEG ÜBERPRÜFEN</button>
-        <button class="secondary" onclick="resetPath()">WEG ZURÜCKSETZEN</button>
+        <button onclick="checkLift()">AUFZUG STARTEN</button>
+        <button class="secondary" onclick="resetLift()">ZURÜCKSETZEN</button>
       </div>
-      <div class="feedback" id="pathFeedback"></div>
-      <p class="muted" style="font-size:12px">Tipp: Du kannst deinen Weg durch erneutes Anklicken eines Feldes zurücksetzen.</p>
+      <div class="feedback" id="liftFeedback"></div>
     </div>
   </section>
 
+  <!-- FINALE -->
   <section class="scene hidden" id="finale">
+    <div class="scene-art">
+      <h2>Kapitel 5 – Das Büro</h2>
+    </div>
+    <div class="scene-content">
+      <p class="story">
+        Der Aufzug hält. Du betrittst einen kleinen Büroraum über dem Markt.
+        Auf dem Schreibtisch stehen ein alter Monitor, ein Telefon und ein verschlossener
+        Metallkoffer.
+      </p>
+      <p class="story">
+        Auf dem Monitor erscheint eine Meldung:
+      </p>
+      <div class="note">
+        <b>ZUGRIFF GESPERRT</b><br>
+        „Vier Sicherheitsprüfungen wurden erfolgreich durchgeführt.
+        Gib die vierstellige Freigabenummer ein, um das Archiv zu öffnen.“
+      </div>
+      <div class="evidence">
+        <div class="evidence-card">
+          <strong>PRÜFUNG 01</strong>
+          <p>Die Stromversorgung wurde wiederhergestellt.</p>
+          <p class="good" id="proof1">✓ BESTÄTIGT</p>
+        </div>
+        <div class="evidence-card">
+          <strong>PRÜFUNG 02</strong>
+          <p>Die relevante Kameraaufnahme wurde identifiziert.</p>
+          <p class="good" id="proof2">✓ BESTÄTIGT</p>
+        </div>
+        <div class="evidence-card">
+          <strong>PRÜFUNG 03</strong>
+          <p>Die Nachricht auf der vereisten Scheibe wurde entschlüsselt.</p>
+          <p class="good" id="proof3">✓ BESTÄTIGT</p>
+        </div>
+        <div class="evidence-card">
+          <strong>PRÜFUNG 04</strong>
+          <p>Der Warenaufzug wurde korrekt gestartet.</p>
+          <p class="good" id="proof4">✓ BESTÄTIGT</p>
+        </div>
+      </div>
+      <p class="story">Das Bedienfeld hat vier freie Stellen. Gib den Sicherheitscode ein.</p>
+      <div class="final-code">
+        <input id="code1" maxlength="1" inputmode="numeric">
+        <input id="code2" maxlength="1" inputmode="numeric">
+        <input id="code3" maxlength="1" inputmode="numeric">
+        <input id="code4" maxlength="1" inputmode="numeric">
+      </div>
+      <div class="button-row" style="justify-content:center">
+        <button onclick="checkFinalCode()">ARCHIV ÖFFNEN</button>
+      </div>
+      <div class="feedback" id="finalFeedback"></div>
+    </div>
+  </section>
+
+  <!-- ABSCHLUSS -->
+  <section class="scene hidden" id="complete">
     <div class="scene-art">
       <h2>Das Geheimnis von Markt 24</h2>
     </div>
     <div class="scene-content final-screen">
-      <div class="final-icon">🔦</div>
-      <div class="eyebrow">Letzte Entdeckung</div>
-      <h2>Du hast den Hinterausgang erreicht.</h2>
+      <div class="final-icon">🔐</div>
+      <div class="eyebrow">ZUGRIFF ERTEILT</div>
+      <h2>DER NACHTBETRIEB IST BEENDET.</h2>
       <p class="story">
-        Hinter der Tür befindet sich ein kleiner Büroraum. Auf dem Schreibtisch liegt ein
-        aufgeschlagenes Notizbuch. Die Seiten sind vergilbt, doch die letzte Eintragung ist
-        noch lesbar.
+        Der Metallkoffer springt auf. Darin liegt ein altes Dienstbuch.
+        Auf der letzten Seite steht eine Nachricht:
       </p>
       <div class="note" style="text-align:left">
-        <b>Letzter Eintrag – 03:17 Uhr</b><br><br>
-        „Ich habe die Warenliste absichtlich zurückgelassen. Die Kasse sollte den alten
-        Vorgang wieder öffnen. Im Lager habe ich die Kisten umsortiert, damit niemand
-        versehentlich den Weg findet.<br><br>
-        Es war nie ein gewöhnlicher Einkauf. Die fünf Waren waren nur eine Erinnerung
-        an den Abend, an dem alles begann.<br><br>
-        Falls jemand das hier liest: Der Markt ist nicht verlassen. Er wartet nur darauf,
-        dass jemand die Geschichte zu Ende bringt.“
+        <b>Letzter Eintrag · 03:17 Uhr</b><br><br>
+        „Falls jemand dieses Archiv öffnet, ist der Markt endlich wieder vollständig
+        in Betrieb. Ich habe die Systeme nicht abgeschaltet. Ich habe sie nur getrennt,
+        damit niemand zufällig hierherfindet.<br><br>
+        Die Kameras haben alles gesehen. Die Kühlung hat alles bewahrt.
+        Und der Aufzug hat den letzten Zugang geschützt.<br><br>
+        Es war nie ein gewöhnlicher Supermarkt.“
       </div>
       <p class="story">
-        Du hörst ein leises Klicken. Die Tür hinter dir entriegelt sich.
-        Auf dem Notizbuch steht auf der letzten Seite nur noch eine Zahl:
+        Plötzlich gehen sämtliche Lampen aus. Für einen Moment ist alles still.
+        Dann ertönt die Durchsage ein letztes Mal:
       </p>
+      <div class="note">
+        „Vielen Dank für Ihren Besuch. Markt 24 schließt jetzt.“
+      </div>
       <div style="font-size:54px;color:var(--gold);font-weight:900;letter-spacing:8px;margin:20px">20</div>
       <h2 class="good">TÜR 20 ERFOLGREICH ABGESCHLOSSEN</h2>
-      <p class="muted">Du hast den verlassenen Supermarkt verlassen.</p>
+      <p class="muted">Du hast die Nachtschicht überstanden.</p>
       <div class="button-row" style="justify-content:center">
         <button onclick="location.href='door21.html'">WEITER ZU TÜR 21</button>
       </div>
@@ -604,297 +558,308 @@ input,select{
 </main>
 
 <script>
-const stages=["intro","stage1","stage2","stage3","stage4","finale"];
-let selectedItems=new Set();
-let selectedPath=[];
+/* -------------------------------------------------------
+   SPIELSTEUERUNG
+------------------------------------------------------- */
+const stages=["intro","stage1","stage2","stage3","stage4","finale","complete"];
+const labels=[
+  "EINSTIEG · MARKT 24",
+  "KAPITEL 1 · STROMAUSFALL",
+  "KAPITEL 2 · ÜBERWACHUNG",
+  "KAPITEL 3 · KÜHLRAUM",
+  "KAPITEL 4 · WARENAUFZUG",
+  "KAPITEL 5 · DAS BÜRO",
+  "ABSCHLUSS · NACHTBETRIEB BEENDET"
+];
+let currentStage=0;
+let breakerState={cooling:false,storage:false,emergency:false,checkout:false};
+let chosenCamera=0;
+let inspectedCells=new Set();
+let liftSequence=[];
+let audioContext=null;
+let masterGain=null;
+let musicTimer=null;
+let musicActive=false;
+let musicStep=0;
 
 function showStage(id){
   stages.forEach(s=>document.getElementById(s).classList.add("hidden"));
   document.getElementById(id).classList.remove("hidden");
-
-  const index=stages.indexOf(id);
-  const labels=[
-    "EINSTIEG · DER SUPERMARKT",
-    "KAPITEL 1 · DIE EINKAUFSLISTE",
-    "KAPITEL 2 · DIE KASSE",
-    "KAPITEL 3 · DAS LAGER",
-    "KAPITEL 4 · DER HINTERAUSGANG",
-    "ABSCHLUSS · DAS GEHEIMNIS"
-  ];
-
-  document.getElementById("stageLabel").textContent=labels[index];
-  document.getElementById("progress").style.width=(index/5*100)+"%";
+  currentStage=stages.indexOf(id);
+  document.getElementById("stageLabel").textContent=labels[currentStage];
+  document.getElementById("progress").style.width=(currentStage/(stages.length-1)*100)+"%";
   window.scrollTo({top:0,behavior:"smooth"});
+  playTone(420,.08,"sine",.035);
 }
 
 function startGame(){
   showStage("stage1");
+  if(!musicActive)startAudio();
 }
 
-const shoppingItems=[
-  {id:"milk",name:"Milch",emoji:"🥛",desc:"Kühlregal"},
-  {id:"strawberry",name:"Erdbeeren",emoji:"🍓",desc:"Obst"},
-  {id:"flour",name:"Mehl",emoji:"🌾",desc:"Backzutaten"},
-  {id:"battery",name:"Batterien",emoji:"🔋",desc:"Haushalt"},
-  {id:"tea",name:"Tee",emoji:"🍵",desc:"Getränke"},
-  {id:"bread",name:"Brot",emoji:"🍞",desc:"Backwaren"},
-  {id:"cheese",name:"Käse",emoji:"🧀",desc:"Kühlregal"},
-  {id:"soap",name:"Seife",emoji:"🧼",desc:"Drogerie"},
-  {id:"carrot",name:"Karotte",emoji:"🥕",desc:"Gemüse"},
-  {id:"water",name:"Wasser",emoji:"💧",desc:"Getränke"},
-  {id:"chocolate",name:"Schokolade",emoji:"🍫",desc:"Süßwaren"},
-  {id:"rice",name:"Reis",emoji:"🍚",desc:"Trockenware"}
-];
+/* -------------------------------------------------------
+   AUDIO: ATMOSPHÄRISCHE HINTERGRUNDMUSIK + EFFEKTE
+------------------------------------------------------- */
+function startAudio(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!audioContext){
+    audioContext=new AudioCtx();
+    masterGain=audioContext.createGain();
+    masterGain.gain.value=.18;
+    masterGain.connect(audioContext.destination);
+  }
+  audioContext.resume();
+  musicActive=true;
+  document.getElementById("soundStatus").textContent="TON AKTIV";
+  document.getElementById("soundButton").textContent="TON AUS";
+  startAmbient();
+  playTone(520,.12,"sine",.05);
+}
 
-function buildShopping(){
-  const grid=document.getElementById("shoppingGrid");
+function startAmbient(){
+  if(!audioContext||musicTimer)return;
+  const notes=[55,65.4,73.4,82.4,73.4,65.4,49,65.4];
+  musicTimer=setInterval(()=>{
+    if(!musicActive)return;
+    const base=notes[musicStep%notes.length];
+    musicStep++;
+    playTone(base,3.8,"sine",.018);
+    if(musicStep%4===0)playTone(base*2,2.4,"triangle",.008);
+  },2600);
+}
+
+function stopAmbient(){
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+}
+
+function toggleSound(){
+  if(!audioContext){startAudio();return;}
+  if(!musicActive){
+    audioContext.resume();
+    musicActive=true;
+    masterGain.gain.setTargetAtTime(.18,audioContext.currentTime,.15);
+    document.getElementById("soundStatus").textContent="TON AKTIV";
+    document.getElementById("soundButton").textContent="TON AUS";
+    startAmbient();
+  }else{
+    musicActive=false;
+    masterGain.gain.setTargetAtTime(0,audioContext.currentTime,.15);
+    document.getElementById("soundStatus").textContent="TON AUS";
+    document.getElementById("soundButton").textContent="TON AKTIVIEREN";
+    stopAmbient();
+  }
+}
+
+function playTone(freq,duration=.12,type="sine",volume=.04){
+  if(!audioContext||!musicActive)return;
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=type;
+  osc.frequency.value=freq;
+  gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(volume,audioContext.currentTime+.02);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration);
+  osc.connect(gain);gain.connect(masterGain);
+  osc.start();osc.stop(audioContext.currentTime+duration+.03);
+}
+
+function successSound(){
+  playTone(523,.12,"sine",.055);
+  setTimeout(()=>playTone(659,.14,"sine",.05),120);
+  setTimeout(()=>playTone(784,.22,"sine",.05),250);
+}
+function errorSound(){
+  playTone(150,.22,"sawtooth",.035);
+  setTimeout(()=>playTone(110,.25,"sawtooth",.025),130);
+}
+function clickSound(){playTone(260,.045,"square",.018);}
+
+/* -------------------------------------------------------
+   KAPITEL 1: STROMVERTEILUNG
+------------------------------------------------------- */
+function toggleBreaker(el){
+  const id=el.dataset.id;
+  breakerState[id]=!breakerState[id];
+  el.classList.toggle("on",breakerState[id]);
+  clickSound();
+  document.getElementById("breakerFeedback").textContent="";
+}
+function resetBreakers(){
+  breakerState={cooling:false,storage:false,emergency:false,checkout:false};
+  document.querySelectorAll(".toggle").forEach(el=>el.classList.remove("on"));
+  document.getElementById("powerLamp").classList.remove("on");
+  document.getElementById("powerText").textContent="HAUPTSTROM NICHT FREIGEGEBEN";
+  document.getElementById("breakerFeedback").textContent="";
+  clickSound();
+}
+function checkBreakers(){
+  const f=document.getElementById("breakerFeedback");
+  const correct=breakerState.cooling&&breakerState.storage&&breakerState.emergency&&!breakerState.checkout;
+  const count=Object.values(breakerState).filter(Boolean).length;
+  if(count!==3){
+    f.textContent="Das System erwartet genau drei aktive Schaltkreise.";
+    f.className="feedback bad";errorSound();return;
+  }
+  if(!correct){
+    f.textContent="Die Stromverteilung ist nicht korrekt. Prüfe die Wartungsnotiz und die Funktion der einzelnen Bereiche.";
+    f.className="feedback bad";errorSound();return;
+  }
+  f.textContent="Stromversorgung stabil. Das Überwachungssystem fährt hoch.";
+  f.className="feedback good";
+  document.getElementById("powerLamp").classList.add("on");
+  document.getElementById("powerText").textContent="HAUPTSTROM FREIGEGEBEN";
+  successSound();
+  setTimeout(()=>showStage("stage2"),1500);
+}
+
+/* -------------------------------------------------------
+   KAPITEL 2: KAMERA
+------------------------------------------------------- */
+function selectCamera(number,el){
+  chosenCamera=number;
+  document.querySelectorAll(".camera").forEach(c=>c.classList.remove("selected"));
+  el.classList.add("selected");
+  document.getElementById("cameraFeedback").textContent="CAM "+String(number).padStart(2,"0")+" ausgewählt. Aufnahme bereit.";
+  document.getElementById("cameraFeedback").className="feedback";
+  clickSound();
+}
+function checkCamera(){
+  const f=document.getElementById("cameraFeedback");
+  if(!chosenCamera){
+    f.textContent="Wähle zuerst eine Kameraaufnahme aus.";
+    f.className="feedback bad";errorSound();return;
+  }
+  if(chosenCamera===3){
+    f.textContent="Aufnahme geöffnet. Im Bild ist der Zugang zum Lager zu erkennen. Ein Schlüsselbund liegt neben der Tür.";
+    f.className="feedback good";successSound();
+    setTimeout(()=>showStage("stage3"),1700);
+  }else{
+    f.textContent="Diese Aufnahme passt nicht zum Bericht. Untersuche die Bereiche genauer.";
+    f.className="feedback bad";errorSound();
+  }
+}
+
+/* -------------------------------------------------------
+   KAPITEL 3: KÜHLRAUM / SCHEIBE
+------------------------------------------------------- */
+const thermalLetters={
+  1:"M",6:"A",11:"R",14:"K"
+};
+function buildThermal(){
+  const grid=document.getElementById("thermalGrid");
   grid.innerHTML="";
-
-  shoppingItems.forEach(item=>{
-    const el=document.createElement("button");
-    el.type="button";
-    el.className="item";
-    el.innerHTML=`<span class="emoji">${item.emoji}</span><strong>${item.name}</strong><small>${item.desc}</small>`;
-
-    el.onclick=()=>{
-      if(selectedItems.has(item.id)){
-        selectedItems.delete(item.id);
-        el.classList.remove("selected");
-      }else{
-        selectedItems.add(item.id);
-        el.classList.add("selected");
-      }
-
-      document.getElementById("shoppingFeedback").textContent=
-        "Ausgewählt: "+selectedItems.size+" von 5 Gegenständen.";
-      document.getElementById("shoppingFeedback").className="feedback";
-    };
-
-    grid.appendChild(el);
-  });
-}
-
-function clearShopping(){
-  selectedItems.clear();
-  buildShopping();
-  document.getElementById("shoppingFeedback").textContent="";
-}
-
-function checkShopping(){
-  const correct=["milk","strawberry","flour","battery","tea"];
-  const feedback=document.getElementById("shoppingFeedback");
-
-  if(selectedItems.size!==5){
-    feedback.textContent="Du musst genau fünf Gegenstände auswählen.";
-    feedback.className="feedback bad";
-    return;
+  for(let i=0;i<16;i++){
+    const cell=document.createElement("button");
+    cell.type="button";
+    cell.className="thermal-cell";
+    cell.textContent="❄";
+    cell.onclick=()=>revealCell(i,cell);
+    grid.appendChild(cell);
   }
-
-  if(correct.every(x=>selectedItems.has(x))){
-    feedback.textContent="Richtig! Die fünf Waren stimmen mit der Liste überein. Die Kasse wird freigegeben.";
-    feedback.className="feedback good";
-    setTimeout(()=>showStage("stage2"),1400);
+}
+function revealCell(i,cell){
+  if(inspectedCells.has(i))return;
+  inspectedCells.add(i);
+  cell.classList.add("revealed");
+  if(thermalLetters[i]){
+    cell.textContent="★";
+    cell.classList.add("marked");
   }else{
-    feedback.textContent="Da stimmt etwas nicht. Lies die fünf Beschreibungen noch einmal genau.";
-    feedback.className="feedback bad";
+    cell.textContent="·";
   }
+  document.getElementById("thermalStatus").textContent=
+    inspectedCells.size+" / 16 BEREICHE UNTERSUCHT";
+  clickSound();
 }
-
-function checkReceipt(){
-  const value=document.getElementById("receiptAnswer").value
-    .trim().replace(",",".").replace("€","");
-  const feedback=document.getElementById("receiptFeedback");
-  const amount=Number(value);
-
-  if(!Number.isFinite(amount)){
-    feedback.textContent="Bitte gib einen gültigen Betrag ein.";
-    feedback.className="feedback bad";
-    return;
+function checkThermal(){
+  const answer=document.getElementById("thermalAnswer").value.trim().toUpperCase();
+  const f=document.getElementById("thermalFeedback");
+  if(inspectedCells.size<16){
+    f.textContent="Die Scheibe ist noch nicht vollständig untersucht. Es könnten noch Markierungen verborgen sein.";
+    f.className="feedback bad";errorSound();return;
   }
-
-  if(Math.abs(amount-11.80)<0.001){
-    feedback.textContent="Korrekt! Die Kasse bestätigt den alten Einkauf. Ein Fach öffnet sich.";
-    feedback.className="feedback good";
-    setTimeout(()=>showStage("stage3"),1400);
-  }else{
-    feedback.textContent="Der Betrag stimmt noch nicht. Vergiss weder das Pfand noch den Rabatt.";
-    feedback.className="feedback bad";
-  }
-}
-
-function checkCrates(){
-  const a=document.getElementById("crateA").value;
-  const b=document.getElementById("crateB").value;
-  const c=document.getElementById("crateC").value;
-  const d=document.getElementById("crateD").value;
-  const word=document.getElementById("crateWord").value.trim().toUpperCase();
-  const feedback=document.getElementById("crateFeedback");
-
-  if(!a||!b||!c||!d){
-    feedback.textContent="Ordne zuerst alle vier Kisten einem Lagerplatz zu.";
-    feedback.className="feedback bad";
-    return;
-  }
-
-  if(new Set([a,b,c,d]).size!==4){
-    feedback.textContent="Jeder Lagerplatz darf nur einmal belegt werden.";
-    feedback.className="feedback bad";
-    return;
-  }
-
-  /*
-    Richtige Zuordnung:
-    Platz 1 = B = W
-    Platz 2 = A = E
-    Platz 3 = C = G
-    Platz 4 = D = E
-
-    Daraus entsteht das Wort WEGE.
-  */
-
-  if(a==="2"&&b==="1"&&c==="3"&&d==="4"&&word==="WEGE"){
-    feedback.textContent="Richtig! Die Buchstaben ergeben WEGE. Die Schublade öffnet sich und gibt den nächsten Hinweis frei.";
-    feedback.className="feedback good";
+  if(answer==="MARK"){
+    f.textContent="Die Nachricht stimmt. Das Kühlsystem entriegelt die Tür.";
+    f.className="feedback good";successSound();
     setTimeout(()=>showStage("stage4"),1500);
   }else{
-    feedback.textContent="Noch nicht richtig. Prüfe die Lagerbedingungen und lies die Buchstaben in der Reihenfolge der Plätze 1 bis 4. Das gesuchte Wort beschreibt, was du als Nächstes finden musst.";
-    feedback.className="feedback bad";
+    f.textContent="Die Zeichenfolge stimmt nicht. Prüfe die markierten Felder und ihre Leserichtung.";
+    f.className="feedback bad";errorSound();
   }
 }
 
-const mapLayout=[
-  "S....",
-  ".##..",
-  "...#.",
-  ".#...",
-  "....E"
-];
-
-function buildMap(){
-  const map=document.getElementById("map");
-  map.innerHTML="";
-
-  mapLayout.forEach((row,r)=>{
-    [...row].forEach((value,c)=>{
-      const el=document.createElement("div");
-      el.className="tile";
-      el.dataset.r=r;
-      el.dataset.c=c;
-
-      if(value==="#"){
-        el.classList.add("wall");
-        el.textContent="✕";
-      }else if(value==="S"){
-        el.classList.add("start");
-        el.textContent="🚪";
-      }else if(value==="E"){
-        el.classList.add("finish");
-        el.textContent="🏁";
-      }else{
-        el.textContent="·";
-      }
-
-      el.onclick=()=>selectTile(r,c);
-      map.appendChild(el);
-    });
-  });
+/* -------------------------------------------------------
+   KAPITEL 4: WARENAUFZUG
+------------------------------------------------------- */
+const floorNames={K:"KELLER",E:"ERDGESCHOSS",O:"OBERE ETAGE"};
+function pressFloor(floor){
+  if(liftSequence.length>=3)return;
+  liftSequence.push(floor);
+  document.getElementById("liftDisplay").textContent=liftSequence.map(x=>x==="K"?"B":x==="E"?"0":"1").join("  ");
+  document.getElementById("liftStatus").textContent=
+    liftSequence.map(x=>floorNames[x]).join("  →  ");
+  clickSound();
 }
-
-function selectTile(r,c){
-  if(mapLayout[r][c]==="#")return;
-
-  const key=r+","+c;
-
-  if(selectedPath.includes(key)){
-    const index=selectedPath.indexOf(key);
-    selectedPath=selectedPath.slice(0,index);
+function resetLift(){
+  liftSequence=[];
+  document.getElementById("liftDisplay").textContent="--";
+  document.getElementById("liftStatus").textContent="WÄHLE DIE HALTE IN DER RICHTIGEN REIHENFOLGE";
+  document.getElementById("liftFeedback").textContent="";
+  clickSound();
+}
+function checkLift(){
+  const f=document.getElementById("liftFeedback");
+  if(liftSequence.length!==3){
+    f.textContent="Der Aufzug benötigt drei Halte. Die Steuerung wartet auf die vollständige Eingabe.";
+    f.className="feedback bad";errorSound();return;
+  }
+  if(liftSequence.join("")==="KEO"){
+    f.textContent="Steuerung akzeptiert. Der Aufzug setzt sich in Bewegung.";
+    f.className="feedback good";
+    document.getElementById("liftDisplay").textContent="OK";
+    successSound();
+    setTimeout(()=>showStage("finale"),1700);
   }else{
-    if(selectedPath.length===0){
-      if(r!==0||c!==0)return;
-      selectedPath.push(key);
-    }else{
-      const last=selectedPath[selectedPath.length-1].split(",").map(Number);
-      const distance=Math.abs(last[0]-r)+Math.abs(last[1]-c);
-
-      if(distance!==1)return;
-      if(selectedPath.includes(key))return;
-
-      selectedPath.push(key);
-    }
+    f.textContent="Falsche Haltefolge. Der Aufzug bleibt gesperrt.";
+    f.className="feedback bad";errorSound();
   }
-
-  refreshMap();
-
-  document.getElementById("pathFeedback").textContent=
-    "Wegfelder: "+selectedPath.length;
-  document.getElementById("pathFeedback").className="feedback";
 }
 
-function refreshMap(){
-  document.querySelectorAll(".tile").forEach(el=>{
-    const key=el.dataset.r+","+el.dataset.c;
-    const r=Number(el.dataset.r);
-    const c=Number(el.dataset.c);
+/* -------------------------------------------------------
+   FINALE
+------------------------------------------------------- */
+function checkFinalCode(){
+  const code=["code1","code2","code3","code4"]
+    .map(id=>document.getElementById(id).value.trim()).join("");
+  const f=document.getElementById("finalFeedback");
+  if(!/^\d{4}$/.test(code)){
+    f.textContent="Das Bedienfeld benötigt vier Ziffern.";
+    f.className="feedback bad";errorSound();return;
+  }
+  if(code==="3719"){
+    f.textContent="Zugriff erteilt. Das Archiv wird geöffnet.";
+    f.className="feedback good";successSound();
+    setTimeout(()=>showStage("complete"),1800);
+  }else{
+    f.textContent="Zugriff verweigert. Die Freigabenummer ist nicht korrekt.";
+    f.className="feedback bad";errorSound();
+  }
+}
 
-    el.classList.toggle("path",selectedPath.includes(key));
-
-    if(mapLayout[r][c]==="S")el.textContent="🚪";
-    else if(mapLayout[r][c]==="E")el.textContent="🏁";
-    else if(mapLayout[r][c]==="#")el.textContent="✕";
-    else el.textContent=selectedPath.includes(key)?"●":"·";
+/* Eingabe-Komfort für den finalen Code */
+document.querySelectorAll(".final-code input").forEach((input,index,all)=>{
+  input.addEventListener("input",()=>{
+    input.value=input.value.replace(/\D/g,"").slice(0,1);
+    if(input.value&&all[index+1])all[index+1].focus();
+    clickSound();
   });
-}
-
-function resetPath(){
-  selectedPath=[];
-  refreshMap();
-
-  document.getElementById("pathFeedback").textContent=
-    "Der Weg wurde zurückgesetzt.";
-  document.getElementById("pathFeedback").className="feedback";
-}
-
-function checkPath(){
-  const feedback=document.getElementById("pathFeedback");
-
-  if(selectedPath.length<2){
-    feedback.textContent="Beginne am Eingang und zeichne einen vollständigen Weg bis zum Hinterausgang.";
-    feedback.className="feedback bad";
-    return;
-  }
-
-  if(selectedPath[0]!=="0,0"){
-    feedback.textContent="Der Weg muss am Eingang beginnen.";
-    feedback.className="feedback bad";
-    return;
-  }
-
-  const last=selectedPath[selectedPath.length-1];
-
-  if(last!=="4,4"){
-    feedback.textContent="Du bist noch nicht am Hinterausgang angekommen.";
-    feedback.className="feedback bad";
-    return;
-  }
-
-  const valid=selectedPath.every(key=>{
-    const [r,c]=key.split(",").map(Number);
-    return mapLayout[r][c]!=="#";
+  input.addEventListener("keydown",event=>{
+    if(event.key==="Backspace"&&!input.value&&all[index-1])all[index-1].focus();
   });
+});
 
-  if(!valid){
-    feedback.textContent="Der Weg führt durch eine gesperrte Fläche.";
-    feedback.className="feedback bad";
-    return;
-  }
-
-  feedback.textContent="Der Weg ist frei. Du hast den Hinterausgang erreicht!";
-  feedback.className="feedback good";
-  setTimeout(()=>showStage("finale"),1600);
-}
-
-buildShopping();
-buildMap();
+buildThermal();
 </script>
 </body>
 </html>
