@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCKEDDOORS – Tür 21</title>
+<title>LOCKEDDOORS – Tür 21: Wild West Party</title>
 
 <style>
 :root{
@@ -13,7 +13,6 @@
   --gold2:#ffdc91;
   --bg:#100e0c;
   --panel:#1b1712;
-  --panel2:#282017;
   --text:#f4ead8;
   --muted:#a99b84;
   --green:#77bd7a;
@@ -29,9 +28,7 @@ body{
   font-family:Georgia,"Times New Roman",serif;
 }
 
-button,input{
-  font:inherit;
-}
+button,input{font:inherit}
 
 button{
   cursor:pointer;
@@ -63,9 +60,7 @@ input{
   max-width:440px;
 }
 
-input:focus{
-  outline:2px solid var(--gold);
-}
+input:focus{outline:2px solid var(--gold)}
 
 header{
   height:82px;
@@ -98,10 +93,7 @@ header{
   gap:15px;
 }
 
-.qr{
-  width:51px;
-  height:51px;
-}
+.qr{width:51px;height:51px}
 
 .door-number{
   font-family:Arial,sans-serif;
@@ -116,10 +108,7 @@ header{
   to{text-shadow:0 0 17px #f7c64b,1px 2px 0 #80520c}
 }
 
-.red-strip{
-  height:8px;
-  background:var(--red);
-}
+.red-strip{height:8px;background:var(--red)}
 
 main{
   max-width:1500px;
@@ -151,10 +140,7 @@ h2{
 
 h3{color:var(--gold)}
 
-p{
-  line-height:1.75;
-}
-
+p{line-height:1.75}
 .muted{color:var(--muted)}
 
 .intro{
@@ -167,9 +153,7 @@ p{
   box-shadow:0 15px 50px #0008;
 }
 
-.intro-content{
-  max-width:850px;
-}
+.intro-content{max-width:850px}
 
 .intro-image{
   margin:25px 0;
@@ -188,9 +172,7 @@ p{
   padding:15px 25px;
 }
 
-.primary:hover{
-  background:#e01d42;
-}
+.primary:hover{background:#e01d42}
 
 .room-heading{
   display:flex;
@@ -201,9 +183,7 @@ p{
   margin-bottom:15px;
 }
 
-.room-heading h2{
-  margin:0;
-}
+.room-heading h2{margin:0}
 
 .status{
   font:11px Arial,sans-serif;
@@ -222,7 +202,10 @@ p{
   max-height:820px;
   overflow:hidden;
   border:2px solid #8a6539;
-  background:#1b130e url("Western-Saloon-Party mit Disco-Lichtern.webp") center/100% 100% no-repeat;
+
+  /* KORREKTER DATEINAME */
+  background:#1b130e url("Western-Saloon-Party mit Disco-Lichtern.png") center/100% 100% no-repeat;
+
   box-shadow:0 15px 50px #000b;
 }
 
@@ -259,10 +242,6 @@ p{
   border-color:#81d18b;
   background:#174c2cdd;
   color:#fff;
-}
-
-.hotspot:disabled{
-  opacity:.8;
 }
 
 #barSpot{left:10%;top:55%}
@@ -357,14 +336,6 @@ p{
 }
 
 .panel-head h2{margin:0}
-
-.tag{
-  font:10px Arial,sans-serif;
-  letter-spacing:2px;
-  color:var(--gold);
-  border:1px solid var(--border);
-  padding:8px 11px;
-}
 
 .story{
   color:#e4d4b8;
@@ -475,29 +446,6 @@ p{
   overflow-wrap:anywhere;
 }
 
-.logic-grid{
-  border-collapse:collapse;
-  width:100%;
-  max-width:750px;
-  margin:20px 0;
-}
-
-.logic-grid th,
-.logic-grid td{
-  border:1px solid var(--border);
-  padding:12px;
-  text-align:left;
-}
-
-.logic-grid th{
-  color:var(--gold);
-  background:#2b2117;
-}
-
-.logic-grid tr:nth-child(even){
-  background:#241d16;
-}
-
 .final{
   text-align:center;
   padding:45px 20px;
@@ -510,9 +458,7 @@ p{
   text-shadow:0 0 20px #e8bb64;
 }
 
-.final-icon{
-  font-size:60px;
-}
+.final-icon{font-size:60px}
 
 .music-box{
   max-width:750px;
@@ -526,13 +472,6 @@ p{
 .music-box audio{
   width:100%;
   margin:15px 0;
-}
-
-.music-controls{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
 }
 
 .sound-control{
@@ -594,7 +533,6 @@ footer{
   .station-status{grid-template-columns:repeat(2,1fr)}
   .intro{padding:20px}
   .panel{padding:17px}
-  .logic-grid th,.logic-grid td{padding:8px;font-size:12px}
 }
 </style>
 </head>
@@ -636,7 +574,7 @@ footer{
     <h2>THE LAST SALOON</h2>
 
     <img class="intro-image"
-      src="Western-Saloon-Party mit Disco-Lichtern.webp"
+      src="Western-Saloon-Party mit Disco-Lichtern.png"
       alt="Der Saloon">
 
     <p>
@@ -685,8 +623,6 @@ footer{
 
   <div class="room" id="room">
 
-    <!-- Nur dezente interaktive Markierungen, keine Textfelder im Bild -->
-
     <button class="hotspot" id="barSpot"
       onclick="openPuzzle('bar')" title="Bar untersuchen">♜</button>
 
@@ -705,7 +641,7 @@ footer{
   </div>
 
   <div class="room-hint">
-    UNTERSUCHE DIE GEGENSTÄNDE · DIE REIHENFOLGE IST DIR ÜBERLASSEN
+    UNTERSUCHEN · KOMBINIEREN · RÄTSEL LÖSEN
   </div>
 
   <section class="progress-area">
@@ -718,7 +654,7 @@ footer{
       <div class="progress-fill" id="progressFill"></div>
     </div>
 
-    <div class="station-status" id="stationStatus">
+    <div class="station-status">
       <div class="station-indicator" id="ind-bar">BAR</div>
       <div class="station-indicator" id="ind-sheriff">SHERIFF</div>
       <div class="station-indicator" id="ind-dance">TANZFLÄCHE</div>
@@ -728,7 +664,7 @@ footer{
   </section>
 
 
-  <!-- RÄTSEL 1: BAR -->
+  <!-- BAR -->
 
   <section class="panel hidden" id="puzzle-bar">
 
@@ -761,17 +697,10 @@ footer{
         Trinkgeld: nicht eingetragen<br>
         Offener Betrag: __________
       </p>
-
-      <small>Unterschrift: Der Barkeeper</small>
     </div>
 
-    <p>
-      Auf der Rückseite steht eine zweite Notiz:
-    </p>
-
     <div class="clue">
-      „Die Kasse darf nur geschlossen werden, wenn der offene Betrag
-      stimmt. Addiere zuerst jede Bestellung vollständig.
+      „Addiere zuerst jede Bestellung vollständig.
       Das Trinkgeld gehört nicht zur Rechnung.“
     </div>
 
@@ -793,7 +722,7 @@ footer{
   </section>
 
 
-  <!-- RÄTSEL 2: SHERIFF -->
+  <!-- SHERIFF -->
 
   <section class="panel hidden" id="puzzle-sheriff">
 
@@ -810,15 +739,8 @@ footer{
 
     <div class="paper">
       <h3>SHERIFF'S REPORT</h3>
-      <p>
-        Fünf Gäste kamen nacheinander in den Saloon.
-        Ihre Namen:
-      </p>
+      <p>Die fünf Gäste:</p>
       <strong>NORA · ELI · ROSA · WALT · TOM</strong>
-      <hr>
-      <small>
-        Die Reihenfolge muss anhand der Zeugenaussagen rekonstruiert werden.
-      </small>
     </div>
 
     <h3>Die Zeugenaussagen</h3>
@@ -843,10 +765,7 @@ footer{
       **Aussage 5:** Zwischen Rosa und Walt durfte niemand eintreten.
     </div>
 
-    <p>
-      Bringe alle fünf Personen in die richtige Reihenfolge.
-      Die Namenskarten werden jedes Mal neu angeordnet.
-    </p>
+    <p>Bringe alle fünf Personen in die richtige Reihenfolge.</p>
 
     <div class="option-grid" id="guestChoices"></div>
 
@@ -869,7 +788,7 @@ footer{
   </section>
 
 
-  <!-- RÄTSEL 3: TANZFLÄCHE -->
+  <!-- TANZFLÄCHE -->
 
   <section class="panel hidden" id="puzzle-dance">
 
@@ -880,8 +799,7 @@ footer{
 
     <p class="story">
       Unter der Tanzfläche entdeckst du vier alte Lichtschalter.
-      Sie sind mit Symbolen versehen. Die Steuerung reagiert nicht
-      mehr auf die normale Bedienung.
+      Sie sind mit Symbolen versehen.
     </p>
 
     <div class="paper">
@@ -889,8 +807,7 @@ footer{
 
       <p>
         „Ich habe die Schalter absichtlich verstellt.
-        Die richtige Reihenfolge steht in meinen Aufzeichnungen.
-        Wer nur die Symbole anschaut, wird scheitern.“
+        Die richtige Reihenfolge steht in meinen Aufzeichnungen.“
       </p>
 
       <hr>
@@ -903,8 +820,7 @@ footer{
     </div>
 
     <p>
-      Es gibt vier Schalter. Jeder darf nur einmal gedrückt werden.
-      Finde heraus, in welcher Reihenfolge die Steuerung aktiviert werden muss.
+      Jeder Schalter darf nur einmal gedrückt werden.
     </p>
 
     <div class="option-grid" id="danceChoices">
@@ -932,7 +848,7 @@ footer{
   </section>
 
 
-  <!-- RÄTSEL 4: DJ -->
+  <!-- DJ -->
 
   <section class="panel hidden" id="puzzle-dj">
 
@@ -951,9 +867,7 @@ footer{
     <div class="paper">
       <h3>DJ'S PRIVATE NOTIZEN</h3>
 
-      <p>
-        Die fünf Titel sind:
-      </p>
+      <p>Die fünf Titel sind:</p>
 
       <strong>
         GITARRENABEND<br>
@@ -973,10 +887,7 @@ footer{
       </p>
     </div>
 
-    <p>
-      Wähle die fünf Platten in der richtigen Reihenfolge aus.
-      Du musst alle Hinweise gleichzeitig berücksichtigen.
-    </p>
+    <p>Wähle die fünf Platten in der richtigen Reihenfolge aus.</p>
 
     <div class="option-grid" id="songChoices">
       <button class="option" onclick="chooseSong('sunset',this)">🌅<br>Sonnenuntergang</button>
@@ -1005,7 +916,7 @@ footer{
   </section>
 
 
-  <!-- RÄTSEL 5: TRESOR -->
+  <!-- TRESOR -->
 
   <section class="panel hidden" id="puzzle-safe">
 
@@ -1017,8 +928,7 @@ footer{
     <p class="story">
       Hinter dem DJ-Pult befindet sich ein alter Tresor.
       Fünf Symbole sind auf seiner Oberfläche eingraviert.
-      Ein Zahlenschloss gibt es nicht. Stattdessen verlangt er
-      eine ganz bestimmte Symbolkombination.
+      Ein Zahlenschloss gibt es nicht.
     </p>
 
     <div class="paper">
@@ -1038,10 +948,7 @@ footer{
       </small>
     </div>
 
-    <p>
-      Setze die Symbole in die richtige Reihenfolge.
-      Die Positionen müssen vollständig stimmen.
-    </p>
+    <p>Setze die Symbole in die richtige Reihenfolge.</p>
 
     <div class="option-grid" id="safeChoices">
       <button class="option" onclick="chooseSafe('skull',this)">☠️<br>Totenkopf</button>
@@ -1070,7 +977,7 @@ footer{
   </section>
 
 
-  <!-- FINALE -->
+  <!-- LETZTER SCHRITT -->
 
   <section class="panel hidden" id="finalPanel">
 
@@ -1082,7 +989,7 @@ footer{
     <p>
       Fünf schwere Schlösser haben sich geöffnet.
       Das alte Kontrollsystem läuft wieder.
-      Doch die große Tür ist noch nicht freigegeben.
+      Doch die große Ausgangstür ist noch nicht freigegeben.
     </p>
 
     <div class="clue">
@@ -1105,7 +1012,7 @@ footer{
   </section>
 
 
-  <!-- PARTY FINALE -->
+  <!-- FINALE -->
 
   <section class="panel hidden" id="finale">
 
@@ -1138,7 +1045,9 @@ footer{
 
       <p>John Denver – Take Me Home, Country Roads</p>
 
-      <audio id="countrySong" controls preload="none">
+      <!-- KORREKTER MP3-DATEINAME -->
+
+      <audio id="countrySong" controls preload="metadata">
         <source
           src="John Denver - Take Me Home, Country Roads (Lyrics)-trim.mp3"
           type="audio/mpeg">
@@ -1173,9 +1082,8 @@ footer{
 
 
 <script>
-/* =========================================
-   GRUNDLAGEN
-========================================= */
+
+/* GRUNDLAGEN */
 
 const KEY="LOCKEDDOORS_DOOR21_PROGRESS_V3";
 
@@ -1192,7 +1100,6 @@ let danceOrder=[];
 let songOrder=[];
 let safeOrder=[];
 let finaleStarted=false;
-
 let soundEnabled=true;
 let audioContext=null;
 
@@ -1233,9 +1140,7 @@ const safeNames={
 };
 
 
-/* =========================================
-   SOUND
-========================================= */
+/* SOUND */
 
 function playTone(freq=500,duration=.12,type="sine",volume=.06){
   if(!soundEnabled)return;
@@ -1291,9 +1196,7 @@ function toggleSound(){
 }
 
 
-/* =========================================
-   SPIELSTART UND SPEICHER
-========================================= */
+/* SPIELSTART */
 
 function enterRoom(){
   document.getElementById("intro").classList.add("hidden");
@@ -1306,6 +1209,9 @@ function enterRoom(){
   updateProgress();
   clickSound();
 }
+
+
+/* SPEICHERN */
 
 function save(){
   try{
@@ -1324,9 +1230,7 @@ function load(){
 }
 
 
-/* =========================================
-   FORTSCHRITT
-========================================= */
+/* FORTSCHRITT */
 
 function updateProgress(){
   const count=Object.values(tasks).filter(Boolean).length;
@@ -1348,6 +1252,7 @@ function updateProgress(){
     const indicator=document.getElementById("ind-"+key);
 
     button.classList.toggle("done",tasks[key]);
+
     button.textContent=tasks[key]?"✓":({
       bar:"♜",
       sheriff:"✦",
@@ -1384,9 +1289,7 @@ function updateProgress(){
 }
 
 
-/* =========================================
-   RÄTSEL-NAVIGATION
-========================================= */
+/* NAVIGATION */
 
 function openPuzzle(name){
   closePuzzles();
@@ -1394,7 +1297,6 @@ function openPuzzle(name){
   if(tasks[name]){
     document.getElementById("roomStatus").textContent=
       "DIESE STATION IST BEREITS ERLEDIGT";
-
     return;
   }
 
@@ -1422,9 +1324,7 @@ function closePuzzles(){
 }
 
 
-/* =========================================
-   FEEDBACK UND ABSCHLUSS
-========================================= */
+/* FEEDBACK */
 
 function feedback(id,message,good){
   const el=document.getElementById(id);
@@ -1440,7 +1340,6 @@ function finish(name,message){
   if(tasks[name])return;
 
   tasks[name]=true;
-
   save();
   updateProgress();
 
@@ -1458,9 +1357,7 @@ function finish(name,message){
 }
 
 
-/* =========================================
-   HINWEISE
-========================================= */
+/* HINWEISE */
 
 const hints={
   bar:[
@@ -1499,9 +1396,7 @@ function hint(name,level){
 }
 
 
-/* =========================================
-   BAR
-========================================= */
+/* BAR */
 
 function checkBar(){
   const value=document.getElementById("barAnswer").value
@@ -1520,16 +1415,14 @@ function checkBar(){
   }else{
     feedback(
       "feedback-bar",
-      "Die Rechnung stimmt noch nicht. Kontrolliere jede einzelne Position und beachte, dass das Trinkgeld nicht zur Rechnung gehört.",
+      "Die Rechnung stimmt noch nicht. Kontrolliere jede einzelne Position.",
       false
     );
   }
 }
 
 
-/* =========================================
-   SHERIFF
-========================================= */
+/* SHERIFF */
 
 function shuffle(array){
   const copy=[...array];
@@ -1563,7 +1456,6 @@ function chooseGuest(name,button){
   if(guestOrder.includes(name)||guestOrder.length>=5)return;
 
   guestOrder.push(name);
-
   button.classList.add("used");
 
   document.getElementById("guestSequence").textContent=
@@ -1599,7 +1491,6 @@ function checkGuests(){
 
 function resetGuests(){
   guestOrder=[];
-
   renderGuests();
 
   document.getElementById("guestSequence").textContent=
@@ -1609,15 +1500,12 @@ function resetGuests(){
 }
 
 
-/* =========================================
-   TANZFLÄCHE
-========================================= */
+/* TANZFLÄCHE */
 
 function pressDance(symbol,button){
   if(danceOrder.includes(symbol)||danceOrder.length>=4)return;
 
   danceOrder.push(symbol);
-
   button.classList.add("used");
 
   document.getElementById("danceSequence").textContent=
@@ -1658,9 +1546,7 @@ function resetDance(){
 }
 
 
-/* =========================================
-   DJ-PLAYLIST
-========================================= */
+/* DJ */
 
 function chooseSong(song,button){
   if(songOrder.includes(song)||songOrder.length>=5)return;
@@ -1711,9 +1597,7 @@ function resetSongs(){
 }
 
 
-/* =========================================
-   TRESOR
-========================================= */
+/* TRESOR */
 
 function chooseSafe(symbol,button){
   if(safeOrder.includes(symbol)||safeOrder.length>=5)return;
@@ -1767,9 +1651,7 @@ function resetSafe(){
 }
 
 
-/* =========================================
-   FINALE
-========================================= */
+/* FINALE */
 
 function startParty(){
   if(!Object.values(tasks).every(Boolean)){
@@ -1790,11 +1672,9 @@ function startParty(){
 
   document.getElementById("room").classList.add("party-active");
 
-  document.getElementById("roomStatus").textContent=
-    "THE SALOON IS OPEN";
+  document.getElementById("roomStatus").textContent="THE SALOON IS OPEN";
 
   confetti();
-
   successSound();
 
   document.getElementById("finale").scrollIntoView({
@@ -1802,9 +1682,11 @@ function startParty(){
   });
 
   const song=document.getElementById("countrySong");
-
   song.load();
 }
+
+
+/* KONFETTI */
 
 function confetti(){
   const layer=document.getElementById("confettiLayer");
@@ -1821,16 +1703,13 @@ function confetti(){
     const piece=document.createElement("i");
 
     piece.className="confetti";
-
     piece.style.left=Math.random()*100+"%";
 
     piece.style.background=
       colors[Math.floor(Math.random()*colors.length)];
 
     piece.style.animationDelay=Math.random()*1.5+"s";
-
-    piece.style.animationDuration=
-      (2.5+Math.random()*2)+"s";
+    piece.style.animationDuration=(2.5+Math.random()*2)+"s";
 
     layer.appendChild(piece);
 
@@ -1839,18 +1718,14 @@ function confetti(){
 }
 
 
-/* =========================================
-   WEITER ZU TÜR 22
-========================================= */
+/* WEITER ZU TÜR 22 */
 
 function nextDoor(){
   window.location.href="door22.html";
 }
 
 
-/* =========================================
-   INITIALISIERUNG
-========================================= */
+/* INITIALISIERUNG */
 
 load();
 renderGuests();
