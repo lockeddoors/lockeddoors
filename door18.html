@@ -26,8 +26,6 @@ html,body{
 
 body{overflow-x:hidden}
 
-/* KOPFZEILE */
-
 header{
  height:78px;
  background:#fff;
@@ -85,8 +83,6 @@ header{
  background:#bf1532;
 }
 
-/* SPIEL */
-
 main{
  width:100%;
  min-height:calc(100vh - 85px);
@@ -121,8 +117,6 @@ main{
  object-position:center;
  filter:brightness(.91);
 }
-
-/* STATUS */
 
 .statusbar{
  display:flex;
@@ -164,8 +158,6 @@ main{
  background:var(--gold);
  transition:width .5s;
 }
-
-/* MIKROFON */
 
 .voicebar{
  display:flex;
@@ -222,8 +214,6 @@ main{
  background:#17452e;
  border-color:#53b77c;
 }
-
-/* RÄTSELÜBERSICHT */
 
 .section-title{
  color:#e4bd70;
@@ -296,8 +286,6 @@ main{
 }
 
 .station.done .station-state{color:#71c58e}
-
-/* RÄTSELDETAILS */
 
 .puzzle{
  display:none;
@@ -416,11 +404,7 @@ main{
  margin-top:12px;
 }
 
-.success{
- color:#82d39a;
-}
-
-/* GEGENSTAND */
+.success{color:#82d39a}
 
 .item{
  padding:15px;
@@ -430,8 +414,6 @@ main{
  color:#e9d4a9;
  font-family:Georgia,serif;
 }
-
-/* CODESCHEIBE */
 
 .wheel-link{
  display:inline-flex;
@@ -451,8 +433,6 @@ main{
  filter:brightness(1.3);
  transform:translateY(-2px);
 }
-
-/* ABSCHLUSS */
 
 .final-panel{
  display:none;
@@ -477,8 +457,6 @@ main{
  line-height:1.7;
 }
 
-/* HILFE */
-
 .hint{
  display:none;
  padding:14px;
@@ -499,8 +477,6 @@ footer{
  letter-spacing:1px;
  text-align:center;
 }
-
-/* MOBILE */
 
 @media(max-width:700px){
  header{height:68px;padding:0 12px}
@@ -540,7 +516,6 @@ footer{
 <main>
 <div class="game">
 
- <!-- DAS ORIGINALBILD BLEIBT VOLLSTÄNDIG SICHTBAR -->
  <div class="room-image">
   <img src="Mysteriöse Reise im Lieferwagen.png"
        alt="Innenraum des mysteriösen Lieferwagens">
@@ -556,7 +531,6 @@ footer{
   <div class="progress" id="progressText">0 / 4 Aufgaben gelöst</div>
  </div>
 
- <!-- SPRACHSTEUERUNG -->
  <div class="voicebar">
   <div class="voice-info">
    <div class="mic-icon" id="micIcon">🎙</div>
@@ -606,7 +580,6 @@ footer{
 
  </div>
 
- <!-- PUZZLE 1 -->
  <section class="puzzle visible" id="puzzle1">
   <h2>01 – Die Frachtliste</h2>
 
@@ -654,7 +627,6 @@ footer{
   <button class="secondary" onclick="showHint(1)">Hinweis anfordern</button>
  </section>
 
- <!-- PUZZLE 2 -->
  <section class="puzzle" id="puzzle2">
   <h2>02 – Der Transportkoffer</h2>
 
@@ -701,10 +673,6 @@ footer{
   <button class="secondary" onclick="showHint(2)">Hinweis anfordern</button>
  </section>
 
-</div>
-</main>
-
- <!-- PUZZLE 3 -->
  <section class="puzzle" id="puzzle3">
   <h2>03 – Die Koordinaten</h2>
 
@@ -741,7 +709,6 @@ footer{
   <button class="secondary" onclick="showHint(3)">Hinweis anfordern</button>
  </section>
 
- <!-- PUZZLE 4 -->
  <section class="puzzle" id="puzzle4">
   <h2>04 – Die Codescheibe</h2>
 
@@ -776,7 +743,6 @@ footer{
   <button class="secondary" onclick="showHint(4)">Hinweis anfordern</button>
  </section>
 
- <!-- FINALE -->
  <section class="final-panel" id="finalPanel">
   <h2>Das Signal ist bereit.</h2>
   <p>
@@ -805,8 +771,10 @@ footer{
 
 <script>
 /* --------------------------------
-   SPIELSTATUS
+   SPEICHERUNG UND SPIELSTATUS
 -------------------------------- */
+
+const SAVE_KEY="LOCKEDDOORS_DOOR18_SAVE_V2";
 
 const solved={
  1:false,
@@ -817,6 +785,44 @@ const solved={
 
 let currentPuzzle=1;
 let finalUnlocked=false;
+let redirecting=false;
+
+function saveGame(){
+ const data={
+  solved:solved,
+  currentPuzzle:currentPuzzle,
+  savedAt:Date.now()
+ };
+
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+ }catch(error){
+  console.warn("Spielstand konnte nicht gespeichert werden:",error);
+ }
+}
+
+function loadGame(){
+ try{
+  const raw=localStorage.getItem(SAVE_KEY);
+  if(!raw)return;
+
+  const data=JSON.parse(raw);
+  if(!data||typeof data!=="object")return;
+
+  for(let i=1;i<=4;i++){
+   solved[i]=data.solved?.[i]===true;
+  }
+
+  currentPuzzle=Math.min(4,Math.max(1,Number(data.currentPuzzle)||1));
+
+ }catch(error){
+  console.warn("Spielstand konnte nicht geladen werden:",error);
+ }
+}
+
+/* --------------------------------
+   MUSIK
+-------------------------------- */
 
 const music=document.getElementById("music");
 music.volume=.13;
@@ -891,7 +897,7 @@ function soundEffect(type){
 function openPuzzle(number){
  const station=document.getElementById("station"+number);
 
- if(station.classList.contains("locked")){
+ if(!station||station.classList.contains("locked")){
   soundEffect("error");
   return;
  }
@@ -900,15 +906,18 @@ function openPuzzle(number){
   p.classList.remove("visible");
  });
 
- if(number<=4){
-  document.getElementById("puzzle"+number).classList.add("visible");
+ const puzzle=document.getElementById("puzzle"+number);
+
+ if(puzzle){
+  puzzle.classList.add("visible");
  }
 
  currentPuzzle=number;
+ saveGame();
  soundEffect("click");
 
  setTimeout(()=>{
-  document.getElementById("puzzle"+number)?.scrollIntoView({
+  puzzle?.scrollIntoView({
    behavior:"smooth",
    block:"nearest"
   });
@@ -917,12 +926,14 @@ function openPuzzle(number){
 
 function showHint(number){
  const hint=document.getElementById("hint"+number);
+ if(!hint)return;
+
  hint.classList.toggle("visible");
  soundEffect("click");
 }
 
 /* --------------------------------
-   FORTSCHRITT
+   FORTSCHRITT AKTUALISIEREN
 -------------------------------- */
 
 function updateProgress(){
@@ -953,37 +964,68 @@ function updateProgress(){
   }
  }
 
- if(count===4){
-  finalUnlocked=true;
-  document.getElementById("finalPanel").classList.add("visible");
-  soundEffect("success");
+ finalUnlocked=Object.values(solved).every(Boolean);
+
+ document.getElementById("finalPanel").classList.toggle(
+  "visible",
+  finalUnlocked
+ );
+
+ if(solved[2]){
+  document.getElementById("caseContent").style.display="block";
+ }
+
+ for(let i=1;i<=4;i++){
+  if(solved[i]){
+   const feedback=document.getElementById("feedback"+i);
+   feedback.classList.add("success");
+
+   const messages={
+    1:"Die Reihenfolge stimmt. Der Koffer wurde freigegeben.",
+    2:"Der Koffer öffnet sich.",
+    3:"Zielort bestätigt: BERLIN.",
+    4:"Der vierstellige Code ist korrekt. Das letzte Signal ist freigegeben."
+   };
+
+   feedback.textContent=messages[i];
+  }
  }
 }
 
 /* --------------------------------
-   LÖSUNGEN PRÜFEN
+   ANTWORTEN PRÜFEN
 -------------------------------- */
 
 function normalized(value){
- return value.trim()
+ return String(value||"")
+  .trim()
   .normalize("NFKC")
   .toLocaleUpperCase("de-DE")
   .replace(/\s+/g," ");
 }
 
 function success(number,message){
+ if(solved[number])return;
+
  solved[number]=true;
 
  const feedback=document.getElementById("feedback"+number);
  feedback.textContent=message;
  feedback.classList.add("success");
 
- soundEffect("success");
+ if(number===2){
+  document.getElementById("caseContent").style.display="block";
+ }
+
  updateProgress();
+ saveGame();
+ soundEffect("success");
 
  if(number<4){
   setTimeout(()=>{
-   openPuzzle(number+1);
+   if(solved[number]&& !solved[number+1]){
+    openPuzzle(number+1);
+   }
   },900);
  }
 }
@@ -996,6 +1038,11 @@ function failure(number){
 }
 
 function checkPuzzle(number){
+ if(solved[number]){
+  openPuzzle(number);
+  return;
+ }
+
  const value=normalized(
   document.getElementById("answer"+number).value
  );
@@ -1009,7 +1056,6 @@ function checkPuzzle(number){
  if(number===2){
   if(value==="1348"){
    success(2,"Der Koffer öffnet sich.");
-   document.getElementById("caseContent").style.display="block";
   }else failure(2);
  }
 
@@ -1041,6 +1087,7 @@ document.querySelectorAll(".answer-row input").forEach(input=>{
 
 let recognition=null;
 let micActive=false;
+let restartTimer=null;
 
 const micButton=document.getElementById("micButton");
 const voiceStatus=document.getElementById("voiceStatus");
@@ -1053,19 +1100,28 @@ function setMicStatus(active,text){
  micActive=active;
  voiceStatus.textContent=text;
  micButton.classList.toggle("active",active);
- micButton.textContent=active?"MIKROFON DEAKTIVIEREN":"MIKROFON AKTIVIEREN";
+ micButton.textContent=active
+  ?"MIKROFON DEAKTIVIEREN"
+  :"MIKROFON AKTIVIEREN";
  micIcon.textContent=active?"🎙":"🎤";
 }
 
 function toggleMic(){
  if(!SpeechRecognition){
-  voiceStatus.textContent="Spracherkennung wird in diesem Browser nicht unterstützt.";
+  voiceStatus.textContent=
+   "Spracherkennung wird in diesem Browser nicht unterstützt.";
   return;
  }
 
  if(micActive){
   micActive=false;
-  recognition?.stop();
+  clearTimeout(restartTimer);
+
+  if(recognition){
+   recognition.onend=null;
+   recognition.stop();
+  }
+
   setMicStatus(false,"Mikrofon deaktiviert");
   return;
  }
@@ -1074,37 +1130,51 @@ function toggleMic(){
  recognition.lang="de-DE";
  recognition.continuous=true;
  recognition.interimResults=false;
- recognition.maxAlternatives=3;
+ recognition.maxAlternatives=5;
 
  recognition.onstart=()=>{
   setMicStatus(true,"Mikrofon aktiv – ich höre zu");
  };
 
  recognition.onresult=event=>{
-  const resultEvent=event.results[event.results.length-1];
-  const transcript=normalized(resultEvent[0].transcript)
-   .replace(/[.,!?]/g,"")
-   .replace(/\s+/g," ")
-   .trim();
+  for(let i=event.resultIndex;i<event.results.length;i++){
+   const result=event.results[i];
 
-  handleVoiceCommand(transcript);
+   if(!result.isFinal)continue;
+
+   for(let j=0;j<result.length;j++){
+    const transcript=normalizeVoice(result[j].transcript);
+
+    if(handleVoiceCommand(transcript)){
+     return;
+    }
+   }
+  }
  };
 
  recognition.onerror=event=>{
-  if(event.error==="not-allowed"){
-   setMicStatus(false,"Mikrofonzugriff wurde nicht erlaubt");
-  }else if(event.error==="service-not-allowed"){
-   setMicStatus(false,"Spracherkennung ist nicht verfügbar");
+  if(event.error==="not-allowed"||event.error==="service-not-allowed"){
+   micActive=false;
+   clearTimeout(restartTimer);
+   setMicStatus(false,"Mikrofonzugriff nicht möglich – bitte Berechtigung prüfen");
+  }else if(event.error==="audio-capture"){
+   voiceStatus.textContent="Kein Mikrofon gefunden.";
+  }else if(event.error==="network"){
+   voiceStatus.textContent="Spracherkennung hat ein Netzwerkproblem.";
   }
  };
 
  recognition.onend=()=>{
   if(micActive){
-   setTimeout(()=>{
-    if(micActive){
-     try{recognition.start()}catch(e){}
+   clearTimeout(restartTimer);
+
+   restartTimer=setTimeout(()=>{
+    if(micActive&&recognition){
+     try{
+      recognition.start();
+     }catch(e){}
     }
-   },500);
+   },650);
   }
  };
 
@@ -1113,6 +1183,34 @@ function toggleMic(){
  }catch(e){
   setMicStatus(false,"Mikrofon konnte nicht gestartet werden");
  }
+}
+
+/* --------------------------------
+   SPRACHBEFEHLE NORMALISIEREN
+-------------------------------- */
+
+function normalizeVoice(value){
+ return String(value||"")
+  .normalize("NFKC")
+  .toLocaleUpperCase("de-DE")
+  .replace(/[.,!?;:]/g," ")
+  .replace(/[–—-]/g," ")
+  .replace(/\s+/g," ")
+  .trim();
+}
+
+function isFinalCommand(text){
+ const compact=text.replace(/[^A-Z0-9]/g,"");
+
+ const spokenVariants=[
+  "EINSZWEISECHS",
+  "EINZWEISECHS",
+  "EINSZWOSECHS",
+  "EINZWOSECHS",
+  "EINSZWEISECHS"
+ ];
+
+ return compact==="126"||spokenVariants.includes(compact);
 }
 
 function speak(text){
@@ -1129,49 +1227,157 @@ function speak(text){
  window.speechSynthesis.speak(utterance);
 }
 
+/* --------------------------------
+   ABSCHLUSS UND TÜRWECHSEL
+-------------------------------- */
+
+function finishDoor(){
+ if(!finalUnlocked){
+  speak("Das Signal ist noch gesperrt. Es sind noch nicht alle Aufgaben gelöst.");
+  soundEffect("error");
+  return;
+ }
+
+ if(redirecting)return;
+ redirecting=true;
+
+ saveGame();
+
+ speak("Signal bestätigt. Die Reise wird fortgesetzt.");
+ soundEffect("success");
+
+ setTimeout(()=>{
+  document.body.style.transition="opacity 1.5s";
+  document.body.style.opacity="0";
+
+  setTimeout(()=>{
+   window.location.href="door19.html";
+  },1600);
+ },900);
+}
+
+/* --------------------------------
+   SPRACHBEFEHLE
+-------------------------------- */
+
 function handleVoiceCommand(text){
- console.log("Sprachbefehl:",text);
+ console.log("Sprachbefehl erkannt:",text);
+
+ if(!text)return false;
 
  if(text==="HILFE"||text.includes("HILFE")){
   const hint=document.getElementById("hint"+currentPuzzle);
+
   if(hint){
    hint.classList.add("visible");
    speak("Hier ist ein Hinweis für die aktuelle Aufgabe.");
    soundEffect("click");
   }
-  return;
+
+  return true;
  }
 
- if(text.includes("WO SIND WIR")||text.includes("WO BIN ICH")){
-  speak("Du befindest dich in einem unbekannten Lieferwagen. Die Navigationsdaten sind teilweise beschädigt. Untersuche die Frachtliste und finde heraus, wohin die Reise führt.");
-  return;
+ if(
+  text.includes("WO SIND WIR")||
+  text.includes("WO BIN ICH")
+ ){
+  speak(
+   "Du befindest dich in einem unbekannten Lieferwagen. "+
+   "Die Navigationsdaten sind teilweise beschädigt. "+
+   "Untersuche die Frachtliste und finde heraus, wohin die Reise führt."
+  );
+
+  return true;
  }
 
- const is126=
-  text.includes("1 2 6")||
-  text.includes("126")||
-  text.includes("EINS ZWEI SECHS")||
-  text.includes("EIN ZWEI SECHS");
-
- if(is126){
+ if(isFinalCommand(text)){
   if(finalUnlocked){
-   speak("Signal bestätigt. Die Reise wird fortgesetzt.");
-   soundEffect("success");
-
-   setTimeout(()=>{
-    document.body.style.transition="opacity 1.5s";
-    document.body.style.opacity="0";
-
-    setTimeout(()=>{
-     window.location.href="door19.html";
-    },1600);
-   },900);
+   finishDoor();
   }else{
-   speak("Das Signal ist noch gesperrt. Es sind noch nicht alle Aufgaben gelöst.");
+   const count=Object.values(solved).filter(Boolean).length;
+
+   speak(
+    "Das Signal ist noch gesperrt. "+
+    "Du hast "+count+" von vier Aufgaben gelöst."
+   );
+
    soundEffect("error");
   }
+
+  return true;
  }
+
+ return false;
 }
+
+/* --------------------------------
+   SPIELSTAND WIEDERHERSTELLEN
+-------------------------------- */
+
+function restoreGame(){
+ loadGame();
+
+ updateProgress();
+
+ let visiblePuzzle=currentPuzzle;
+
+ // Bei einem vollständig abgeschlossenen Spiel das Finale zeigen.
+ if(finalUnlocked){
+  document.querySelectorAll(".puzzle").forEach(p=>{
+   p.classList.remove("visible");
+  });
+
+  document.getElementById("finalPanel").classList.add("visible");
+  return;
+ }
+
+ // Falls die gespeicherte Station noch gesperrt ist,
+ // wird automatisch die nächste freigeschaltete Station geöffnet.
+ if(
+  visiblePuzzle>1&&
+  !solved[visiblePuzzle-1]&&
+  !solved[visiblePuzzle]
+ ){
+  visiblePuzzle=1;
+
+  for(let i=1;i<=4;i++){
+   if(i===1||solved[i-1]){
+    visiblePuzzle=i;
+   }
+  }
+ }
+
+ document.querySelectorAll(".puzzle").forEach(p=>{
+  p.classList.remove("visible");
+ });
+
+ const puzzle=document.getElementById("puzzle"+visiblePuzzle);
+
+ if(puzzle){
+  puzzle.classList.add("visible");
+ }
+
+ currentPuzzle=visiblePuzzle;
+ saveGame();
+}
+
+/* --------------------------------
+   SPEICHERN BEIM VERLASSEN
+-------------------------------- */
+
+window.addEventListener("pagehide",saveGame);
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="hidden"){
+  saveGame();
+ }
+});
+
+/* --------------------------------
+   START
+-------------------------------- */
+
+restoreGame();
 </script>
 
 </body>
