@@ -1,0 +1,760 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 21: Wild West Party</title>
+<style>
+:root{
+  --red:#bf1532;
+  --gold:#f5c45b;
+  --cream:#fff0d1;
+  --dark:#1c120d;
+  --panel:rgba(29,17,11,.94);
+  --green:#77d17b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#160e09;
+  color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
+  min-height:100vh;
+}
+button,input,select{font:inherit}
+button{
+  cursor:pointer;
+  border:1px solid #d6a64c;
+  background:linear-gradient(180deg,#8e4e21,#51280f);
+  color:#fff1cf;
+  padding:12px 18px;
+  border-radius:7px;
+  font-weight:bold;
+  transition:.2s;
+}
+button:hover{filter:brightness(1.25);transform:translateY(-2px)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+input,select{
+  background:#160e09;
+  color:#ffe9bd;
+  border:1px solid #b9853d;
+  border-radius:6px;
+  padding:12px;
+  max-width:100%;
+}
+input:focus,select:focus{outline:2px solid var(--gold)}
+header{
+  background:#fff;
+  color:#222;
+  min-height:83px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 20px;
+  gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-family:Arial,sans-serif;font-weight:900}
+.brand img{width:62px;height:62px;object-fit:contain}
+.brand span{font-size:21px;letter-spacing:1px}
+.header-right{display:flex;align-items:center;gap:14px}
+.qr{width:55px;height:55px;object-fit:contain}
+.door-number{
+  color:#d5a12d;
+  font-family:Arial,sans-serif;
+  font-size:42px;
+  font-weight:900;
+  text-shadow:1px 2px 0 #80520c;
+  animation:numberGlow 2s infinite alternate;
+}
+@keyframes numberGlow{to{text-shadow:0 0 15px #f7c64b,1px 2px 0 #80520c}}
+.red-strip{height:8px;background:var(--red)}
+.page{max-width:1450px;margin:auto;padding:20px}
+h1,h2,h3{color:#ffd27b}
+h1{font-size:clamp(28px,5vw,48px);margin:8px 0}
+h2{font-size:27px}
+.subtitle{color:#e2c39a}
+.room{
+  position:relative;
+  min-height:690px;
+  border:3px solid #8a5929;
+  border-radius:12px;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.35)),
+    url("wild-west-party-room.png") center center/cover no-repeat;
+  box-shadow:0 12px 45px #000b;
+}
+.room::after{
+  content:"";
+  position:absolute;inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 35%,transparent 65%,rgba(0,0,0,.2));
+}
+.room-top{
+  position:relative;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:18px;gap:10px;flex-wrap:wrap;
+}
+.room-title{
+  background:rgba(20,10,5,.82);
+  border:1px solid #d8a54b;
+  padding:10px 15px;border-radius:8px;
+  font-size:20px;font-weight:bold;
+}
+.sound-status{
+  background:#1b100bcc;
+  border:1px solid #e6bd65;
+  border-radius:8px;padding:9px 12px;
+  font-family:Arial,sans-serif;font-size:12px;
+}
+.hotspot{
+  position:absolute;z-index:3;
+  border:2px solid #f4cb70;
+  background:rgba(40,20,7,.78);
+  color:#fff1c9;
+  padding:12px 16px;
+  border-radius:9px;
+  box-shadow:0 0 18px #f2b94b66;
+  min-width:125px;
+  text-align:center;
+}
+.hotspot:hover{background:#7b421b}
+.hotspot small{display:block;font-size:11px;color:#ffe0a2;margin-top:4px}
+#spotBar{left:3%;bottom:20%;transform:rotate(-2deg)}
+#spotSheriff{left:4%;top:36%}
+#spotDance{left:42%;bottom:8%}
+#spotDJ{right:26%;top:38%}
+#spotSafe{right:4%;bottom:22%}
+#spotExit{right:4%;top:10%}
+.room-hint{
+  position:absolute;z-index:3;bottom:15px;left:50%;
+  transform:translateX(-50%);
+  background:#170d09e8;padding:10px 15px;
+  border:1px solid #d7a94f;border-radius:8px;
+  width:max-content;max-width:90%;text-align:center;
+}
+.panel{
+  background:var(--panel);
+  border:1px solid #9a6a35;
+  border-radius:12px;
+  padding:22px;
+  margin:18px 0;
+  box-shadow:0 8px 30px #0008;
+}
+.hidden{display:none!important}
+.panel p{line-height:1.65}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{
+  display:inline-block;padding:5px 9px;border-radius:20px;
+  background:#613716;color:#ffe1a0;font-size:12px;
+}
+.progress-wrap{height:10px;background:#382317;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress{height:100%;width:0;background:linear-gradient(90deg,#d18b32,#ffe08a);transition:.5s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.clue{
+  background:#382316;border:1px solid #8e6034;border-radius:8px;
+  padding:13px;line-height:1.5;
+}
+.clue strong{color:#ffcf70}
+.feedback{margin-top:14px;padding:12px;border-radius:7px;display:none}
+.feedback.good{display:block;background:#193b20;border:1px solid #6dc27b}
+.feedback.bad{display:block;background:#481b1b;border:1px solid #dc7777}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+hr{border:0;border-top:1px solid #76502d;margin:20px 0}
+.option-list{display:grid;gap:9px}
+.option{
+  text-align:left;background:#352116;border:1px solid #80562e;
+  padding:13px;border-radius:7px;
+}
+.option.selected{border:2px solid #f5ca67;background:#63401f}
+.option.correct{border-color:#76d17b}
+.guest-table,.receipt{
+  width:100%;border-collapse:collapse;margin:15px 0;
+}
+.guest-table td,.guest-table th,.receipt td{
+  padding:11px;border-bottom:1px solid #69482b;text-align:left;
+}
+.guest-table th{color:#ffd27b}
+.receipt td:last-child{text-align:right}
+.letter-board{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+}
+.letter-tile{
+  min-height:65px;font-size:25px;
+  background:#432716;border:2px solid #aa7839;
+}
+.letter-tile.picked{background:#886025;border-color:#ffe08b}
+.dance-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:500px}
+.dance-pad{
+  aspect-ratio:1;background:#25182b;border:2px solid #9a6cc2;
+  font-size:28px;border-radius:12px;
+}
+.dance-pad.lit{background:#d39c37;box-shadow:0 0 30px #ffc84e;color:#211307}
+.dance-pad.pressed{background:#3d7848;border-color:#8af59b}
+.status-line{color:#d7b986;font-size:14px}
+.music-box{
+  border:1px solid #a87b3b;background:#21150e;padding:15px;border-radius:9px;
+}
+#confetti{
+  pointer-events:none;position:fixed;inset:0;z-index:100;overflow:hidden;
+}
+.confetti-piece{
+  position:absolute;top:-20px;width:9px;height:15px;
+  animation:fall 3.2s linear forwards;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(760deg)}}
+.party-mode .room{animation:partyGlow 1.5s infinite alternate}
+@keyframes partyGlow{from{box-shadow:0 0 18px #f4bc4b}to{box-shadow:0 0 55px #b34eff}}
+.party-mode .room::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,#9a4eff22 50%,transparent 65%);
+  animation:laser 2s infinite linear;
+}
+@keyframes laser{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.final-banner{
+  text-align:center;padding:35px 15px;
+  background:linear-gradient(135deg,#47270e,#1b110b);
+  border:2px solid #e4b54e;border-radius:12px;
+}
+.final-banner h2{font-size:clamp(28px,5vw,48px)}
+.footer{text-align:center;color:#a98d6a;font-size:12px;padding:20px}
+@media(max-width:700px){
+  .page{padding:10px}
+  .room{min-height:690px;background-position:55% center}
+  .hotspot{min-width:100px;padding:9px 8px;font-size:13px}
+  #spotBar{left:2%;bottom:20%}
+  #spotSheriff{left:2%;top:34%}
+  #spotDance{left:35%;bottom:6%}
+  #spotDJ{right:22%;top:39%}
+  #spotSafe{right:2%;bottom:22%}
+  #spotExit{right:2%;top:10%}
+  .grid{grid-template-columns:1fr}
+  .door-number{font-size:32px}
+  .brand span{font-size:15px}
+  .brand img{width:48px;height:48px}
+  .qr{width:43px;height:43px}
+  .room-title{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images.png" alt="LOCKEDDOORS Logo">
+    <span>LOCKEDDOORS</span>
+  </div>
+  <div class="header-right">
+    <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html" alt="Tipps QR-Code">
+    <div class="door-number">21</div>
+  </div>
+</header>
+<div class="red-strip"></div>
+
+<div class="page">
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <span class="tag">TÜR 21 · DAS WESTERN-SPECIAL</span>
+        <h1>WILD WEST PARTY</h1>
+        <div class="subtitle">Staubige Stiefel. Laute Musik. Ein Saloon voller Geheimnisse.</div>
+      </div>
+      <div class="tag" id="progressLabel">0 von 5 Aufgaben erledigt</div>
+    </div>
+    <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+    <p>
+      Du hast den verlassenen Supermarkt hinter dir gelassen. Ein schmaler Weg führt
+      durch die Dunkelheit. Am Ende steht ein altes Holzgebäude. Über der Tür hängt
+      ein Schild: <strong>THE LAST SALOON</strong>.
+    </p>
+    <p>
+      Von drinnen dröhnt Country-Musik. Bunte Lichter flackern durch die Fenster.
+      Als du eintrittst, stehst du in einer völlig anderen Welt: eine Western-Party.
+      Doch irgendetwas stimmt nicht. Die Party läuft, aber der Ausgang ist verriegelt.
+    </p>
+    <p><strong>Finde heraus, was hier passiert ist – und bring die Party wieder richtig in Gang.</strong></p>
+    <button onclick="enterRoom()">SALoon betreten</button>
+  </div>
+
+  <div id="gameArea" class="hidden">
+    <div class="room" id="mainRoom">
+      <div class="room-top">
+        <div class="room-title">🤠 THE LAST SALOON</div>
+        <div class="sound-status" id="roomStatus">PARTY: WARTET AUF DICH</div>
+      </div>
+
+      <button class="hotspot" id="spotSheriff" onclick="openPuzzle('sheriff')">
+        ⭐ SHERIFF-BÜRO
+        <small>Die Gästeliste</small>
+      </button>
+      <button class="hotspot" id="spotBar" onclick="openPuzzle('bar')">
+        🥤 SALOON-BAR
+        <small>Die letzte Bestellung</small>
+      </button>
+      <button class="hotspot" id="spotDance" onclick="openPuzzle('dance')">
+        💃 TANZFLÄCHE
+        <small>Das Lichtmuster</small>
+      </button>
+      <button class="hotspot" id="spotDJ" onclick="openPuzzle('dj')">
+        🎸 DJ-PULT
+        <small>Die Playlist</small>
+      </button>
+      <button class="hotspot" id="spotSafe" onclick="openPuzzle('safe')">
+        🔐 ALTER TRESOR
+        <small>Die Schatzkiste</small>
+      </button>
+      <button class="hotspot" id="spotExit" onclick="openExit()">
+        🚪 AUSGANG
+        <small>Verschlossen</small>
+      </button>
+
+      <div class="room-hint" id="roomHint">Untersuche die verschiedenen Bereiche des Saloons.</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Dein Fortschritt</h2>
+        <span class="tag" id="taskCount">0 / 5</span>
+      </div>
+      <div class="grid">
+        <div class="clue" id="taskSheriff">⭐ Sheriff-Büro – <strong>offen</strong></div>
+        <div class="clue" id="taskBar">🥤 Saloon-Bar – <strong>offen</strong></div>
+        <div class="clue" id="taskDance">💃 Tanzfläche – <strong>offen</strong></div>
+        <div class="clue" id="taskDJ">🎸 DJ-Pult – <strong>offen</strong></div>
+        <div class="clue" id="taskSafe">🔐 Tresor – <strong>offen</strong></div>
+      </div>
+    </div>
+
+    <section class="panel hidden" id="puzzle-sheriff">
+      <div class="panel-head">
+        <h2>⭐ Das Sheriff-Büro</h2><span class="tag">RÄTSEL 1</span>
+      </div>
+      <p>
+        Auf dem Schreibtisch liegt eine Gästeliste. Der Sheriff hat vier Gäste
+        nach ihrer Ankunft sortiert. Daneben liegen seine Notizen.
+        Finde heraus, in welcher Reihenfolge die vier Personen angekommen sind.
+      </p>
+      <table class="guest-table">
+        <tr><th>Name</th><th>Notiz</th></tr>
+        <tr><td>MAYA</td><td>Trug einen roten Schal.</td></tr>
+        <tr><td>BEN</td><td>Kam direkt nach Leo.</td></tr>
+        <tr><td>LEO</td><td>War nicht der Erste und nicht der Letzte.</td></tr>
+        <tr><td>JUNE</td><td>Kam vor Maya.</td></tr>
+      </table>
+      <div class="clue">
+        <strong>Zusätzliche Notizen des Sheriffs:</strong><br>
+        1. June kam als Erste.<br>
+        2. Leo kam unmittelbar vor Ben.<br>
+        3. Maya kam nach Ben.
+      </div>
+      <p>Trage die Namen in der richtigen Reihenfolge ein, getrennt durch Kommas.</p>
+      <input id="guestAnswer" placeholder="z. B. JUNE, LEO, BEN, MAYA" style="width:100%">
+      <div class="action-row">
+        <button onclick="checkSheriff()">GÄSTELISTE BESTÄTIGEN</button>
+        <button onclick="showHint('sheriff')">Hinweis</button>
+        <button onclick="closePuzzles()">Zurück zum Raum</button>
+      </div>
+      <div class="feedback" id="sheriffFeedback"></div>
+    </section>
+
+    <section class="panel hidden" id="puzzle-bar">
+      <div class="panel-head">
+        <h2>🥤 Die letzte Bestellung</h2><span class="tag">RÄTSEL 2</span>
+      </div>
+      <p>
+        Hinter der Bar liegt ein zerknitterter Bestellzettel.
+        Die Getränke wurden für die Party vorbereitet. Der Barkeeper hat
+        die Preise notiert, aber die Rechnung ist verschwunden.
+      </p>
+      <table class="receipt">
+        <tr><td>3 × Zitronenlimonade</td><td>1,50 € pro Stück</td></tr>
+        <tr><td>2 × Apfelsaft</td><td>2,00 € pro Stück</td></tr>
+        <tr><td>1 × Eistee</td><td>2,50 €</td></tr>
+        <tr><td>1 × Wasser</td><td>1,00 €</td></tr>
+      </table>
+      <div class="clue">
+        Auf der Rückseite steht:<br>
+        <strong>„Der Sheriff hat bereits 2 Euro bezahlt. Was bleibt noch offen?“</strong>
+      </div>
+      <p>Berechne den offenen Betrag in Euro. Schreibe zwei Nachkommastellen.</p>
+      <input id="barAnswer" placeholder="z. B. 10,50">
+      <div class="action-row">
+        <button onclick="checkBar()">RECHNUNG ABSCHLIESSEN</button>
+        <button onclick="showHint('bar')">Hinweis</button>
+        <button onclick="closePuzzles()">Zurück zum Raum</button>
+      </div>
+      <div class="feedback" id="barFeedback"></div>
+    </section>
+
+    <section class="panel hidden" id="puzzle-dance">
+      <div class="panel-head">
+        <h2>💃 Die Tanzfläche</h2><span class="tag">RÄTSEL 3</span>
+      </div>
+      <p>
+        Auf dem Boden sind vier farbige Lichtfelder eingelassen.
+        Der alte Lichtcomputer hat eine Nachricht hinterlassen:
+      </p>
+      <div class="clue">
+        <strong>„Erst leuchtet die Sonne, dann der Himmel. Danach kommt das Feuer
+        und zuletzt das Gras.“</strong>
+      </div>
+      <p>Drücke die Lichtfelder in genau dieser Reihenfolge.</p>
+      <div class="dance-grid">
+        <button class="dance-pad" id="padGold" onclick="pressPad('gold')" aria-label="Gold">☀️</button>
+        <button class="dance-pad" id="padBlue" onclick="pressPad('blue')" aria-label="Blau">🌌</button>
+        <button class="dance-pad" id="padRed" onclick="pressPad('red')" aria-label="Rot">🔥</button>
+        <button class="dance-pad" id="padGreen" onclick="pressPad('green')" aria-label="Grün">🌵</button>
+      </div>
+      <p class="status-line" id="danceStatus">Noch kein Lichtfeld gedrückt.</p>
+      <div class="action-row">
+        <button onclick="resetDance()">SEQUENZ ZURÜCKSETZEN</button>
+        <button onclick="showHint('dance')">Hinweis</button>
+        <button onclick="closePuzzles()">Zurück zum Raum</button>
+      </div>
+      <div class="feedback" id="danceFeedback"></div>
+    </section>
+
+    <section class="panel hidden" id="puzzle-dj">
+      <div class="panel-head">
+        <h2>🎸 Das DJ-Pult</h2><span class="tag">RÄTSEL 4</span>
+      </div>
+      <p>
+        Der DJ hat seine Playlist durcheinandergebracht. Vier Songkarten liegen
+        auf dem Pult. Die Reihenfolge muss stimmen, damit die Anlage den
+        Hauptsong freigibt.
+      </p>
+      <div class="clue">
+        <strong>Die Hinweise:</strong><br>
+        • Der Song mit der Gitarre kommt zuerst.<br>
+        • Der Song mit dem Zug kommt direkt nach dem Gitarrensong.<br>
+        • Der Song mit dem Sonnenuntergang kommt zuletzt.<br>
+        • Der Song mit dem Lagerfeuer steht vor dem Sonnenuntergang.
+      </div>
+      <p>Wähle die Songs in der richtigen Reihenfolge aus.</p>
+      <div class="option-list" id="songOptions">
+        <button class="option" onclick="chooseSong('sunset',this)">🌅 Sonnenuntergang</button>
+        <button class="option" onclick="chooseSong('train',this)">🚂 Zugfahrt</button>
+        <button class="option" onclick="chooseSong('guitar',this)">🎸 Gitarrenabend</button>
+        <button class="option" onclick="chooseSong('fire',this)">🔥 Lagerfeuer</button>
+      </div>
+      <p class="status-line" id="songSequence">Ausgewählt: noch nichts</p>
+      <div class="action-row">
+        <button onclick="checkSongs()">PLAYLIST PRÜFEN</button>
+        <button onclick="resetSongs()">NEU SORTIEREN</button>
+        <button onclick="showHint('dj')">Hinweis</button>
+        <button onclick="closePuzzles()">Zurück zum Raum</button>
+      </div>
+      <div class="feedback" id="djFeedback"></div>
+    </section>
+
+    <section class="panel hidden" id="puzzle-safe">
+      <div class="panel-head">
+        <h2>🔐 Der alte Tresor</h2><span class="tag">RÄTSEL 5</span>
+      </div>
+      <p>
+        Der Tresor steht hinter der Tanzfläche. Auf seiner Tür sind vier
+        Symbole eingraviert: ein Stern, ein Stiefel, ein Kaktus und ein Hut.
+        Daneben liegt eine kleine Karte.
+      </p>
+      <div class="clue">
+        <strong>Die Karte des Sheriffs:</strong><br>
+        „Der Stern steht an erster Stelle.<br>
+        Der Kaktus steht direkt hinter dem Stern.<br>
+        Der Hut kommt vor dem Stiefel.<br>
+        Der Stiefel steht an letzter Stelle.“
+      </div>
+      <p>Wähle die Symbole in der richtigen Reihenfolge aus.</p>
+      <div class="letter-board" id="safeBoard">
+        <button class="letter-tile" onclick="chooseSafe('⭐',this)">⭐</button>
+        <button class="letter-tile" onclick="chooseSafe('👢',this)">👢</button>
+        <button class="letter-tile" onclick="chooseSafe('🌵',this)">🌵</button>
+        <button class="letter-tile" onclick="chooseSafe('🤠',this)">🤠</button>
+      </div>
+      <p class="status-line" id="safeSequence">Deine Reihenfolge: noch leer</p>
+      <div class="action-row">
+        <button onclick="checkSafe()">TRESOR ÖFFNEN</button>
+        <button onclick="resetSafe()">ZURÜCKSETZEN</button>
+        <button onclick="showHint('safe')">Hinweis</button>
+        <button onclick="closePuzzles()">Zurück zum Raum</button>
+      </div>
+      <div class="feedback" id="safeFeedback"></div>
+    </section>
+
+    <section class="panel hidden" id="exitPanel">
+      <div class="panel-head">
+        <h2>🚪 Der Ausgang</h2><span class="tag">DAS FINALE</span></div>
+      <p>
+        Du gehst zur großen Saloon-Tür. Das Schloss leuchtet auf.
+        Die fünf Bereiche wurden untersucht. Jetzt fehlt nur noch die
+        Aktivierung des Party-Systems.
+      </p>
+      <div class="clue">
+        <strong>Auf dem Bedienfeld steht:</strong><br>
+        „Ein echter Saloon wird nicht durch Stille eröffnet.
+        Erst wenn alle fünf Zeichen leuchten, beginnt die letzte Runde.“
+      </div>
+      <div class="grid" id="finalChecks">
+        <div class="clue">⭐ Sheriff: <span id="finalSheriff">OFFEN</span></div>
+        <div class="clue">🥤 Bar: <span id="finalBar">OFFEN</span></div>
+        <div class="clue">💃 Tanzfläche: <span id="finalDance">OFFEN</span></div>
+        <div class="clue">🎸 DJ-Pult: <span id="finalDJ">OFFEN</span></div>
+        <div class="clue">🔐 Tresor: <span id="finalSafe">OFFEN</span></div>
+      </div>
+      <div class="action-row">
+        <button onclick="startFinale()" id="finalButton">PARTY-SYSTEM STARTEN</button>
+        <button onclick="closePuzzles()">Zurück zum Raum</button>
+      </div>
+      <div class="feedback" id="exitFeedback"></div>
+    </section>
+
+    <section class="panel hidden" id="finale">
+      <div class="final-banner">
+        <div style="font-size:55px">🤠 🌵 🎸</div>
+        <h2>WELCOME TO THE WILD WEST!</h2>
+        <p>Die Anlage läuft. Die Lichter sind an. Der Saloon lebt wieder!</p>
+        <p><strong>Du hast Tür 21 geschafft.</strong></p>
+      </div>
+      <div class="music-box">
+        <h3>🎵 Der letzte Song des Saloons</h3>
+        <p>John Denver – Take Me Home, Country Roads</p>
+        <audio id="countrySong" controls preload="none" style="width:100%">
+          <source src="John Denver - Take Me Home, Country Roads (Lyrics)-trim.mp3" type="audio/mpeg">
+          Dein Browser unterstützt dieses Audio nicht.
+        </audio>
+        <p class="status-line">Der Song startet nicht automatisch. Drücke auf Play, wenn du bereit bist.</p>
+      </div>
+      <div class="action-row" style="justify-content:center">
+        <button onclick="launchConfetti()">🎉 NOCH MEHR KONFETTI</button>
+        <button onclick="goNext()">WEITER ZU TÜR 22 →</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="confetti"></div>
+<div class="footer">LOCKEDDOORS · TÜR 21 · WILD WEST PARTY</div>
+
+<script>
+const STORAGE_KEY="LOCKEDDOORS_DOOR21_PROGRESS_V1";
+const completed={
+  sheriff:false,
+  bar:false,
+  dance:false,
+  dj:false,
+  safe:false
+};
+let danceSequence=[];
+let songSequence=[];
+let safeSequence=[];
+let currentHint={};
+let roomEntered=false;
+let finaleStarted=false;
+
+function saveProgress(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(completed))}catch(e){}
+}
+function loadProgress(){
+  try{
+    const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+    Object.keys(completed).forEach(k=>completed[k]=data[k]===true);
+  }catch(e){}
+}
+function enterRoom(){
+  roomEntered=true;
+  document.getElementById("gameArea").classList.remove("hidden");
+  document.getElementById("roomHint").textContent="Klicke auf die verschiedenen Bereiche, um sie zu untersuchen.";
+  updateProgress();
+  document.getElementById("gameArea").scrollIntoView({behavior:"smooth"});
+}
+function openPuzzle(name){
+  if(!roomEntered)enterRoom();
+  closePuzzles();
+  if(name==="sheriff"&&completed.sheriff)return showAlreadyDone("Die Gästeliste ist bereits bestätigt.");
+  if(name==="bar"&&completed.bar)return showAlreadyDone("Die Bestellung ist bereits abgerechnet.");
+  if(name==="dance"&&completed.dance)return showAlreadyDone("Die Tanzfläche ist bereits aktiviert.");
+  if(name==="dj"&&completed.dj)return showAlreadyDone("Die Playlist ist bereits korrekt sortiert.");
+  if(name==="safe"&&completed.safe)return showAlreadyDone("Der Tresor ist bereits geöffnet.");
+  document.getElementById("puzzle-"+name).classList.remove("hidden");
+  document.getElementById("puzzle-"+name).scrollIntoView({behavior:"smooth",block:"start"});
+}
+function showAlreadyDone(message){
+  document.getElementById("roomHint").textContent=message;
+}
+function closePuzzles(){
+  ["sheriff","bar","dance","dj","safe"].forEach(n=>{
+    document.getElementById("puzzle-"+n).classList.add("hidden");
+  });
+  document.getElementById("exitPanel").classList.add("hidden");
+}
+function openExit(){
+  closePuzzles();
+  document.getElementById("exitPanel").classList.remove("hidden");
+  updateProgress();
+  document.getElementById("exitPanel").scrollIntoView({behavior:"smooth"});
+}
+function feedback(id,message,good){
+  const el=document.getElementById(id);
+  el.textContent=message;
+  el.className="feedback "+(good?"good":"bad");
+}
+function finishTask(key,message){
+  completed[key]=true;
+  saveProgress();
+  updateProgress();
+  const labels={
+    sheriff:"taskSheriff",bar:"taskBar",dance:"taskDance",dj:"taskDJ",safe:"taskSafe"
+  };
+  document.getElementById(labels[key]).innerHTML=
+    document.getElementById(labels[key]).innerHTML.replace("<strong>offen</strong>","<strong style='color:#8ee69a'>ERLEDIGT ✓</strong>");
+  document.getElementById("roomHint").textContent=message;
+}
+function updateProgress(){
+  const count=Object.values(completed).filter(Boolean).length;
+  document.getElementById("progressLabel").textContent=count+" von 5 Aufgaben erledigt";
+  document.getElementById("progressBar").style.width=(count/5*100)+"%";
+  document.getElementById("taskCount").textContent=count+" / 5";
+  const ids={sheriff:"finalSheriff",bar:"finalBar",dance:"finalDance",dj:"finalDJ",safe:"finalSafe"};
+  Object.keys(ids).forEach(k=>{
+    document.getElementById(ids[k]).textContent=completed[k]?"ERLEDIGT ✓":"OFFEN";
+    document.getElementById(ids[k]).style.color=completed[k]?"#8ee69a":"#ffb0a0";
+  });
+}
+function checkSheriff(){
+  const answer=document.getElementById("guestAnswer").value
+    .toUpperCase().replace(/\s/g,"").replace(/;/g,",");
+  if(answer==="JUNE,LEO,BEN,MAYA"){
+    feedback("sheriffFeedback","Richtig! June kam zuerst, danach Leo, Ben und zuletzt Maya. Der Sheriff setzt seinen Stempel auf die Gästeliste.",true);
+    finishTask("sheriff","Der Sheriff hat die Gästeliste bestätigt.");
+  }else{
+    feedback("sheriffFeedback","Das stimmt noch nicht. Prüfe besonders den Hinweis, wer unmittelbar vor Ben angekommen ist.",false);
+  }
+}
+function checkBar(){
+  const raw=document.getElementById("barAnswer").value.trim().replace(",",".");
+  const value=Number(raw);
+  if(Number.isFinite(value)&&Math.abs(value-9)<0.001){
+    feedback("barFeedback","Genau! Die Bestellung kostet 11,00 €. Der Sheriff hat 2,00 € bezahlt. Offen sind 9,00 €. Die Kasse springt auf.",true);
+    finishTask("bar","Die Kasse ist abgerechnet.");
+  }else{
+    feedback("barFeedback","Noch nicht richtig. Addiere zuerst alle Getränke und ziehe anschließend die bereits bezahlten 2 Euro ab.",false);
+  }
+}
+const correctDance=["gold","blue","red","green"];
+function pressPad(color){
+  if(completed.dance)return;
+  danceSequence.push(color);
+  const pad=document.getElementById("pad"+color.charAt(0).toUpperCase()+color.slice(1));
+  pad.classList.add("pressed");
+  document.getElementById("danceStatus").textContent=
+    "Gedrückt: "+danceSequence.map(c=>({gold:"Sonne",blue:"Himmel",red:"Feuer",green:"Gras"}[c])).join(" → ");
+  if(danceSequence.length===4){
+    if(danceSequence.join(",")===correctDance.join(",")){
+      feedback("danceFeedback","Perfekt! Die vier Lichtfelder leuchten auf. Die Tanzfläche ist wieder aktiv!",true);
+      finishTask("dance","Die Tanzfläche leuchtet.");
+    }else{
+      feedback("danceFeedback","Die Reihenfolge stimmt nicht. Die Lichter gehen aus. Versuch es noch einmal.",false);
+      setTimeout(resetDance,900);
+    }
+  }
+}
+function resetDance(){
+  danceSequence=[];
+  ["gold","blue","red","green"].forEach(c=>{
+    document.getElementById("pad"+c.charAt(0).toUpperCase()+c.slice(1)).classList.remove("pressed");
+  });
+  document.getElementById("danceStatus").textContent="Noch kein Lichtfeld gedrückt.";
+}
+function chooseSong(song,button){
+  if(completed.dj||songSequence.includes(song))return;
+  songSequence.push(song);
+  button.classList.add("selected");
+  document.getElementById("songSequence").textContent=
+    "Ausgewählt: "+songSequence.map(songName).join(" → ");
+}
+function songName(s){
+  return {guitar:"Gitarrenabend",train:"Zugfahrt",fire:"Lagerfeuer",sunset:"Sonnenuntergang"}[s];
+}
+function checkSongs(){
+  if(songSequence.join(",")==="guitar,train,fire,sunset"){
+    feedback("djFeedback","Die Reihenfolge stimmt! Der DJ legt die Hand auf den Startknopf. Die Playlist ist bereit.",true);
+    finishTask("dj","Der DJ hat seine Playlist sortiert.");
+  }else{
+    feedback("djFeedback","Noch nicht richtig. Denk an die Hinweise: Gitarre zuerst, Zug direkt danach, Sonnenuntergang zuletzt.",false);
+  }
+}
+function resetSongs(){
+  songSequence=[];
+  document.querySelectorAll("#songOptions .option").forEach(b=>b.classList.remove("selected"));
+  document.getElementById("songSequence").textContent="Ausgewählt: noch nichts";
+  document.getElementById("djFeedback").className="feedback";
+}
+function chooseSafe(symbol,button){
+  if(completed.safe||safeSequence.includes(symbol))return;
+  safeSequence.push(symbol);
+  button.classList.add("picked");
+  document.getElementById("safeSequence").textContent="Deine Reihenfolge: "+safeSequence.join(" → ");
+}
+function checkSafe(){
+  if(safeSequence.join("")==="⭐🌵🤠👢"){
+    feedback("safeFeedback","Der Tresor öffnet sich mit einem schweren Klicken. Darin liegt ein goldener Schlüssel und ein Zettel: „Die Party gehört euch!“",true);
+    finishTask("safe","Der Tresor ist offen. Der Schlüssel liegt bereit.");
+  }else{
+    feedback("safeFeedback","Der Tresor bleibt zu. Lies die Reihenfolge der Symbole noch einmal genau.",false);
+  }
+}
+function resetSafe(){
+  safeSequence=[];
+  document.querySelectorAll(".letter-tile").forEach(b=>b.classList.remove("picked"));
+  document.getElementById("safeSequence").textContent="Deine Reihenfolge: noch leer";
+  document.getElementById("safeFeedback").className="feedback";
+}
+function showHint(which){
+  const hints={
+    sheriff:"June ist Erste. Danach muss Leo kommen, weil Ben direkt nach Leo kommt. Maya kommt nach Ben.",
+    bar:"3 × 1,50 € = 4,50 €. Dazu 4,00 €, 2,50 € und 1,00 €. Ziehe dann 2,00 € ab.",
+    dance:"Die Sonne ist gold, der Himmel blau, das Feuer rot und das Gras grün.",
+    dj:"Gitarre und Zug sind fest miteinander verbunden. Das Lagerfeuer kommt vor dem Sonnenuntergang.",
+    safe:"Stern zuerst. Direkt danach der Kaktus. Der Stiefel ist ganz am Ende."
+  };
+  alert("Hinweis: "+hints[which]);
+}
+function startFinale(){
+  closePuzzles();
+  if(!Object.values(completed).every(Boolean)){
+    feedback("exitFeedback","Die Party-Anlage ist noch nicht bereit. Es fehlen noch Bereiche. Untersuche alle fünf Stationen!",false);
+    document.getElementById("exitFeedback").scrollIntoView({behavior:"smooth"});
+    return;
+  }
+  if(finaleStarted)return;
+  finaleStarted=true;
+  document.getElementById("exitPanel").classList.add("hidden");
+  document.getElementById("finale").classList.remove("hidden");
+  document.getElementById("mainRoom").classList.add("party-mode");
+  document.getElementById("roomStatus").textContent="PARTY: VOLLE POWER!";
+  document.getElementById("roomHint").textContent="Die Wild-West-Party ist jetzt in vollem Gange!";
+  launchConfetti();
+  document.getElementById("finale").scrollIntoView({behavior:"smooth"});
+}
+function launchConfetti(){
+  const container=document.getElementById("confetti");
+  const colors=["#e8b64e","#bf1532","#49a8d7","#7acb75","#f3e5bb","#b57be8"];
+  for(let i=0;i<100;i++){
+    const piece=document.createElement("i");
+    piece.className="confetti-piece";
+    piece.style.left=Math.random()*100+"%";
+    piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDelay=Math.random()*1.2+"s";
+    piece.style.animationDuration=(2.4+Math.random()*2)+"s";
+    container.appendChild(piece);
+    setTimeout(()=>piece.remove(),5000);
+  }
+}
+function goNext(){
+  window.location.href="door22.html";
+}
+loadProgress();
+updateProgress();
+</script>
+</body>
+</html>
