@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCKEDDOORS – 25: Die letzte Tür</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080707;color:#e0d9ce;font-family:Georgia,serif}
+header{height:76px;background:#eee;color:#222;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-family:Arial}
+header img{width:45px;height:45px;object-fit:contain}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.num{font-size:48px;color:#a78c47;font-weight:900}.strip{height:8px;background:#bf1532}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}.eyebrow{font:11px Arial;letter-spacing:3px;color:#a18b73}
+h1{font-size:clamp(36px,7vw,65px);margin:14px 0 4px;color:#eee0ca;text-shadow:0 0 22px #b33a2c55}
+.sub{color:#a69a8b;font:14px Arial}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:11px Arial;color:#96897b}
+button{background:#251d19;color:#e5d7c6;border:1px solid #745747;padding:13px 15px;cursor:pointer;font-weight:bold;letter-spacing:1px}
+button:hover{background:#483128}
+.room{height:260px;margin-top:20px;border:1px solid #49372e;background:radial-gradient(ellipse at 50% 40%,#4a2921,#120d0c 70%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.finaldoor{height:190px;width:115px;border:8px solid #795d43;background:linear-gradient(90deg,#241a15,#493126,#211813);box-shadow:0 0 50px #bd493344,inset 0 0 35px #000;position:relative}
+.finaldoor:before{content:"25";position:absolute;top:20px;left:0;right:0;text-align:center;font:bold 34px Arial;color:#d1ae6d;text-shadow:0 0 15px #d1ae6d}
+.finaldoor:after{content:"";position:absolute;right:12px;top:100px;width:10px;height:10px;border-radius:50%;background:#d4a65e;box-shadow:0 0 15px #d4a65e}
+.redlight{position:absolute;top:20px;left:20px;width:8px;height:8px;border-radius:50%;background:#d54435;box-shadow:0 0 25px #e33;animation:red 2s infinite}
+@keyframes red{50%{opacity:.15}}
+.shadow{position:absolute;bottom:0;left:0;right:0;height:40px;background:linear-gradient(transparent,#000)}
+.panel{margin-top:16px;background:#17110f;border:1px solid #4d3a30;padding:18px}
+.panel h2{margin:0 0 8px;font-size:20px}.panel p{font:14px/1.6 Arial;color:#b1a294}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.msg{min-height:22px;margin-top:12px;font:13px Arial;color:#d78d7c}.ok{color:#a1d6a5}
+.bar{height:5px;background:#30221d;margin-top:18px}.fill{height:5px;width:0;background:#c8a06a;transition:.5s}
+.finish{margin-top:20px;padding:30px;text-align:center;background:#201511;border:1px solid #b18a57;box-shadow:0 0 45px #a85b3444}
+.finish h2{font-size:clamp(30px,5vw,46px);color:#e5c28c}.finish p{font:15px/1.7 Arial;color:#c4b2a1}
+.hide{display:none!important}.overlay{position:fixed;inset:0;background:#030202f5;display:grid;place-items:center;padding:20px;z-index:5}
+.start{max-width:520px;padding:35px;background:#1b1411;border:1px solid #806048;text-align:center}.start h2{font-size:36px}.start p{font:14px/1.8 Arial;color:#b8a89a}
+.readout{font:24px monospace;color:#e5c28c;letter-spacing:8px;margin-top:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.room{height:210px}.finaldoor{height:160px;width:100px}}
+</style></head>
+<body>
+<header><div class="brand"><img src="images.png" alt="">LOCKEDDOORS</div><div class="num">25</div></header><div class="strip"></div>
+<main>
+<div class="top"><span>LETZTER SICHERHEITSBEREICH</span><span id="clock">00:00:25</span></div>
+<div class="eyebrow">ZUGRIFF: ENDGÜLTIGER ABSCHLUSS</div>
+<h1>DIE LETZTE TÜR</h1>
+<p class="sub">Alle Systeme sind verbunden. Nur eine letzte Sicherheitsprüfung steht zwischen dir und dem Ausgang.</p>
+<div class="top"><button onclick="toggleSound()">♫ TON AN / AUS</button><span id="soundState">TON AUS</span><span>WARNUNG: KEIN ZURÜCK</span></div>
+<div class="bar"><div class="fill" id="bar"></div></div>
+<div class="room"><div class="redlight"></div><div class="finaldoor"></div><div class="shadow"></div></div>
+
+<section class="panel">
+<h2>01 · Die drei Protokolle</h2>
+<p>Du hast drei Hinweise aus den vorherigen Räumen gesammelt. Ordne die Ereignisse nach ihrem Auftreten:</p>
+<p>• Die Patientenakte wurde gefunden.<br>• Der Zug fuhr am Geisterbahnhof ab.<br>• Das Überwachungsarchiv wurde freigegeben.</p>
+<p>Die Reihenfolge ist dieselbe, in der die drei Bereiche betreten wurden.</p>
+<div class="grid"><button onclick="eventOrder(0)">SANATORIUM</button><button onclick="eventOrder(1)">BAHNHOF</button><button onclick="eventOrder(2)">ARCHIV</button></div>
+<div class="readout" id="order">_ _ _</div><div class="msg" id="m1"></div>
+</section>
+
+<section class="panel">
+<h2>02 · Der Energieverteiler</h2>
+<p>Die Tür benötigt insgesamt 100 Energieeinheiten. Die Hauptverriegelung benötigt 40. Die Beleuchtung braucht halb so viel wie die Hauptverriegelung. Der Rest geht an den Türmotor.</p>
+<div class="top"><span>HAUPTVERRIEGELUNG: 40</span><span>BELEUCHTUNG: 20</span><span>TÜRMOTOR: REST</span></div>
+<div class="grid"><button onclick="energy(0)">MOTOR 20</button><button onclick="energy(1)">MOTOR 30</button><button onclick="energy(2)">MOTOR 40</button><button onclick="energy(3)">MOTOR 50</button></div>
+<div class="msg" id="m2"></div>
+</section>
+
+<section class="panel">
+<h2>03 · Der letzte Code</h2>
+<p>Das Bedienfeld zeigt vier Symbole. Die Notiz darunter lautet: „Zähle die Buchstaben der drei Bereiche, die du durchquert hast. Nimm jeweils nur die Einerstelle.“</p>
+<p>SANATORIUM · BAHNHOF · ARCHIV</p>
+<div class="grid"><button onclick="symbol(0)">▲</button><button onclick="symbol(1)">●</button><button onclick="symbol(2)">■</button><button onclick="symbol(3)">◆</button></div>
+<div class="readout" id="symbols">_ _ _</div>
+<div class="msg" id="m3"></div>
+</section>
+
+<div class="finish hide" id="finish">
+<div class="eyebrow">SICHERHEITSSYSTEM DEAKTIVIERT</div>
+<h2>DU HAST ES GESCHAFFT.</h2>
+<p>Die letzte Tür öffnet sich langsam. Dahinter ist es still. Zum ersten Mal seit langer Zeit flackert kein Licht mehr. Keine Sirene. Kein Geräusch. Nur der Ausgang.</p>
+<h2 style="font-size:24px">LOCKEDDOORS · ENDE</h2>
+<button onclick="location.href='index.html'">ZURÜCK ZUM HAUPTMENÜ</button>
+</div>
+</main>
+<div class="overlay" id="intro"><div class="start"><div class="eyebrow">LETZTE WARNUNG</div><h2>DU BIST FAST DRAUSSEN.</h2><p>Hinter dieser Tür liegt der Ausgang. Doch das System will wissen, ob du wirklich hierhergehörst. Es kennt bereits deine Schritte.</p><button onclick="enter()">LETZTE PRÜFUNG STARTEN</button></div></div>
+<audio id="horror" src="jonasblakewood-horror-intro-654080.mp3" preload="auto"></audio>
+<script>
+let ctx,master,music=false,done=[false,false,false],order=[],symbols=[];
+function enter(){document.getElementById('intro').classList.add('hide');toggleSound();document.getElementById('horror').volume=.7;document.getElementById('horror').play().catch(()=>{});}
+function toggleSound(){music=!music;document.getElementById('soundState').textContent=music?'AMBIENT AN':'TON AUS';if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination);}master.gain.setTargetAtTime(music?.03:0,ctx.currentTime,.5);if(music)drone();}
+function drone(){if(!music)return;let o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=27;g.gain.value=.18;o.connect(g);g.connect(master);o.start();setTimeout(()=>{try{o.stop()}catch(e){}},5000);setTimeout(drone,5200);}
+function progress(){let n=done.filter(Boolean).length;document.getElementById('bar').style.width=n/3*100+'%';if(n===3){document.getElementById('finish').classList.remove('hide');document.getElementById('horror').currentTime=0;document.getElementById('horror').play().catch(()=>{});}}
+function eventOrder(i){if(done[0])return;order.push(i);document.getElementById('order').textContent=order.map(x=>['S','B','A'][x]).join(' ').padEnd(5,'_');if(order.length===3){if(order.join('')==='012'){done[0]=true;document.getElementById('m1').textContent='Protokollfolge bestätigt.';document.getElementById('m1').className='msg ok';progress();}else{order=[];document.getElementById('order').textContent='_ _ _';document.getElementById('m1').textContent='Reihenfolge falsch. Die Erinnerung setzt zurück.';}}}
+function energy(i){if(!done[0]){document.getElementById('m2').textContent='Zuerst die Protokolle ordnen.';return;}if(i===2){done[1]=true;document.getElementById('m2').textContent='Energieverteilung korrekt. Der Motor läuft an.';document.getElementById('m2').className='msg ok';progress();}else document.getElementById('m2').textContent='Die Energieverteilung stimmt nicht.';}
+const target=[2,1,3];
+function symbol(i){if(!done[1]){document.getElementById('m3').textContent='Der Energieverteiler ist noch nicht aktiv.';return;}symbols.push(i);document.getElementById('symbols').textContent=symbols.map(x=>['▲','●','■','◆'][x]).join(' ').padEnd(5,'_');if(symbols.length===3){if(symbols.join('')==='213'){done[2]=true;document.getElementById('m3').textContent='Code akzeptiert. Die Verriegelung löst sich.';document.getElementById('m3').className='msg ok';progress();}else{symbols=[];document.getElementById('symbols').textContent='_ _ _';document.getElementById('m3').textContent='Falscher Code. Das Bedienfeld sperrt kurz.';}}}
+let s=0;setInterval(()=>{s++;document.getElementById('clock').textContent='00:00:'+String((25+s)%60).padStart(2,'0')},1000);
+</script></body></html>
