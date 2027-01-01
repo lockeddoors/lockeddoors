@@ -26,6 +26,8 @@ html,body{
 
 body{overflow-x:hidden}
 
+/* KOPFZEILE */
+
 header{
  height:78px;
  background:#fff;
@@ -83,6 +85,8 @@ header{
  background:#bf1532;
 }
 
+/* SPIEL */
+
 main{
  width:100%;
  min-height:calc(100vh - 85px);
@@ -117,6 +121,8 @@ main{
  object-position:center;
  filter:brightness(.91);
 }
+
+/* STATUS */
 
 .statusbar{
  display:flex;
@@ -158,6 +164,102 @@ main{
  background:var(--gold);
  transition:width .5s;
 }
+
+/* HANDSCHRIFTLICHES SIGNAL */
+
+.signal-panel{
+ display:none;
+ margin-top:25px;
+ padding:28px 18px;
+ background:linear-gradient(145deg,#1d1a1d,#101013);
+ border:1px solid #9c7943;
+ text-align:center;
+}
+
+.signal-panel.visible{display:block}
+
+.signal-panel h2{
+ color:var(--gold);
+ font-family:Georgia,serif;
+ font-size:28px;
+ font-weight:normal;
+ margin:0 0 12px;
+}
+
+.signal-panel>p{
+ color:#ccc;
+ line-height:1.6;
+ font-size:14px;
+}
+
+.draw-instruction{
+ color:#e4bd70!important;
+ font-size:12px!important;
+ font-weight:bold;
+ letter-spacing:1.5px;
+ margin:20px 0 14px;
+}
+
+.draw-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;
+ margin:0 auto;
+}
+
+.draw-card{
+ min-width:0;
+ padding:10px;
+ background:#171518;
+ border:1px solid #59472f;
+ border-radius:8px;
+}
+
+.draw-index{
+ font-size:10px;
+ color:#bda16e;
+ letter-spacing:2px;
+}
+
+.draw-card h3{
+ margin:5px 0 9px;
+ font-size:12px;
+ color:#f0d7a4;
+ letter-spacing:1px;
+}
+
+.draw-canvas{
+ display:block;
+ width:100%;
+ aspect-ratio:1.18/1;
+ background:#eee9dc;
+ border:2px solid #b99a61;
+ border-radius:4px;
+ touch-action:none;
+ cursor:crosshair;
+}
+
+.draw-actions{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:15px;
+}
+
+.draw-feedback{
+ min-height:22px;
+ margin-top:12px;
+ color:#e5a0a0;
+ font-size:13px;
+ line-height:1.5;
+}
+
+.draw-feedback.success{
+ color:#82d39a;
+}
+
+/* RÄTSELÜBERSICHT */
 
 .section-title{
  color:#e4bd70;
@@ -230,6 +332,8 @@ main{
 }
 
 .station.done .station-state{color:#71c58e}
+
+/* RÄTSELDETAILS */
 
 .puzzle{
  display:none;
@@ -348,9 +452,9 @@ main{
  margin-top:12px;
 }
 
-.success{
- color:#82d39a;
-}
+.success{color:#82d39a}
+
+/* GEGENSTAND */
 
 .item{
  padding:15px;
@@ -360,6 +464,8 @@ main{
  color:#e9d4a9;
  font-family:Georgia,serif;
 }
+
+/* CODESCHEIBE */
 
 .wheel-link{
  display:inline-flex;
@@ -380,28 +486,7 @@ main{
  transform:translateY(-2px);
 }
 
-.final-panel{
- display:none;
- text-align:center;
- margin-top:25px;
- padding:30px 20px;
- background:radial-gradient(circle,#29201d,#111114);
- border:1px solid #9c7943;
-}
-
-.final-panel.visible{display:block}
-
-.final-panel h2{
- color:var(--gold);
- font-family:Georgia,serif;
- font-size:30px;
- font-weight:normal;
-}
-
-.final-panel p{
- color:#ccc;
- line-height:1.7;
-}
+/* HILFE */
 
 .hint{
  display:none;
@@ -424,89 +509,7 @@ footer{
  text-align:center;
 }
 
-/* HANDSCHRIFTLICHES FINALE */
-
-.draw-instruction{
- margin:22px 0 14px;
- color:#e4bd70;
- font-size:12px;
- font-weight:900;
- letter-spacing:2px;
- text-align:center;
-}
-
-.draw-grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:12px;
- margin:18px 0;
-}
-
-.draw-card{
- min-width:0;
- padding:12px;
- border:1px solid #6b5436;
- border-radius:8px;
- background:linear-gradient(145deg,#191719,#0b0b0d);
- text-align:center;
-}
-
-.draw-card span{
- display:block;
- color:#b88c4d;
- font-size:11px;
- letter-spacing:2px;
- margin-bottom:7px;
-}
-
-.draw-card strong{
- display:block;
- color:#e7d0a1;
- font-size:12px;
- letter-spacing:1px;
- margin-bottom:10px;
-}
-
-.digit-canvas{
- display:block;
- width:100%;
- height:auto;
- aspect-ratio:4/3;
- background:#f0e9dc;
- border:2px solid #ad8b54;
- border-radius:5px;
- touch-action:none;
- cursor:crosshair;
-}
-
-.draw-actions{
- display:flex;
- justify-content:center;
- gap:12px;
- flex-wrap:wrap;
- margin-top:16px;
-}
-
-.draw-actions button{min-height:48px}
-
-.draw-feedback{
- margin:16px auto 0;
- max-width:620px;
- min-height:24px;
- text-align:center;
- color:#d9c9a8;
- font-size:14px;
- line-height:1.5;
-}
-
-.draw-feedback.good{color:#8ce0a7}
-.draw-feedback.bad{color:#ff8792}
-
-@media(max-width:620px){
- .draw-grid{grid-template-columns:1fr}
- .digit-canvas{max-height:180px}
- .draw-card{padding:10px}
-}
+/* MOBILE */
 
 @media(max-width:700px){
  header{height:68px;padding:0 12px}
@@ -521,6 +524,9 @@ footer{
  .answer-row .action{min-height:45px}
  .puzzle{padding:17px}
  .clue-grid{grid-template-columns:1fr 1fr}
+ .draw-grid{grid-template-columns:1fr}
+ .draw-card{max-width:440px;width:100%;margin:auto}
+ .draw-canvas{aspect-ratio:1.5/1}
 }
 </style>
 </head>
@@ -736,7 +742,8 @@ footer{
    vierstelligen Code verwandeln.
   </p>
 
-  <a class="wheel-link" href="Codescheibe.html?zurueck=door18.html">
+  <a class="wheel-link"
+     href="Codescheibe.html?zurueck=door18.html">
     ✦ CODESCHEIBE ÖFFNEN
   </a>
 
@@ -760,21 +767,57 @@ footer{
   <button class="secondary" onclick="showHint(4)">Hinweis anfordern</button>
  </section>
 
- <!-- FINALE -->
- <section class="final-panel" id="finalPanel">
+ <!-- HANDSCHRIFTLICHES FINALE -->
+ <section class="signal-panel" id="finalPanel">
   <h2>Das letzte Signal</h2>
-  <p>Alle Unterlagen sind entschlüsselt. Das Ziel ist bestätigt. Jetzt fehlt nur noch die handschriftliche Signalfolge.</p>
-  <div class="draw-instruction">ZEICHNE DIE ZAHLEN IN DER RICHTIGEN REIHENFOLGE</div>
+  <p>
+   Alle Unterlagen sind entschlüsselt. Das Ziel ist bestätigt.
+   Jetzt fehlt nur noch die handschriftliche Signalfolge.
+  </p>
+
+  <p class="draw-instruction">
+   ZEICHNE DIE ZAHLEN IN DER RICHTIGEN REIHENFOLGE
+  </p>
+
   <div class="draw-grid">
-   <div class="draw-card"><span>01</span><strong>ZEICHNE EINE 1</strong><canvas class="digit-canvas" id="digit1" width="240" height="180" aria-label="Zeichenfeld für die Zahl eins"></canvas></div>
-   <div class="draw-card"><span>02</span><strong>ZEICHNE EINE 2</strong><canvas class="digit-canvas" id="digit2" width="240" height="180" aria-label="Zeichenfeld für die Zahl zwei"></canvas></div>
-   <div class="draw-card"><span>03</span><strong>ZEICHNE EINE 6</strong><canvas class="digit-canvas" id="digit6" width="240" height="180" aria-label="Zeichenfeld für die Zahl sechs"></canvas></div>
+
+   <div class="draw-card">
+    <div class="draw-index">01</div>
+    <h3>ZEICHNE EINE 1</h3>
+    <canvas class="draw-canvas" id="draw1"
+     width="420" height="300"
+     aria-label="Zeichenfeld für die Zahl 1"></canvas>
+   </div>
+
+   <div class="draw-card">
+    <div class="draw-index">02</div>
+    <h3>ZEICHNE EINE 2</h3>
+    <canvas class="draw-canvas" id="draw2"
+     width="420" height="300"
+     aria-label="Zeichenfeld für die Zahl 2"></canvas>
+   </div>
+
+   <div class="draw-card">
+    <div class="draw-index">03</div>
+    <h3>ZEICHNE EINE 6</h3>
+    <canvas class="draw-canvas" id="draw6"
+     width="420" height="300"
+     aria-label="Zeichenfeld für die Zahl 6"></canvas>
+   </div>
+
   </div>
+
   <div class="draw-actions">
-   <button class="secondary" id="clearDrawing" type="button">ZEICHNUNG LÖSCHEN</button>
-   <button class="action" id="checkDrawing" type="button">SIGNAL ERKENNEN</button>
+   <button class="secondary" id="clearDrawings" type="button">
+    ZEICHNUNG LÖSCHEN
+   </button>
+
+   <button class="action" id="recognizeSignal" type="button">
+    SIGNAL ERKENNEN
+   </button>
   </div>
-  <div class="draw-feedback" id="drawFeedback" aria-live="polite">Zeichne jede Zahl gut lesbar in ihr eigenes Feld.</div>
+
+  <div class="draw-feedback" id="drawFeedback" aria-live="polite"></div>
  </section>
 
 </div>
@@ -789,6 +832,10 @@ footer{
  autoplay loop preload="auto"></audio>
 
 <script>
+/* --------------------------------
+   SPIELSTATUS
+-------------------------------- */
+
 const solved={
  1:false,
  2:false,
@@ -798,21 +845,6 @@ const solved={
 
 let currentPuzzle=1;
 let finalUnlocked=false;
-const SAVE_KEY="LOCKEDDOORS_DOOR18_PROGRESS_V3";
-
-function saveProgress(){
- try{localStorage.setItem(SAVE_KEY,JSON.stringify({solved,currentPuzzle}));}catch(e){}
-}
-
-function loadProgress(){
- try{
-  const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
-  if(saved&&saved.solved){
-   for(let i=1;i<=4;i++) solved[i]=saved.solved[i]===true;
-   currentPuzzle=Math.min(4,Math.max(1,Number(saved.currentPuzzle)||1));
-  }
- }catch(e){}
-}
 
 const music=document.getElementById("music");
 music.volume=.13;
@@ -825,7 +857,9 @@ startMusic();
 document.addEventListener("pointerdown",startMusic,{once:true});
 document.addEventListener("keydown",startMusic,{once:true});
 
-/* SOUND-EFFEKTE */
+/* --------------------------------
+   SOUND-EFFEKTE
+-------------------------------- */
 
 let audioContext=null;
 
@@ -878,6 +912,10 @@ function soundEffect(type){
  }catch(e){}
 }
 
+/* --------------------------------
+   PUZZLE NAVIGATION
+-------------------------------- */
+
 function openPuzzle(number){
  const station=document.getElementById("station"+number);
 
@@ -895,7 +933,6 @@ function openPuzzle(number){
  }
 
  currentPuzzle=number;
- saveProgress();
  soundEffect("click");
 
  setTimeout(()=>{
@@ -911,6 +948,10 @@ function showHint(number){
  hint.classList.toggle("visible");
  soundEffect("click");
 }
+
+/* --------------------------------
+   FORTSCHRITT
+-------------------------------- */
 
 function updateProgress(){
  const count=Object.values(solved).filter(Boolean).length;
@@ -940,10 +981,16 @@ function updateProgress(){
   }
  }
 
- finalUnlocked=(count===4);
- document.getElementById("finalPanel").classList.toggle("visible",finalUnlocked);
- saveProgress();
+ if(count===4){
+  finalUnlocked=true;
+  document.getElementById("finalPanel").classList.add("visible");
+  soundEffect("success");
+ }
 }
+
+/* --------------------------------
+   LÖSUNGEN PRÜFEN
+-------------------------------- */
 
 function normalized(value){
  return value.trim()
@@ -954,6 +1001,7 @@ function normalized(value){
 
 function success(number,message){
  solved[number]=true;
+ saveProgress();
 
  const feedback=document.getElementById("feedback"+number);
  feedback.textContent=message;
@@ -1016,378 +1064,437 @@ document.querySelectorAll(".answer-row input").forEach(input=>{
  });
 });
 
-/* HANDSCHRIFTLICHES SIGNAL 1-2-6 */
+/* --------------------------------
+   HANDSCHRIFTLICHE SIGNALERKENNUNG
+-------------------------------- */
 
-const drawingCanvases={
- "1":document.getElementById("digit1"),
- "2":document.getElementById("digit2"),
- "6":document.getElementById("digit6")
-};
+const DRAW_IDS=["1","2","6"];
+const drawCanvases={};
+const drawContexts={};
+const drawState={};
 
-const drawingContexts={};
-const drawingState={};
+DRAW_IDS.forEach(digit=>{
+ const canvas=document.getElementById("draw"+digit);
+ const ctx=canvas.getContext("2d",{willReadFrequently:true});
 
-function setupDigitCanvas(digit,canvas){
- const ctx=canvas.getContext("2d");
- drawingContexts[digit]=ctx;
- drawingState[digit]={drawing:false,hasInk:false,last:null};
+ drawCanvases[digit]=canvas;
+ drawContexts[digit]=ctx;
 
- ctx.lineCap="round";
- ctx.lineJoin="round";
- ctx.strokeStyle="#17151a";
- ctx.lineWidth=11;
-
- ctx.fillStyle="#f0e9dc";
- ctx.fillRect(0,0,canvas.width,canvas.height);
-
- ctx.save();
- ctx.setLineDash([5,7]);
- ctx.strokeStyle="#c8bda9";
- ctx.lineWidth=1;
- ctx.beginPath();
- ctx.moveTo(canvas.width/2,12);
- ctx.lineTo(canvas.width/2,canvas.height-12);
- ctx.stroke();
- ctx.restore();
-
- const point=e=>{
-  const r=canvas.getBoundingClientRect();
-  return{
-   x:(e.clientX-r.left)*canvas.width/r.width,
-   y:(e.clientY-r.top)*canvas.height/r.height
-  };
+ drawState[digit]={
+  drawing:false,
+  strokes:[],
+  current:[]
  };
 
- canvas.addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  canvas.setPointerCapture(e.pointerId);
-  const p=point(e);
+ paintCanvasBackground(canvas,ctx);
 
-  drawingState[digit].drawing=true;
-  drawingState[digit].hasInk=true;
-  drawingState[digit].last=p;
-
-  ctx.beginPath();
-  ctx.moveTo(p.x,p.y);
-  ctx.lineTo(p.x+.1,p.y+.1);
-  ctx.stroke();
+ canvas.addEventListener("pointerdown",event=>{
+  beginStroke(digit,event);
  });
 
- canvas.addEventListener("pointermove",e=>{
-  if(!drawingState[digit].drawing)return;
-  e.preventDefault();
-
-  const p=point(e);
-
-  ctx.beginPath();
-  ctx.moveTo(drawingState[digit].last.x,drawingState[digit].last.y);
-  ctx.lineTo(p.x,p.y);
-  ctx.stroke();
-
-  drawingState[digit].last=p;
+ canvas.addEventListener("pointermove",event=>{
+  moveStroke(digit,event);
  });
 
- const stop=()=>{
-  drawingState[digit].drawing=false;
-  drawingState[digit].last=null;
- };
+ canvas.addEventListener("pointerup",()=>{
+  endStroke(digit);
+ });
 
- canvas.addEventListener("pointerup",stop);
- canvas.addEventListener("pointercancel",stop);
- canvas.addEventListener("lostpointercapture",stop);
-}
+ canvas.addEventListener("pointercancel",()=>{
+  endStroke(digit);
+ });
 
-Object.entries(drawingCanvases).forEach(([digit,canvas])=>{
- setupDigitCanvas(digit,canvas);
+ canvas.addEventListener("pointerleave",()=>{
+  endStroke(digit);
+ });
 });
 
-function clearDigit(digit){
- const canvas=drawingCanvases[digit];
- const ctx=drawingContexts[digit];
-
+function paintCanvasBackground(canvas,ctx){
  ctx.clearRect(0,0,canvas.width,canvas.height);
- ctx.fillStyle="#f0e9dc";
+
+ ctx.fillStyle="#eee9dc";
  ctx.fillRect(0,0,canvas.width,canvas.height);
 
  ctx.save();
- ctx.setLineDash([5,7]);
- ctx.strokeStyle="#c8bda9";
- ctx.lineWidth=1;
+ ctx.strokeStyle="rgba(120,105,78,.16)";
+ ctx.lineWidth=2;
+ ctx.setLineDash([8,10]);
+
  ctx.beginPath();
- ctx.moveTo(canvas.width/2,12);
- ctx.lineTo(canvas.width/2,canvas.height-12);
+ ctx.moveTo(canvas.width/2,22);
+ ctx.lineTo(canvas.width/2,canvas.height-22);
  ctx.stroke();
+
  ctx.restore();
-
- drawingState[digit].hasInk=false;
- drawingState[digit].drawing=false;
- drawingState[digit].last=null;
 }
 
-function clearAllDrawings(){
- Object.keys(drawingCanvases).forEach(clearDigit);
- setDrawFeedback("Zeichenfelder zurückgesetzt. Zeichne 1, 2 und 6 erneut","");
+function canvasPoint(canvas,event){
+ const rect=canvas.getBoundingClientRect();
+
+ return {
+  x:(event.clientX-rect.left)*canvas.width/rect.width,
+  y:(event.clientY-rect.top)*canvas.height/rect.height
+ };
 }
 
-function setDrawFeedback(message,type){
- const el=document.getElementById("drawFeedback");
- el.textContent=message;
- el.className="draw-feedback"+(type?" "+type:"");
+function beginStroke(digit,event){
+ const canvas=drawCanvases[digit];
+ const ctx=drawContexts[digit];
+ const state=drawState[digit];
+
+ state.drawing=true;
+ state.current=[];
+
+ canvas.setPointerCapture?.(event.pointerId);
+
+ const point=canvasPoint(canvas,event);
+ state.current.push(point);
+
+ ctx.beginPath();
+ ctx.moveTo(point.x,point.y);
+ ctx.lineCap="round";
+ ctx.lineJoin="round";
+ ctx.strokeStyle="#171519";
+ ctx.lineWidth=15;
+
+ ctx.lineTo(point.x+.1,point.y+.1);
+ ctx.stroke();
 }
 
-/* Zeichnung normalisieren und mit Ziffern-Vorlagen vergleichen */
+function moveStroke(digit,event){
+ const state=drawState[digit];
 
-function rasterizeDigit(canvas){
- const src=canvas.getContext("2d").getImageData(
-  0,0,canvas.width,canvas.height
- );
+ if(!state.drawing)return;
 
- let minX=canvas.width;
- let minY=canvas.height;
- let maxX=-1;
- let maxY=-1;
+ const point=canvasPoint(drawCanvases[digit],event);
+ state.current.push(point);
 
- for(let y=0;y<canvas.height;y++){
-  for(let x=0;x<canvas.width;x++){
-   const i=(y*canvas.width+x)*4;
+ const ctx=drawContexts[digit];
 
-   if(src.data[i]<120&&src.data[i+1]<120&&src.data[i+2]<120){
-    minX=Math.min(minX,x);
-    maxX=Math.max(maxX,x);
-    minY=Math.min(minY,y);
-    maxY=Math.max(maxY,y);
-   }
-  }
+ ctx.lineTo(point.x,point.y);
+ ctx.stroke();
+}
+
+function endStroke(digit){
+ const state=drawState[digit];
+
+ if(!state.drawing)return;
+
+ state.drawing=false;
+
+ if(state.current.length){
+  state.strokes.push(state.current);
  }
 
- if(maxX<0)return null;
+ state.current=[];
+}
 
- const w=maxX-minX+1;
- const h=maxY-minY+1;
+function clearDrawing(digit){
+ const canvas=drawCanvases[digit];
 
- if(w<9||h<18)return null;
+ paintCanvasBackground(canvas,drawContexts[digit]);
 
- const pad=5;
- const side=64;
- const scale=Math.min((side-pad*2)/w,(side-pad*2)/h);
+ drawState[digit].strokes=[];
+ drawState[digit].current=[];
+ drawState[digit].drawing=false;
+}
 
- const temp=document.createElement("canvas");
- temp.width=side;
- temp.height=side;
+/* HANDSCHRIFTLICHE REFERENZFORMEN */
 
- const t=temp.getContext("2d");
- t.fillStyle="#fff";
- t.fillRect(0,0,side,side);
+const referencePaths={
+ "1":[
+  [[[.18,.30],[.38,.22],[.56,.10],[.57,.35],[.56,.58],[.58,.88]]],
+  [[[.34,.22],[.55,.10],[.55,.88]]],
+  [[[.18,.31],[.43,.22],[.55,.12],[.54,.88]]]
+ ],
 
- const dw=w*scale;
- const dh=h*scale;
+ "2":[
+  [[[.22,.30],[.24,.19],[.38,.11],[.57,.12],[.70,.22],[.72,.36],[.64,.48],[.48,.61],[.30,.78],[.22,.87],[.75,.87]]],
+  [[[.25,.31],[.28,.19],[.43,.12],[.59,.15],[.69,.28],[.66,.40],[.51,.54],[.35,.70],[.23,.85],[.75,.85]]],
+  [[[.27,.28],[.36,.15],[.55,.14],[.68,.27],[.66,.39],[.51,.53],[.34,.69],[.24,.84],[.75,.86]]]
+ ],
 
- t.drawImage(
-  canvas,
-  minX,minY,w,h,
-  (side-dw)/2,(side-dh)/2,dw,dh
+ "6":[
+  [[[.70,.13],[.54,.10],[.39,.16],[.27,.30],[.21,.49],[.22,.69],[.32,.82],[.49,.88],[.65,.81],[.72,.67],[.69,.53],[.57,.45],[.43,.48],[.31,.60],[.25,.74]]],
+  [[[.68,.13],[.50,.10],[.35,.20],[.25,.38],[.22,.60],[.27,.78],[.42,.87],[.60,.85],[.72,.72],[.71,.57],[.60,.48],[.45,.49],[.33,.60],[.27,.74]]],
+  [[[.70,.12],[.51,.12],[.36,.23],[.27,.41],[.24,.61],[.30,.78],[.44,.86],[.61,.83],[.72,.69],[.68,.55],[.55,.48],[.41,.51],[.30,.64],[.28,.76]]]
+ ]
+};
+
+function makeRasterFromPoints(strokes,size=96){
+ const canvas=document.createElement("canvas");
+ canvas.width=size;
+ canvas.height=size;
+
+ const ctx=canvas.getContext("2d");
+
+ ctx.fillStyle="#fff";
+ ctx.fillRect(0,0,size,size);
+
+ ctx.strokeStyle="#000";
+ ctx.lineWidth=7;
+ ctx.lineCap="round";
+ ctx.lineJoin="round";
+
+ const all=strokes.flat();
+
+ if(!all.length)return null;
+
+ const xs=all.map(p=>p.x);
+ const ys=all.map(p=>p.y);
+
+ const minX=Math.min(...xs);
+ const maxX=Math.max(...xs);
+ const minY=Math.min(...ys);
+ const maxY=Math.max(...ys);
+
+ const w=Math.max(1,maxX-minX);
+ const h=Math.max(1,maxY-minY);
+
+ const scale=Math.min(76/w,76/h);
+
+ const ox=(size-w*scale)/2-minX*scale;
+ const oy=(size-h*scale)/2-minY*scale;
+
+ for(const stroke of strokes){
+  if(!stroke.length)continue;
+
+  ctx.beginPath();
+
+  stroke.forEach((p,i)=>{
+   const px=p.x*scale+ox;
+   const py=p.y*scale+oy;
+
+   if(i===0)ctx.moveTo(px,py);
+   else ctx.lineTo(px,py);
+  });
+
+  if(stroke.length===1){
+   const p=stroke[0];
+   ctx.lineTo(p.x*scale+ox+.1,p.y*scale+oy+.1);
+  }
+
+  ctx.stroke();
+ }
+
+ return ctx.getImageData(0,0,size,size);
+}
+
+function makeReferenceRaster(digit,path,size=96){
+ const strokes=path.map(stroke=>
+  stroke.map(([x,y])=>({
+   x:x*420,
+   y:y*300
+  }))
  );
 
- const pixels=t.getImageData(0,0,side,side).data;
- const grid=[];
+ return makeRasterFromPoints(strokes,size);
+}
 
- for(let gy=0;gy<24;gy++){
-  for(let gx=0;gx<24;gx++){
-   let ink=0;
-   let total=0;
+function maskFromImage(image){
+ const {data,width,height}=image;
+ const mask=new Uint8Array(width*height);
 
-   for(let yy=0;yy<Math.ceil(side/24);yy++){
-    for(let xx=0;xx<Math.ceil(side/24);xx++){
-     const x=gx*Math.ceil(side/24)+xx;
-     const y=gy*Math.ceil(side/24)+yy;
+ for(let i=0;i<mask.length;i++){
+  mask[i]=data[i*4]<150?1:0;
+ }
 
-     if(x>=side||y>=side)continue;
+ return mask;
+}
 
-     const i=(y*side+x)*4;
-     total++;
+function distanceField(mask,w,h){
+ const inf=9999;
+ const dist=new Float32Array(mask.length);
 
-     if(pixels[i]<100)ink++;
+ for(let i=0;i<mask.length;i++){
+  dist[i]=mask[i]?0:inf;
+ }
+
+ // Chamfer-Distanztransformation: Vorwärtsdurchlauf
+ for(let y=0;y<h;y++){
+  for(let x=0;x<w;x++){
+   const i=y*w+x;
+
+   if(x>0){
+    dist[i]=Math.min(dist[i],dist[i-1]+1);
+   }
+
+   if(y>0){
+    dist[i]=Math.min(dist[i],dist[i-w]+1);
+
+    if(x>0){
+     dist[i]=Math.min(dist[i],dist[i-w-1]+1.414);
+    }
+
+    if(x<w-1){
+     dist[i]=Math.min(dist[i],dist[i-w+1]+1.414);
     }
    }
-
-   grid.push(ink/Math.max(1,total)>.22?1:0);
   }
  }
 
- return grid;
-}
+ // Rückwärtsdurchlauf
+ for(let y=h-1;y>=0;y--){
+  for(let x=w-1;x>=0;x--){
+   const i=y*w+x;
 
-const digitTemplates={"1":[],"2":[],"6":[]};
+   if(x<w-1){
+    dist[i]=Math.min(dist[i],dist[i+1]+1);
+   }
 
-function buildDigitTemplates(){
- const fonts=[
-  "bold 55px Arial",
-  "bold 55px Verdana",
-  "bold 55px Georgia",
-  "bold 55px sans-serif"
- ];
+   if(y<h-1){
+    dist[i]=Math.min(dist[i],dist[i+w]+1);
 
- for(const digit of ["1","2","6"]){
-  for(const font of fonts){
-   const c=document.createElement("canvas");
-   c.width=240;
-   c.height=180;
+    if(x<w-1){
+     dist[i]=Math.min(dist[i],dist[i+w+1]+1.414);
+    }
 
-   const x=c.getContext("2d");
-   x.fillStyle="#fff";
-   x.fillRect(0,0,240,180);
-   x.fillStyle="#000";
-   x.font=font;
-   x.textAlign="center";
-   x.textBaseline="middle";
-   x.fillText(digit,120,91);
-
-   const g=rasterizeDigit(c);
-   if(g)digitTemplates[digit].push(g);
+    if(x>0){
+     dist[i]=Math.min(dist[i],dist[i+w-1]+1.414);
+    }
+   }
   }
  }
+
+ return dist;
 }
 
-buildDigitTemplates();
+function chamferScore(a,b){
+ const ma=maskFromImage(a);
+ const mb=maskFromImage(b);
 
-function similarity(a,b){
- let intersection=0;
- let union=0;
+ const w=a.width;
+ const h=a.height;
 
- for(let i=0;i<a.length;i++){
-  if(a[i]||b[i])union++;
-  if(a[i]&&b[i])intersection++;
+ const countA=ma.reduce((s,v)=>s+v,0);
+ const countB=mb.reduce((s,v)=>s+v,0);
+
+ if(countA<18||countB<18)return 999;
+
+ const da=distanceField(ma,w,h);
+ const db=distanceField(mb,w,h);
+
+ let ab=0;
+ let ba=0;
+
+ for(let i=0;i<ma.length;i++){
+  if(ma[i])ab+=db[i];
+  if(mb[i])ba+=da[i];
  }
 
- return union?intersection/union:0;
+ return (ab/countA+ba/countB)/2;
 }
 
-function recognizeDigit(canvas){
- const sample=rasterizeDigit(canvas);
- if(!sample)return null;
+function drawnDigitScore(digit){
+ const strokes=drawState[digit].strokes;
+ const points=strokes.flat();
 
- const scores=[];
+ if(points.length<8)return 999;
 
- for(const digit of ["1","2","6"]){
-  scores.push({
-   digit,
-   score:Math.max(
-    ...digitTemplates[digit].map(t=>similarity(sample,t))
-   )
-  });
+ const raster=makeRasterFromPoints(strokes);
+
+ if(!raster)return 999;
+
+ let best=999;
+
+ for(const path of referencePaths[digit]){
+  const ref=makeReferenceRaster(digit,path);
+  best=Math.min(best,chamferScore(raster,ref));
  }
 
- scores.sort((a,b)=>b.score-a.score);
-
- const best=scores[0];
- const gap=best.score-scores[1].score;
-
- return best.score>=.30&&gap>=.025
-  ?{digit:best.digit,score:best.score}
-  :null;
+ return best;
 }
 
-function verifyDrawing(){
- if(!finalUnlocked){
-  setDrawFeedback(
-   "Das Zeichenfeld ist noch gesperrt. Löse zuerst alle vier Akten.",
-   "bad"
-  );
+function recognizeSignal(){
+ const feedback=document.getElementById("drawFeedback");
+
+ const scores={};
+
+ for(const digit of DRAW_IDS){
+  scores[digit]=drawnDigitScore(digit);
+ }
+
+ const unclear=DRAW_IDS.filter(digit=>scores[digit]>19);
+
+ if(unclear.length){
+  feedback.classList.remove("success");
+
+  feedback.textContent=
+   "Die "+unclear.join(", ")+
+   " ist noch nicht klar genug zu erkennen. Zeichne sie etwas größer und mit einem durchgehenden, gut sichtbaren Strich.";
+
   soundEffect("error");
   return;
  }
 
- for(const digit of ["1","2","6"]){
-  if(!drawingState[digit].hasInk){
-   setDrawFeedback(
-    "Es fehlt noch eine Zahl. Fülle alle drei Felder aus.",
-    "bad"
-   );
-   soundEffect("error");
-   return;
-  }
- }
+ feedback.classList.add("success");
 
- const recognized=["1","2","6"].map(d=>{
-  return recognizeDigit(drawingCanvases[d]);
- });
-
- if(recognized.some(x=>!x)){
-  setDrawFeedback(
-   "Die Zeichnung ist nicht eindeutig genug. Schreibe die Ziffern größer und klarer in die Mitte der Felder.",
-   "bad"
-  );
-  soundEffect("error");
-  return;
- }
-
- const sequence=recognized.map(x=>x.digit).join("");
-
- if(sequence!=="126"){
-  setDrawFeedback(
-   "Erkannt wurde „"+sequence+"“. Die Reihenfolge stimmt nicht. Versuche es erneut.",
-   "bad"
-  );
-  soundEffect("error");
-  return;
- }
-
- setDrawFeedback(
-  "Signal 1–2–6 erkannt. Zugang wird freigegeben …",
-  "good"
- );
+ feedback.textContent=
+  "Signal 126 erkannt. Verbindung wird hergestellt …";
 
  soundEffect("success");
 
- try{
-  localStorage.setItem(
-   SAVE_KEY,
-   JSON.stringify({solved,currentPuzzle,finalSignal:true})
-  );
- }catch(e){}
-
  setTimeout(()=>{
-  document.body.style.transition="opacity 1.5s";
+  document.body.style.transition="opacity 1.4s";
   document.body.style.opacity="0";
 
   setTimeout(()=>{
    window.location.href="door19.html";
-  },1550);
- },900);
+  },1450);
+
+ },700);
 }
 
-document.getElementById("clearDrawing").addEventListener(
- "click",
- clearAllDrawings
-);
+document.getElementById("recognizeSignal")
+ .addEventListener("click",recognizeSignal);
 
-document.getElementById("checkDrawing").addEventListener(
- "click",
- verifyDrawing
-);
+document.getElementById("clearDrawings")
+ .addEventListener("click",()=>{
+  DRAW_IDS.forEach(clearDrawing);
 
-/* Gespeicherten Spielfortschritt wiederherstellen */
+  const feedback=document.getElementById("drawFeedback");
 
-loadProgress();
-updateProgress();
+  feedback.textContent="";
+  feedback.classList.remove("success");
 
-if(solved[2]){
- document.getElementById("caseContent").style.display="block";
-}
-
-if(currentPuzzle>1){
- document.querySelectorAll(".puzzle").forEach(p=>{
-  p.classList.remove("visible");
+  soundEffect("click");
  });
 
- const active=document.getElementById("puzzle"+currentPuzzle);
+/* --------------------------------
+   SPIELFORTSCHRITT SPEICHERN
+-------------------------------- */
 
- if(active&&!solved[currentPuzzle]){
-  active.classList.add("visible");
- }else if(active&&solved[currentPuzzle]&&currentPuzzle<4){
-  document.getElementById("puzzle"+(currentPuzzle+1)).classList.add("visible");
+const SAVE_KEY="LOCKEDDOORS_DOOR18_PROGRESS_V4";
+
+function saveProgress(){
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify(solved));
+ }catch(e){}
+}
+
+function restoreProgress(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+
+  if(saved&&typeof saved==="object"){
+   for(let i=1;i<=4;i++){
+    solved[i]=saved[i]===true;
+   }
+  }
+ }catch(e){}
+
+ if(solved[2]){
+  document.getElementById("caseContent").style.display="block";
+ }
+
+ updateProgress();
+
+ if(solved[4]){
+  document.getElementById("finalPanel").classList.add("visible");
  }
 }
+
+restoreProgress();
 </script>
 
 </body>
