@@ -7,12 +7,14 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#17121b;color:#eee5df;font-family:Georgia,serif}
-header{height:92px;background:white;color:#222;display:flex;align-items:center;justify-content:space-between;padding:10px 22px}
-.logo{height:65px;max-width:180px;object-fit:contain}
+header{min-height:92px;background:white;color:#222;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{height:62px;width:62px;object-fit:contain}
+.brandname{font:bold 25px Arial,sans-serif;letter-spacing:1px;color:#242424}
 .headright{display:flex;align-items:center;gap:18px}
 .qr{width:55px;height:55px}
-.number{font-size:48px;color:#bf1532;animation:pulse 2s infinite}
-@keyframes pulse{50%{text-shadow:0 0 18px #bf1532;transform:scale(1.06)}}
+.number{font:bold 49px Arial,sans-serif;color:#d5a52b;text-shadow:0 2px 0 #89620e;animation:pulse 2s infinite}
+@keyframes pulse{50%{text-shadow:0 0 18px #e7c55b;transform:scale(1.05)}}
 .strip{height:8px;background:#bf1532}
 main{max-width:1000px;margin:35px auto;padding:20px}
 h1{font-size:36px;color:#d8b8ec}
@@ -32,15 +34,18 @@ button,input{font:inherit;padding:12px;border-radius:5px}
 button{background:#bf1532;color:white;border:0;cursor:pointer}
 input{background:#100d13;border:1px solid #806c8b;color:white;width:180px}
 .note{background:#e9dfd0;color:#29232a;padding:17px;margin:20px 0;transform:rotate(.7deg)}
-.hidden{opacity:.08;transition:opacity 1s}
+.hidden{opacity:.08;transition:opacity 1s;cursor:help}
 .hidden:hover{opacity:1}
 #next{display:none;margin-top:20px}
-@media(max-width:650px){.shelf{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.shelf{grid-template-columns:repeat(2,1fr)}.brandname{font-size:19px}}
 </style>
 </head>
 <body>
 <header>
-<img class="logo" src="images.png" alt="LOCKEDDOORS">
+<div class="brand">
+<img class="logo" src="images.png" alt="LOCKEDDOORS Logo">
+<div class="brandname">LOCKEDDOORS</div>
+</div>
 <div class="headright">
 <img class="qr" id="qr" alt="QR-Code Tipps">
 <div class="number">27</div>
@@ -50,36 +55,52 @@ input{background:#100d13;border:1px solid #806c8b;color:white;width:180px}
 <main>
 <h1>Das Archiv der Stimmen</h1>
 <p>Du betrittst einen Raum voller alter Tonbänder. Auf jedem Band ist eine Stimme gespeichert. Doch nur vier davon gehören zusammen.</p>
+
 <div class="archive">
 <h2>Archivregal A</h2>
-<p>Untersuche die Tonbänder. Jedes enthält einen kurzen Satz.</p>
+<p>Untersuche alle vier Tonbänder. Jedes enthält einen kurzen Satz.</p>
 <div class="shelf">
 <div class="tape" onclick="openTape(0)"><strong>A</strong><span>BAND 014</span></div>
 <div class="tape" onclick="openTape(1)"><strong>B</strong><span>BAND 008</span></div>
 <div class="tape" onclick="openTape(2)"><strong>C</strong><span>BAND 021</span></div>
 <div class="tape" onclick="openTape(3)"><strong>D</strong><span>BAND 003</span></div>
 </div>
+
 <div class="record" id="record">
 <h3 id="recordTitle"></h3>
 <div class="wave" id="wave"></div>
 <p id="recordText"></p>
 </div>
+
 <div class="note">
 <strong>Notiz des Archivars</strong>
 <p>„Die Wahrheit beginnt nicht mit dem lautesten Ton. Sie beginnt mit dem ersten Wort.“</p>
-<p class="hidden">Die Bandnummern sind keine Reihenfolge.</p>
+<p class="hidden">Die Bandnummern sind keine Reihenfolge. Verlasse dich nur auf die gesprochenen Zahlen.</p>
 </div>
 </div>
 
 <h2>Die Reihenfolge</h2>
-<p>Vier Stimmen nennen jeweils eine Zahl. Sortiere die Bänder nach den genannten Zahlen – von klein nach groß.</p>
+<p>Jede Stimme nennt eine Zahl. Sortiere die vier Bänder nach den genannten Zahlen – von klein nach groß.</p>
 <p>Gib die Buchstaben in dieser Reihenfolge ein:</p>
-<input id="answer" maxlength="4" placeholder="z. B. ABCD">
+<input id="answer" maxlength="4" placeholder="4 Buchstaben">
 <button onclick="check()">Archiv öffnen</button>
 <div id="result"></div>
 <button id="next" onclick="location.href='door28.html'">Weiter zu Tür 28 →</button>
 </main>
+
+<audio id="music" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop preload="auto"></audio>
 <script>
+let musicStarted=false;
+function startMusic(){
+if(musicStarted)return;
+musicStarted=true;
+const music=document.getElementById('music');
+music.volume=.22;
+music.play().catch(()=>{musicStarted=false});
+}
+document.addEventListener('pointerdown',startMusic,{once:true});
+document.addEventListener('keydown',startMusic,{once:true});
+
 const texts=[
 ['Band 014','„Meine Zahl ist vier.“'],
 ['Band 008','„Meine Zahl ist eins.“'],
@@ -93,7 +114,7 @@ document.getElementById('recordText').textContent=texts[n][1];
 document.getElementById('wave').innerHTML=Array.from({length:24},()=>'<i></i>').join('');
 }
 function check(){
-let v=document.getElementById('answer').value.toUpperCase().replace(/\s/g,'');
+const v=document.getElementById('answer').value.toUpperCase().replace(/\s/g,'');
 if(v==='BDCA'){
 document.getElementById('result').textContent='Ein altes Tonbandgerät startet. Dahinter öffnet sich eine geheime Wand.';
 document.getElementById('next').style.display='inline-block';
