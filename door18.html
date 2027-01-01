@@ -159,62 +159,6 @@ main{
  transition:width .5s;
 }
 
-.voicebar{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- flex-wrap:wrap;
- padding:15px 18px;
- background:linear-gradient(120deg,#1b1719,#111114);
- border:1px solid #46302e;
- margin-bottom:22px;
-}
-
-.voice-info{
- display:flex;
- align-items:center;
- gap:12px;
-}
-
-.mic-icon{
- width:39px;
- height:39px;
- display:grid;
- place-items:center;
- border-radius:50%;
- background:#332025;
- color:#f0a2a9;
- font-size:19px;
-}
-
-.voice-title{
- font-size:13px;
- font-weight:bold;
- letter-spacing:1px;
-}
-
-.voice-status{
- font-size:11px;
- color:#999;
- margin-top:4px;
-}
-
-.voice-button{
- border:1px solid #a34a55;
- color:#fff;
- background:#421923;
- padding:11px 16px;
- cursor:pointer;
- font-weight:bold;
- letter-spacing:1px;
-}
-
-.voice-button.active{
- background:#17452e;
- border-color:#53b77c;
-}
-
 .section-title{
  color:#e4bd70;
  font-family:Georgia,serif;
@@ -404,7 +348,9 @@ main{
  margin-top:12px;
 }
 
-.success{color:#82d39a}
+.success{
+ color:#82d39a;
+}
 
 .item{
  padding:15px;
@@ -478,6 +424,90 @@ footer{
  text-align:center;
 }
 
+/* HANDSCHRIFTLICHES FINALE */
+
+.draw-instruction{
+ margin:22px 0 14px;
+ color:#e4bd70;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:2px;
+ text-align:center;
+}
+
+.draw-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+ margin:18px 0;
+}
+
+.draw-card{
+ min-width:0;
+ padding:12px;
+ border:1px solid #6b5436;
+ border-radius:8px;
+ background:linear-gradient(145deg,#191719,#0b0b0d);
+ text-align:center;
+}
+
+.draw-card span{
+ display:block;
+ color:#b88c4d;
+ font-size:11px;
+ letter-spacing:2px;
+ margin-bottom:7px;
+}
+
+.draw-card strong{
+ display:block;
+ color:#e7d0a1;
+ font-size:12px;
+ letter-spacing:1px;
+ margin-bottom:10px;
+}
+
+.digit-canvas{
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:4/3;
+ background:#f0e9dc;
+ border:2px solid #ad8b54;
+ border-radius:5px;
+ touch-action:none;
+ cursor:crosshair;
+}
+
+.draw-actions{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:16px;
+}
+
+.draw-actions button{min-height:48px}
+
+.draw-feedback{
+ margin:16px auto 0;
+ max-width:620px;
+ min-height:24px;
+ text-align:center;
+ color:#d9c9a8;
+ font-size:14px;
+ line-height:1.5;
+}
+
+.draw-feedback.good{color:#8ce0a7}
+.draw-feedback.bad{color:#ff8792}
+
+@media(max-width:620px){
+ .draw-grid{grid-template-columns:1fr}
+ .digit-canvas{max-height:180px}
+ .draw-card{padding:10px}
+}
+
 @media(max-width:700px){
  header{height:68px;padding:0 12px}
  .logo img{width:44px;height:44px}
@@ -531,21 +561,6 @@ footer{
   <div class="progress" id="progressText">0 / 4 Aufgaben gelöst</div>
  </div>
 
- <div class="voicebar">
-  <div class="voice-info">
-   <div class="mic-icon" id="micIcon">🎙</div>
-   <div>
-    <div class="voice-title">SPRACHVERBINDUNG</div>
-    <div class="voice-status" id="voiceStatus">
-     Mikrofon noch nicht aktiviert
-    </div>
-   </div>
-  </div>
-  <button class="voice-button" id="micButton" onclick="toggleMic()">
-   MIKROFON AKTIVIEREN
-  </button>
- </div>
-
  <div class="section-title">Untersuche den Lieferwagen.</div>
 
  <div class="stations">
@@ -580,6 +595,7 @@ footer{
 
  </div>
 
+ <!-- PUZZLE 1 -->
  <section class="puzzle visible" id="puzzle1">
   <h2>01 – Die Frachtliste</h2>
 
@@ -627,6 +643,7 @@ footer{
   <button class="secondary" onclick="showHint(1)">Hinweis anfordern</button>
  </section>
 
+ <!-- PUZZLE 2 -->
  <section class="puzzle" id="puzzle2">
   <h2>02 – Der Transportkoffer</h2>
 
@@ -673,6 +690,7 @@ footer{
   <button class="secondary" onclick="showHint(2)">Hinweis anfordern</button>
  </section>
 
+ <!-- PUZZLE 3 -->
  <section class="puzzle" id="puzzle3">
   <h2>03 – Die Koordinaten</h2>
 
@@ -709,6 +727,7 @@ footer{
   <button class="secondary" onclick="showHint(3)">Hinweis anfordern</button>
  </section>
 
+ <!-- PUZZLE 4 -->
  <section class="puzzle" id="puzzle4">
   <h2>04 – Die Codescheibe</h2>
 
@@ -717,9 +736,7 @@ footer{
    vierstelligen Code verwandeln.
   </p>
 
-  <a class="wheel-link"
-     href="Codescheibe.html?zurueck=door18.html"
-     target="_blank" rel="noopener">
+  <a class="wheel-link" href="Codescheibe.html?zurueck=door18.html">
     ✦ CODESCHEIBE ÖFFNEN
   </a>
 
@@ -743,19 +760,21 @@ footer{
   <button class="secondary" onclick="showHint(4)">Hinweis anfordern</button>
  </section>
 
+ <!-- FINALE -->
  <section class="final-panel" id="finalPanel">
-  <h2>Das Signal ist bereit.</h2>
-  <p>
-   Alle Unterlagen wurden entschlüsselt.<br>
-   Der Zielort wurde bestätigt.<br>
-   Die Codescheibe hat den letzten Code geliefert.
-  </p>
-  <p style="color:#e4bd70;font-size:19px">
-   Sage jetzt deutlich: „1-2-6“
-  </p>
-  <p style="font-size:12px;color:#999">
-   Der Sprachbefehl wird nur bei aktiviertem Mikrofon erkannt.
-  </p>
+  <h2>Das letzte Signal</h2>
+  <p>Alle Unterlagen sind entschlüsselt. Das Ziel ist bestätigt. Jetzt fehlt nur noch die handschriftliche Signalfolge.</p>
+  <div class="draw-instruction">ZEICHNE DIE ZAHLEN IN DER RICHTIGEN REIHENFOLGE</div>
+  <div class="draw-grid">
+   <div class="draw-card"><span>01</span><strong>ZEICHNE EINE 1</strong><canvas class="digit-canvas" id="digit1" width="240" height="180" aria-label="Zeichenfeld für die Zahl eins"></canvas></div>
+   <div class="draw-card"><span>02</span><strong>ZEICHNE EINE 2</strong><canvas class="digit-canvas" id="digit2" width="240" height="180" aria-label="Zeichenfeld für die Zahl zwei"></canvas></div>
+   <div class="draw-card"><span>03</span><strong>ZEICHNE EINE 6</strong><canvas class="digit-canvas" id="digit6" width="240" height="180" aria-label="Zeichenfeld für die Zahl sechs"></canvas></div>
+  </div>
+  <div class="draw-actions">
+   <button class="secondary" id="clearDrawing" type="button">ZEICHNUNG LÖSCHEN</button>
+   <button class="action" id="checkDrawing" type="button">SIGNAL ERKENNEN</button>
+  </div>
+  <div class="draw-feedback" id="drawFeedback" aria-live="polite">Zeichne jede Zahl gut lesbar in ihr eigenes Feld.</div>
  </section>
 
 </div>
@@ -770,12 +789,6 @@ footer{
  autoplay loop preload="auto"></audio>
 
 <script>
-/* --------------------------------
-   SPEICHERUNG UND SPIELSTATUS
--------------------------------- */
-
-const SAVE_KEY="LOCKEDDOORS_DOOR18_SAVE_V2";
-
 const solved={
  1:false,
  2:false,
@@ -785,44 +798,21 @@ const solved={
 
 let currentPuzzle=1;
 let finalUnlocked=false;
-let redirecting=false;
+const SAVE_KEY="LOCKEDDOORS_DOOR18_PROGRESS_V3";
 
-function saveGame(){
- const data={
-  solved:solved,
-  currentPuzzle:currentPuzzle,
-  savedAt:Date.now()
- };
-
- try{
-  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
- }catch(error){
-  console.warn("Spielstand konnte nicht gespeichert werden:",error);
- }
+function saveProgress(){
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify({solved,currentPuzzle}));}catch(e){}
 }
 
-function loadGame(){
+function loadProgress(){
  try{
-  const raw=localStorage.getItem(SAVE_KEY);
-  if(!raw)return;
-
-  const data=JSON.parse(raw);
-  if(!data||typeof data!=="object")return;
-
-  for(let i=1;i<=4;i++){
-   solved[i]=data.solved?.[i]===true;
+  const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+  if(saved&&saved.solved){
+   for(let i=1;i<=4;i++) solved[i]=saved.solved[i]===true;
+   currentPuzzle=Math.min(4,Math.max(1,Number(saved.currentPuzzle)||1));
   }
-
-  currentPuzzle=Math.min(4,Math.max(1,Number(data.currentPuzzle)||1));
-
- }catch(error){
-  console.warn("Spielstand konnte nicht geladen werden:",error);
- }
+ }catch(e){}
 }
-
-/* --------------------------------
-   MUSIK
--------------------------------- */
 
 const music=document.getElementById("music");
 music.volume=.13;
@@ -835,9 +825,7 @@ startMusic();
 document.addEventListener("pointerdown",startMusic,{once:true});
 document.addEventListener("keydown",startMusic,{once:true});
 
-/* --------------------------------
-   SOUND-EFFEKTE
--------------------------------- */
+/* SOUND-EFFEKTE */
 
 let audioContext=null;
 
@@ -890,14 +878,10 @@ function soundEffect(type){
  }catch(e){}
 }
 
-/* --------------------------------
-   PUZZLE NAVIGATION
--------------------------------- */
-
 function openPuzzle(number){
  const station=document.getElementById("station"+number);
 
- if(!station||station.classList.contains("locked")){
+ if(station.classList.contains("locked")){
   soundEffect("error");
   return;
  }
@@ -906,18 +890,16 @@ function openPuzzle(number){
   p.classList.remove("visible");
  });
 
- const puzzle=document.getElementById("puzzle"+number);
-
- if(puzzle){
-  puzzle.classList.add("visible");
+ if(number<=4){
+  document.getElementById("puzzle"+number).classList.add("visible");
  }
 
  currentPuzzle=number;
- saveGame();
+ saveProgress();
  soundEffect("click");
 
  setTimeout(()=>{
-  puzzle?.scrollIntoView({
+  document.getElementById("puzzle"+number)?.scrollIntoView({
    behavior:"smooth",
    block:"nearest"
   });
@@ -926,15 +908,9 @@ function openPuzzle(number){
 
 function showHint(number){
  const hint=document.getElementById("hint"+number);
- if(!hint)return;
-
  hint.classList.toggle("visible");
  soundEffect("click");
 }
-
-/* --------------------------------
-   FORTSCHRITT AKTUALISIEREN
--------------------------------- */
 
 function updateProgress(){
  const count=Object.values(solved).filter(Boolean).length;
@@ -964,68 +940,31 @@ function updateProgress(){
   }
  }
 
- finalUnlocked=Object.values(solved).every(Boolean);
-
- document.getElementById("finalPanel").classList.toggle(
-  "visible",
-  finalUnlocked
- );
-
- if(solved[2]){
-  document.getElementById("caseContent").style.display="block";
- }
-
- for(let i=1;i<=4;i++){
-  if(solved[i]){
-   const feedback=document.getElementById("feedback"+i);
-   feedback.classList.add("success");
-
-   const messages={
-    1:"Die Reihenfolge stimmt. Der Koffer wurde freigegeben.",
-    2:"Der Koffer öffnet sich.",
-    3:"Zielort bestätigt: BERLIN.",
-    4:"Der vierstellige Code ist korrekt. Das letzte Signal ist freigegeben."
-   };
-
-   feedback.textContent=messages[i];
-  }
- }
+ finalUnlocked=(count===4);
+ document.getElementById("finalPanel").classList.toggle("visible",finalUnlocked);
+ saveProgress();
 }
 
-/* --------------------------------
-   ANTWORTEN PRÜFEN
--------------------------------- */
-
 function normalized(value){
- return String(value||"")
-  .trim()
+ return value.trim()
   .normalize("NFKC")
   .toLocaleUpperCase("de-DE")
   .replace(/\s+/g," ");
 }
 
 function success(number,message){
- if(solved[number])return;
-
  solved[number]=true;
 
  const feedback=document.getElementById("feedback"+number);
  feedback.textContent=message;
  feedback.classList.add("success");
 
- if(number===2){
-  document.getElementById("caseContent").style.display="block";
- }
-
- updateProgress();
- saveGame();
  soundEffect("success");
+ updateProgress();
 
  if(number<4){
   setTimeout(()=>{
-   if(solved[number]&& !solved[number+1]){
-    openPuzzle(number+1);
-   }
+   openPuzzle(number+1);
   },900);
  }
 }
@@ -1038,11 +977,6 @@ function failure(number){
 }
 
 function checkPuzzle(number){
- if(solved[number]){
-  openPuzzle(number);
-  return;
- }
-
  const value=normalized(
   document.getElementById("answer"+number).value
  );
@@ -1056,6 +990,7 @@ function checkPuzzle(number){
  if(number===2){
   if(value==="1348"){
    success(2,"Der Koffer öffnet sich.");
+   document.getElementById("caseContent").style.display="block";
   }else failure(2);
  }
 
@@ -1081,170 +1016,335 @@ document.querySelectorAll(".answer-row input").forEach(input=>{
  });
 });
 
-/* --------------------------------
-   SPRACHERKENNUNG
--------------------------------- */
+/* HANDSCHRIFTLICHES SIGNAL 1-2-6 */
 
-let recognition=null;
-let micActive=false;
-let restartTimer=null;
+const drawingCanvases={
+ "1":document.getElementById("digit1"),
+ "2":document.getElementById("digit2"),
+ "6":document.getElementById("digit6")
+};
 
-const micButton=document.getElementById("micButton");
-const voiceStatus=document.getElementById("voiceStatus");
-const micIcon=document.getElementById("micIcon");
+const drawingContexts={};
+const drawingState={};
 
-const SpeechRecognition=
- window.SpeechRecognition||window.webkitSpeechRecognition;
+function setupDigitCanvas(digit,canvas){
+ const ctx=canvas.getContext("2d");
+ drawingContexts[digit]=ctx;
+ drawingState[digit]={drawing:false,hasInk:false,last:null};
 
-function setMicStatus(active,text){
- micActive=active;
- voiceStatus.textContent=text;
- micButton.classList.toggle("active",active);
- micButton.textContent=active
-  ?"MIKROFON DEAKTIVIEREN"
-  :"MIKROFON AKTIVIEREN";
- micIcon.textContent=active?"🎙":"🎤";
-}
+ ctx.lineCap="round";
+ ctx.lineJoin="round";
+ ctx.strokeStyle="#17151a";
+ ctx.lineWidth=11;
 
-function toggleMic(){
- if(!SpeechRecognition){
-  voiceStatus.textContent=
-   "Spracherkennung wird in diesem Browser nicht unterstützt.";
-  return;
- }
+ ctx.fillStyle="#f0e9dc";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
 
- if(micActive){
-  micActive=false;
-  clearTimeout(restartTimer);
+ ctx.save();
+ ctx.setLineDash([5,7]);
+ ctx.strokeStyle="#c8bda9";
+ ctx.lineWidth=1;
+ ctx.beginPath();
+ ctx.moveTo(canvas.width/2,12);
+ ctx.lineTo(canvas.width/2,canvas.height-12);
+ ctx.stroke();
+ ctx.restore();
 
-  if(recognition){
-   recognition.onend=null;
-   recognition.stop();
-  }
-
-  setMicStatus(false,"Mikrofon deaktiviert");
-  return;
- }
-
- recognition=new SpeechRecognition();
- recognition.lang="de-DE";
- recognition.continuous=true;
- recognition.interimResults=false;
- recognition.maxAlternatives=5;
-
- recognition.onstart=()=>{
-  setMicStatus(true,"Mikrofon aktiv – ich höre zu");
+ const point=e=>{
+  const r=canvas.getBoundingClientRect();
+  return{
+   x:(e.clientX-r.left)*canvas.width/r.width,
+   y:(e.clientY-r.top)*canvas.height/r.height
+  };
  };
 
- recognition.onresult=event=>{
-  for(let i=event.resultIndex;i<event.results.length;i++){
-   const result=event.results[i];
+ canvas.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  canvas.setPointerCapture(e.pointerId);
+  const p=point(e);
 
-   if(!result.isFinal)continue;
+  drawingState[digit].drawing=true;
+  drawingState[digit].hasInk=true;
+  drawingState[digit].last=p;
 
-   for(let j=0;j<result.length;j++){
-    const transcript=normalizeVoice(result[j].transcript);
+  ctx.beginPath();
+  ctx.moveTo(p.x,p.y);
+  ctx.lineTo(p.x+.1,p.y+.1);
+  ctx.stroke();
+ });
 
-    if(handleVoiceCommand(transcript)){
-     return;
-    }
+ canvas.addEventListener("pointermove",e=>{
+  if(!drawingState[digit].drawing)return;
+  e.preventDefault();
+
+  const p=point(e);
+
+  ctx.beginPath();
+  ctx.moveTo(drawingState[digit].last.x,drawingState[digit].last.y);
+  ctx.lineTo(p.x,p.y);
+  ctx.stroke();
+
+  drawingState[digit].last=p;
+ });
+
+ const stop=()=>{
+  drawingState[digit].drawing=false;
+  drawingState[digit].last=null;
+ };
+
+ canvas.addEventListener("pointerup",stop);
+ canvas.addEventListener("pointercancel",stop);
+ canvas.addEventListener("lostpointercapture",stop);
+}
+
+Object.entries(drawingCanvases).forEach(([digit,canvas])=>{
+ setupDigitCanvas(digit,canvas);
+});
+
+function clearDigit(digit){
+ const canvas=drawingCanvases[digit];
+ const ctx=drawingContexts[digit];
+
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#f0e9dc";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.save();
+ ctx.setLineDash([5,7]);
+ ctx.strokeStyle="#c8bda9";
+ ctx.lineWidth=1;
+ ctx.beginPath();
+ ctx.moveTo(canvas.width/2,12);
+ ctx.lineTo(canvas.width/2,canvas.height-12);
+ ctx.stroke();
+ ctx.restore();
+
+ drawingState[digit].hasInk=false;
+ drawingState[digit].drawing=false;
+ drawingState[digit].last=null;
+}
+
+function clearAllDrawings(){
+ Object.keys(drawingCanvases).forEach(clearDigit);
+ setDrawFeedback("Zeichenfelder zurückgesetzt. Zeichne 1, 2 und 6 erneut","");
+}
+
+function setDrawFeedback(message,type){
+ const el=document.getElementById("drawFeedback");
+ el.textContent=message;
+ el.className="draw-feedback"+(type?" "+type:"");
+}
+
+/* Zeichnung normalisieren und mit Ziffern-Vorlagen vergleichen */
+
+function rasterizeDigit(canvas){
+ const src=canvas.getContext("2d").getImageData(
+  0,0,canvas.width,canvas.height
+ );
+
+ let minX=canvas.width;
+ let minY=canvas.height;
+ let maxX=-1;
+ let maxY=-1;
+
+ for(let y=0;y<canvas.height;y++){
+  for(let x=0;x<canvas.width;x++){
+   const i=(y*canvas.width+x)*4;
+
+   if(src.data[i]<120&&src.data[i+1]<120&&src.data[i+2]<120){
+    minX=Math.min(minX,x);
+    maxX=Math.max(maxX,x);
+    minY=Math.min(minY,y);
+    maxY=Math.max(maxY,y);
    }
   }
- };
+ }
 
- recognition.onerror=event=>{
-  if(event.error==="not-allowed"||event.error==="service-not-allowed"){
-   micActive=false;
-   clearTimeout(restartTimer);
-   setMicStatus(false,"Mikrofonzugriff nicht möglich – bitte Berechtigung prüfen");
-  }else if(event.error==="audio-capture"){
-   voiceStatus.textContent="Kein Mikrofon gefunden.";
-  }else if(event.error==="network"){
-   voiceStatus.textContent="Spracherkennung hat ein Netzwerkproblem.";
-  }
- };
+ if(maxX<0)return null;
 
- recognition.onend=()=>{
-  if(micActive){
-   clearTimeout(restartTimer);
+ const w=maxX-minX+1;
+ const h=maxY-minY+1;
 
-   restartTimer=setTimeout(()=>{
-    if(micActive&&recognition){
-     try{
-      recognition.start();
-     }catch(e){}
+ if(w<9||h<18)return null;
+
+ const pad=5;
+ const side=64;
+ const scale=Math.min((side-pad*2)/w,(side-pad*2)/h);
+
+ const temp=document.createElement("canvas");
+ temp.width=side;
+ temp.height=side;
+
+ const t=temp.getContext("2d");
+ t.fillStyle="#fff";
+ t.fillRect(0,0,side,side);
+
+ const dw=w*scale;
+ const dh=h*scale;
+
+ t.drawImage(
+  canvas,
+  minX,minY,w,h,
+  (side-dw)/2,(side-dh)/2,dw,dh
+ );
+
+ const pixels=t.getImageData(0,0,side,side).data;
+ const grid=[];
+
+ for(let gy=0;gy<24;gy++){
+  for(let gx=0;gx<24;gx++){
+   let ink=0;
+   let total=0;
+
+   for(let yy=0;yy<Math.ceil(side/24);yy++){
+    for(let xx=0;xx<Math.ceil(side/24);xx++){
+     const x=gx*Math.ceil(side/24)+xx;
+     const y=gy*Math.ceil(side/24)+yy;
+
+     if(x>=side||y>=side)continue;
+
+     const i=(y*side+x)*4;
+     total++;
+
+     if(pixels[i]<100)ink++;
     }
-   },650);
-  }
- };
+   }
 
- try{
-  recognition.start();
- }catch(e){
-  setMicStatus(false,"Mikrofon konnte nicht gestartet werden");
+   grid.push(ink/Math.max(1,total)>.22?1:0);
+  }
+ }
+
+ return grid;
+}
+
+const digitTemplates={"1":[],"2":[],"6":[]};
+
+function buildDigitTemplates(){
+ const fonts=[
+  "bold 55px Arial",
+  "bold 55px Verdana",
+  "bold 55px Georgia",
+  "bold 55px sans-serif"
+ ];
+
+ for(const digit of ["1","2","6"]){
+  for(const font of fonts){
+   const c=document.createElement("canvas");
+   c.width=240;
+   c.height=180;
+
+   const x=c.getContext("2d");
+   x.fillStyle="#fff";
+   x.fillRect(0,0,240,180);
+   x.fillStyle="#000";
+   x.font=font;
+   x.textAlign="center";
+   x.textBaseline="middle";
+   x.fillText(digit,120,91);
+
+   const g=rasterizeDigit(c);
+   if(g)digitTemplates[digit].push(g);
+  }
  }
 }
 
-/* --------------------------------
-   SPRACHBEFEHLE NORMALISIEREN
--------------------------------- */
+buildDigitTemplates();
 
-function normalizeVoice(value){
- return String(value||"")
-  .normalize("NFKC")
-  .toLocaleUpperCase("de-DE")
-  .replace(/[.,!?;:]/g," ")
-  .replace(/[–—-]/g," ")
-  .replace(/\s+/g," ")
-  .trim();
+function similarity(a,b){
+ let intersection=0;
+ let union=0;
+
+ for(let i=0;i<a.length;i++){
+  if(a[i]||b[i])union++;
+  if(a[i]&&b[i])intersection++;
+ }
+
+ return union?intersection/union:0;
 }
 
-function isFinalCommand(text){
- const compact=text.replace(/[^A-Z0-9]/g,"");
+function recognizeDigit(canvas){
+ const sample=rasterizeDigit(canvas);
+ if(!sample)return null;
 
- const spokenVariants=[
-  "EINSZWEISECHS",
-  "EINZWEISECHS",
-  "EINSZWOSECHS",
-  "EINZWOSECHS",
-  "EINSZWEISECHS"
- ];
+ const scores=[];
 
- return compact==="126"||spokenVariants.includes(compact);
+ for(const digit of ["1","2","6"]){
+  scores.push({
+   digit,
+   score:Math.max(
+    ...digitTemplates[digit].map(t=>similarity(sample,t))
+   )
+  });
+ }
+
+ scores.sort((a,b)=>b.score-a.score);
+
+ const best=scores[0];
+ const gap=best.score-scores[1].score;
+
+ return best.score>=.30&&gap>=.025
+  ?{digit:best.digit,score:best.score}
+  :null;
 }
 
-function speak(text){
- if(!("speechSynthesis" in window))return;
-
- window.speechSynthesis.cancel();
-
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="de-DE";
- utterance.rate=.95;
- utterance.pitch=.85;
- utterance.volume=.9;
-
- window.speechSynthesis.speak(utterance);
-}
-
-/* --------------------------------
-   ABSCHLUSS UND TÜRWECHSEL
--------------------------------- */
-
-function finishDoor(){
+function verifyDrawing(){
  if(!finalUnlocked){
-  speak("Das Signal ist noch gesperrt. Es sind noch nicht alle Aufgaben gelöst.");
+  setDrawFeedback(
+   "Das Zeichenfeld ist noch gesperrt. Löse zuerst alle vier Akten.",
+   "bad"
+  );
   soundEffect("error");
   return;
  }
 
- if(redirecting)return;
- redirecting=true;
+ for(const digit of ["1","2","6"]){
+  if(!drawingState[digit].hasInk){
+   setDrawFeedback(
+    "Es fehlt noch eine Zahl. Fülle alle drei Felder aus.",
+    "bad"
+   );
+   soundEffect("error");
+   return;
+  }
+ }
 
- saveGame();
+ const recognized=["1","2","6"].map(d=>{
+  return recognizeDigit(drawingCanvases[d]);
+ });
 
- speak("Signal bestätigt. Die Reise wird fortgesetzt.");
+ if(recognized.some(x=>!x)){
+  setDrawFeedback(
+   "Die Zeichnung ist nicht eindeutig genug. Schreibe die Ziffern größer und klarer in die Mitte der Felder.",
+   "bad"
+  );
+  soundEffect("error");
+  return;
+ }
+
+ const sequence=recognized.map(x=>x.digit).join("");
+
+ if(sequence!=="126"){
+  setDrawFeedback(
+   "Erkannt wurde „"+sequence+"“. Die Reihenfolge stimmt nicht. Versuche es erneut.",
+   "bad"
+  );
+  soundEffect("error");
+  return;
+ }
+
+ setDrawFeedback(
+  "Signal 1–2–6 erkannt. Zugang wird freigegeben …",
+  "good"
+ );
+
  soundEffect("success");
+
+ try{
+  localStorage.setItem(
+   SAVE_KEY,
+   JSON.stringify({solved,currentPuzzle,finalSignal:true})
+  );
+ }catch(e){}
 
  setTimeout(()=>{
   document.body.style.transition="opacity 1.5s";
@@ -1252,132 +1352,42 @@ function finishDoor(){
 
   setTimeout(()=>{
    window.location.href="door19.html";
-  },1600);
+  },1550);
  },900);
 }
 
-/* --------------------------------
-   SPRACHBEFEHLE
--------------------------------- */
+document.getElementById("clearDrawing").addEventListener(
+ "click",
+ clearAllDrawings
+);
 
-function handleVoiceCommand(text){
- console.log("Sprachbefehl erkannt:",text);
+document.getElementById("checkDrawing").addEventListener(
+ "click",
+ verifyDrawing
+);
 
- if(!text)return false;
+/* Gespeicherten Spielfortschritt wiederherstellen */
 
- if(text==="HILFE"||text.includes("HILFE")){
-  const hint=document.getElementById("hint"+currentPuzzle);
+loadProgress();
+updateProgress();
 
-  if(hint){
-   hint.classList.add("visible");
-   speak("Hier ist ein Hinweis für die aktuelle Aufgabe.");
-   soundEffect("click");
-  }
-
-  return true;
- }
-
- if(
-  text.includes("WO SIND WIR")||
-  text.includes("WO BIN ICH")
- ){
-  speak(
-   "Du befindest dich in einem unbekannten Lieferwagen. "+
-   "Die Navigationsdaten sind teilweise beschädigt. "+
-   "Untersuche die Frachtliste und finde heraus, wohin die Reise führt."
-  );
-
-  return true;
- }
-
- if(isFinalCommand(text)){
-  if(finalUnlocked){
-   finishDoor();
-  }else{
-   const count=Object.values(solved).filter(Boolean).length;
-
-   speak(
-    "Das Signal ist noch gesperrt. "+
-    "Du hast "+count+" von vier Aufgaben gelöst."
-   );
-
-   soundEffect("error");
-  }
-
-  return true;
- }
-
- return false;
+if(solved[2]){
+ document.getElementById("caseContent").style.display="block";
 }
 
-/* --------------------------------
-   SPIELSTAND WIEDERHERSTELLEN
--------------------------------- */
-
-function restoreGame(){
- loadGame();
-
- updateProgress();
-
- let visiblePuzzle=currentPuzzle;
-
- // Bei einem vollständig abgeschlossenen Spiel das Finale zeigen.
- if(finalUnlocked){
-  document.querySelectorAll(".puzzle").forEach(p=>{
-   p.classList.remove("visible");
-  });
-
-  document.getElementById("finalPanel").classList.add("visible");
-  return;
- }
-
- // Falls die gespeicherte Station noch gesperrt ist,
- // wird automatisch die nächste freigeschaltete Station geöffnet.
- if(
-  visiblePuzzle>1&&
-  !solved[visiblePuzzle-1]&&
-  !solved[visiblePuzzle]
- ){
-  visiblePuzzle=1;
-
-  for(let i=1;i<=4;i++){
-   if(i===1||solved[i-1]){
-    visiblePuzzle=i;
-   }
-  }
- }
-
+if(currentPuzzle>1){
  document.querySelectorAll(".puzzle").forEach(p=>{
   p.classList.remove("visible");
  });
 
- const puzzle=document.getElementById("puzzle"+visiblePuzzle);
+ const active=document.getElementById("puzzle"+currentPuzzle);
 
- if(puzzle){
-  puzzle.classList.add("visible");
+ if(active&&!solved[currentPuzzle]){
+  active.classList.add("visible");
+ }else if(active&&solved[currentPuzzle]&&currentPuzzle<4){
+  document.getElementById("puzzle"+(currentPuzzle+1)).classList.add("visible");
  }
-
- currentPuzzle=visiblePuzzle;
- saveGame();
 }
-
-/* --------------------------------
-   SPEICHERN BEIM VERLASSEN
--------------------------------- */
-
-window.addEventListener("pagehide",saveGame);
-
-document.addEventListener("visibilitychange",()=>{
- if(document.visibilityState==="hidden"){
-  saveGame();
- }
-});
-
-/* --------------------------------
-   START
--------------------------------- */
-
-restoreGame();
 </script>
 
 </body>
