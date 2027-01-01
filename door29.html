@@ -7,12 +7,14 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#111719;color:#e8e7df;font-family:Georgia,serif}
-header{height:92px;background:#fff;color:#222;display:flex;align-items:center;justify-content:space-between;padding:10px 22px}
-.logo{height:65px;max-width:180px;object-fit:contain}
+header{min-height:92px;background:#fff;color:#222;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{height:62px;width:62px;object-fit:contain}
+.brandname{font:bold 25px Arial,sans-serif;letter-spacing:1px;color:#242424}
 .headright{display:flex;align-items:center;gap:18px}
 .qr{width:55px;height:55px}
-.number{font-size:48px;color:#bf1532;animation:float 2s infinite}
-@keyframes float{50%{transform:translateY(-4px)}}
+.number{font:bold 49px Arial,sans-serif;color:#d5a52b;text-shadow:0 2px 0 #89620e;animation:float 2s infinite}
+@keyframes float{50%{transform:translateY(-4px);text-shadow:0 0 17px #e7c55b}}
 .strip{height:8px;background:#bf1532}
 main{max-width:1050px;margin:35px auto;padding:20px}
 h1{font-size:36px;color:#9fd6c1}
@@ -25,17 +27,22 @@ h1{font-size:36px;color:#9fd6c1}
 .detail{display:none;background:#101b1a;padding:18px;border-left:4px solid #9fd6c1;margin:15px 0;animation:reveal .6s}
 @keyframes reveal{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
 .card{background:#e6ddc9;color:#292820;padding:18px;margin:15px 0;box-shadow:0 6px 15px #0008}
-.secret{filter:blur(4px);transition:.5s}
+.secret{filter:blur(4px);transition:.5s;cursor:help}
 .secret:hover{filter:none}
-input{padding:12px;background:#101b1a;border:1px solid #638077;color:white;width:190px}
-button{padding:12px 17px;background:#bf1532;color:white;border:0;cursor:pointer}
+input{padding:12px;background:#101b1a;border:1px solid #638077;color:white;width:190px;font:inherit}
+button{padding:12px 17px;background:#bf1532;color:white;border:0;cursor:pointer;font:inherit}
+button:hover{background:#941027}
+.result{margin-top:15px;color:#a8ddc5}
 #next{display:none;margin-top:20px}
-@media(max-width:650px){.rooms{grid-template-columns:1fr}}
+@media(max-width:650px){.rooms{grid-template-columns:1fr}.brandname{font-size:19px}}
 </style>
 </head>
 <body>
 <header>
-<img class="logo" src="images.png" alt="LOCKEDDOORS">
+<div class="brand">
+<img class="logo" src="images.png" alt="LOCKEDDOORS Logo">
+<div class="brandname">LOCKEDDOORS</div>
+</div>
 <div class="headright">
 <img class="qr" id="qr" alt="QR-Code Tipps">
 <div class="number">29</div>
@@ -45,9 +52,11 @@ button{padding:12px 17px;background:#bf1532;color:white;border:0;cursor:pointer}
 <main>
 <h1>Das Kartenhaus</h1>
 <p>Ein Raum ohne Fenster. An den Wänden hängen Karten. Manche zeigen Orte, andere Wege, die es nicht geben dürfte.</p>
+
 <div class="map">
 <h2>Die Raumkarte</h2>
-<p>Du kannst die Räume in beliebiger Reihenfolge untersuchen.</p>
+<p>Du kannst die Räume in beliebiger Reihenfolge untersuchen. Nicht jeder Raum gehört zum richtigen Weg.</p>
+
 <div class="rooms">
 <div class="room" onclick="show('a')"><b>Raum A</b><small>Die Bibliothek</small></div>
 <div class="room" onclick="show('b')"><b>Raum B</b><small>Der Innenhof</small></div>
@@ -70,6 +79,7 @@ button{padding:12px 17px;background:#bf1532;color:white;border:0;cursor:pointer}
 <h3>Der Innenhof</h3>
 <p>Auf dem Boden sind vier Pfeile zu sehen: ↑ → ↓ ←</p>
 <p>Eine Inschrift: „Der Weg führt immer weiter, niemals zurück.“</p>
+<p class="secret">Ganz unten am Brunnenrand steht: „Ignoriere die Pfeile. Sie gehören zu einer alten Karte.“</p>
 </div>
 
 <div class="detail" id="c">
@@ -79,7 +89,7 @@ button{padding:12px 17px;background:#bf1532;color:white;border:0;cursor:pointer}
 <p>A ist mit C verbunden.</p>
 <p>C ist mit E verbunden.</p>
 <p>E ist mit F verbunden.</p>
-<p class="secret">Der kürzeste Weg ist nicht immer der richtige. Suche die Folge aus dem Buch.</p>
+<p class="secret">Der Weg aus dem Buch führt direkt zum Ausgang. Lies die drei Räume in derselben Reihenfolge.</p>
 </div>
 </div>
 
@@ -93,6 +103,7 @@ button{padding:12px 17px;background:#bf1532;color:white;border:0;cursor:pointer}
 <h3>Das Treppenhaus</h3>
 <p>Auf der Wand stehen drei Buchstaben: A – C – E.</p>
 <p>Darunter: „Jeder Schritt überspringt einen Raum.“</p>
+<p class="secret">Die Reihenfolge ist bereits im Buch festgelegt.</p>
 </div>
 
 <div class="detail" id="f">
@@ -107,17 +118,30 @@ button{padding:12px 17px;background:#bf1532;color:white;border:0;cursor:pointer}
 <p>Folge dem Weg aus dem Buch. Verwende die Zahlen der drei Räume in genau dieser Reihenfolge.</p>
 <input id="answer" maxlength="3" placeholder="3-stelliger Code">
 <button onclick="check()">Schloss öffnen</button>
-<div id="result"></div>
+<div class="result" id="result"></div>
 <button id="next" onclick="location.href='door30.html'">Weiter zu Tür 30 →</button>
 </main>
+
+<audio id="music" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop preload="auto"></audio>
 <script>
+let musicStarted=false;
+function startMusic(){
+if(musicStarted)return;
+musicStarted=true;
+const music=document.getElementById('music');
+music.volume=.22;
+music.play().catch(()=>{musicStarted=false});
+}
+document.addEventListener('pointerdown',startMusic,{once:true});
+document.addEventListener('keydown',startMusic,{once:true});
+
 function show(id){document.getElementById(id).style.display='block'}
 function check(){
 if(document.getElementById('answer').value.trim()==='246'){
 document.getElementById('result').textContent='Die Karten fallen von der Wand. Dahinter erscheint eine neue Tür. Auf ihr steht: 30.';
 document.getElementById('next').style.display='inline-block';
 }else{
-document.getElementById('result').textContent='Der Weg stimmt noch nicht. Untersuche die Karte und das Buch.';
+document.getElementById('result').textContent='Der Weg stimmt noch nicht. Untersuche das Buch und die Karte noch einmal.';
 }
 }
 document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data='+encodeURIComponent(location.href.replace(/[^/]*$/,'')+'Tipps.html');
