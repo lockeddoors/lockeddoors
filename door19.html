@@ -4,1750 +4,375 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCKEDDOORS – Tür 19: Das unlesbare Buch</title>
-
+<title>LOCKEDDOORS – Tür 19: Die Mischkammer</title>
 <style>
 :root{
-  --red:#bf1532;
-  --gold:#dfbb68;
-  --gold2:#ffe1a0;
-  --bg:#090b0e;
-  --panel:#171a20;
-  --panel2:#20242c;
-  --muted:#a0a5ae;
-  --green:#77d6a0;
-  --border:#424650;
+ --bg:#080f14;--panel:#101d25;--line:#29434d;
+ --text:#e5f4f3;--muted:#89a5a9;--accent:#4bd9c6;
+ --red:#bf1532;--gold:#e5bd58;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  min-height:100vh;
-  background:var(--bg);
-  color:#eee;
-  font-family:Arial,sans-serif;
+ margin:0;background:radial-gradient(ellipse at 50% 0%,#15343b,#080f14 65%);
+ color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
 }
-button,input{font:inherit}
-button{
-  cursor:pointer;
-  border:1px solid #555b66;
-  border-radius:6px;
-  padding:12px 15px;
-  background:#30343e;
-  color:#eee;
-  font-weight:bold;
-  transition:.2s;
-}
-button:hover:not(:disabled){
-  border-color:var(--gold);
-  background:#45404a;
-}
-button:disabled{opacity:.35;cursor:not-allowed}
-input{
-  width:100%;
-  max-width:440px;
-  padding:13px;
-  color:white;
-  background:#0b0d11;
-  border:1px solid #66616a;
-  border-radius:6px;
-}
-input:focus{outline:2px solid var(--gold)}
 header{
-  background:#fff;
-  color:#222;
-  min-height:86px;
-  padding:10px 24px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-size:23px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-.brand img{width:58px;height:58px;object-fit:contain}
-.header-right{display:flex;align-items:center;gap:18px}
-.qr{width:48px;height:48px;object-fit:contain}
-.door-number{
-  font-size:48px;
-  font-weight:900;
-  color:#c69b28;
-  text-shadow:1px 2px 0 #805d13;
-  animation:numberGlow 2.5s infinite alternate;
-}
-@keyframes numberGlow{
-  from{transform:scale(1);filter:brightness(.9)}
-  to{transform:scale(1.07);filter:brightness(1.35)}
-}
-.red-strip{height:9px;background:var(--red)}
-main{width:min(1450px,96%);margin:25px auto 70px}
-.intro{text-align:center;padding:25px 15px 28px}
-.eyebrow{
-  color:var(--gold);
-  letter-spacing:4px;
-  font-size:11px;
-  font-weight:bold;
-}
-h1{
-  font-family:Georgia,serif;
-  font-size:clamp(36px,7vw,68px);
-  margin:14px 0 10px;
-  letter-spacing:2px;
-}
-.subtitle{
-  color:#bfc0c6;
-  line-height:1.8;
-  max-width:760px;
-  margin:auto;
-}
-.shell{
-  border:1px solid #4a4540;
-  background:#12151a;
-  box-shadow:0 25px 80px #000b;
-  overflow:hidden;
-}
-.console-bar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  padding:13px 18px;
-  background:#1b1e25;
-  border-bottom:1px solid #3e424b;
-  font-size:11px;
-  letter-spacing:1.5px;
-}
-.console-status{color:var(--green);font-weight:bold}
-.console-actions{display:flex;gap:8px;align-items:center}
-.console-actions button{font-size:10px;padding:8px 11px}
-.room-scene{
-  position:relative;
-  min-height:560px;
-  overflow:hidden;
-  isolation:isolate;
-  background:
-    radial-gradient(ellipse at 50% 35%,#555044 0%,transparent 34%),
-    linear-gradient(90deg,#090b0e 0%,#25252a 17%,#34302b 50%,#211f20 83%,#090b0e 100%);
-}
-.room-scene:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:
-    linear-gradient(90deg,transparent 9%,#100f10 10%,#100f10 11%,transparent 12%),
-    repeating-linear-gradient(90deg,transparent 0 110px,#08090b 111px 119px,transparent 120px 230px),
-    linear-gradient(0deg,#08090b 0%,transparent 18%,transparent 78%,#08090b 100%);
-  opacity:.75;
-}
-.room-scene:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:
-    radial-gradient(ellipse at 50% 70%,transparent 20%,#0007 100%),
-    linear-gradient(180deg,#0004,transparent 25%,transparent 70%,#0008);
-}
-.arch-window{
-  position:absolute;
-  top:65px;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(340px,42vw);
-  height:230px;
-  border:12px solid #171719;
-  outline:2px solid #88704b;
-  background:
-    radial-gradient(circle at 50% 50%,#25334a,#0d1828 65%,#080d15);
-  box-shadow:0 0 45px #293c5b88,inset 0 0 45px #000;
-}
-.arch-window:before,.arch-window:after{
-  content:"";
-  position:absolute;
-  background:#171719;
-}
-.arch-window:before{width:8px;height:100%;left:50%}
-.arch-window:after{height:8px;width:100%;top:50%}
-.moonlight{
-  position:absolute;
-  top:130px;
-  left:50%;
-  width:240px;
-  height:260px;
-  transform:translateX(-50%);
-  background:radial-gradient(ellipse,#7589a344,transparent 70%);
-  pointer-events:none;
-}
-.bookshelf{
-  position:absolute;
-  left:3%;
-  top:80px;
-  width:19%;
-  height:350px;
-  border:12px solid #211b17;
-  background:
-    repeating-linear-gradient(0deg,#4c3325 0 9px,#191512 10px 16px,#6b4931 17px 30px);
-  box-shadow:10px 15px 35px #000;
-}
-.bookshelf:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  border-top:110px solid #171310;
-  border-bottom:110px solid #171310;
-  opacity:.8;
-}
-.side-desk{
-  position:absolute;
-  right:4%;
-  top:150px;
-  width:23%;
-  height:220px;
-  background:linear-gradient(180deg,#60432e,#281d17 20%,#1b1512 100%);
-  border:3px solid #74543b;
-  box-shadow:0 25px 35px #0009;
-}
-.side-desk:before{
-  content:"";
-  position:absolute;
-  left:-12px;
-  right:-12px;
-  top:-13px;
-  height:22px;
-  background:#75533a;
-  border:2px solid #9a7550;
-}
-.side-desk:after{
-  content:"";
-  position:absolute;
-  left:15%;
-  right:15%;
-  top:100%;
-  height:110px;
-  border-left:9px solid #241a15;
-  border-right:9px solid #241a15;
-}
-.center-table{
-  position:absolute;
-  left:50%;
-  bottom:65px;
-  transform:translateX(-50%);
-  width:min(490px,60%);
-  height:115px;
-  background:linear-gradient(180deg,#775338,#3b281d 30%,#211811);
-  border:3px solid #9a7049;
-  box-shadow:0 25px 40px #000b;
-}
-.center-table:before{
-  content:"";
-  position:absolute;
-  left:-12px;
-  right:-12px;
-  top:-14px;
-  height:24px;
-  background:#8d6746;
-  border:2px solid #b18a5e;
-}
-.center-table:after{
-  content:"";
-  position:absolute;
-  left:12%;
-  right:12%;
-  top:100%;
-  height:105px;
-  border-left:12px solid #2a1c14;
-  border-right:12px solid #2a1c14;
-}
-.lamp{
-  position:absolute;
-  left:50%;
-  top:10px;
-  transform:translateX(-50%);
-  width:120px;
-  height:170px;
-  pointer-events:none;
-}
-.lamp:before{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:0;
-  height:90px;
-  width:3px;
-  background:#4d4438;
-}
-.lamp:after{
-  content:"";
-  position:absolute;
-  top:78px;
-  left:0;
-  width:120px;
-  height:50px;
-  background:linear-gradient(180deg,#d9b36b,#70502a);
-  clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);
-  filter:drop-shadow(0 10px 22px #edbd6555);
-}
-.lamp-glow{
-  position:absolute;
-  top:115px;
-  left:50%;
-  transform:translateX(-50%);
-  width:330px;
-  height:250px;
-  background:radial-gradient(ellipse,#e6b75b22,transparent 70%);
-  pointer-events:none;
-  animation:lampPulse 4s infinite alternate;
-}
-@keyframes lampPulse{to{opacity:.55}}
-.dust{
-  position:absolute;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  opacity:.45;
-  background-image:
-    radial-gradient(2px 2px at 10% 20%,#d4c6a2 50%,transparent 55%),
-    radial-gradient(2px 2px at 30% 75%,#d4c6a2 50%,transparent 55%),
-    radial-gradient(1px 1px at 70% 40%,#d4c6a2 50%,transparent 55%),
-    radial-gradient(2px 2px at 90% 15%,#d4c6a2 50%,transparent 55%);
-  background-size:190px 160px;
-  animation:dustMove 18s linear infinite;
-}
-@keyframes dustMove{
-  from{transform:translateY(0)}
-  to{transform:translateY(-160px)}
-}
-.hotspot{
-  position:absolute;
-  z-index:3;
-  width:55px;
-  height:55px;
-  border-radius:50%;
-  border:1px solid #e6c27b;
-  background:#17130fdd;
-  color:var(--gold2);
-  font-size:22px;
-  box-shadow:0 0 18px #d5a74a44;
-  animation:hotspotPulse 2.8s infinite;
-}
-.hotspot:hover{transform:scale(1.12)}
-.hotspot.found{
-  background:#20452f;
-  border-color:#81dba3;
-  color:#a5f2c0;
-  animation:none;
-}
-@keyframes hotspotPulse{
-  0%,100%{box-shadow:0 0 7px #d5a74a44}
-  50%{box-shadow:0 0 22px #e6c27b99}
-}
-#spotBook{left:43%;top:55%}
-#spotDesk{right:11%;top:42%}
-#spotShelf{left:8%;top:48%}
-#spotWindow{left:48%;top:30%}
-.scene-caption{
-  position:absolute;
-  z-index:4;
-  left:18px;
-  bottom:15px;
-  font-size:10px;
-  letter-spacing:2px;
-  color:#d5c7ad;
-  text-shadow:0 2px 5px #000;
-}
-.room-lower{
-  display:grid;
-  grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);
-  gap:0;
-  border-top:1px solid #41434b;
-}
-.main-work{
-  padding:clamp(18px,3vw,34px);
-  min-width:0;
-}
-.sidebar{
-  padding:22px;
-  background:#111318;
-  border-left:1px solid #41434b;
-}
-.section-tag{
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:2px;
-  font-weight:bold;
-}
-h2,h3{font-family:Georgia,serif}
-h2{font-size:29px;margin:9px 0 15px}
-h3{font-size:21px}
-.story{
-  padding:17px 19px;
-  background:#0e1015;
-  border-left:3px solid var(--red);
-  color:#d4d5d8;
-  line-height:1.8;
-  margin:17px 0;
-}
-.story strong{color:white}
-.muted{color:var(--muted);line-height:1.7}
-.task-card{
-  margin-top:20px;
-  padding:20px;
-  border:1px solid #464a54;
-  border-radius:9px;
-  background:linear-gradient(145deg,#222630,#171a20);
-}
-.task-card p{color:#c8cbd1;line-height:1.75}
-.instruction{
-  color:#e4c978!important;
-  border-left:2px solid var(--gold);
-  padding-left:13px;
-  font-size:13px;
-}
-.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-.primary{background:var(--gold);color:#17130c;border-color:var(--gold2)}
-.primary:hover{background:#f4d58c;color:#17130c}
-.secondary{background:#343943}
-.feedback{min-height:26px;margin-top:15px;line-height:1.65;font-size:13px}
-.feedback.good{color:var(--green)}
-.feedback.bad{color:#ff8585}
-.feedback.neutral{color:var(--gold)}
-.hint-button{background:transparent;color:var(--gold);border:0;padding:0;text-decoration:underline}
-.hint-box{
-  display:none;
-  margin-top:12px;
-  padding:13px;
-  background:#302b20;
-  border:1px solid #645638;
-  color:#e6d5aa;
-  line-height:1.65;
-  font-size:13px;
-}
-.hint-box.show{display:block}
-.inventory-title{
-  color:var(--gold);
-  letter-spacing:2px;
-  font-size:11px;
-  margin-bottom:13px;
-}
-.inventory{
-  display:grid;
-  gap:9px;
-}
-.inventory-item{
-  padding:12px;
-  border:1px solid #3d414b;
-  background:#1c2028;
-  border-radius:6px;
-  color:#c5c8cf;
-  font-size:12px;
-  line-height:1.5;
-}
-.inventory-item strong{display:block;color:#e5c779;margin-bottom:4px}
-.inventory-item.empty{color:#707680;text-align:center;padding:20px}
-.log-title{
-  margin-top:25px;
-  padding-top:20px;
-  border-top:1px solid #393d46;
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:2px;
-}
-.log{
-  margin-top:12px;
-  display:grid;
-  gap:8px;
-}
-.log-item{
-  font-size:11px;
-  line-height:1.5;
-  color:#9298a2;
-  padding-left:12px;
-  border-left:2px solid #494c55;
-}
-.log-item.active{color:#c9d9c9;border-color:var(--green)}
-.evidence-strip{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:17px 0;
-}
-.evidence-chip{
-  border:1px solid #555b66;
-  border-radius:20px;
-  padding:7px 11px;
-  color:#c7cbd3;
-  font-size:11px;
-  background:#171a20;
-}
-.evidence-chip.active{border-color:var(--green);color:var(--green)}
-.progress-area{
-  padding:14px 18px;
-  background:#101217;
-  border-top:1px solid #41434b;
-}
-.progress-label{
-  display:flex;
-  justify-content:space-between;
-  color:#aeb3bd;
-  font-size:10px;
-  letter-spacing:1px;
-  margin-bottom:8px;
-}
-.progress{
-  height:6px;
-  background:#343842;
-  overflow:hidden;
-  border-radius:10px;
-}
-.progress-fill{
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,var(--red),var(--gold));
-  transition:width .5s;
-}
-.file-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin:18px 0;
-}
-.file-object{
-  text-align:left;
-  min-height:105px;
-  padding:14px;
-  background:#15181e;
-  border:1px solid #4b505b;
-  color:#ddd;
-  font-weight:normal;
-}
-.file-object strong{display:block;color:var(--gold);margin-bottom:8px}
-.file-object small{color:#9ba1ab;line-height:1.5}
-.file-object.examined{border-color:var(--green);background:#17251e}
-.document{
-  background:#d9c9a6;
-  color:#382b1c;
-  padding:20px;
-  margin:16px 0;
-  box-shadow:4px 7px 18px #0007;
-  font-family:Georgia,serif;
-  line-height:1.8;
-  transform:rotate(-.2deg);
-}
-.document h3{color:#4d3924;border-bottom:1px solid #9b835e;padding-bottom:9px}
-.document small{color:#725a3a}
-.symbol-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  margin:17px 0;
-}
-.symbol-button{
-  min-height:83px;
-  font-size:24px;
-  background:#15181e;
-}
-.symbol-button span{display:block;font-size:10px;color:#aab0b9;margin-top:7px}
-.symbol-button.selected{border-color:var(--gold);background:#473b27}
-.symbol-button.used{opacity:.3;pointer-events:none}
-.sequence{
-  padding:15px;
-  min-height:50px;
-  background:#0d0f13;
-  border:1px solid #454a55;
-  color:var(--gold);
-  letter-spacing:1px;
-  overflow-wrap:anywhere;
-}
-.cipher-box{
-  background:#0d0f13;
-  border:1px solid #4a4e57;
-  padding:18px;
-  margin:16px 0;
-  text-align:center;
-}
-.cipher-text{
-  font-family:Georgia,serif;
-  font-size:clamp(23px,4vw,36px);
-  letter-spacing:8px;
-  color:var(--gold2);
-}
-.cipher-note{
-  margin-top:12px;
-  font-size:11px;
-  color:#9da3ad;
-  letter-spacing:1px;
-}
-.wheel{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:10px;
-  margin:18px 0;
-  flex-wrap:wrap;
-}
-.wheel button{min-width:50px}
-.wheel-value{
-  width:65px;
-  text-align:center;
-  font-size:24px;
-  color:var(--gold);
-}
-.research-table{
-  width:100%;
-  border-collapse:collapse;
-  margin:15px 0;
-  font-size:13px;
-}
-.research-table th,.research-table td{
-  border:1px solid #4a4e58;
-  padding:11px;
-  text-align:left;
-}
-.research-table th{color:var(--gold);background:#15181e}
-.research-table td{color:#cbd0d7}
-.logic-list{
-  display:grid;
-  gap:10px;
-  margin:16px 0;
-}
-.logic-note{
-  padding:13px;
-  background:#12151a;
-  border-left:2px solid var(--gold);
-  line-height:1.65;
-  color:#d4d7dc;
-  font-size:13px;
-}
-.select-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:8px;
-  margin:18px 0;
-}
-.select-grid select{
-  min-width:0;
-  width:100%;
-  padding:10px 5px;
-  background:#11141a;
-  color:#eee;
-  border:1px solid #545b66;
-  border-radius:5px;
-}
-.code-input{
-  display:block;
-  margin:18px auto;
-  max-width:260px;
-  text-align:center;
-  font-size:26px;
-  letter-spacing:8px;
-}
-.final-overlay{
-  position:fixed;
-  inset:0;
-  z-index:50;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  overflow:auto;
-  background:radial-gradient(ellipse at center,#252a32,#07080b 70%);
-}
-.final-overlay.show{display:flex;animation:fadeIn 1.5s}
-.final-card{
-  max-width:760px;
-  width:100%;
-  text-align:center;
-  padding:clamp(25px,5vw,55px);
-  border:1px solid #7d693f;
-  background:#101318ee;
-  box-shadow:0 0 80px #d2a54b22;
-}
-.final-title{
-  font:clamp(35px,7vw,66px) Georgia,serif;
-  color:var(--gold2);
-  text-shadow:0 0 28px #d4ae5b55;
-}
-.final-card p{color:#d2d5da;line-height:1.85}
-.final-stamp{
-  display:inline-block;
-  margin:20px auto;
-  padding:12px 22px;
-  border:2px solid var(--red);
-  color:#f05b70;
-  letter-spacing:3px;
-  font-weight:900;
-  transform:rotate(-3deg);
-}
-footer{text-align:center;padding:25px;color:#777;font-size:11px;letter-spacing:2px}
-footer span{color:var(--red)}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@media(max-width:850px){
-  .room-lower{grid-template-columns:1fr}
-  .sidebar{border-left:0;border-top:1px solid #41434b}
-}
-@media(max-width:600px){
-  header{padding:9px 13px}
-  .brand{font-size:17px}
-  .brand img{width:45px;height:45px}
-  .door-number{font-size:38px}
-  .qr{width:39px;height:39px}
-  main{margin-top:12px}
-  .room-scene{min-height:430px}
-  .bookshelf{height:260px;top:80px}
-  .side-desk{height:150px;top:160px}
-  .center-table{bottom:45px;height:85px}
-  .hotspot{width:43px;height:43px;font-size:18px}
-  .file-grid{grid-template-columns:1fr}
-  .select-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .symbol-grid{grid-template-columns:repeat(2,1fr)}
+ height:78px;background:#fff;color:#222;display:flex;
+ align-items:center;justify-content:space-between;padding:0 25px;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.brand img{width:45px;height:45px;object-fit:contain}
+.header-right{display:flex;align-items:center;gap:17px}
+.qr-top{width:48px;height:48px}
+.door-no{font-size:48px;font-weight:900;color:#d4a72e;text-shadow:1px 2px 0 #80601b}
+.red-strip{height:8px;background:#bf1532}
+main{max-width:1180px;margin:auto;padding:25px 20px 60px}
+.topline{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:2px}
+h1{font-size:clamp(30px,5vw,48px);margin:18px 0 5px;letter-spacing:2px}
+.subtitle{color:var(--muted);margin:0 0 18px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{
+ background:#18313a;color:var(--text);border:1px solid #41616a;
+ border-radius:8px;padding:12px 17px;font-weight:800;cursor:pointer;
+ transition:.2s;
+}
+button:hover{border-color:var(--accent);background:#244751;transform:translateY(-1px)}
+button:active{transform:scale(.97)}
+.primary{background:var(--accent);color:#071513;border:0}
+.ghost{background:transparent}
+.gold{background:#a77b23;color:#fff;border:0}
+.tiny{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.progress{height:7px;background:#1a2a31;border-radius:20px;margin:18px 0 22px;overflow:hidden}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,#4bd9c6,#e5bd58);transition:.5s}
+.lab-layout{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+.scene,.side,.stage,.finish{
+ background:linear-gradient(145deg,#13232c,#0c171e);
+ border:1px solid var(--line);border-radius:14px;padding:19px;
+}
+.scene{min-height:280px;position:relative;overflow:hidden}
+.scene-head{display:flex;justify-content:space-between;align-items:center}
+.live{color:#65e8ae;font-size:11px}
+.lab-art{height:190px;display:flex;align-items:center;justify-content:center;gap:35px;position:relative}
+.glass{
+ width:65px;height:125px;border:3px solid #9bb9bd88;
+ border-radius:8px 8px 20px 20px;position:relative;overflow:hidden;
+ background:#b9e8ed0c;box-shadow:0 0 25px #4bd9c622;
+}
+.liquid{
+ position:absolute;bottom:0;width:100%;height:55%;
+ background:linear-gradient(#4bd9c677,#19a99c);
+ animation:liquid 3s ease-in-out infinite alternate;
+}
+@keyframes liquid{from{height:43%}to{height:67%}}
+.bubble{
+ position:absolute;bottom:8px;width:7px;height:7px;border-radius:50%;
+ background:#c9fff5;animation:bubble 2.5s infinite;
+}
+@keyframes bubble{0%{transform:translateY(0);opacity:0}40%{opacity:1}100%{transform:translateY(-90px);opacity:0}}
+.machine{
+ width:105px;height:125px;border:2px solid #63848b;border-radius:13px;
+ display:grid;place-items:center;background:#152d35;
+ box-shadow:inset 0 0 30px #4bd9c622,0 0 30px #4bd9c622;
+}
+.core{width:55px;height:55px;border-radius:50%;border:5px solid var(--accent);box-shadow:0 0 20px var(--accent);animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.floor-grid{position:absolute;bottom:0;left:0;right:0;height:35px;background:linear-gradient(transparent,#4bd9c611);border-top:1px solid #4bd9c622}
+.side h3{margin:0 0 16px;font-size:13px;letter-spacing:2px}
+.status-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #263a42;font-size:12px}
+.status-row b{color:var(--accent)}
+.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#55d9a3;margin-right:8px}
+.qr-card{display:flex;gap:12px;align-items:center;margin-top:18px;padding:12px;background:#071116;border:1px solid #2b444c;border-radius:10px}
+.qr-card img{width:76px;height:76px;background:white;padding:3px}
+.qr-card small{display:block;color:var(--muted);line-height:1.5;margin-top:6px}
+.stage{margin-top:17px}
+.stage-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.stage h2{font-size:18px;margin:0}
+.stage-tag{font-size:10px;color:var(--accent);letter-spacing:1.5px}
+.stage p{color:#a9bec0;line-height:1.6;font-size:14px}
+.tile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.knob,.pulse-btn{
+ min-height:65px;font-size:25px;background:#0a171e;border:1px solid #34535b;
+}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px}
+input[type=range]{accent-color:var(--accent);flex:1;min-width:130px}
+.feedback{min-height:24px;color:#ff9e86;font-size:13px;margin-top:12px}
+.feedback.good{color:#70e8b3}
+.readout{font-size:22px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.finish{text-align:center;margin-top:20px;border-color:#4bd9c6;box-shadow:0 0 35px #4bd9c622}
+.finish h2{font-size:30px;color:var(--accent)}
+.hidden{display:none!important}
+.footer{text-align:center;margin-top:35px;color:#526c73;font-size:10px;letter-spacing:2px}
+.overlay{
+ position:fixed;inset:0;background:#03090deF;z-index:10;
+ display:grid;place-items:center;padding:20px;
+}
+.start-card{
+ max-width:550px;width:100%;padding:35px;text-align:center;
+ background:#10212a;border:1px solid #3c6670;border-radius:16px;
+ box-shadow:0 0 80px #4bd9c622;
+}
+.start-card h1{font-size:34px}
+.start-card p{color:#a9bec0;line-height:1.7}
+.mark{font-size:11px;color:var(--accent);letter-spacing:3px}
+@media(max-width:720px){
+ .lab-layout{grid-template-columns:1fr}
+ .lab-art{gap:17px}
+ .glass{width:53px}
+ .machine{width:85px}
+ .tile-grid{gap:6px}
+ main{padding:18px 12px 45px}
+ header{padding:0 13px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="brand">
-    <img src="images.png" alt="LOCKEDDOORS Logo">
-    <span>LOCKEDDOORS</span>
-  </div>
-  <div class="header-right">
-    <img class="qr"
-      src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html"
-      alt="Tipps QR-Code">
-    <div class="door-number">19</div>
-  </div>
+ <div class="brand">
+  <img src="images.png" alt="LOCKEDDOORS">
+  <span>LOCKEDDOORS</span>
+ </div>
+ <div class="header-right">
+  <img class="qr-top" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html" alt="Tipps QR">
+  <div class="door-no">19</div>
+ </div>
 </header>
 <div class="red-strip"></div>
-
 <main>
-  <section class="intro">
-    <div class="eyebrow">LOCKEDDOORS · GEHEIMAKTE 019</div>
-    <h1>DAS UNLESBARE BUCH</h1>
-    <p class="subtitle">
-      Ein versiegeltes Forschungsarchiv. Ein Manuskript, das niemand
-      entziffern konnte. Vier Untersuchungen. Und eine Nachricht,
-      die offenbar niemals für die Öffentlichkeit bestimmt war.
-    </p>
+ <div class="topline">
+  <span>LOCKEDDOORS · FORSCHUNGSKOMPLEX E-09</span>
+  <span id="clock">SYSTEMZEIT 02:17:00</span>
+ </div>
+ <h1>DIE MISCHKAMMER</h1>
+ <p class="subtitle">Eine Probe muss stabilisiert werden. Die Mischkammer reagiert auf Reihenfolge, Licht und Impulse.</p>
+
+ <div class="toolbar">
+  <button class="ghost" id="soundToggle" onclick="toggleSound()">♫ MUSIK AN</button>
+  <span class="tiny" id="soundState">SOUNDTRACK BEREIT</span>
+  <button class="ghost" onclick="showHint()">LABORNOTIZ</button>
+ </div>
+ <div class="progress"><div id="progressBar"></div></div>
+
+ <div class="lab-layout">
+  <section class="scene">
+   <div class="scene-head">
+    <span class="tiny">LIVE-KAMERAS · 19-A</span>
+    <span class="live" id="sceneStatus">● SYSTEM ONLINE</span>
+   </div>
+   <div class="lab-art">
+    <div class="glass">
+     <div class="liquid"></div>
+     <i class="bubble" style="left:25%"></i>
+     <i class="bubble" style="left:60%;animation-delay:.7s"></i>
+    </div>
+    <div class="machine"><div class="core"></div></div>
+    <div class="glass">
+     <div class="liquid" style="height:35%;background:linear-gradient(#b8a0ff99,#7047b5cc)"></div>
+     <i class="bubble" style="left:42%;animation-delay:1.2s"></i>
+    </div>
+   </div>
+   <div class="floor-grid"></div>
   </section>
+  <aside class="side">
+   <h3>LABORSTATUS</h3>
+   <div class="status-row"><span><i class="status-dot"></i>Reaktorkern</span><b id="reactorStatus">STANDBY</b></div>
+   <div class="status-row"><span><i class="status-dot"></i>Containment</span><b>STABIL</b></div>
+   <div class="status-row"><span><i class="status-dot"></i>Proben</span><b id="sampleStatus">0 / 3</b></div>
+   <div class="qr-card">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=NOTIZ%20AUS%20DEM%20KITTEL%3A%20Erst%20Schatten.%20Dann%20Metall.%20Zum%20Schluss%20Strom.%20Der%20Resonanzimpuls%20beginnt%20rechts%2C%20springt%20nach%20links%2C%20geht%20zur%20Mitte%20und%20endet%20wieder%20rechts." alt="Geheime QR-Notiz">
+    <div><b>GEHEIMNOTIZ #19</b><small>Mit dem Handy scannen. Der Laborchef hat offenbar zu viel Zeit mit QR-Codes verbracht.</small></div>
+   </div>
+  </aside>
+ </div>
 
-  <section class="shell">
-    <div class="console-bar">
-      <div class="console-status" id="systemStatus">● ARCHIVSYSTEM BEREIT</div>
-      <div class="console-actions">
-        <button id="musicButton" onclick="toggleMusic()">♫ MUSIK AN</button>
-        <button onclick="toggleVolume()">SOUND: 70%</button>
-        <button onclick="showHelp()">ARCHIVHILFE</button>
-      </div>
-    </div>
+ <section class="stage">
+  <div class="stage-head"><h2>01 · Schattenanalyse</h2><span class="stage-tag">OPTISCHER SCANNER</span></div>
+  <p>Der Scanner erkennt nur eine bestimmte Lichtwellenlänge. Verändere den Filter, bis die Anzeige stabil bleibt.</p>
+  <div class="controls">
+   <span class="tiny">WELLENLÄNGE</span>
+   <input id="wave" type="range" min="400" max="700" value="460">
+   <span class="readout" id="waveVal">460 nm</span>
+   <button onclick="checkWave()">FILTER FIXIEREN</button>
+  </div>
+  <div class="feedback" id="f1"></div>
+ </section>
 
-    <div class="room-scene" id="roomScene">
-      <div class="arch-window"></div>
-      <div class="moonlight"></div>
-      <div class="bookshelf"></div>
-      <div class="side-desk"></div>
-      <div class="center-table"></div>
-      <div class="lamp"></div>
-      <div class="lamp-glow"></div>
-      <div class="dust"></div>
+ <section class="stage">
+  <div class="stage-head"><h2>02 · Metallprobe</h2><span class="stage-tag">MATERIALANALYSE</span></div>
+  <p>Die Probe reagiert auf drei Magnetfelder. Aktiviere die Felder in der Reihenfolge, die auf dem Laborprotokoll beschrieben wird.</p>
+  <div class="tile-grid">
+   <button class="pulse-btn" onclick="pressMetal(0)">◈<small> A</small></button>
+   <button class="pulse-btn" onclick="pressMetal(1)">◈<small> B</small></button>
+   <button class="pulse-btn" onclick="pressMetal(2)">◈<small> C</small></button>
+  </div>
+  <div class="feedback" id="f2"></div>
+ </section>
 
-      <button class="hotspot" id="spotBook" onclick="inspect('book')" title="Manuskript untersuchen">▤</button>
-      <button class="hotspot" id="spotDesk" onclick="inspect('desk')" title="Schreibtisch untersuchen">⌕</button>
-      <button class="hotspot" id="spotShelf" onclick="inspect('shelf')" title="Regal untersuchen">▥</button>
-      <button class="hotspot" id="spotWindow" onclick="inspect('window')" title="Fenster untersuchen">✧</button>
+ <section class="stage">
+  <div class="stage-head"><h2>03 · Resonanzimpuls</h2><span class="stage-tag">KERNKALIBRIERUNG</span></div>
+  <p>Der Reaktorkern sendet einen vierteiligen Impuls. Wiederhole ihn über die Resonanzfelder.</p>
+  <div class="tile-grid">
+   <button class="pulse-btn" onclick="pressPulse(0)">●</button>
+   <button class="pulse-btn" onclick="pressPulse(1)">●</button>
+   <button class="pulse-btn" onclick="pressPulse(2)">●</button>
+  </div>
+  <div class="feedback" id="f3"></div>
+ </section>
 
-      <div class="scene-caption">FORSCHUNGSARCHIV · NACHTDIENST · 02:47 UHR</div>
-    </div>
-
-    <div class="room-lower">
-      <section class="main-work">
-        <div class="section-tag" id="stageTag">EINGANGSPROTOKOLL</div>
-        <h2 id="stageTitle">Das Archiv ist verschlossen</h2>
-
-        <div class="story" id="storyText">
-          Du stehst in einem alten Forschungsarchiv. Auf dem Tisch liegt
-          ein ledergebundenes Buch. Neben dem Fenster hängt eine Karte,
-          im Regal stehen nummerierte Akten und auf dem Schreibtisch
-          blinkt ein kleines Kontrollgerät.
-          <br><br>
-          Die Tür hinter dir hat sich verriegelt.
-          Ein Bildschirm leuchtet auf:
-          <strong>„Untersuchung erforderlich. Keine externe Verbindung.“</strong>
-        </div>
-
-        <div id="taskArea">
-          <div class="task-card">
-            <h3>Erst untersuchen.</h3>
-            <p>
-              Im Raum befinden sich vier auffällige Fundstellen.
-              Untersuche sie. Nicht jedes Objekt ist das, was es zunächst
-              zu sein scheint.
-            </p>
-            <p class="instruction">
-              Klicke die leuchtenden Untersuchungsmarkierungen im Raum an.
-              Deine Entdeckungen werden im Archivprotokoll festgehalten.
-            </p>
-          </div>
-        </div>
-
-        <div class="evidence-strip" id="evidenceStrip">
-          <span class="evidence-chip">AKTE 019 · NICHT VERIFIZIERT</span>
-        </div>
-      </section>
-
-      <aside class="sidebar">
-        <div class="inventory-title">UNTERSUCHUNGSINVENTAR</div>
-        <div class="inventory" id="inventory">
-          <div class="inventory-item empty">Noch keine Fundstücke gesichert.</div>
-        </div>
-
-        <div class="log-title">ARCHIVPROTOKOLL</div>
-        <div class="log" id="log">
-          <div class="log-item">02:47 · Zugang zum Archiv hergestellt.</div>
-        </div>
-      </aside>
-    </div>
-
-    <div class="progress-area">
-      <div class="progress-label">
-        <span>ARCHIVFREIGABE</span>
-        <span id="progressText">0 / 4 Untersuchungen</span>
-      </div>
-      <div class="progress">
-        <div class="progress-fill" id="progressFill"></div>
-      </div>
-    </div>
-  </section>
+ <section class="finish hidden" id="finish">
+  <div class="tiny">FREIGABE BESTÄTIGT</div>
+  <h2>TÜR 19 ENTRIEGELT</h2>
+  <p>Die Probe ist stabil. Der Zugang zur Kryo-Kammer wird freigegeben.</p>
+  <button class="primary" onclick="location.href='door20.html'">WEITER ZU TÜR 20</button>
+ </section>
+ <div class="footer">E-09 · ZUGRIFF NUR FÜR AUTORISIERTES PERSONAL</div>
 </main>
 
-<footer>
-  LOCKEDDOORS <span>●</span> TÜR 19 <span>●</span> DAS UNLESBARE BUCH
-</footer>
-
-<div class="final-overlay" id="finale">
-  <div class="final-card">
-    <div class="eyebrow">MANUSKRIPT 408 · ARCHIVPROTOKOLL</div>
-    <h2 class="final-title">DAS BUCH BLEIBT STUMM.</h2>
-    <div class="final-stamp">ARCHIVZUGRIFF BESTÄTIGT</div>
-    <p>
-      Die vier Untersuchungen sind abgeschlossen.
-      Die letzte Akte wurde freigegeben.
-    </p>
-    <p>
-      Du hast die Spuren im Archiv miteinander verbunden.
-      Doch das Manuskript selbst bleibt ein Rätsel.
-    </p>
-    <p style="color:#e4c778">
-      Nicht jede verschlossene Tür führt zu einer Antwort.
-      Manche führt nur zu einer größeren Frage.
-    </p>
-    <button class="primary" onclick="location.href='door20.html'">
-      WEITER ZU TÜR 20 →
-    </button>
-  </div>
+<div class="overlay" id="startOverlay">
+ <div class="start-card">
+  <div class="mark">GEHEIMLABOR E-09 · SICHERHEITSSTUFE 19</div>
+  <h1>DIE MISCHKAMMER</h1>
+  <p>Der Komplex ist verriegelt. Untersuche die Anlage, analysiere die Proben und bringe den Reaktorkern wieder in einen stabilen Zustand.</p>
+  <button class="primary" onclick="enterLab()">LABOR BETRETEN</button>
+  <span class="tiny" style="display:block;margin-top:14px">Beim Betreten startet die Musik. Lautstärke jederzeit abschaltbar.</span>
+ </div>
 </div>
 
 <script>
-/* =====================================================
-   AUDIO ENGINE – AMBIENTE UND EREIGNIS-SOUNDS
-===================================================== */
-
-let audioCtx=null;
-let masterGain=null;
-let ambientGain=null;
-let musicEnabled=true;
-let volumeLevel=.7;
-let ambientNodes=[];
-let ambientStarted=false;
-
-function initAudio(){
-  if(audioCtx)return;
-
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
-
-  audioCtx=new AC();
-  masterGain=audioCtx.createGain();
-  masterGain.gain.value=volumeLevel;
-  masterGain.connect(audioCtx.destination);
-
-  ambientGain=audioCtx.createGain();
-  ambientGain.gain.value=0;
-  ambientGain.connect(masterGain);
-}
-
-function tone(freq,duration=.2,wave="sine",vol=.08,delay=0){
-  if(!audioCtx||!musicEnabled)return;
-
-  const osc=audioCtx.createOscillator();
-  const gain=audioCtx.createGain();
-  const now=audioCtx.currentTime+delay;
-
-  osc.type=wave;
-  osc.frequency.setValueAtTime(freq,now);
-  gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(vol,now+.025);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
-
-  osc.connect(gain);
-  gain.connect(masterGain);
-  osc.start(now);
-  osc.stop(now+duration+.03);
-}
-
-function startAmbient(){
-  initAudio();
-  if(!audioCtx)return;
-
-  if(audioCtx.state==="suspended")audioCtx.resume();
-  if(ambientStarted)return;
-
-  ambientStarted=true;
-
-  const drone1=audioCtx.createOscillator();
-  const drone2=audioCtx.createOscillator();
-  const droneGain=audioCtx.createGain();
-  const lowpass=audioCtx.createBiquadFilter();
-
-  drone1.type="sine";
-  drone2.type="triangle";
-  drone1.frequency.value=55;
-  drone2.frequency.value=82.4;
-  drone2.detune.value=-7;
-
-  lowpass.type="lowpass";
-  lowpass.frequency.value=260;
-  droneGain.gain.value=.15;
-
-  drone1.connect(lowpass);
-  drone2.connect(lowpass);
-  lowpass.connect(droneGain);
-  droneGain.connect(ambientGain);
-
-  drone1.start();
-  drone2.start();
-
-  ambientNodes.push(drone1,drone2);
-
-  const shimmer=audioCtx.createOscillator();
-  const shimmerGain=audioCtx.createGain();
-  shimmer.type="sine";
-  shimmer.frequency.value=220;
-  shimmerGain.gain.value=.012;
-  shimmer.connect(shimmerGain);
-  shimmerGain.connect(ambientGain);
-  shimmer.start();
-  ambientNodes.push(shimmer);
-
-  ambientGain.gain.cancelScheduledValues(audioCtx.currentTime);
-  ambientGain.gain.setTargetAtTime(musicEnabled?.65:0,audioCtx.currentTime,.8);
-}
-
-function toggleMusic(){
-  initAudio();
-  musicEnabled=!musicEnabled;
-
-  if(musicEnabled){
-    startAmbient();
-    ambientGain.gain.setTargetAtTime(.65,audioCtx.currentTime,.5);
-    document.getElementById("musicButton").textContent="♫ MUSIK AN";
-  }else if(ambientGain){
-    ambientGain.gain.setTargetAtTime(0,audioCtx.currentTime,.4);
-    document.getElementById("musicButton").textContent="♫ MUSIK AUS";
-  }
-}
-
-function toggleVolume(){
-  volumeLevel=volumeLevel===.7?.35:volumeLevel===.35?1:.7;
-  if(masterGain)masterGain.gain.setTargetAtTime(volumeLevel,audioCtx.currentTime,.1);
-  document.querySelector('[onclick="toggleVolume()"]').textContent=
-    "SOUND: "+Math.round(volumeLevel*100)+"%";
-}
-
-function sfx(name){
-  initAudio();
-  if(!audioCtx||!musicEnabled)return;
-  if(audioCtx.state==="suspended")audioCtx.resume();
-
-  if(name==="click"){
-    tone(380,.06,"square",.025);
-  }
-  if(name==="paper"){
-    tone(170,.08,"triangle",.04);
-    tone(240,.07,"triangle",.025,.08);
-  }
-  if(name==="found"){
-    tone(520,.13,"sine",.07);
-    tone(740,.2,"sine",.06,.12);
-  }
-  if(name==="error"){
-    tone(130,.25,"sawtooth",.04);
-    tone(95,.3,"sawtooth",.03,.12);
-  }
-  if(name==="unlock"){
-    tone(220,.25,"sine",.08);
-    tone(330,.25,"sine",.08,.18);
-    tone(440,.35,"sine",.08,.36);
-    tone(660,.5,"sine",.07,.58);
-  }
-  if(name==="mechanism"){
-    tone(110,.35,"triangle",.06);
-    tone(165,.3,"triangle",.05,.2);
-    tone(245,.25,"triangle",.04,.45);
-  }
-}
-
-/* =====================================================
-   SPIELDATEN
-===================================================== */
-
-const STORAGE_KEY="LOCKEDDOORS_DOOR19_NEW_ARCHIVE_V1";
-
-const state={
-  found:[],
-  completed:[],
-  inventory:[],
-  stage:0,
-  shelfOrder:[],
-  cipherAnswer:"",
-  starOrder:[],
-  finalAnswer:""
+let audioCtx=null,master=null,musicTimer=null,soundOn=false,noteIndex=0;
+const track={
+ scale:[55,65.41,73.42,82.41,98,110,130.81],
+ seq:[0,2,4,3,1,4,2,5],
+ wave:'sine',speed:900
 };
 
-const hotspots={
-  book:{
-    title:"Das ledergebundene Manuskript",
-    description:"Der Einband ist ungewöhnlich schwer. Auf der Innenseite sind vier kleine Zeichen eingeritzt. Die Tinte wirkt stellenweise fast schwarz.",
-    item:"Manuskriptfragment",
-    detail:"Vier Zeichenfolgen und ein wiederkehrendes Randzeichen wurden dokumentiert."
-  },
-  desk:{
-    title:"Der Schreibtisch",
-    description:"Zwischen den Papieren liegt eine handschriftliche Notiz. Darunter befindet sich eine Karte mit einer seltsamen Verschlüsselung.",
-    item:"Notiz des Archivars",
-    detail:"Eine Notiz über eine Verschiebung der Buchstaben und eine beschädigte Karte wurde gesichert."
-  },
-  shelf:{
-    title:"Das Aktenregal",
-    description:"Vier Aktenordner stehen nicht an ihrem ursprünglichen Platz. Auf ihren Rücken befinden sich unterschiedliche Symbole und alte Inventarnummern.",
-    item:"Vier Archivakten",
-    detail:"Die vier Akten enthalten Hinweise auf eine bestimmte Reihenfolge."
-  },
-  window:{
-    title:"Das Fenster",
-    description:"Im Fenster spiegelt sich nicht nur der Raum. Auf der Glasscheibe sind feine Markierungen zu erkennen, die von außen kaum sichtbar sind.",
-    item:"Fenstermarkierungen",
-    detail:"Eine Sternkarte mit vier markierten Positionen wurde entdeckt."
+function startSound(){
+ if(!audioCtx){
+  audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  master=audioCtx.createGain();
+  master.gain.value=.12;
+  master.connect(audioCtx.destination);
+ }
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ if(musicTimer)return;
+ const scale=track.scale,seq=track.seq;
+ musicTimer=setInterval(()=>{
+  if(!soundOn||!audioCtx)return;
+  const t=audioCtx.currentTime;
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
+  o.type=track.wave;
+  o.frequency.value=scale[seq[noteIndex%seq.length]]*(noteIndex%4===0?2:1);
+  f.type='lowpass';f.frequency.value=480;
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(.045,t+.35);
+  g.gain.exponentialRampToValueAtTime(.0001,t+2.2);
+  o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+2.25);
+  if(noteIndex%4===0){
+   const bass=audioCtx.createOscillator(),bg=audioCtx.createGain();
+   bass.type='triangle';bass.frequency.value=scale[(noteIndex/4|0)%scale.length]/2;
+   bg.gain.setValueAtTime(.0001,t);
+   bg.gain.exponentialRampToValueAtTime(.025,t+.2);
+   bg.gain.exponentialRampToValueAtTime(.0001,t+1.5);
+   bass.connect(bg);bg.connect(master);bass.start(t);bass.stop(t+1.6);
   }
-};
-
-const inventoryDescriptions={
-  "Manuskriptfragment":"Die Randzeichen des Buches sind gesichert.",
-  "Notiz des Archivars":"Eine handschriftliche Arbeitsnotiz wurde gefunden.",
-  "Vier Archivakten":"Vier Akten mit Symbolen und Ordnungsregeln.",
-  "Fenstermarkierungen":"Eine Sternkarte mit vier markierten Positionen."
-};
-
-function loadState(){
-  try{
-    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
-    if(Array.isArray(saved.found))state.found=saved.found;
-    if(Array.isArray(saved.completed))state.completed=saved.completed;
-    if(Array.isArray(saved.inventory))state.inventory=saved.inventory;
-  }catch(e){}
+  noteIndex++;
+ },track.speed);
 }
-
-function saveState(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify({
-      found:state.found,
-      completed:state.completed,
-      inventory:state.inventory
-    }));
-  }catch(e){}
+function toggleSound(){
+ soundOn=!soundOn;
+ if(soundOn){
+  startSound();
+  master.gain.setTargetAtTime(.12,audioCtx.currentTime,.15);
+ }else if(audioCtx)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.15);
+ document.getElementById('soundToggle').textContent=soundOn?'♫ MUSIK AUS':'♫ MUSIK AN';
+ document.getElementById('soundState').textContent=soundOn?'SOUNDTRACK LÄUFT':'SOUNDTRACK PAUSIERT';
 }
-
-function addLog(text,active=false){
-  const log=document.getElementById("log");
-  const entry=document.createElement("div");
-  entry.className="log-item"+(active?" active":"");
-  entry.textContent=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" · "+text;
-  log.prepend(entry);
+function sfx(freq=440,dur=.16,type='sine'){
+ if(!audioCtx||!soundOn)return;
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime;
+ o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(.0001,t);
+ g.gain.exponentialRampToValueAtTime(.055,t+.015);
+ g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.02);
 }
-
-function renderInventory(){
-  const container=document.getElementById("inventory");
-
-  if(!state.inventory.length){
-    container.innerHTML='<div class="inventory-item empty">Noch keine Fundstücke gesichert.</div>';
-    return;
-  }
-
-  container.innerHTML=state.inventory.map(item=>`
-    <div class="inventory-item">
-      <strong>${item}</strong>
-      ${inventoryDescriptions[item]||"Ein Fundstück wurde dokumentiert."}
-    </div>
-  `).join("");
+function enterLab(){
+ document.getElementById('startOverlay').classList.add('hidden');
+ soundOn=true;startSound();
+ master.gain.setTargetAtTime(.12,audioCtx.currentTime,.2);
+ document.getElementById('soundToggle').textContent='♫ MUSIK AUS';
+ document.getElementById('soundState').textContent='SOUNDTRACK LÄUFT';
+ sfx(540,.3);
 }
-
-function renderProgress(){
-  const count=state.completed.length;
-  document.getElementById("progressText").textContent=
-    count+" / 4 Untersuchungen";
-  document.getElementById("progressFill").style.width=(count/4*100)+"%";
-
-  const labels=[
-    "AKTENORDNUNG",
-    "VERSCHLÜSSELUNG",
-    "STERNKARTE",
-    "LETZTES SCHLOSS"
-  ];
-
-  document.getElementById("evidenceStrip").innerHTML=
-    labels.map((label,i)=>`
-      <span class="evidence-chip ${state.completed.includes(i)?"active":""}">
-        ${state.completed.includes(i)?"✓ ":""}${label}
-      </span>
-    `).join("");
+function updateProgress(n){
+ document.getElementById('progressBar').style.width=(n*100/3)+'%';
+ document.getElementById('sampleStatus').textContent=n+' / 3';
+ if(n===3){
+  document.getElementById('reactorStatus').textContent='AKTIV';
+  document.getElementById('sceneStatus').textContent='● TÜR FREIGEGEBEN';
+  document.getElementById('finish').classList.remove('hidden');
+  sfx(740,.45);
+ }
 }
-
-function inspect(id){
-  if(!state.found.includes(id)){
-    state.found.push(id);
-    state.inventory.push(hotspots[id].item);
-    saveState();
-    renderInventory();
-    sfx("found");
-    addLog("Fundstück gesichert: "+hotspots[id].title,true);
-
-    document.getElementById("spot"+id.charAt(0).toUpperCase()+id.slice(1))
-      .classList.add("found");
-  }else{
-    sfx("paper");
-  }
-
-  showInspection(id);
+function feedback(id,msg,ok=false){
+ const e=document.getElementById(id);
+ e.textContent=msg;e.className='feedback'+(ok?' good':'');
+ sfx(ok?650:150,.18,ok?'sine':'square');
 }
-
-function showInspection(id){
-  const data=hotspots[id];
-
-  document.getElementById("stageTag").textContent="RAUMUNTERSUCHUNG";
-  document.getElementById("stageTitle").textContent=data.title;
-
-  document.getElementById("storyText").innerHTML=
-    "<strong>UNTERSUCHUNGSNOTIZ</strong><br><br>"+
-    data.description+"<br><br><span style='color:#dfbb68'>"+
-    data.detail+"</span>";
-
-  document.getElementById("taskArea").innerHTML=`
-    <div class="task-card">
-      <div class="section-tag">FUNDSTÜCK GESICHERT</div>
-      <h3>${data.item}</h3>
-      <p>${data.detail}</p>
-      <p class="instruction">
-        Die Information wurde in dein Inventar übernommen.
-        Untersuche die übrigen Fundstellen.
-      </p>
-      <div class="action-row">
-        <button class="secondary" onclick="showMainRoom()">ZURÜCK ZUM RAUM</button>
-        <button class="primary" onclick="beginInvestigation()">UNTERSUCHUNG ÖFFNEN</button>
-      </div>
-    </div>
-  `;
-}
-
-function showMainRoom(){
-  document.getElementById("stageTag").textContent="EINGANGSPROTOKOLL";
-  document.getElementById("stageTitle").textContent="Das Archiv ist verschlossen";
-  document.getElementById("storyText").innerHTML=
-    "Vier Fundstellen befinden sich im Raum. Jede könnte einen Teil der Geschichte enthalten. Die Tür bleibt verriegelt, solange das Archivsystem keine vollständige Untersuchung registriert.";
-  document.getElementById("taskArea").innerHTML=`
-    <div class="task-card">
-      <h3>Untersuchung fortsetzen</h3>
-      <p>Deine bisherigen Fundstücke bleiben im Inventar erhalten.</p>
-      <p class="instruction">Untersuche weitere Gegenstände oder öffne die nächste freigegebene Untersuchung.</p>
-      <div class="action-row">
-        <button class="primary" onclick="beginInvestigation()">UNTERSUCHUNG ÖFFNEN</button>
-      </div>
-    </div>
-  `;
-}
-
-function beginInvestigation(){
-  if(state.found.length<4){
-    document.getElementById("taskArea").innerHTML=`
-      <div class="task-card">
-        <h3>Unvollständige Untersuchung</h3>
-        <p>Das Archivsystem hat noch nicht alle Fundstücke registriert.</p>
-        <p class="instruction">Es fehlen noch ${4-state.found.length} Untersuchungsstellen.</p>
-      </div>
-    `;
-    sfx("error");
-    return;
-  }
-
-  if(state.completed.length===4){
-    showFinale();
-    return;
-  }
-
-  renderStage();
-}
-
-/* =====================================================
-   STUFE 1 – AKTENORDNUNG
-===================================================== */
-
-const symbols=[
-  {id:"wave",name:"Welle",icon:"≈"},
-  {id:"circle",name:"Kreis",icon:"◉"},
-  {id:"leaf",name:"Blatt",icon:"♧"},
-  {id:"star",name:"Stern",icon:"✦"}
-];
-
-const correctShelf=["wave","circle","leaf","star"];
-
-function renderShelfPuzzle(){
-  document.getElementById("stageTag").textContent="UNTERSUCHUNG 01 · AKTENKAMMER";
-  document.getElementById("stageTitle").textContent="Die verschobenen Akten";
-  document.getElementById("storyText").innerHTML=
-    "Die vier Akten wurden aus ihren Halterungen genommen. Auf der Rückseite jeder Akte befindet sich ein Teil einer alten Archivregel. Die Regeln beschreiben nicht die Nummerierung, sondern die ursprüngliche Anordnung der Ordner.";
-
-  document.getElementById("taskArea").innerHTML=`
-    <div class="task-card">
-      <div class="section-tag">AKTENKAMMER · REKONSTRUKTION</div>
-      <h3>Die Ordnung der vier Zeichen</h3>
-      <p>
-        In den Akten wurden vier Hinweise gefunden. Sie beschreiben
-        die Positionen der Symbole zueinander.
-      </p>
-      <div class="document">
-        <h3>ARCHIVREGELN · HANDSCHRIFTLICHER NACHTRAG</h3>
-        <p>Die Welle steht an einer früheren Stelle als der Kreis.</p>
-        <p>Der Kreis befindet sich vor dem Blatt.</p>
-        <p>Das Blatt steht unmittelbar vor dem Stern.</p>
-        <p>Der Kreis darf nicht an erster Stelle stehen.</p>
-        <small>Randvermerk: „Die alte Ordnung ist vollständig. Kein Zeichen fehlt.“</small>
-      </div>
-      <p class="instruction">
-        Stelle die vier Symbole in ihrer ursprünglichen Reihenfolge wieder her.
-        Jede Position darf nur einmal belegt werden.
-      </p>
-      <div class="symbol-grid" id="shelfChoices">
-        ${symbols.map(s=>`
-          <button class="symbol-button" onclick="chooseShelf('${s.id}')">
-            ${s.icon}<span>${s.name}</span>
-          </button>
-        `).join("")}
-      </div>
-      <div class="sequence" id="shelfSequence">REKONSTRUKTION: –</div>
-      <div class="action-row">
-        <button class="secondary" onclick="resetShelf()">ZURÜCKSETZEN</button>
-        <button class="primary" onclick="checkShelf()">AKTENORDNUNG BESTÄTIGEN</button>
-      </div>
-      <div class="feedback" id="feedback"></div>
-      <p class="muted" style="font-size:12px">
-        Die Akten können beliebig oft neu angeordnet werden.
-      </p>
-      <button class="hint-button" onclick="toggleHint('hint1')">Hinweis anfordern</button>
-      <div class="hint-box" id="hint1">
-        Zwei der Regeln beschreiben direkte Nachbarschaften. Beginne damit,
-        bevor du die übrigen Positionen festlegst.
-      </div>
-    </div>
-  `;
-}
-
-function chooseShelf(id){
-  if(state.shelfOrder.includes(id)||state.shelfOrder.length>=4)return;
-  state.shelfOrder.push(id);
-  updateShelfDisplay();
-  sfx("click");
-}
-
-function updateShelfDisplay(){
-  const map=Object.fromEntries(symbols.map(s=>[s.id,s]));
-  document.getElementById("shelfSequence").textContent=
-    "REKONSTRUKTION: "+state.shelfOrder.map(id=>map[id].icon+" "+map[id].name).join("  →  ");
-}
-
-function resetShelf(){
-  state.shelfOrder=[];
-  updateShelfDisplay();
-  document.querySelectorAll("#shelfChoices button").forEach(b=>b.disabled=false);
-  document.getElementById("feedback").textContent="";
-  sfx("paper");
-}
-
-function checkShelf(){
-  if(state.shelfOrder.length!==4){
-    setFeedback("Die Rekonstruktion ist unvollständig.","bad");
-    return;
-  }
-
-  if(state.shelfOrder.join(",")===correctShelf.join(",")){
-    completeStage(0,"Die ursprüngliche Aktenordnung wurde wiederhergestellt.");
-    setFeedback("Die Akten rasten hörbar in ihre Halterungen ein. Eine verborgene Schublade öffnet sich.","good");
-    sfx("mechanism");
-    showStageUnlock(1);
-  }else{
-    setFeedback("Die Akten passen nicht in diese Anordnung. Prüfe die Beziehungen zwischen den Zeichen erneut.","bad");
-    sfx("error");
-  }
-}
-
-/* =====================================================
-   STUFE 2 – VERSCHLÜSSELUNG
-===================================================== */
-
-let cipherShift=0;
-
-function renderCipherPuzzle(){
-  document.getElementById("stageTag").textContent="UNTERSUCHUNG 02 · SCHREIBTISCH";
-  document.getElementById("stageTitle").textContent="Die verschobene Schrift";
-  document.getElementById("storyText").innerHTML=
-    "In der Schublade befindet sich ein verschlüsselter Archivvermerk. Die Schriftzeichen sehen gewöhnlich aus, doch die Notiz des Archivars beschreibt ein Verfahren, mit dem sich der Text wieder lesbar machen lässt.";
-
-  document.getElementById("taskArea").innerHTML=`
-    <div class="task-card">
-      <div class="section-tag">VERSCHLÜSSELTE NOTIZ · DOKUMENT 02-B</div>
-      <h3>Eine Nachricht aus sechs Zeichen</h3>
-      <div class="document">
-        <h3>PRIVATE NOTIZ</h3>
-        <p>
-          „Der Schreiber hat jeden Buchstaben auf dem Alphabet weitergeschoben.
-          Die ursprüngliche Position lässt sich nur zurückgewinnen,
-          wenn die Verschiebung in umgekehrter Richtung ausgeführt wird.“
-        </p>
-        <p>
-          „Die Anzahl der Schritte steht nicht im Text.
-          Sie muss aus dem Arbeitsgerät abgelesen werden.“
-        </p>
-      </div>
-
-      <div class="cipher-box">
-        <div class="section-tag">VERSCHLÜSSELTER TEXT</div>
-        <div class="cipher-text">DUFKLY</div>
-        <div class="cipher-note">SECHS ZEICHEN · LATEINISCHES ALPHABET</div>
-      </div>
-
-      <p>
-        Auf dem Schreibtisch liegt ein verschiebbarer Alphabetring.
-        Stelle die Verschiebung ein und prüfe, ob sich ein sinnvoller
-        Archivbegriff ergibt.
-      </p>
-
-      <div class="wheel">
-        <button onclick="adjustShift(-1)">−</button>
-        <div class="wheel-value" id="shiftValue">0</div>
-        <button onclick="adjustShift(1)">+</button>
-      </div>
-
-      <div class="cipher-box">
-        <div class="section-tag">DEINE ENTSCHLÜSSELUNG</div>
-        <div class="cipher-text" id="decodedText">??????</div>
-      </div>
-
-      <p class="instruction">
-        Gib den entschlüsselten Begriff ein. Achte auf die Richtung
-        der Verschiebung und auf den Hinweis in der Notiz.
-      </p>
-
-      <input id="cipherInput" placeholder="Begriff eingeben" autocomplete="off">
-      <div class="action-row">
-        <button class="primary" onclick="checkCipher()">NACHRICHT PRÜFEN</button>
-      </div>
-      <div class="feedback" id="feedback"></div>
-      <button class="hint-button" onclick="toggleHint('hint2')">Hinweis anfordern</button>
-      <div class="hint-box" id="hint2">
-        Der Alphabetring zeigt, wie viele Schritte der Schreiber verwendet hat.
-        Die Rückwärtsbewegung ist entscheidend.
-      </div>
-    </div>
-  `;
-
-  cipherShift=0;
-  updateCipher();
-  document.getElementById("cipherInput").addEventListener("keydown",e=>{
-    if(e.key==="Enter")checkCipher();
-  });
-}
-
-function adjustShift(amount){
-  cipherShift=(cipherShift+amount+26)%26;
-  updateCipher();
-  sfx("click");
-}
-
-function updateCipher(){
-  document.getElementById("shiftValue").textContent=cipherShift;
-  const text="DUFKLY";
-  let decoded="";
-
-  for(const char of text){
-    const code=char.charCodeAt(0)-65;
-    decoded+=String.fromCharCode((code-cipherShift+26)%26+65);
-  }
-
-  document.getElementById("decodedText").textContent=
-    cipherShift===0?"??????":decoded;
-}
-
-function checkCipher(){
-  const answer=document.getElementById("cipherInput").value.trim().toUpperCase();
-
-  if(cipherShift===3&&answer==="ARCHIV"){
-    completeStage(1,"Die verschlüsselte Nachricht wurde lesbar gemacht.");
-    setFeedback("Die Nachricht ist entschlüsselt. Auf der Rückseite der Notiz erscheint eine weitere Markierung.","good");
-    sfx("unlock");
-    showStageUnlock(2);
-  }else{
-    setFeedback("Die Nachricht ist noch nicht korrekt entschlüsselt. Überprüfe Ringstellung und Leserichtung.","bad");
-    sfx("error");
-  }
-}
-
-/* =====================================================
-   STUFE 3 – STERNKARTE
-===================================================== */
-
-const stars=[
-  {id:"north",name:"Nordpunkt",icon:"✦"},
-  {id:"east",name:"Ostpunkt",icon:"✧"},
-  {id:"south",name:"Südpunkt",icon:"✶"},
-  {id:"west",name:"Westpunkt",icon:"✷"}
-];
-
-const correctStars=["west","north","east","south"];
-
-function renderStarPuzzle(){
-  document.getElementById("stageTag").textContent="UNTERSUCHUNG 03 · FENSTERKARTE";
-  document.getElementById("stageTitle").textContent="Die Karte ohne Norden";
-  document.getElementById("storyText").innerHTML=
-    "Die Markierungen auf dem Fenster stimmen mit einer alten Sternkarte überein. Allerdings wurde die Karte nicht nach den üblichen Himmelsrichtungen beschriftet. Der Archivbericht enthält vier Beobachtungen aus unterschiedlichen Nächten.";
-
-  document.getElementById("taskArea").innerHTML=`
-    <div class="task-card">
-      <div class="section-tag">ASTRONOMISCHES PROTOKOLL · 03-C</div>
-      <h3>Vier Beobachtungen</h3>
-      <div class="document">
-        <h3>BEOBACHTUNGSBUCH</h3>
-        <p>Die Beobachtung am Westpunkt erfolgte vor jener am Nordpunkt.</p>
-        <p>Der Ostpunkt wurde später beobachtet als der Nordpunkt.</p>
-        <p>Zwischen der Beobachtung am Ostpunkt und jener am Südpunkt lag genau eine weitere Beobachtung.</p>
-        <p>Der Südpunkt wurde nicht als erster beobachtet.</p>
-        <small>Notiz: „Die Reihenfolge beschreibt die Zeit der Beobachtungen, nicht die Lage am Himmel.“</small>
-      </div>
-
-      <p>
-        Vier Markierungen sind auf der Glasscheibe sichtbar.
-        Jede steht für eine Beobachtung.
-      </p>
-
-      <div class="symbol-grid" id="starChoices">
-        ${stars.map(s=>`
-          <button class="symbol-button" onclick="chooseStar('${s.id}')">
-            ${s.icon}<span>${s.name}</span>
-          </button>
-        `).join("")}
-      </div>
-
-      <div class="sequence" id="starSequence">BEOBACHTUNGSFOLGE: –</div>
-
-      <div class="action-row">
-        <button class="secondary" onclick="resetStars()">ZURÜCKSETZEN</button>
-        <button class="primary" onclick="checkStars()">KARTE ABGLEICHEN</button>
-      </div>
-      <div class="feedback" id="feedback"></div>
-      <button class="hint-button" onclick="toggleHint('hint3')">Hinweis anfordern</button>
-      <div class="hint-box" id="hint3">
-        Beginne mit der einzigen Beobachtung, die ausdrücklich vor
-        einer anderen liegt und nicht durch eine weitere getrennt ist.
-        Achte besonders auf den Satz mit „genau eine weitere“.
-      </div>
-    </div>
-  `;
-}
-
-function chooseStar(id){
-  if(state.starOrder.includes(id)||state.starOrder.length>=4)return;
-  state.starOrder.push(id);
-  updateStarDisplay();
-  sfx("click");
-}
-
-function updateStarDisplay(){
-  const map=Object.fromEntries(stars.map(s=>[s.id,s]));
-  document.getElementById("starSequence").textContent=
-    "BEOBACHTUNGSFOLGE: "+
-    state.starOrder.map(id=>map[id].icon+" "+map[id].name).join(" → ");
-}
-
-function resetStars(){
-  state.starOrder=[];
-  updateStarDisplay();
-  sfx("paper");
-}
-
-function checkStars(){
-  if(state.starOrder.length!==4){
-    setFeedback("Es fehlen noch Beobachtungen.","bad");
-    return;
-  }
-
-  if(state.starOrder.join(",")===correctStars.join(",")){
-    completeStage(2,"Die Sternkarte wurde korrekt rekonstruiert.");
-    setFeedback("Die vier Markierungen stimmen überein. Ein mechanischer Riegel bewegt sich hinter der Wand.","good");
-    sfx("mechanism");
-    showStageUnlock(3);
-  }else{
-    setFeedback("Die Beobachtungsfolge stimmt nicht. Die räumliche Lage ist nicht automatisch die zeitliche Reihenfolge.","bad");
-    sfx("error");
-  }
-}
-
-/* =====================================================
-   STUFE 4 – LETZTES SCHLOSS
-===================================================== */
-
-function renderFinalPuzzle(){
-  document.getElementById("stageTag").textContent="UNTERSUCHUNG 04 · ARCHIVKERN";
-  document.getElementById("stageTitle").textContent="Das letzte Schloss";
-  document.getElementById("storyText").innerHTML=
-    "Hinter dem Bücherregal befindet sich ein eingelassener Kontrollmechanismus. Drei kleine Sichtfenster zeigen unterschiedliche Zeichen. Das System verlangt eine letzte Kombination aus den Ergebnissen der vorherigen Untersuchungen.";
-
-  document.getElementById("taskArea").innerHTML=`
-    <div class="task-card">
-      <div class="section-tag">ZENTRALE ARCHIVSTEUERUNG · 04-D</div>
-      <h3>Die drei Ebenen des Archivs</h3>
-
-      <div class="document">
-        <h3>LETZTE SYSTEMNOTIZ</h3>
-        <p>
-          „Das Archiv lässt sich nicht mit einer einzelnen Information öffnen.
-          Drei voneinander unabhängige Ergebnisse müssen zusammengeführt werden.“
-        </p>
-        <p>
-          „Die erste Stelle gehört zur Aktenkammer.
-          Die zweite Stelle gehört zur verschlüsselten Nachricht.
-          Die dritte Stelle gehört zur Sternkarte.“
-        </p>
-        <p>
-          „Die Zahlen stehen nicht auf den Dokumenten.
-          Sie müssen aus den drei Untersuchungen abgeleitet werden.“
-        </p>
-      </div>
-
-      <p>
-        Im Kontrollgerät befinden sich drei Zahlenringe.
-        Die Beschriftung ist stark abgenutzt.
-      </p>
-
-      <div class="logic-list">
-        <div class="logic-note">
-          <strong>AKTENKAMMER</strong><br>
-          Zähle die Buchstaben des Symbols, das in der rekonstruierten
-          Aktenordnung an dritter Stelle steht.
-        </div>
-        <div class="logic-note">
-          <strong>VERSCHLÜSSELUNG</strong><br>
-          Ermittle die Position des mittleren Buchstabens der
-          entschlüsselten Nachricht im Alphabet.
-        </div>
-        <div class="logic-note">
-          <strong>STERNKARTE</strong><br>
-          Verwende die Anzahl der Beobachtungen, die nach dem
-          Nordpunkt stattgefunden haben.
-        </div>
-      </div>
-
-      <p class="instruction">
-        Füge die drei Ergebnisse in der beschriebenen Reihenfolge zusammen.
-        Gib den dreistelligen Zugangscode ein.
-      </p>
-
-      <input id="finalCode" class="code-input" maxlength="3"
-        inputmode="numeric" placeholder="···" autocomplete="off">
-
-      <div class="action-row" style="justify-content:center">
-        <button class="primary" onclick="checkFinalCode()">ARCHIVKERN ENTRIEGELN</button>
-      </div>
-      <div class="feedback" id="feedback"></div>
-      <button class="hint-button" onclick="toggleHint('hint4')">Hinweis anfordern</button>
-      <div class="hint-box" id="hint4">
-        Lies die drei Anweisungen einzeln. Für die erste brauchst du
-        das Ergebnis aus der Aktenkammer, für die zweite das Wort aus
-        der Entschlüsselung und für die dritte die zeitliche Reihenfolge
-        der Sternbeobachtungen.
-      </div>
-    </div>
-  `;
-
-  document.getElementById("finalCode").addEventListener("keydown",e=>{
-    if(e.key==="Enter")checkFinalCode();
-  });
-}
-
-function checkFinalCode(){
-  const code=document.getElementById("finalCode").value.trim();
-
-  /*
-    Aktenordnung: drittes Symbol = Blatt (5 Buchstaben)
-    ARCHIV: mittlerer Buchstabe = H, Alphabetposition 8
-    Sternkarte: nach Nordpunkt = Ostpunkt und Südpunkt (2)
-    Ergebnis: 582
-  */
-
-  if(code==="582"){
-    completeStage(3,"Der Archivkern wurde entriegelt.");
-    setFeedback("Ein schwerer Mechanismus setzt sich in Bewegung. Die letzte Akte wird freigegeben.","good");
-    sfx("unlock");
-    setTimeout(showFinale,1800);
-  }else{
-    setFeedback("Der Archivkern bleibt verriegelt. Ein Ergebnis wurde falsch abgeleitet oder an die falsche Stelle gesetzt.","bad");
-    sfx("error");
-  }
-}
-
-/* =====================================================
-   STUFENSTEUERUNG
-===================================================== */
-
-function renderStage(){
-  const next=state.completed.length;
-
-  if(next===0)renderShelfPuzzle();
-  else if(next===1)renderCipherPuzzle();
-  else if(next===2)renderStarPuzzle();
-  else if(next===3)renderFinalPuzzle();
-
-  addLog("Untersuchung "+(next+1)+" geöffnet.",true);
-  sfx("paper");
-}
-
-function completeStage(index,message){
-  if(!state.completed.includes(index)){
-    state.completed.push(index);
-    saveState();
-    renderProgress();
-    addLog(message,true);
-  }
-}
-
-function showStageUnlock(next){
-  document.getElementById("systemStatus").textContent=
-    "● NEUE ARCHIVEBENE FREIGEGEBEN";
-
-  setTimeout(()=>{
-    if(state.completed.length===4){
-      showFinale();
-      return;
-    }
-    renderStage();
-  },1600);
-}
-
-function setFeedback(message,type){
-  const el=document.getElementById("feedback");
-  if(!el)return;
-  el.textContent=message;
-  el.className="feedback "+(type==="good"?"good":type==="bad"?"bad":"neutral");
-}
-
-function toggleHint(id){
-  const el=document.getElementById(id);
-  if(el)el.classList.toggle("show");
-  sfx("click");
-}
-
-function showHelp(){
-  document.getElementById("stageTag").textContent="ARCHIVHILFE";
-  document.getElementById("stageTitle").textContent="Hinweise zur Untersuchung";
-  document.getElementById("storyText").innerHTML=
-    "Du kannst den Raum jederzeit erneut untersuchen. Gesicherte Fundstücke bleiben im Inventar. Bereits abgeschlossene Untersuchungen werden nicht zurückgesetzt.";
-
-  document.getElementById("taskArea").innerHTML=`
-    <div class="task-card">
-      <h3>So funktioniert das Archiv</h3>
-      <p>1. Untersuche die vier markierten Fundstellen.</p>
-      <p>2. Sichere die Gegenstände im Inventar.</p>
-      <p>3. Öffne die freigegebenen Untersuchungen nacheinander.</p>
-      <p>4. Kombiniere Ergebnisse aus früheren Rätseln mit neuen Hinweisen.</p>
-      <p>5. Verwende Hinweise nur, wenn du wirklich feststeckst.</p>
-      <p class="instruction">
-        Die Archivhilfe verrät keine Lösungen. Sie erklärt nur die Bedienung.
-      </p>
-      <button class="primary" onclick="beginInvestigation()">ZUR UNTERSUCHUNG</button>
-    </div>
-  `;
-  sfx("click");
-}
-
-/* =====================================================
-   FINALE
-===================================================== */
-
-function showFinale(){
-  document.getElementById("finale").classList.add("show");
-  document.getElementById("systemStatus").textContent="● ARCHIVZUGRIFF BESTÄTIGT";
-  addLog("Archivkern geöffnet. Türfreigabe erteilt.",true);
-  sfx("unlock");
-}
-
-/* =====================================================
-   START
-===================================================== */
-
-loadState();
-renderInventory();
-renderProgress();
-
-state.found.forEach(id=>{
-  const button=document.getElementById(
-    "spot"+id.charAt(0).toUpperCase()+id.slice(1)
-  );
-  if(button)button.classList.add("found");
+let seconds=0;
+setInterval(()=>{
+ seconds++;
+ document.getElementById('clock').textContent='SYSTEMZEIT 02:17:'+String(seconds%60).padStart(2,'0');
+},1000);
+
+// 01 – Wellenlänge
+let waveDone=false;
+document.getElementById('wave').addEventListener('input',e=>{
+ document.getElementById('waveVal').textContent=e.target.value+' nm';
 });
-
-if(state.found.length===4){
-  document.getElementById("stageTitle").textContent="Untersuchung fortsetzen";
-  document.getElementById("storyText").innerHTML=
-    "Alle Fundstellen wurden bereits untersucht. Deine bisherigen Ergebnisse sind gespeichert.";
-  document.getElementById("taskArea").innerHTML=`
-    <div class="task-card">
-      <h3>Archivprotokoll wiederhergestellt</h3>
-      <p>Deine bisherigen Fundstücke sind vorhanden.</p>
-      <button class="primary" onclick="beginInvestigation()">WEITERARBEITEN</button>
-    </div>
-  `;
+function checkWave(){
+ if(Number(document.getElementById('wave').value)===530){
+  waveDone=true;
+  feedback('f1','Spektralfilter stabil. Scanner erkennt die Probe.',true);
+  updateProgress(1);
+ }else feedback('f1','Spektrum instabil. Suche den schmalen Erkennungsbereich.');
 }
 
-if(state.completed.length===4){
-  showFinale();
-}
-
-document.addEventListener("click",function(e){
-  if(e.target.closest("button"))sfx("click");
-});
-
-/* Musik startet nach der ersten bewussten Interaktion. */
-document.addEventListener("pointerdown",function startOnce(){
-  if(musicEnabled){
-    startAmbient();
+// 02 – Metallprobe
+let metal=[];
+function pressMetal(n){
+ if(!waveDone){feedback('f2','Erst den optischen Scanner kalibrieren.');return;}
+ metal.push(n);
+ sfx(300+n*100,.15);
+ if(metal.length===3){
+  if(metal.join('')==='201'){
+   feedback('f2','Metallstruktur erkannt. Probe ist leitfähig.',true);
+   updateProgress(2);
+  }else{
+   feedback('f2','Magnetfeldfolge nicht erkannt. Felder zurückgesetzt.');
+   metal=[];
   }
-  document.removeEventListener("pointerdown",startOnce);
-},{once:true});
+ }
+}
 
+// 03 – Resonanzimpuls
+let pulse=[];
+function pressPulse(n){
+ if(!waveDone){feedback('f3','Erst den Spektralfilter einstellen.');return;}
+ pulse.push(n);
+ sfx([290,390,520][n],.2);
+ if(pulse.length===4){
+  if(pulse.join('')==='2012'){
+   feedback('f3','Resonanz synchronisiert. Die Mischkammer ist stabil.',true);
+   updateProgress(3);
+  }else{
+   feedback('f3','Impuls falsch. Resonanzfolge zurückgesetzt.');
+   pulse=[];
+  }
+ }
+}
+function showHint(){
+ alert('NOTIZ AUS DEM KITTEL: Erst Schatten. Dann Metall. Zum Schluss Strom. Der Resonanzimpuls beginnt rechts, springt nach links, geht zur Mitte und endet wieder rechts.');
+}
 </script>
 </body>
 </html>
