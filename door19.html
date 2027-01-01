@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Tür 19: Der verlorene Fund</title>
+
+<style>
+:root{
+  --red:#bf1532;
+  --gold:#e5bd55;
+  --bg:#101113;
+  --panel:#191b20;
+  --muted:#a5a8b0;
+  --green:#65d6a0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#f4f4f4;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header{
+  background:#fff;
+  color:#222;
+  min-height:86px;
+  padding:10px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.brand img{
+  width:58px;
+  height:58px;
+  object-fit:contain;
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.qr{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+}
+.door-number{
+  font-size:48px;
+  font-weight:900;
+  color:#c69b28;
+  text-shadow:1px 2px 0 #805d13;
+  animation:numberGlow 2.5s infinite alternate;
+}
+@keyframes numberGlow{
+  from{transform:scale(1);filter:brightness(.9)}
+  to{transform:scale(1.07);filter:brightness(1.35)}
+}
+.red-strip{height:9px;background:var(--red)}
+main{
+  width:min(1050px,94%);
+  margin:35px auto 70px;
+}
+.intro{
+  text-align:center;
+  padding:35px 20px 30px;
+}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+  font-weight:bold;
+}
+h1{
+  font-family:Georgia,serif;
+  font-size:clamp(35px,7vw,65px);
+  margin:14px 0 10px;
+  letter-spacing:2px;
+}
+.subtitle{
+  color:#bfc0c6;
+  line-height:1.6;
+  max-width:650px;
+  margin:auto;
+}
+.room{
+  background:linear-gradient(145deg,#202127,#141519);
+  border:1px solid #393a40;
+  border-radius:17px;
+  padding:clamp(18px,4vw,35px);
+  box-shadow:0 20px 60px #0007;
+}
+.statusline{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  border-bottom:1px solid #3a3b42;
+  padding-bottom:18px;
+  margin-bottom:25px;
+}
+.status{
+  color:var(--green);
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+.progress-area{flex:1;min-width:150px}
+.progress-label{
+  display:flex;
+  justify-content:space-between;
+  color:#aaa;
+  font-size:12px;
+  margin-bottom:7px;
+}
+.progress{
+  height:7px;
+  background:#35363d;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--red),var(--gold));
+  transition:width .5s;
+}
+.file-heading{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+}
+.file-icon{
+  width:43px;height:48px;
+  background:#292b32;
+  border:1px solid #555;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  border-radius:5px;
+}
+.file-heading h2{
+  margin:0;
+  font-family:Georgia,serif;
+  font-size:25px;
+}
+.file-heading small{
+  display:block;
+  color:#999;
+  margin-top:5px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.story{
+  background:#111216;
+  border-left:3px solid var(--red);
+  padding:18px;
+  line-height:1.7;
+  color:#d5d5d8;
+  margin:20px 0;
+}
+.story strong{color:#fff}
+.task{
+  margin-top:25px;
+  padding:23px;
+  border:1px solid #42434b;
+  border-radius:12px;
+  background:#202127;
+}
+.task h3{
+  font-size:19px;
+  margin:0 0 10px;
+}
+.task p{
+  color:#c4c4c9;
+  line-height:1.6;
+  margin:8px 0 16px;
+}
+.search-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+}
+a.source,button{
+  border:0;
+  cursor:pointer;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:7px;
+  padding:12px 15px;
+  font-size:13px;
+  transition:.2s;
+}
+a.source{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:#fff;
+  background:#30323a;
+  border:1px solid #555761;
+}
+a.source:hover{background:#41444e;transform:translateY(-2px)}
+a.google{
+  background:#273a50;
+  border-color:#45698e;
+}
+.answer-row{
+  display:flex;
+  gap:10px;
+  margin-top:18px;
+}
+.answer-row input{
+  flex:1;
+  min-width:0;
+  padding:14px;
+  background:#101115;
+  color:white;
+  border:1px solid #555761;
+  border-radius:7px;
+  font-size:16px;
+  outline:none;
+}
+.answer-row input:focus{border-color:var(--gold)}
+button.primary{
+  color:#151515;
+  background:var(--gold);
+  min-width:125px;
+}
+button.primary:hover{filter:brightness(1.12)}
+button.secondary{
+  color:#eee;
+  background:#34363e;
+  border:1px solid #555;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.feedback{
+  min-height:25px;
+  margin-top:12px;
+  font-size:14px;
+  line-height:1.5;
+}
+.feedback.error{color:#ff8585}
+.feedback.success{color:var(--green)}
+.hint{
+  margin-top:15px;
+  color:#aaa;
+  font-size:13px;
+}
+.hint button{
+  padding:0;
+  color:var(--gold);
+  background:none;
+  text-decoration:underline;
+}
+.hint-text{
+  display:none;
+  margin-top:10px;
+  color:#d9c58f;
+  line-height:1.5;
+  background:#302b20;
+  padding:12px;
+  border-radius:7px;
+}
+.evidence{
+  margin-top:25px;
+  border-top:1px solid #414149;
+  padding-top:20px;
+}
+.evidence h3{
+  font-family:Georgia,serif;
+  font-size:21px;
+}
+.evidence-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:10px;
+}
+.evidence-card{
+  padding:14px;
+  background:#111216;
+  border:1px solid #363840;
+  border-radius:8px;
+  min-height:90px;
+}
+.evidence-card small{
+  display:block;
+  color:#999;
+  font-size:10px;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+.evidence-card strong{
+  color:#e7c96d;
+  font-size:17px;
+}
+.locked{
+  color:#747780!important;
+  letter-spacing:3px;
+}
+.archive-note{
+  margin-top:25px;
+  color:#8d8f98;
+  font-size:11px;
+  letter-spacing:1px;
+  text-align:center;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#777;
+  font-size:12px;
+}
+footer span{color:var(--red)}
+/* Übergang */
+#finale{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#050506;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+}
+#finale.show{display:flex;animation:fadeIn 2s}
+.final-content{max-width:750px}
+.final-small{
+  color:var(--red);
+  letter-spacing:5px;
+  font-size:12px;
+}
+.final-title{
+  font-family:Georgia,serif;
+  font-size:clamp(35px,8vw,76px);
+  color:#e8c66c;
+  margin:25px 0;
+  text-shadow:0 0 35px #b58b2877;
+}
+.final-text{
+  color:#ddd;
+  font-size:17px;
+  line-height:1.8;
+}
+.final-stamp{
+  margin:35px auto;
+  border:2px solid #a91c30;
+  color:#df354b;
+  padding:13px 22px;
+  width:max-content;
+  max-width:100%;
+  transform:rotate(-4deg);
+  font-weight:900;
+  letter-spacing:3px;
+  font-size:19px;
+  animation:stamp .6s 2s both;
+}
+@keyframes stamp{
+  from{opacity:0;transform:scale(2) rotate(-4deg)}
+  to{opacity:1;transform:scale(1) rotate(-4deg)}
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.final-button{
+  margin-top:25px;
+  background:var(--red)!important;
+  color:white!important;
+}
+@media(max-width:600px){
+  header{padding:9px 13px}
+  .brand{font-size:17px}
+  .brand img{width:45px;height:45px}
+  .door-number{font-size:38px}
+  .qr{width:39px;height:39px}
+  main{margin-top:15px}
+  .answer-row{flex-direction:column}
+  .answer-row button{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="images.png" alt="LOCKEDDOORS Logo">
+    <span>LOCKEDDOORS</span>
+  </div>
+  <div class="header-right">
+    <img class="qr"
+      src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html"
+      alt="Tipps QR-Code">
+    <div class="door-number">19</div>
+  </div>
+</header>
+<div class="red-strip"></div>
+
+<main>
+  <section class="intro">
+    <div class="eyebrow">DAS NÄCHSTE KAPITEL BEGINNT</div>
+    <h1>DER VERLORENE FUND</h1>
+    <p class="subtitle">
+      Ein echter Fund. Eine ungewöhnliche Geschichte.
+      Und ein Archiv, das niemals hätte geöffnet werden sollen.
+    </p>
+  </section>
+
+  <section class="room">
+    <div class="statusline">
+      <div class="status">● ARCHIVSYSTEM AKTIV</div>
+      <div class="progress-area">
+        <div class="progress-label">
+          <span>ARCHIVFORTSCHRITT</span>
+          <span id="progressText">0 / 5</span>
+        </div>
+        <div class="progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="file-heading">
+      <div class="file-icon">▤</div>
+      <div>
+        <h2>Fallakte 019</h2>
+        <small>KLASSIFIZIERT · ARCHIVIERT · 01.01.2027</small>
+      </div>
+    </div>
+
+    <div class="story">
+      <strong>UNBEKANNTER ABSENDER:</strong><br><br>
+      „Du hast etwas gefunden, das über 3.000 Jahre verborgen lag.
+      Doch die Geschichte dieses Fundes ist fast genauso ungewöhnlich
+      wie der Gegenstand selbst.<br><br>
+      Jemand hat die Informationen in fünf Abschnitte zerlegt.
+      Jeder Abschnitt befindet sich an einem anderen Ort im Internet.<br><br>
+      Suche in echten Quellen. Lies genau. Überprüfe deine Ergebnisse.
+      Das Archiv akzeptiert keine Vermutungen.“
+    </div>
+
+    <div id="taskArea"></div>
+
+    <div class="evidence">
+      <h3>Gesicherte Erkenntnisse</h3>
+      <div class="evidence-grid" id="evidenceGrid">
+        <div class="evidence-card"><small>AKTE 01</small><strong class="locked">????</strong></div>
+        <div class="evidence-card"><small>AKTE 02</small><strong class="locked">????</strong></div>
+        <div class="evidence-card"><small>AKTE 03</small><strong class="locked">????</strong></div>
+        <div class="evidence-card"><small>AKTE 04</small><strong class="locked">????</strong></div>
+        <div class="evidence-card"><small>AKTE 05</small><strong class="locked">????</strong></div>
+      </div>
+    </div>
+
+    <div class="archive-note">
+      EXTERN RECHERCHIEREN · QUELLEN PRÜFEN · BEWEISE SICHERN
+    </div>
+  </section>
+</main>
+
+<footer>
+  LOCKEDDOORS <span>●</span> TÜR 19 <span>●</span> DAS ARCHIV
+</footer>
+
+<div id="finale">
+  <div class="final-content">
+    <div class="final-small">ARCHIV 019 · ZUGRIFF ERTEILT</div>
+    <div class="final-title">DU HAST ES GEFUNDEN.</div>
+    <div class="final-text" id="finalText">
+      Alle fünf historischen Spuren wurden überprüft.
+      Das Archiv wird geöffnet.
+    </div>
+    <div class="final-stamp">ARCHIV FREIGEGEBEN</div>
+    <div class="final-text" id="finalReveal" style="display:none">
+      <br><br>
+      <strong>LETZTER EINTRAG – LOCKEDDOORS</strong><br><br>
+      Die Himmelsscheibe von Nebra ist ein echter archäologischer Fund.
+      Ihre Geschichte ist dokumentiert und öffentlich nachprüfbar.<br><br>
+      Doch dieses Archiv ist nicht Teil ihrer historischen Geschichte.
+      Es wurde für eine andere Suche angelegt.<br><br>
+      <span style="color:#e8c66c;font-size:23px;font-family:Georgia,serif">
+        DU HAST NICHT NUR GESUCHT.<br>
+        DU HAST DAS ARCHIV ZUSAMMENGESETZT.
+      </span><br><br>
+      <span style="color:#bf1532;letter-spacing:3px">
+        LOCKEDDOORS · PROTOKOLL 019
+      </span>
+    </div>
+    <button class="primary final-button" id="revealButton" onclick="showReveal()">
+      LETZTEN EINTRAG ÖFFNEN
+    </button>
+    <button class="secondary" id="nextButton" style="display:none;margin:12px auto" onclick="location.href='door20.html'">
+      WEITER ZU TÜR 20 →
+    </button>
+  </div>
+</div>
+
+<script>
+const tasks = [
+{
+  title:"Die Entdeckung",
+  category:"AKTE 01 · DER ANFANG",
+  description:
+    "Ein außergewöhnlicher Gegenstand wurde nach Jahrtausenden wiederentdeckt. Doch in welchem Jahr geschah das? Suche nach der Himmelsscheibe von Nebra und finde das Jahr ihrer Entdeckung.",
+  question:"In welchem Jahr wurde die Himmelsscheibe von Nebra entdeckt?",
+  google:"Himmelsscheibe von Nebra Entdeckung Jahr",
+  sources:[
+    ["Wikipedia – Himmelsscheibe von Nebra","https://de.wikipedia.org/wiki/Himmelsscheibe_von_Nebra"],
+    ["Landesmuseum – Fundgeschichte","https://www.landesmuseum-vorgeschichte.de/himmelsscheibe-von-nebra"]
+  ],
+  answers:["1999"],
+  hint:"Die Entdeckung fand noch vor der Sicherstellung durch die Polizei statt. Suche im Abschnitt „Fundgeschichte“.",
+  evidence:"1999",
+  success:"Erste Spur bestätigt. Die Entdeckung liegt im Jahr 1999."
+},
+{
+  title:"Der Ort des Fundes",
+  category:"AKTE 02 · DER VERBORGENE ORT",
+  description:
+    "Ein Gegenstand dieser Bedeutung verschwindet nicht einfach irgendwo. Die Fundstelle ist genau dokumentiert. Finde heraus, auf welchem Berg die Himmelsscheibe gefunden wurde.",
+  question:"Wie heißt der Berg, auf dem die Himmelsscheibe gefunden wurde?",
+  google:"Himmelsscheibe von Nebra Fundort Berg",
+  sources:[
+    ["Landesmuseum – Der Fundort","https://www.landesmuseum-vorgeschichte.de/himmelsscheibe-von-nebra/der-fundort"],
+    ["Wikipedia – Fundort","https://de.wikipedia.org/wiki/Himmelsscheibe_von_Nebra"]
+  ],
+  answers:["mittelberg"],
+  hint:"Der Name steht direkt auf der Seite des Landesmuseums unter „Der Fundort“.",
+  evidence:"Mittelberg",
+  success:"Fundort identifiziert. Die Spur führt zum Mittelberg."
+},
+{
+  title:"Die Begleitfunde",
+  category:"AKTE 03 · WAS NOCH IM BODEN LAG",
+  description:
+    "Die Himmelsscheibe wurde nicht allein gefunden. Zusammen mit ihr kamen weitere Gegenstände ans Licht. Öffne die Seite des Landesmuseums über den Hortfund und untersuche die Begleitfunde.",
+  question:"Wie viele Schwerter gehörten zum Hortfund?",
+  google:"Landesmuseum Hortfund Nebra zwei Schwerter",
+  sources:[
+    ["Landesmuseum – Der Hort von Nebra","https://www.landesmuseum-vorgeschichte.de/himmelsscheibe-von-nebra/der-hort-von-nebra"],
+    ["Wikipedia – Himmelsscheibe von Nebra","https://de.wikipedia.org/wiki/Himmelsscheibe_von_Nebra"]
+  ],
+  answers:["2","zwei"],
+  hint:"Achte auf den Absatz, in dem alle Gegenstände des Hortfundes aufgezählt werden.",
+  evidence:"2 Schwerter",
+  success:"Begleitfunde bestätigt. Zwei Schwerter gehörten zum Hort."
+},
+{
+  title:"Die Sicherstellung",
+  category:"AKTE 04 · DIE KRIMINALGESCHICHTE",
+  description:
+    "Zwischen Entdeckung und Rückkehr in ein Museum lagen mehrere Jahre. Die Himmelsscheibe wechselte durch verschiedene Hände. Die Schweizer Polizei stellte den Fund schließlich sicher. In welchem Jahr geschah das?",
+  question:"In welchem Jahr wurde die Himmelsscheibe sichergestellt?",
+  google:"Himmelsscheibe von Nebra Polizei sichergestellt Jahr",
+  sources:[
+    ["Deutsche UNESCO-Kommission","https://www.unesco.de/staette/himmelsscheibe-von-nebra/"],
+    ["Landesmuseum – Fundgeschichte","https://www.landesmuseum-vorgeschichte.de/himmelsscheibe-von-nebra"],
+    ["Arche Nebra – Fundgeschichte","https://www.himmelsscheibe-erleben.de/arche-digital/himmelsscheibe-von-nebra/fundgeschichte"]
+  ],
+  answers:["2002"],
+  hint:"Die UNESCO-Seite nennt sowohl das Jahr der Entdeckung als auch das Jahr der Wiederauffindung.",
+  evidence:"2002",
+  success:"Sicherstellung bestätigt. Der Fund wurde 2002 sichergestellt."
+},
+{
+  title:"Das Weltdokumentenerbe",
+  category:"AKTE 05 · DIE BEDEUTUNG",
+  description:
+    "Die Himmelsscheibe wurde nicht nur berühmt. Ihre Bedeutung wurde international anerkannt. Recherchiere bei der Deutschen UNESCO-Kommission und finde das Jahr, in dem sie in das Weltdokumentenerbe aufgenommen wurde.",
+  question:"In welchem Jahr wurde die Himmelsscheibe in das UNESCO-Weltdokumentenerbe aufgenommen?",
+  google:"Himmelsscheibe von Nebra UNESCO Weltdokumentenerbe Aufnahme Jahr",
+  sources:[
+    ["Deutsche UNESCO-Kommission","https://www.unesco.de/staette/himmelsscheibe-von-nebra/"],
+    ["Landesamt – 10 Jahre Weltdokumentenerbe","https://www.lda-lsa.de/presse-und-oeffentlichkeitsarbeit/presseinformationen/archiv-der-presseinformationen/2023/15623-himmelsscheibe-10-jahre-weltdokumentenerbe"]
+  ],
+  answers:["2013"],
+  hint:"Auf der UNESCO-Seite findest du die Information zur Aufnahme. Achte auf das Jahr und nicht auf das Datum der Entdeckung.",
+  evidence:"2013",
+  success:"Letzte historische Spur bestätigt. Alle fünf Akten sind vollständig."
+}
+];
+
+const STORAGE_KEY="LOCKEDDOORS_DOOR19_PROGRESS_V1";
+let completed=[];
+let current=0;
+
+try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+  if(Array.isArray(saved.completed)){
+    completed=saved.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<tasks.length);
+  }
+}catch(e){completed=[]}
+
+function save(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({completed}));
+}
+
+function normalize(value){
+  return value.toLowerCase()
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]/g,"");
+}
+
+function updateProgress(){
+  const count=completed.length;
+  document.getElementById("progressText").textContent=count+" / 5";
+  document.getElementById("progressFill").style.width=(count/5*100)+"%";
+
+  const grid=document.getElementById("evidenceGrid");
+  grid.innerHTML=tasks.map((task,i)=>`
+    <div class="evidence-card">
+      <small>AKTE 0${i+1}</small>
+      <strong class="${completed.includes(i)?"":"locked"}">
+        ${completed.includes(i)?task.evidence:"????"}
+      </strong>
+    </div>
+  `).join("");
+}
+
+function renderTask(){
+  updateProgress();
+
+  if(completed.length===tasks.length){
+    openFinale();
+    return;
+  }
+
+  while(completed.includes(current)){
+    current=(current+1)%tasks.length;
+  }
+
+  const task=tasks[current];
+  const area=document.getElementById("taskArea");
+
+  area.innerHTML=`
+    <div class="file-heading">
+      <div class="file-icon">⌕</div>
+      <div>
+        <h2>${task.title}</h2>
+        <small>${task.category}</small>
+      </div>
+    </div>
+
+    <div class="task">
+      <h3>Dein Rechercheauftrag</h3>
+      <p>${task.description}</p>
+
+      <div class="story">
+        <strong>GESUCHTE INFORMATION:</strong><br>
+        ${task.question}
+      </div>
+
+      <div class="search-links">
+        <a class="source google" target="_blank" rel="noopener"
+          href="https://www.google.com/search?q=${encodeURIComponent(task.google)}">
+          ↗ Bei Google recherchieren
+        </a>
+        ${task.sources.map(s=>`
+          <a class="source" href="${s[1]}" target="_blank" rel="noopener">
+            ↗ ${s[0]}
+          </a>
+        `).join("")}
+      </div>
+
+      <label for="answer" style="font-size:13px;color:#aaa">
+        DEINE RECHERCHEERGEBNISSE
+      </label>
+      <div class="answer-row">
+        <input id="answer" type="text" autocomplete="off"
+          placeholder="Deine Antwort eingeben...">
+        <button class="primary" id="checkButton">PRÜFEN</button>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+
+      <div class="hint">
+        Nicht weiterwissen?
+        <button id="hintButton">Hinweis anzeigen</button>
+        <div class="hint-text" id="hintText">${task.hint}</div>
+      </div>
+    </div>
+  `;
+
+  const input=document.getElementById("answer");
+  const check=document.getElementById("checkButton");
+
+  check.addEventListener("click",checkAnswer);
+  input.addEventListener("keydown",e=>{
+    if(e.key==="Enter")checkAnswer();
+  });
+
+  document.getElementById("hintButton").addEventListener("click",()=>{
+    const hint=document.getElementById("hintText");
+    hint.style.display=hint.style.display==="block"?"none":"block";
+  });
+
+  input.focus({preventScroll:true});
+}
+
+function checkAnswer(){
+  const input=document.getElementById("answer");
+  const feedback=document.getElementById("feedback");
+  const value=normalize(input.value);
+  const task=tasks[current];
+
+  if(!value){
+    feedback.className="feedback error";
+    feedback.textContent="Gib zuerst eine Antwort ein.";
+    return;
+  }
+
+  const correct=task.answers.some(a=>normalize(a)===value);
+
+  if(correct){
+    if(!completed.includes(current))completed.push(current);
+    save();
+    updateProgress();
+
+    feedback.className="feedback success";
+    feedback.textContent="✓ "+task.success+" Nächste Akte wird vorbereitet.";
+
+    document.getElementById("checkButton").disabled=true;
+    input.disabled=true;
+
+    playSuccess();
+
+    setTimeout(()=>{
+      if(completed.length===tasks.length){
+        openFinale();
+      }else{
+        current=(current+1)%tasks.length;
+        while(completed.includes(current)){
+          current=(current+1)%tasks.length;
+        }
+        renderTask();
+      }
+    },1800);
+  }else{
+    feedback.className="feedback error";
+    feedback.textContent="Das stimmt noch nicht. Prüfe deine Quelle und versuche es erneut.";
+    input.select();
+  }
+}
+
+function playSuccess(){
+  try{
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    if(!AudioContext)return;
+    const ctx=new AudioContext();
+    [440,660,880].forEach((freq,i)=>{
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.frequency.value=freq;
+      osc.type="sine";
+      gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.12);
+      gain.gain.exponentialRampToValueAtTime(.09,ctx.currentTime+i*.12+.03);
+      gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.12+.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime+i*.12);
+      osc.stop(ctx.currentTime+i*.12+.4);
+    });
+  }catch(e){}
+}
+
+function openFinale(){
+  document.getElementById("finale").classList.add("show");
+  document.getElementById("finalText").textContent=
+    "Alle fünf historischen Spuren wurden überprüft. " +
+    "Die Akten sind vollständig. Das Archiv wird geöffnet.";
+  playSuccess();
+}
+
+function showReveal(){
+  document.getElementById("finalReveal").style.display="block";
+  document.getElementById("revealButton").style.display="none";
+  document.getElementById("nextButton").style.display="block";
+  playSuccess();
+}
+
+renderTask();
+</script>
+
+</body>
+</html>
