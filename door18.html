@@ -7,203 +7,514 @@
 <title>LOCKEDDOORS – Tür 18</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+:root{
+ --red:#bf1532;
+ --gold:#e4bd70;
+ --dark:#09090b;
+ --panel:#171619;
 }
 
-html, body {
-  margin: 0;
-  min-height: 100%;
-  background: #080808;
-  color: white;
-  font-family: Arial, Helvetica, sans-serif;
+html,body{
+ margin:0;
+ min-height:100%;
+ background:var(--dark);
+ color:white;
+ font-family:Arial,Helvetica,sans-serif;
 }
+
+body{overflow-x:hidden}
 
 /* KOPFZEILE */
 
-header {
-  height: 78px;
-  background: #fff;
-  color: #171717;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
+header{
+ height:78px;
+ background:#fff;
+ color:#171717;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 24px;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
 }
 
-.logo img {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
+.logo img{
+ width:55px;
+ height:55px;
+ object-fit:contain;
 }
 
-.logo span {
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
+.logo span{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:1.5px;
 }
 
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 17px;
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:17px;
 }
 
-.qr {
-  width: 45px;
-  height: 45px;
-  object-fit: contain;
+.qr{
+ width:45px;
+ height:45px;
+ object-fit:contain;
 }
 
-.door-number {
-  color: #d2a344;
-  font-size: 43px;
-  font-weight: 1000;
-  text-shadow: 0 2px 0 #89631e, 0 0 14px #e8bd6266;
-  animation: glow 2.5s ease-in-out infinite;
+.door-number{
+ color:#d2a344;
+ font-size:43px;
+ font-weight:1000;
+ text-shadow:0 2px 0 #89631e,0 0 14px #e8bd6266;
+ animation:glow 2.5s ease-in-out infinite;
 }
 
-@keyframes glow {
-  50% { transform: scale(1.08); }
+@keyframes glow{
+ 50%{transform:scale(1.08)}
 }
 
-.red-strip {
-  height: 7px;
-  background: #bf1532;
+.red-strip{
+ height:7px;
+ background:#bf1532;
 }
 
-/* ABSCHLUSSSZENE */
+/* SPIEL */
 
-main {
-  min-height: calc(100vh - 85px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: #080808;
+main{
+ width:100%;
+ min-height:calc(100vh - 85px);
+ padding:22px 18px 50px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
 }
 
-.scene {
-  width: 100%;
-  max-width: 1500px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
+.game{
+ width:100%;
+ max-width:1350px;
 }
 
-.image-container {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.room-image{
+ width:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#050505;
+ border:1px solid #282328;
+ box-shadow:0 15px 50px #000;
+ overflow:hidden;
 }
 
-.image-container img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: calc(100vh - 205px);
-  object-fit: contain;
-  object-position: center;
-  filter: brightness(.9);
+.room-image img{
+ display:block;
+ width:100%;
+ height:auto;
+ max-height:72vh;
+ object-fit:contain;
+ object-position:center;
+ filter:brightness(.91);
 }
 
-/* ABSCHLUSSHINWEIS */
+/* STATUS */
 
-.announcement {
-  width: min(600px, 100%);
-  text-align: center;
-  padding: 20px 24px;
-  background: linear-gradient(135deg, #171717, #24201a);
-  border-top: 2px solid #bf1532;
-  box-shadow: 0 8px 30px #0008;
-  animation: appear 1.5s ease both;
+.statusbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:18px 0;
+ padding:13px 17px;
+ background:#151416;
+ border-left:3px solid var(--red);
+ box-shadow:0 5px 20px #0005;
 }
 
-.announcement h1 {
-  margin: 0 0 9px;
-  color: #e4c17a;
-  font-family: Georgia, serif;
-  font-size: clamp(24px, 4vw, 36px);
-  font-weight: normal;
+.status{
+ color:#d9bd82;
+ font-size:12px;
+ letter-spacing:1.5px;
+ font-weight:bold;
 }
 
-.announcement p {
-  margin: 0;
-  font-size: 16px;
-  color: #eee;
-  letter-spacing: .4px;
+.progress{
+ color:#aaa;
+ font-size:12px;
 }
 
-.announcement strong {
-  color: #e4c17a;
+.progress-track{
+ width:150px;
+ height:5px;
+ background:#333;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:7px;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.progress-fill{
+ width:0%;
+ height:100%;
+ background:var(--gold);
+ transition:width .5s;
 }
 
-footer {
-  padding: 12px;
-  color: #777;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-align: center;
+/* MIKROFON */
+
+.voicebar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+ padding:15px 18px;
+ background:linear-gradient(120deg,#1b1719,#111114);
+ border:1px solid #46302e;
+ margin-bottom:22px;
+}
+
+.voice-info{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.mic-icon{
+ width:39px;
+ height:39px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:#332025;
+ color:#f0a2a9;
+ font-size:19px;
+}
+
+.voice-title{
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+.voice-status{
+ font-size:11px;
+ color:#999;
+ margin-top:4px;
+}
+
+.voice-button{
+ border:1px solid #a34a55;
+ color:#fff;
+ background:#421923;
+ padding:11px 16px;
+ cursor:pointer;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+.voice-button.active{
+ background:#17452e;
+ border-color:#53b77c;
+}
+
+/* RÄTSELÜBERSICHT */
+
+.section-title{
+ color:#e4bd70;
+ font-family:Georgia,serif;
+ font-size:27px;
+ font-weight:normal;
+ margin:25px 0 14px;
+}
+
+.stations{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+
+.station{
+ position:relative;
+ background:linear-gradient(145deg,#1c1a1d,#111114);
+ border:1px solid #343034;
+ padding:19px;
+ min-height:145px;
+ transition:.25s;
+}
+
+.station.open{
+ border-color:#9c7943;
+ cursor:pointer;
+}
+
+.station.open:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 25px #0008;
+ border-color:var(--gold);
+}
+
+.station.done{
+ border-color:#3e7957;
+}
+
+.station.locked{
+ opacity:.45;
+}
+
+.station-number{
+ font-size:11px;
+ letter-spacing:2px;
+ color:#b79a64;
+}
+
+.station h3{
+ font-family:Georgia,serif;
+ font-size:21px;
+ font-weight:normal;
+ margin:10px 0 7px;
+}
+
+.station p{
+ color:#aaa;
+ font-size:13px;
+ line-height:1.5;
+ margin:0;
+}
+
+.station-state{
+ position:absolute;
+ right:15px;
+ top:15px;
+ font-size:17px;
+ color:#d4b16b;
+}
+
+.station.done .station-state{color:#71c58e}
+
+/* RÄTSELDETAILS */
+
+.puzzle{
+ display:none;
+ margin-top:22px;
+ padding:22px;
+ background:linear-gradient(145deg,#1d1a1d,#101013);
+ border:1px solid #4d3b31;
+ box-shadow:0 12px 35px #0008;
+ animation:appear .35s ease;
+}
+
+.puzzle.visible{display:block}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.puzzle h2{
+ font-family:Georgia,serif;
+ color:var(--gold);
+ font-size:25px;
+ font-weight:normal;
+ margin:0 0 12px;
+}
+
+.puzzle p{
+ color:#ddd;
+ line-height:1.65;
+ font-size:14px;
+}
+
+.paper{
+ background:#d8d0b9;
+ color:#29251f;
+ padding:20px;
+ margin:15px 0;
+ font-family:Georgia,serif;
+ box-shadow:3px 5px 12px #0008;
+ line-height:1.7;
+}
+
+.paper strong{color:#8e202d}
+
+.clue-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+ margin:15px 0;
+}
+
+.clue{
+ padding:13px;
+ background:#252125;
+ border:1px solid #51433b;
+ text-align:center;
+}
+
+.clue strong{
+ display:block;
+ color:var(--gold);
+ font-size:21px;
+ margin-bottom:5px;
+}
+
+.clue span{
+ color:#bbb;
+ font-size:12px;
+}
+
+.answer-row{
+ display:flex;
+ gap:9px;
+ margin-top:18px;
+}
+
+.answer-row input{
+ min-width:0;
+ flex:1;
+ padding:14px;
+ background:#0b0b0d;
+ color:white;
+ border:1px solid #68563e;
+ outline:none;
+ font-size:16px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+
+.answer-row input:focus{border-color:var(--gold)}
+
+.action{
+ padding:13px 18px;
+ background:linear-gradient(135deg,#a77b3d,#563b22);
+ border:1px solid #d5ad66;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ letter-spacing:1px;
+}
+
+.action:hover{filter:brightness(1.2)}
+
+.secondary{
+ background:#272126;
+ border:1px solid #65515a;
+ color:#eee;
+ padding:12px 16px;
+ cursor:pointer;
+}
+
+.feedback{
+ min-height:22px;
+ color:#e4bd70;
+ font-size:13px;
+ margin-top:12px;
+}
+
+.success{
+ color:#82d39a;
+}
+
+/* GEGENSTAND */
+
+.item{
+ padding:15px;
+ margin-top:12px;
+ background:#272126;
+ border:1px solid #8a7149;
+ color:#e9d4a9;
+ font-family:Georgia,serif;
+}
+
+/* CODESCHEIBE */
+
+.wheel-link{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ padding:15px 19px;
+ background:linear-gradient(135deg,#73552e,#30241c);
+ border:1px solid #d0a45c;
+ color:#fff0cc;
+ text-decoration:none;
+ font-weight:bold;
+ margin:12px 0;
+ transition:.2s;
+}
+
+.wheel-link:hover{
+ filter:brightness(1.3);
+ transform:translateY(-2px);
+}
+
+/* ABSCHLUSS */
+
+.final-panel{
+ display:none;
+ text-align:center;
+ margin-top:25px;
+ padding:30px 20px;
+ background:radial-gradient(circle,#29201d,#111114);
+ border:1px solid #9c7943;
+}
+
+.final-panel.visible{display:block}
+
+.final-panel h2{
+ color:var(--gold);
+ font-family:Georgia,serif;
+ font-size:30px;
+ font-weight:normal;
+}
+
+.final-panel p{
+ color:#ccc;
+ line-height:1.7;
+}
+
+/* HILFE */
+
+.hint{
+ display:none;
+ padding:14px;
+ margin-top:12px;
+ border-left:3px solid var(--gold);
+ background:#29241e;
+ color:#e8d7b6;
+ font-size:13px;
+ line-height:1.6;
+}
+
+.hint.visible{display:block}
+
+footer{
+ padding:18px;
+ color:#777;
+ font-size:11px;
+ letter-spacing:1px;
+ text-align:center;
 }
 
 /* MOBILE */
 
-@media(max-width: 650px) {
-  header {
-    height: 68px;
-    padding: 0 12px;
-  }
-
-  .logo img {
-    width: 44px;
-    height: 44px;
-  }
-
-  .logo span {
-    font-size: 14px;
-  }
-
-  .qr {
-    width: 38px;
-    height: 38px;
-  }
-
-  .door-number {
-    font-size: 34px;
-  }
-
-  main {
-    padding: 12px;
-    justify-content: center;
-  }
-
-  .image-container img {
-    max-height: none;
-  }
-
-  .announcement {
-    padding: 17px 12px;
-  }
+@media(max-width:700px){
+ header{height:68px;padding:0 12px}
+ .logo img{width:44px;height:44px}
+ .logo span{font-size:14px}
+ .qr{width:38px;height:38px}
+ .door-number{font-size:34px}
+ main{padding:12px 10px 35px}
+ .stations{grid-template-columns:1fr}
+ .room-image img{max-height:none}
+ .answer-row{flex-direction:column}
+ .answer-row .action{min-height:45px}
+ .puzzle{padding:17px}
+ .clue-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -211,66 +522,653 @@ footer {
 <body>
 
 <header>
-  <div class="logo">
-    <img src="images.png" alt="LOCKEDDOORS">
-    <span>LOCKEDDOORS</span>
-  </div>
+ <div class="logo">
+  <img src="images.png" alt="LOCKEDDOORS">
+  <span>LOCKEDDOORS</span>
+ </div>
 
-  <div class="header-right">
-    <img
-      class="qr"
-      src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html"
-      alt="QR-Code zu Tipps">
-    <div class="door-number">18</div>
-  </div>
+ <div class="header-right">
+  <img class="qr"
+   src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html"
+   alt="QR-Code zu Tipps">
+  <div class="door-number">18</div>
+ </div>
 </header>
 
 <div class="red-strip"></div>
 
 <main>
+<div class="game">
 
-  <section class="scene">
+ <!-- DAS ORIGINALBILD BLEIBT VOLLSTÄNDIG SICHTBAR -->
+ <div class="room-image">
+  <img src="Mysteriöse Reise im Lieferwagen.png"
+       alt="Innenraum des mysteriösen Lieferwagens">
+ </div>
 
-    <div class="image-container">
-      <img
-        src="Mysteriöse Reise im Lieferwagen.png"
-        alt="Der Innenraum des mysteriösen Lieferwagens">
+ <div class="statusbar">
+  <div>
+   <div class="status">LOCKEDDOORS // UNBEKANNTER AUFENTHALTSORT</div>
+   <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+   </div>
+  </div>
+  <div class="progress" id="progressText">0 / 4 Aufgaben gelöst</div>
+ </div>
+
+ <!-- SPRACHSTEUERUNG -->
+ <div class="voicebar">
+  <div class="voice-info">
+   <div class="mic-icon" id="micIcon">🎙</div>
+   <div>
+    <div class="voice-title">SPRACHVERBINDUNG</div>
+    <div class="voice-status" id="voiceStatus">
+     Mikrofon noch nicht aktiviert
     </div>
+   </div>
+  </div>
+  <button class="voice-button" id="micButton" onclick="toggleMic()">
+   MIKROFON AKTIVIEREN
+  </button>
+ </div>
 
-    <div class="announcement">
-      <h1>Die Reise geht weiter.</h1>
-      <p>Weitere Rätsel ab <strong>01.01.2027</strong>.</p>
-    </div>
+ <div class="section-title">Untersuche den Lieferwagen.</div>
 
-  </section>
+ <div class="stations">
 
+  <div class="station open" id="station1" onclick="openPuzzle(1)">
+   <div class="station-number">AKTE 01</div>
+   <div class="station-state" id="state1">⌕</div>
+   <h3>Die Frachtliste</h3>
+   <p>Vier Lieferungen. Vier Gewichte. Eine Reihenfolge, die alles verändert.</p>
+  </div>
+
+  <div class="station locked" id="station2" onclick="openPuzzle(2)">
+   <div class="station-number">AKTE 02</div>
+   <div class="station-state" id="state2">🔒</div>
+   <h3>Der Transportkoffer</h3>
+   <p>Ein verschlossener Koffer mit einer unbekannten Route.</p>
+  </div>
+
+  <div class="station locked" id="station3" onclick="openPuzzle(3)">
+   <div class="station-number">AKTE 03</div>
+   <div class="station-state" id="state3">🔒</div>
+   <h3>Die Koordinaten</h3>
+   <p>Die Karte verrät nicht direkt, wohin die Reise geht.</p>
+  </div>
+
+  <div class="station locked" id="station4" onclick="openPuzzle(4)">
+   <div class="station-number">AKTE 04</div>
+   <div class="station-state" id="state4">🔒</div>
+   <h3>Die Codescheibe</h3>
+   <p>Der gesuchte Ort muss in einen vierstelligen Code verwandelt werden.</p>
+  </div>
+
+ </div>
+
+ <!-- PUZZLE 1 -->
+ <section class="puzzle visible" id="puzzle1">
+  <h2>01 – Die Frachtliste</h2>
+
+  <p>
+   Zwischen den Papieren liegt eine beschädigte Frachtliste.
+   Der Fahrer hat vier Lieferungen markiert. Auf jeder Kiste befindet
+   sich eine einzelne Ziffer.
+  </p>
+
+  <div class="paper">
+   <strong>INTERNE FRACHTLISTE</strong><br>
+   Lieferung A – NORD – 18 kg – Kennziffer 4<br>
+   Lieferung B – OST – 7 kg – Kennziffer 1<br>
+   Lieferung C – SÜD – 23 kg – Kennziffer 8<br>
+   Lieferung D – WEST – 12 kg – Kennziffer 3
+   <hr>
+   <strong>Notiz des Fahrers:</strong><br>
+   „Nicht nach Himmelsrichtung sortieren. Die leichteste
+   Lieferung kommt zuerst. Die schwerste zuletzt.“
+  </div>
+
+  <p>
+   Sortiere die vier Lieferungen nach Gewicht – vom niedrigsten
+   zum höchsten. Schreibe anschließend die Kennziffern in genau
+   dieser Reihenfolge auf.
+  </p>
+
+  <div class="clue-grid">
+   <div class="clue"><strong>7 kg</strong><span>Lieferung B</span></div>
+   <div class="clue"><strong>12 kg</strong><span>Lieferung D</span></div>
+   <div class="clue"><strong>18 kg</strong><span>Lieferung A</span></div>
+   <div class="clue"><strong>23 kg</strong><span>Lieferung C</span></div>
+  </div>
+
+  <div class="answer-row">
+   <input id="answer1" maxlength="4" placeholder="VIERSTELLIGER CODE">
+   <button class="action" onclick="checkPuzzle(1)">BESTÄTIGEN</button>
+  </div>
+
+  <div class="feedback" id="feedback1"></div>
+  <div class="hint" id="hint1">
+   Beginne bei 7 kg. Welche Kennziffer gehört zu dieser Lieferung?
+   Arbeite dich anschließend Gewicht für Gewicht nach oben.
+  </div>
+  <button class="secondary" onclick="showHint(1)">Hinweis anfordern</button>
+ </section>
+
+ <!-- PUZZLE 2 -->
+ <section class="puzzle" id="puzzle2">
+  <h2>02 – Der Transportkoffer</h2>
+
+  <p>
+   Der Koffer ist mit einem Zahlenschloss gesichert.
+   Die Frachtliste hat dir den ersten Hinweis geliefert.
+   Auf dem Koffer klebt eine zweite Nachricht.
+  </p>
+
+  <div class="paper">
+   <strong>AN DEN FAHRER</strong><br><br>
+   „Der Koffer kennt die Reihenfolge der Fracht.
+   Wer die Lieferungen richtig sortiert hat, kennt auch
+   die Kombination. Verwende keine neue Reihenfolge.
+   Der Koffer öffnet sich nur mit den vier Kennziffern
+   der sortierten Lieferungen.“
+  </div>
+
+  <p>
+   Verwende den vierstelligen Code aus der Frachtliste.
+   Im Koffer befindet sich die nächste wichtige Information.
+  </p>
+
+  <div class="answer-row">
+   <input id="answer2" maxlength="4" placeholder="KOFFERCODE">
+   <button class="action" onclick="checkPuzzle(2)">KOFFER ÖFFNEN</button>
+  </div>
+
+  <div class="feedback" id="feedback2"></div>
+
+  <div id="caseContent" style="display:none">
+   <div class="item">
+    <strong>GEFUNDEN: Eine alte Navigationsnotiz</strong><br><br>
+    „Die Koordinaten sind auf der Karte eingezeichnet.
+    Der Zielort liegt bei 52°31' Nord und 13°24' Ost.
+    Die Hauptstadt ist der Schlüssel zur nächsten Station.“
+   </div>
+  </div>
+
+  <div class="hint" id="hint2">
+   Du brauchst keine neue Zahlenkombination. Die vier Ziffern
+   aus Aufgabe 1 sind der Schlüssel.
+  </div>
+  <button class="secondary" onclick="showHint(2)">Hinweis anfordern</button>
+ </section>
+
+ <!-- PUZZLE 3 -->
+ <section class="puzzle" id="puzzle3">
+  <h2>03 – Die Koordinaten</h2>
+
+  <p>
+   Auf der Navigationsnotiz stehen zwei Koordinaten.
+   Sie beschreiben einen Punkt auf der Erde.
+   Du musst herausfinden, welche Stadt dort liegt.
+  </p>
+
+  <div class="paper">
+   <strong>LETZTER NAVIGATIONSEINTRAG</strong><br><br>
+   Breitengrad: 52°31' Nord<br>
+   Längengrad: 13°24' Ost<br><br>
+   „Gesucht ist eine deutsche Hauptstadt.
+   Der Name besteht aus sechs Buchstaben.“
+  </div>
+
+  <p>
+   Finde den Ort. Schreibe seinen Namen in das Feld.
+   Dies ist zugleich das Wort, das du in die Codescheibe eingeben musst.
+  </p>
+
+  <div class="answer-row">
+   <input id="answer3" maxlength="30" placeholder="GESUCHTER ORT">
+   <button class="action" onclick="checkPuzzle(3)">ORT BESTÄTIGEN</button>
+  </div>
+
+  <div class="feedback" id="feedback3"></div>
+
+  <div class="hint" id="hint3">
+   Die Koordinaten führen in die deutsche Hauptstadt.
+   Der Name hat sechs Buchstaben.
+  </div>
+  <button class="secondary" onclick="showHint(3)">Hinweis anfordern</button>
+ </section>
+
+ <!-- PUZZLE 4 -->
+ <section class="puzzle" id="puzzle4">
+  <h2>04 – Die Codescheibe</h2>
+
+  <p>
+   Du hast den Zielort gefunden. Jetzt musst du ihn in einen
+   vierstelligen Code verwandeln.
+  </p>
+
+  <a class="wheel-link"
+     href="Codescheibe.html?zurueck=door18.html"
+     target="_blank" rel="noopener">
+    ✦ CODESCHEIBE ÖFFNEN
+  </a>
+
+  <p>
+   Gib den gefundenen Ort in die Codescheibe ein.
+   Warte, bis sie sich vollständig gedreht hat.
+   Übertrage anschließend den vierstelligen Code hierher.
+  </p>
+
+  <div class="answer-row">
+   <input id="answer4" maxlength="4" inputmode="numeric" placeholder="VIERSTELLIGER CODE">
+   <button class="action" onclick="checkPuzzle(4)">CODE PRÜFEN</button>
+  </div>
+
+  <div class="feedback" id="feedback4"></div>
+
+  <div class="hint" id="hint4">
+   Achte darauf, dass du den Ortsnamen exakt so eingibst,
+   wie du ihn in Aufgabe 3 herausgefunden hast.
+  </div>
+  <button class="secondary" onclick="showHint(4)">Hinweis anfordern</button>
+ </section>
+
+ <!-- FINALE -->
+ <section class="final-panel" id="finalPanel">
+  <h2>Das Signal ist bereit.</h2>
+  <p>
+   Alle Unterlagen wurden entschlüsselt.<br>
+   Der Zielort wurde bestätigt.<br>
+   Die Codescheibe hat den letzten Code geliefert.
+  </p>
+  <p style="color:#e4bd70;font-size:19px">
+   Sage jetzt deutlich: „1-2-6“
+  </p>
+  <p style="font-size:12px;color:#999">
+   Der Sprachbefehl wird nur bei aktiviertem Mikrofon erkannt.
+  </p>
+ </section>
+
+</div>
 </main>
 
 <footer>
-  LOCKEDDOORS – DAS ONLINE ESCAPE ROOM SPIEL
+ LOCKEDDOORS – DAS ONLINE ESCAPE ROOM SPIEL
 </footer>
 
-<audio
-  id="music"
-  src="We are the world instrumental-trim.mp3"
-  autoplay
-  loop
-  preload="auto">
-</audio>
+<audio id="music"
+ src="We are the world instrumental-trim.mp3"
+ autoplay loop preload="auto"></audio>
 
 <script>
-const music = document.getElementById("music");
+/* --------------------------------
+   SPIELSTATUS
+-------------------------------- */
 
-music.volume = 0.13;
+const solved={
+ 1:false,
+ 2:false,
+ 3:false,
+ 4:false
+};
 
-function startMusic() {
-  music.play().catch(() => {});
+let currentPuzzle=1;
+let finalUnlocked=false;
+
+const music=document.getElementById("music");
+music.volume=.13;
+
+function startMusic(){
+ music.play().catch(()=>{});
 }
 
 startMusic();
+document.addEventListener("pointerdown",startMusic,{once:true});
+document.addEventListener("keydown",startMusic,{once:true});
 
-document.addEventListener("pointerdown", startMusic, { once: true });
-document.addEventListener("keydown", startMusic, { once: true });
+/* --------------------------------
+   SOUND-EFFEKTE
+-------------------------------- */
+
+let audioContext=null;
+
+function soundEffect(type){
+ try{
+  if(!audioContext){
+   audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  }
+
+  if(audioContext.state==="suspended")audioContext.resume();
+
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  const now=audioContext.currentTime;
+
+  if(type==="click"){
+   oscillator.type="sine";
+   oscillator.frequency.setValueAtTime(650,now);
+   oscillator.frequency.exponentialRampToValueAtTime(240,now+.08);
+   gain.gain.setValueAtTime(.08,now);
+   gain.gain.exponentialRampToValueAtTime(.001,now+.1);
+   oscillator.start(now);
+   oscillator.stop(now+.11);
+  }
+
+  if(type==="success"){
+   oscillator.type="sine";
+   oscillator.frequency.setValueAtTime(440,now);
+   oscillator.frequency.setValueAtTime(660,now+.13);
+   oscillator.frequency.setValueAtTime(880,now+.27);
+   gain.gain.setValueAtTime(.12,now);
+   gain.gain.exponentialRampToValueAtTime(.001,now+.65);
+   oscillator.start(now);
+   oscillator.stop(now+.7);
+  }
+
+  if(type==="error"){
+   oscillator.type="triangle";
+   oscillator.frequency.setValueAtTime(190,now);
+   oscillator.frequency.exponentialRampToValueAtTime(90,now+.3);
+   gain.gain.setValueAtTime(.1,now);
+   gain.gain.exponentialRampToValueAtTime(.001,now+.35);
+   oscillator.start(now);
+   oscillator.stop(now+.36);
+  }
+ }catch(e){}
+}
+
+/* --------------------------------
+   PUZZLE NAVIGATION
+-------------------------------- */
+
+function openPuzzle(number){
+ const station=document.getElementById("station"+number);
+
+ if(station.classList.contains("locked")){
+  soundEffect("error");
+  return;
+ }
+
+ document.querySelectorAll(".puzzle").forEach(p=>{
+  p.classList.remove("visible");
+ });
+
+ if(number<=4){
+  document.getElementById("puzzle"+number).classList.add("visible");
+ }
+
+ currentPuzzle=number;
+ soundEffect("click");
+
+ setTimeout(()=>{
+  document.getElementById("puzzle"+number)?.scrollIntoView({
+   behavior:"smooth",
+   block:"nearest"
+  });
+ },50);
+}
+
+function showHint(number){
+ const hint=document.getElementById("hint"+number);
+ hint.classList.toggle("visible");
+ soundEffect("click");
+}
+
+/* --------------------------------
+   FORTSCHRITT
+-------------------------------- */
+
+function updateProgress(){
+ const count=Object.values(solved).filter(Boolean).length;
+
+ document.getElementById("progressText").textContent=
+  count+" / 4 Aufgaben gelöst";
+
+ document.getElementById("progressFill").style.width=
+  (count/4*100)+"%";
+
+ for(let i=1;i<=4;i++){
+  const station=document.getElementById("station"+i);
+  const state=document.getElementById("state"+i);
+
+  if(solved[i]){
+   station.classList.remove("locked","open");
+   station.classList.add("done");
+   state.textContent="✓";
+  }else if(i===1||solved[i-1]){
+   station.classList.remove("locked");
+   station.classList.add("open");
+   state.textContent="⌕";
+  }else{
+   station.classList.remove("open");
+   station.classList.add("locked");
+   state.textContent="🔒";
+  }
+ }
+
+ if(count===4){
+  finalUnlocked=true;
+  document.getElementById("finalPanel").classList.add("visible");
+  soundEffect("success");
+ }
+}
+
+/* --------------------------------
+   LÖSUNGEN PRÜFEN
+-------------------------------- */
+
+function normalized(value){
+ return value.trim()
+  .normalize("NFKC")
+  .toLocaleUpperCase("de-DE")
+  .replace(/\s+/g," ");
+}
+
+function success(number,message){
+ solved[number]=true;
+
+ const feedback=document.getElementById("feedback"+number);
+ feedback.textContent=message;
+ feedback.classList.add("success");
+
+ soundEffect("success");
+ updateProgress();
+
+ if(number<4){
+  setTimeout(()=>{
+   openPuzzle(number+1);
+  },900);
+ }
+}
+
+function failure(number){
+ const feedback=document.getElementById("feedback"+number);
+ feedback.textContent="Das stimmt noch nicht. Untersuche die Hinweise erneut.";
+ feedback.classList.remove("success");
+ soundEffect("error");
+}
+
+function checkPuzzle(number){
+ const value=normalized(
+  document.getElementById("answer"+number).value
+ );
+
+ if(number===1){
+  if(value==="1348"){
+   success(1,"Die Reihenfolge stimmt. Der Koffer wurde freigegeben.");
+  }else failure(1);
+ }
+
+ if(number===2){
+  if(value==="1348"){
+   success(2,"Der Koffer öffnet sich.");
+   document.getElementById("caseContent").style.display="block";
+  }else failure(2);
+ }
+
+ if(number===3){
+  if(value==="BERLIN"){
+   success(3,"Zielort bestätigt: BERLIN.");
+  }else failure(3);
+ }
+
+ if(number===4){
+  if(value==="0561"){
+   success(4,"Der vierstellige Code ist korrekt. Das letzte Signal ist freigegeben.");
+  }else failure(4);
+ }
+}
+
+document.querySelectorAll(".answer-row input").forEach(input=>{
+ input.addEventListener("keydown",event=>{
+  if(event.key==="Enter"){
+   const number=Number(input.id.replace("answer",""));
+   checkPuzzle(number);
+  }
+ });
+});
+
+/* --------------------------------
+   SPRACHERKENNUNG
+-------------------------------- */
+
+let recognition=null;
+let micActive=false;
+
+const micButton=document.getElementById("micButton");
+const voiceStatus=document.getElementById("voiceStatus");
+const micIcon=document.getElementById("micIcon");
+
+const SpeechRecognition=
+ window.SpeechRecognition||window.webkitSpeechRecognition;
+
+function setMicStatus(active,text){
+ micActive=active;
+ voiceStatus.textContent=text;
+ micButton.classList.toggle("active",active);
+ micButton.textContent=active?"MIKROFON DEAKTIVIEREN":"MIKROFON AKTIVIEREN";
+ micIcon.textContent=active?"🎙":"🎤";
+}
+
+function toggleMic(){
+ if(!SpeechRecognition){
+  voiceStatus.textContent="Spracherkennung wird in diesem Browser nicht unterstützt.";
+  return;
+ }
+
+ if(micActive){
+  micActive=false;
+  recognition?.stop();
+  setMicStatus(false,"Mikrofon deaktiviert");
+  return;
+ }
+
+ recognition=new SpeechRecognition();
+ recognition.lang="de-DE";
+ recognition.continuous=true;
+ recognition.interimResults=false;
+ recognition.maxAlternatives=3;
+
+ recognition.onstart=()=>{
+  setMicStatus(true,"Mikrofon aktiv – ich höre zu");
+ };
+
+ recognition.onresult=event=>{
+  const resultEvent=event.results[event.results.length-1];
+  const transcript=normalized(resultEvent[0].transcript)
+   .replace(/[.,!?]/g,"")
+   .replace(/\s+/g," ")
+   .trim();
+
+  handleVoiceCommand(transcript);
+ };
+
+ recognition.onerror=event=>{
+  if(event.error==="not-allowed"){
+   setMicStatus(false,"Mikrofonzugriff wurde nicht erlaubt");
+  }else if(event.error==="service-not-allowed"){
+   setMicStatus(false,"Spracherkennung ist nicht verfügbar");
+  }
+ };
+
+ recognition.onend=()=>{
+  if(micActive){
+   setTimeout(()=>{
+    if(micActive){
+     try{recognition.start()}catch(e){}
+    }
+   },500);
+  }
+ };
+
+ try{
+  recognition.start();
+ }catch(e){
+  setMicStatus(false,"Mikrofon konnte nicht gestartet werden");
+ }
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window))return;
+
+ window.speechSynthesis.cancel();
+
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="de-DE";
+ utterance.rate=.95;
+ utterance.pitch=.85;
+ utterance.volume=.9;
+
+ window.speechSynthesis.speak(utterance);
+}
+
+function handleVoiceCommand(text){
+ console.log("Sprachbefehl:",text);
+
+ if(text==="HILFE"||text.includes("HILFE")){
+  const hint=document.getElementById("hint"+currentPuzzle);
+  if(hint){
+   hint.classList.add("visible");
+   speak("Hier ist ein Hinweis für die aktuelle Aufgabe.");
+   soundEffect("click");
+  }
+  return;
+ }
+
+ if(text.includes("WO SIND WIR")||text.includes("WO BIN ICH")){
+  speak("Du befindest dich in einem unbekannten Lieferwagen. Die Navigationsdaten sind teilweise beschädigt. Untersuche die Frachtliste und finde heraus, wohin die Reise führt.");
+  return;
+ }
+
+ const is126=
+  text.includes("1 2 6")||
+  text.includes("126")||
+  text.includes("EINS ZWEI SECHS")||
+  text.includes("EIN ZWEI SECHS");
+
+ if(is126){
+  if(finalUnlocked){
+   speak("Signal bestätigt. Die Reise wird fortgesetzt.");
+   soundEffect("success");
+
+   setTimeout(()=>{
+    document.body.style.transition="opacity 1.5s";
+    document.body.style.opacity="0";
+
+    setTimeout(()=>{
+     window.location.href="door19.html";
+    },1600);
+   },900);
+  }else{
+   speak("Das Signal ist noch gesperrt. Es sind noch nicht alle Aufgaben gelöst.");
+   soundEffect("error");
+  }
+ }
+}
 </script>
 
 </body>
@@ -284,203 +1182,514 @@ document.addEventListener("keydown", startMusic, { once: true });
 <title>LOCKEDDOORS – Tür 18</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+:root{
+ --red:#bf1532;
+ --gold:#e4bd70;
+ --dark:#09090b;
+ --panel:#171619;
 }
 
-html, body {
-  margin: 0;
-  min-height: 100%;
-  background: #080808;
-  color: white;
-  font-family: Arial, Helvetica, sans-serif;
+html,body{
+ margin:0;
+ min-height:100%;
+ background:var(--dark);
+ color:white;
+ font-family:Arial,Helvetica,sans-serif;
 }
+
+body{overflow-x:hidden}
 
 /* KOPFZEILE */
 
-header {
-  height: 78px;
-  background: #fff;
-  color: #171717;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
+header{
+ height:78px;
+ background:#fff;
+ color:#171717;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 24px;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.logo{
+ display:flex;
+ align-items:center;
+ gap:12px;
 }
 
-.logo img {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
+.logo img{
+ width:55px;
+ height:55px;
+ object-fit:contain;
 }
 
-.logo span {
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: 1.5px;
+.logo span{
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:1.5px;
 }
 
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 17px;
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:17px;
 }
 
-.qr {
-  width: 45px;
-  height: 45px;
-  object-fit: contain;
+.qr{
+ width:45px;
+ height:45px;
+ object-fit:contain;
 }
 
-.door-number {
-  color: #d2a344;
-  font-size: 43px;
-  font-weight: 1000;
-  text-shadow: 0 2px 0 #89631e, 0 0 14px #e8bd6266;
-  animation: glow 2.5s ease-in-out infinite;
+.door-number{
+ color:#d2a344;
+ font-size:43px;
+ font-weight:1000;
+ text-shadow:0 2px 0 #89631e,0 0 14px #e8bd6266;
+ animation:glow 2.5s ease-in-out infinite;
 }
 
-@keyframes glow {
-  50% { transform: scale(1.08); }
+@keyframes glow{
+ 50%{transform:scale(1.08)}
 }
 
-.red-strip {
-  height: 7px;
-  background: #bf1532;
+.red-strip{
+ height:7px;
+ background:#bf1532;
 }
 
-/* ABSCHLUSSSZENE */
+/* SPIEL */
 
-main {
-  min-height: calc(100vh - 85px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: #080808;
+main{
+ width:100%;
+ min-height:calc(100vh - 85px);
+ padding:22px 18px 50px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
 }
 
-.scene {
-  width: 100%;
-  max-width: 1500px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
+.game{
+ width:100%;
+ max-width:1350px;
 }
 
-.image-container {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.room-image{
+ width:100%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#050505;
+ border:1px solid #282328;
+ box-shadow:0 15px 50px #000;
+ overflow:hidden;
 }
 
-.image-container img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: calc(100vh - 205px);
-  object-fit: contain;
-  object-position: center;
-  filter: brightness(.9);
+.room-image img{
+ display:block;
+ width:100%;
+ height:auto;
+ max-height:72vh;
+ object-fit:contain;
+ object-position:center;
+ filter:brightness(.91);
 }
 
-/* ABSCHLUSSHINWEIS */
+/* STATUS */
 
-.announcement {
-  width: min(600px, 100%);
-  text-align: center;
-  padding: 20px 24px;
-  background: linear-gradient(135deg, #171717, #24201a);
-  border-top: 2px solid #bf1532;
-  box-shadow: 0 8px 30px #0008;
-  animation: appear 1.5s ease both;
+.statusbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:18px 0;
+ padding:13px 17px;
+ background:#151416;
+ border-left:3px solid var(--red);
+ box-shadow:0 5px 20px #0005;
 }
 
-.announcement h1 {
-  margin: 0 0 9px;
-  color: #e4c17a;
-  font-family: Georgia, serif;
-  font-size: clamp(24px, 4vw, 36px);
-  font-weight: normal;
+.status{
+ color:#d9bd82;
+ font-size:12px;
+ letter-spacing:1.5px;
+ font-weight:bold;
 }
 
-.announcement p {
-  margin: 0;
-  font-size: 16px;
-  color: #eee;
-  letter-spacing: .4px;
+.progress{
+ color:#aaa;
+ font-size:12px;
 }
 
-.announcement strong {
-  color: #e4c17a;
+.progress-track{
+ width:150px;
+ height:5px;
+ background:#333;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:7px;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.progress-fill{
+ width:0%;
+ height:100%;
+ background:var(--gold);
+ transition:width .5s;
 }
 
-footer {
-  padding: 12px;
-  color: #777;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-align: center;
+/* MIKROFON */
+
+.voicebar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+ padding:15px 18px;
+ background:linear-gradient(120deg,#1b1719,#111114);
+ border:1px solid #46302e;
+ margin-bottom:22px;
+}
+
+.voice-info{
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+.mic-icon{
+ width:39px;
+ height:39px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ background:#332025;
+ color:#f0a2a9;
+ font-size:19px;
+}
+
+.voice-title{
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+.voice-status{
+ font-size:11px;
+ color:#999;
+ margin-top:4px;
+}
+
+.voice-button{
+ border:1px solid #a34a55;
+ color:#fff;
+ background:#421923;
+ padding:11px 16px;
+ cursor:pointer;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+.voice-button.active{
+ background:#17452e;
+ border-color:#53b77c;
+}
+
+/* RÄTSELÜBERSICHT */
+
+.section-title{
+ color:#e4bd70;
+ font-family:Georgia,serif;
+ font-size:27px;
+ font-weight:normal;
+ margin:25px 0 14px;
+}
+
+.stations{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+
+.station{
+ position:relative;
+ background:linear-gradient(145deg,#1c1a1d,#111114);
+ border:1px solid #343034;
+ padding:19px;
+ min-height:145px;
+ transition:.25s;
+}
+
+.station.open{
+ border-color:#9c7943;
+ cursor:pointer;
+}
+
+.station.open:hover{
+ transform:translateY(-3px);
+ box-shadow:0 8px 25px #0008;
+ border-color:var(--gold);
+}
+
+.station.done{
+ border-color:#3e7957;
+}
+
+.station.locked{
+ opacity:.45;
+}
+
+.station-number{
+ font-size:11px;
+ letter-spacing:2px;
+ color:#b79a64;
+}
+
+.station h3{
+ font-family:Georgia,serif;
+ font-size:21px;
+ font-weight:normal;
+ margin:10px 0 7px;
+}
+
+.station p{
+ color:#aaa;
+ font-size:13px;
+ line-height:1.5;
+ margin:0;
+}
+
+.station-state{
+ position:absolute;
+ right:15px;
+ top:15px;
+ font-size:17px;
+ color:#d4b16b;
+}
+
+.station.done .station-state{color:#71c58e}
+
+/* RÄTSELDETAILS */
+
+.puzzle{
+ display:none;
+ margin-top:22px;
+ padding:22px;
+ background:linear-gradient(145deg,#1d1a1d,#101013);
+ border:1px solid #4d3b31;
+ box-shadow:0 12px 35px #0008;
+ animation:appear .35s ease;
+}
+
+.puzzle.visible{display:block}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.puzzle h2{
+ font-family:Georgia,serif;
+ color:var(--gold);
+ font-size:25px;
+ font-weight:normal;
+ margin:0 0 12px;
+}
+
+.puzzle p{
+ color:#ddd;
+ line-height:1.65;
+ font-size:14px;
+}
+
+.paper{
+ background:#d8d0b9;
+ color:#29251f;
+ padding:20px;
+ margin:15px 0;
+ font-family:Georgia,serif;
+ box-shadow:3px 5px 12px #0008;
+ line-height:1.7;
+}
+
+.paper strong{color:#8e202d}
+
+.clue-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+ margin:15px 0;
+}
+
+.clue{
+ padding:13px;
+ background:#252125;
+ border:1px solid #51433b;
+ text-align:center;
+}
+
+.clue strong{
+ display:block;
+ color:var(--gold);
+ font-size:21px;
+ margin-bottom:5px;
+}
+
+.clue span{
+ color:#bbb;
+ font-size:12px;
+}
+
+.answer-row{
+ display:flex;
+ gap:9px;
+ margin-top:18px;
+}
+
+.answer-row input{
+ min-width:0;
+ flex:1;
+ padding:14px;
+ background:#0b0b0d;
+ color:white;
+ border:1px solid #68563e;
+ outline:none;
+ font-size:16px;
+ letter-spacing:2px;
+ text-transform:uppercase;
+}
+
+.answer-row input:focus{border-color:var(--gold)}
+
+.action{
+ padding:13px 18px;
+ background:linear-gradient(135deg,#a77b3d,#563b22);
+ border:1px solid #d5ad66;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ letter-spacing:1px;
+}
+
+.action:hover{filter:brightness(1.2)}
+
+.secondary{
+ background:#272126;
+ border:1px solid #65515a;
+ color:#eee;
+ padding:12px 16px;
+ cursor:pointer;
+}
+
+.feedback{
+ min-height:22px;
+ color:#e4bd70;
+ font-size:13px;
+ margin-top:12px;
+}
+
+.success{
+ color:#82d39a;
+}
+
+/* GEGENSTAND */
+
+.item{
+ padding:15px;
+ margin-top:12px;
+ background:#272126;
+ border:1px solid #8a7149;
+ color:#e9d4a9;
+ font-family:Georgia,serif;
+}
+
+/* CODESCHEIBE */
+
+.wheel-link{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ padding:15px 19px;
+ background:linear-gradient(135deg,#73552e,#30241c);
+ border:1px solid #d0a45c;
+ color:#fff0cc;
+ text-decoration:none;
+ font-weight:bold;
+ margin:12px 0;
+ transition:.2s;
+}
+
+.wheel-link:hover{
+ filter:brightness(1.3);
+ transform:translateY(-2px);
+}
+
+/* ABSCHLUSS */
+
+.final-panel{
+ display:none;
+ text-align:center;
+ margin-top:25px;
+ padding:30px 20px;
+ background:radial-gradient(circle,#29201d,#111114);
+ border:1px solid #9c7943;
+}
+
+.final-panel.visible{display:block}
+
+.final-panel h2{
+ color:var(--gold);
+ font-family:Georgia,serif;
+ font-size:30px;
+ font-weight:normal;
+}
+
+.final-panel p{
+ color:#ccc;
+ line-height:1.7;
+}
+
+/* HILFE */
+
+.hint{
+ display:none;
+ padding:14px;
+ margin-top:12px;
+ border-left:3px solid var(--gold);
+ background:#29241e;
+ color:#e8d7b6;
+ font-size:13px;
+ line-height:1.6;
+}
+
+.hint.visible{display:block}
+
+footer{
+ padding:18px;
+ color:#777;
+ font-size:11px;
+ letter-spacing:1px;
+ text-align:center;
 }
 
 /* MOBILE */
 
-@media(max-width: 650px) {
-  header {
-    height: 68px;
-    padding: 0 12px;
-  }
-
-  .logo img {
-    width: 44px;
-    height: 44px;
-  }
-
-  .logo span {
-    font-size: 14px;
-  }
-
-  .qr {
-    width: 38px;
-    height: 38px;
-  }
-
-  .door-number {
-    font-size: 34px;
-  }
-
-  main {
-    padding: 12px;
-    justify-content: center;
-  }
-
-  .image-container img {
-    max-height: none;
-  }
-
-  .announcement {
-    padding: 17px 12px;
-  }
+@media(max-width:700px){
+ header{height:68px;padding:0 12px}
+ .logo img{width:44px;height:44px}
+ .logo span{font-size:14px}
+ .qr{width:38px;height:38px}
+ .door-number{font-size:34px}
+ main{padding:12px 10px 35px}
+ .stations{grid-template-columns:1fr}
+ .room-image img{max-height:none}
+ .answer-row{flex-direction:column}
+ .answer-row .action{min-height:45px}
+ .puzzle{padding:17px}
+ .clue-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -488,66 +1697,653 @@ footer {
 <body>
 
 <header>
-  <div class="logo">
-    <img src="images.png" alt="LOCKEDDOORS">
-    <span>LOCKEDDOORS</span>
-  </div>
+ <div class="logo">
+  <img src="images.png" alt="LOCKEDDOORS">
+  <span>LOCKEDDOORS</span>
+ </div>
 
-  <div class="header-right">
-    <img
-      class="qr"
-      src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html"
-      alt="QR-Code zu Tipps">
-    <div class="door-number">18</div>
-  </div>
+ <div class="header-right">
+  <img class="qr"
+   src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html"
+   alt="QR-Code zu Tipps">
+  <div class="door-number">18</div>
+ </div>
 </header>
 
 <div class="red-strip"></div>
 
 <main>
+<div class="game">
 
-  <section class="scene">
+ <!-- DAS ORIGINALBILD BLEIBT VOLLSTÄNDIG SICHTBAR -->
+ <div class="room-image">
+  <img src="Mysteriöse Reise im Lieferwagen.png"
+       alt="Innenraum des mysteriösen Lieferwagens">
+ </div>
 
-    <div class="image-container">
-      <img
-        src="Mysteriöse Reise im Lieferwagen.png"
-        alt="Der Innenraum des mysteriösen Lieferwagens">
+ <div class="statusbar">
+  <div>
+   <div class="status">LOCKEDDOORS // UNBEKANNTER AUFENTHALTSORT</div>
+   <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+   </div>
+  </div>
+  <div class="progress" id="progressText">0 / 4 Aufgaben gelöst</div>
+ </div>
+
+ <!-- SPRACHSTEUERUNG -->
+ <div class="voicebar">
+  <div class="voice-info">
+   <div class="mic-icon" id="micIcon">🎙</div>
+   <div>
+    <div class="voice-title">SPRACHVERBINDUNG</div>
+    <div class="voice-status" id="voiceStatus">
+     Mikrofon noch nicht aktiviert
     </div>
+   </div>
+  </div>
+  <button class="voice-button" id="micButton" onclick="toggleMic()">
+   MIKROFON AKTIVIEREN
+  </button>
+ </div>
 
-    <div class="announcement">
-      <h1>Die Reise geht weiter.</h1>
-      <p>Weitere Rätsel ab <strong>01.01.2027</strong>.</p>
-    </div>
+ <div class="section-title">Untersuche den Lieferwagen.</div>
 
-  </section>
+ <div class="stations">
 
+  <div class="station open" id="station1" onclick="openPuzzle(1)">
+   <div class="station-number">AKTE 01</div>
+   <div class="station-state" id="state1">⌕</div>
+   <h3>Die Frachtliste</h3>
+   <p>Vier Lieferungen. Vier Gewichte. Eine Reihenfolge, die alles verändert.</p>
+  </div>
+
+  <div class="station locked" id="station2" onclick="openPuzzle(2)">
+   <div class="station-number">AKTE 02</div>
+   <div class="station-state" id="state2">🔒</div>
+   <h3>Der Transportkoffer</h3>
+   <p>Ein verschlossener Koffer mit einer unbekannten Route.</p>
+  </div>
+
+  <div class="station locked" id="station3" onclick="openPuzzle(3)">
+   <div class="station-number">AKTE 03</div>
+   <div class="station-state" id="state3">🔒</div>
+   <h3>Die Koordinaten</h3>
+   <p>Die Karte verrät nicht direkt, wohin die Reise geht.</p>
+  </div>
+
+  <div class="station locked" id="station4" onclick="openPuzzle(4)">
+   <div class="station-number">AKTE 04</div>
+   <div class="station-state" id="state4">🔒</div>
+   <h3>Die Codescheibe</h3>
+   <p>Der gesuchte Ort muss in einen vierstelligen Code verwandelt werden.</p>
+  </div>
+
+ </div>
+
+ <!-- PUZZLE 1 -->
+ <section class="puzzle visible" id="puzzle1">
+  <h2>01 – Die Frachtliste</h2>
+
+  <p>
+   Zwischen den Papieren liegt eine beschädigte Frachtliste.
+   Der Fahrer hat vier Lieferungen markiert. Auf jeder Kiste befindet
+   sich eine einzelne Ziffer.
+  </p>
+
+  <div class="paper">
+   <strong>INTERNE FRACHTLISTE</strong><br>
+   Lieferung A – NORD – 18 kg – Kennziffer 4<br>
+   Lieferung B – OST – 7 kg – Kennziffer 1<br>
+   Lieferung C – SÜD – 23 kg – Kennziffer 8<br>
+   Lieferung D – WEST – 12 kg – Kennziffer 3
+   <hr>
+   <strong>Notiz des Fahrers:</strong><br>
+   „Nicht nach Himmelsrichtung sortieren. Die leichteste
+   Lieferung kommt zuerst. Die schwerste zuletzt.“
+  </div>
+
+  <p>
+   Sortiere die vier Lieferungen nach Gewicht – vom niedrigsten
+   zum höchsten. Schreibe anschließend die Kennziffern in genau
+   dieser Reihenfolge auf.
+  </p>
+
+  <div class="clue-grid">
+   <div class="clue"><strong>7 kg</strong><span>Lieferung B</span></div>
+   <div class="clue"><strong>12 kg</strong><span>Lieferung D</span></div>
+   <div class="clue"><strong>18 kg</strong><span>Lieferung A</span></div>
+   <div class="clue"><strong>23 kg</strong><span>Lieferung C</span></div>
+  </div>
+
+  <div class="answer-row">
+   <input id="answer1" maxlength="4" placeholder="VIERSTELLIGER CODE">
+   <button class="action" onclick="checkPuzzle(1)">BESTÄTIGEN</button>
+  </div>
+
+  <div class="feedback" id="feedback1"></div>
+  <div class="hint" id="hint1">
+   Beginne bei 7 kg. Welche Kennziffer gehört zu dieser Lieferung?
+   Arbeite dich anschließend Gewicht für Gewicht nach oben.
+  </div>
+  <button class="secondary" onclick="showHint(1)">Hinweis anfordern</button>
+ </section>
+
+ <!-- PUZZLE 2 -->
+ <section class="puzzle" id="puzzle2">
+  <h2>02 – Der Transportkoffer</h2>
+
+  <p>
+   Der Koffer ist mit einem Zahlenschloss gesichert.
+   Die Frachtliste hat dir den ersten Hinweis geliefert.
+   Auf dem Koffer klebt eine zweite Nachricht.
+  </p>
+
+  <div class="paper">
+   <strong>AN DEN FAHRER</strong><br><br>
+   „Der Koffer kennt die Reihenfolge der Fracht.
+   Wer die Lieferungen richtig sortiert hat, kennt auch
+   die Kombination. Verwende keine neue Reihenfolge.
+   Der Koffer öffnet sich nur mit den vier Kennziffern
+   der sortierten Lieferungen.“
+  </div>
+
+  <p>
+   Verwende den vierstelligen Code aus der Frachtliste.
+   Im Koffer befindet sich die nächste wichtige Information.
+  </p>
+
+  <div class="answer-row">
+   <input id="answer2" maxlength="4" placeholder="KOFFERCODE">
+   <button class="action" onclick="checkPuzzle(2)">KOFFER ÖFFNEN</button>
+  </div>
+
+  <div class="feedback" id="feedback2"></div>
+
+  <div id="caseContent" style="display:none">
+   <div class="item">
+    <strong>GEFUNDEN: Eine alte Navigationsnotiz</strong><br><br>
+    „Die Koordinaten sind auf der Karte eingezeichnet.
+    Der Zielort liegt bei 52°31' Nord und 13°24' Ost.
+    Die Hauptstadt ist der Schlüssel zur nächsten Station.“
+   </div>
+  </div>
+
+  <div class="hint" id="hint2">
+   Du brauchst keine neue Zahlenkombination. Die vier Ziffern
+   aus Aufgabe 1 sind der Schlüssel.
+  </div>
+  <button class="secondary" onclick="showHint(2)">Hinweis anfordern</button>
+ </section>
+
+ <!-- PUZZLE 3 -->
+ <section class="puzzle" id="puzzle3">
+  <h2>03 – Die Koordinaten</h2>
+
+  <p>
+   Auf der Navigationsnotiz stehen zwei Koordinaten.
+   Sie beschreiben einen Punkt auf der Erde.
+   Du musst herausfinden, welche Stadt dort liegt.
+  </p>
+
+  <div class="paper">
+   <strong>LETZTER NAVIGATIONSEINTRAG</strong><br><br>
+   Breitengrad: 52°31' Nord<br>
+   Längengrad: 13°24' Ost<br><br>
+   „Gesucht ist eine deutsche Hauptstadt.
+   Der Name besteht aus sechs Buchstaben.“
+  </div>
+
+  <p>
+   Finde den Ort. Schreibe seinen Namen in das Feld.
+   Dies ist zugleich das Wort, das du in die Codescheibe eingeben musst.
+  </p>
+
+  <div class="answer-row">
+   <input id="answer3" maxlength="30" placeholder="GESUCHTER ORT">
+   <button class="action" onclick="checkPuzzle(3)">ORT BESTÄTIGEN</button>
+  </div>
+
+  <div class="feedback" id="feedback3"></div>
+
+  <div class="hint" id="hint3">
+   Die Koordinaten führen in die deutsche Hauptstadt.
+   Der Name hat sechs Buchstaben.
+  </div>
+  <button class="secondary" onclick="showHint(3)">Hinweis anfordern</button>
+ </section>
+
+ <!-- PUZZLE 4 -->
+ <section class="puzzle" id="puzzle4">
+  <h2>04 – Die Codescheibe</h2>
+
+  <p>
+   Du hast den Zielort gefunden. Jetzt musst du ihn in einen
+   vierstelligen Code verwandeln.
+  </p>
+
+  <a class="wheel-link"
+     href="Codescheibe.html?zurueck=door18.html"
+     target="_blank" rel="noopener">
+    ✦ CODESCHEIBE ÖFFNEN
+  </a>
+
+  <p>
+   Gib den gefundenen Ort in die Codescheibe ein.
+   Warte, bis sie sich vollständig gedreht hat.
+   Übertrage anschließend den vierstelligen Code hierher.
+  </p>
+
+  <div class="answer-row">
+   <input id="answer4" maxlength="4" inputmode="numeric" placeholder="VIERSTELLIGER CODE">
+   <button class="action" onclick="checkPuzzle(4)">CODE PRÜFEN</button>
+  </div>
+
+  <div class="feedback" id="feedback4"></div>
+
+  <div class="hint" id="hint4">
+   Achte darauf, dass du den Ortsnamen exakt so eingibst,
+   wie du ihn in Aufgabe 3 herausgefunden hast.
+  </div>
+  <button class="secondary" onclick="showHint(4)">Hinweis anfordern</button>
+ </section>
+
+ <!-- FINALE -->
+ <section class="final-panel" id="finalPanel">
+  <h2>Das Signal ist bereit.</h2>
+  <p>
+   Alle Unterlagen wurden entschlüsselt.<br>
+   Der Zielort wurde bestätigt.<br>
+   Die Codescheibe hat den letzten Code geliefert.
+  </p>
+  <p style="color:#e4bd70;font-size:19px">
+   Sage jetzt deutlich: „1-2-6“
+  </p>
+  <p style="font-size:12px;color:#999">
+   Der Sprachbefehl wird nur bei aktiviertem Mikrofon erkannt.
+  </p>
+ </section>
+
+</div>
 </main>
 
 <footer>
-  LOCKEDDOORS – DAS ONLINE ESCAPE ROOM SPIEL
+ LOCKEDDOORS – DAS ONLINE ESCAPE ROOM SPIEL
 </footer>
 
-<audio
-  id="music"
-  src="We are the world instrumental-trim.mp3"
-  autoplay
-  loop
-  preload="auto">
-</audio>
+<audio id="music"
+ src="We are the world instrumental-trim.mp3"
+ autoplay loop preload="auto"></audio>
 
 <script>
-const music = document.getElementById("music");
+/* --------------------------------
+   SPIELSTATUS
+-------------------------------- */
 
-music.volume = 0.13;
+const solved={
+ 1:false,
+ 2:false,
+ 3:false,
+ 4:false
+};
 
-function startMusic() {
-  music.play().catch(() => {});
+let currentPuzzle=1;
+let finalUnlocked=false;
+
+const music=document.getElementById("music");
+music.volume=.13;
+
+function startMusic(){
+ music.play().catch(()=>{});
 }
 
 startMusic();
+document.addEventListener("pointerdown",startMusic,{once:true});
+document.addEventListener("keydown",startMusic,{once:true});
 
-document.addEventListener("pointerdown", startMusic, { once: true });
-document.addEventListener("keydown", startMusic, { once: true });
+/* --------------------------------
+   SOUND-EFFEKTE
+-------------------------------- */
+
+let audioContext=null;
+
+function soundEffect(type){
+ try{
+  if(!audioContext){
+   audioContext=new (window.AudioContext||window.webkitAudioContext)();
+  }
+
+  if(audioContext.state==="suspended")audioContext.resume();
+
+  const oscillator=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  const now=audioContext.currentTime;
+
+  if(type==="click"){
+   oscillator.type="sine";
+   oscillator.frequency.setValueAtTime(650,now);
+   oscillator.frequency.exponentialRampToValueAtTime(240,now+.08);
+   gain.gain.setValueAtTime(.08,now);
+   gain.gain.exponentialRampToValueAtTime(.001,now+.1);
+   oscillator.start(now);
+   oscillator.stop(now+.11);
+  }
+
+  if(type==="success"){
+   oscillator.type="sine";
+   oscillator.frequency.setValueAtTime(440,now);
+   oscillator.frequency.setValueAtTime(660,now+.13);
+   oscillator.frequency.setValueAtTime(880,now+.27);
+   gain.gain.setValueAtTime(.12,now);
+   gain.gain.exponentialRampToValueAtTime(.001,now+.65);
+   oscillator.start(now);
+   oscillator.stop(now+.7);
+  }
+
+  if(type==="error"){
+   oscillator.type="triangle";
+   oscillator.frequency.setValueAtTime(190,now);
+   oscillator.frequency.exponentialRampToValueAtTime(90,now+.3);
+   gain.gain.setValueAtTime(.1,now);
+   gain.gain.exponentialRampToValueAtTime(.001,now+.35);
+   oscillator.start(now);
+   oscillator.stop(now+.36);
+  }
+ }catch(e){}
+}
+
+/* --------------------------------
+   PUZZLE NAVIGATION
+-------------------------------- */
+
+function openPuzzle(number){
+ const station=document.getElementById("station"+number);
+
+ if(station.classList.contains("locked")){
+  soundEffect("error");
+  return;
+ }
+
+ document.querySelectorAll(".puzzle").forEach(p=>{
+  p.classList.remove("visible");
+ });
+
+ if(number<=4){
+  document.getElementById("puzzle"+number).classList.add("visible");
+ }
+
+ currentPuzzle=number;
+ soundEffect("click");
+
+ setTimeout(()=>{
+  document.getElementById("puzzle"+number)?.scrollIntoView({
+   behavior:"smooth",
+   block:"nearest"
+  });
+ },50);
+}
+
+function showHint(number){
+ const hint=document.getElementById("hint"+number);
+ hint.classList.toggle("visible");
+ soundEffect("click");
+}
+
+/* --------------------------------
+   FORTSCHRITT
+-------------------------------- */
+
+function updateProgress(){
+ const count=Object.values(solved).filter(Boolean).length;
+
+ document.getElementById("progressText").textContent=
+  count+" / 4 Aufgaben gelöst";
+
+ document.getElementById("progressFill").style.width=
+  (count/4*100)+"%";
+
+ for(let i=1;i<=4;i++){
+  const station=document.getElementById("station"+i);
+  const state=document.getElementById("state"+i);
+
+  if(solved[i]){
+   station.classList.remove("locked","open");
+   station.classList.add("done");
+   state.textContent="✓";
+  }else if(i===1||solved[i-1]){
+   station.classList.remove("locked");
+   station.classList.add("open");
+   state.textContent="⌕";
+  }else{
+   station.classList.remove("open");
+   station.classList.add("locked");
+   state.textContent="🔒";
+  }
+ }
+
+ if(count===4){
+  finalUnlocked=true;
+  document.getElementById("finalPanel").classList.add("visible");
+  soundEffect("success");
+ }
+}
+
+/* --------------------------------
+   LÖSUNGEN PRÜFEN
+-------------------------------- */
+
+function normalized(value){
+ return value.trim()
+  .normalize("NFKC")
+  .toLocaleUpperCase("de-DE")
+  .replace(/\s+/g," ");
+}
+
+function success(number,message){
+ solved[number]=true;
+
+ const feedback=document.getElementById("feedback"+number);
+ feedback.textContent=message;
+ feedback.classList.add("success");
+
+ soundEffect("success");
+ updateProgress();
+
+ if(number<4){
+  setTimeout(()=>{
+   openPuzzle(number+1);
+  },900);
+ }
+}
+
+function failure(number){
+ const feedback=document.getElementById("feedback"+number);
+ feedback.textContent="Das stimmt noch nicht. Untersuche die Hinweise erneut.";
+ feedback.classList.remove("success");
+ soundEffect("error");
+}
+
+function checkPuzzle(number){
+ const value=normalized(
+  document.getElementById("answer"+number).value
+ );
+
+ if(number===1){
+  if(value==="1348"){
+   success(1,"Die Reihenfolge stimmt. Der Koffer wurde freigegeben.");
+  }else failure(1);
+ }
+
+ if(number===2){
+  if(value==="1348"){
+   success(2,"Der Koffer öffnet sich.");
+   document.getElementById("caseContent").style.display="block";
+  }else failure(2);
+ }
+
+ if(number===3){
+  if(value==="BERLIN"){
+   success(3,"Zielort bestätigt: BERLIN.");
+  }else failure(3);
+ }
+
+ if(number===4){
+  if(value==="0561"){
+   success(4,"Der vierstellige Code ist korrekt. Das letzte Signal ist freigegeben.");
+  }else failure(4);
+ }
+}
+
+document.querySelectorAll(".answer-row input").forEach(input=>{
+ input.addEventListener("keydown",event=>{
+  if(event.key==="Enter"){
+   const number=Number(input.id.replace("answer",""));
+   checkPuzzle(number);
+  }
+ });
+});
+
+/* --------------------------------
+   SPRACHERKENNUNG
+-------------------------------- */
+
+let recognition=null;
+let micActive=false;
+
+const micButton=document.getElementById("micButton");
+const voiceStatus=document.getElementById("voiceStatus");
+const micIcon=document.getElementById("micIcon");
+
+const SpeechRecognition=
+ window.SpeechRecognition||window.webkitSpeechRecognition;
+
+function setMicStatus(active,text){
+ micActive=active;
+ voiceStatus.textContent=text;
+ micButton.classList.toggle("active",active);
+ micButton.textContent=active?"MIKROFON DEAKTIVIEREN":"MIKROFON AKTIVIEREN";
+ micIcon.textContent=active?"🎙":"🎤";
+}
+
+function toggleMic(){
+ if(!SpeechRecognition){
+  voiceStatus.textContent="Spracherkennung wird in diesem Browser nicht unterstützt.";
+  return;
+ }
+
+ if(micActive){
+  micActive=false;
+  recognition?.stop();
+  setMicStatus(false,"Mikrofon deaktiviert");
+  return;
+ }
+
+ recognition=new SpeechRecognition();
+ recognition.lang="de-DE";
+ recognition.continuous=true;
+ recognition.interimResults=false;
+ recognition.maxAlternatives=3;
+
+ recognition.onstart=()=>{
+  setMicStatus(true,"Mikrofon aktiv – ich höre zu");
+ };
+
+ recognition.onresult=event=>{
+  const resultEvent=event.results[event.results.length-1];
+  const transcript=normalized(resultEvent[0].transcript)
+   .replace(/[.,!?]/g,"")
+   .replace(/\s+/g," ")
+   .trim();
+
+  handleVoiceCommand(transcript);
+ };
+
+ recognition.onerror=event=>{
+  if(event.error==="not-allowed"){
+   setMicStatus(false,"Mikrofonzugriff wurde nicht erlaubt");
+  }else if(event.error==="service-not-allowed"){
+   setMicStatus(false,"Spracherkennung ist nicht verfügbar");
+  }
+ };
+
+ recognition.onend=()=>{
+  if(micActive){
+   setTimeout(()=>{
+    if(micActive){
+     try{recognition.start()}catch(e){}
+    }
+   },500);
+  }
+ };
+
+ try{
+  recognition.start();
+ }catch(e){
+  setMicStatus(false,"Mikrofon konnte nicht gestartet werden");
+ }
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window))return;
+
+ window.speechSynthesis.cancel();
+
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang="de-DE";
+ utterance.rate=.95;
+ utterance.pitch=.85;
+ utterance.volume=.9;
+
+ window.speechSynthesis.speak(utterance);
+}
+
+function handleVoiceCommand(text){
+ console.log("Sprachbefehl:",text);
+
+ if(text==="HILFE"||text.includes("HILFE")){
+  const hint=document.getElementById("hint"+currentPuzzle);
+  if(hint){
+   hint.classList.add("visible");
+   speak("Hier ist ein Hinweis für die aktuelle Aufgabe.");
+   soundEffect("click");
+  }
+  return;
+ }
+
+ if(text.includes("WO SIND WIR")||text.includes("WO BIN ICH")){
+  speak("Du befindest dich in einem unbekannten Lieferwagen. Die Navigationsdaten sind teilweise beschädigt. Untersuche die Frachtliste und finde heraus, wohin die Reise führt.");
+  return;
+ }
+
+ const is126=
+  text.includes("1 2 6")||
+  text.includes("126")||
+  text.includes("EINS ZWEI SECHS")||
+  text.includes("EIN ZWEI SECHS");
+
+ if(is126){
+  if(finalUnlocked){
+   speak("Signal bestätigt. Die Reise wird fortgesetzt.");
+   soundEffect("success");
+
+   setTimeout(()=>{
+    document.body.style.transition="opacity 1.5s";
+    document.body.style.opacity="0";
+
+    setTimeout(()=>{
+     window.location.href="door19.html";
+    },1600);
+   },900);
+  }else{
+   speak("Das Signal ist noch gesperrt. Es sind noch nicht alle Aufgaben gelöst.");
+   soundEffect("error");
+  }
+ }
+}
 </script>
 
 </body>
