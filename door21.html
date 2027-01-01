@@ -4,1734 +4,862 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCKEDDOORS – Tür 21: Wild West Party</title>
+<title>LOCKEDDOORS – Tür 20: Die Nachtschicht</title>
 
 <style>
 :root{
   --red:#bf1532;
-  --gold:#e9bd69;
-  --gold2:#ffdc91;
-  --bg:#100e0c;
-  --panel:#1b1712;
-  --text:#f4ead8;
-  --muted:#a99b84;
-  --green:#77bd7a;
-  --border:#57432b;
+  --gold:#e8bd54;
+  --green:#58c58a;
+  --bg:#101012;
+  --panel:#202024;
+  --panel2:#2b2a2f;
+  --text:#f4f1ed;
+  --muted:#aaa6a2;
 }
-
 *{box-sizing:border-box}
-
 body{
   margin:0;
+  min-height:100vh;
   background:var(--bg);
   color:var(--text);
-  font-family:Georgia,"Times New Roman",serif;
+  font-family:Arial,Helvetica,sans-serif;
 }
-
-button,input{font:inherit}
-
-button{
-  cursor:pointer;
-  border:1px solid var(--border);
-  background:#30251a;
-  color:var(--text);
-  padding:12px 17px;
-  border-radius:5px;
-  transition:.2s;
-}
-
-button:hover{
-  border-color:var(--gold);
-  background:#49351e;
-}
-
-button:disabled{
-  opacity:.35;
-  cursor:not-allowed;
-}
-
-input{
-  background:#100e0c;
-  color:white;
-  border:1px solid #80633b;
-  padding:13px;
-  border-radius:5px;
-  width:100%;
-  max-width:440px;
-}
-
-input:focus{outline:2px solid var(--gold)}
-
 header{
-  height:82px;
   background:#fff;
-  color:#171717;
+  color:#222;
+  min-height:90px;
+  padding:12px 24px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:7px 22px;
+  gap:20px;
 }
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-family:Arial,sans-serif;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.brand img{
-  width:60px;
-  height:60px;
-  object-fit:contain;
-}
-
-.header-right{
-  display:flex;
-  align-items:center;
-  gap:15px;
-}
-
-.qr{width:51px;height:51px}
-
+.brand{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:900;letter-spacing:1px}
+.brand img{width:58px;height:58px;object-fit:contain}
+.header-right{display:flex;align-items:center;gap:18px}
+.qr{width:55px;height:55px}
 .door-number{
-  font-family:Arial,sans-serif;
-  font-size:43px;
-  font-weight:900;
-  color:#d5a12d;
-  text-shadow:1px 2px 0 #80520c;
-  animation:doorGlow 2s infinite alternate;
+  font-size:42px;font-weight:900;color:#bd8d25;
+  text-shadow:1px 2px 0 #755315;
+  animation:numberPulse 2.5s infinite;
 }
-
-@keyframes doorGlow{
-  to{text-shadow:0 0 17px #f7c64b,1px 2px 0 #80520c}
-}
-
+@keyframes numberPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .red-strip{height:8px;background:var(--red)}
-
-main{
-  max-width:1500px;
-  margin:auto;
-  padding:25px;
+main{width:min(1100px,94%);margin:30px auto 70px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:bold;text-transform:uppercase}
+h1{font-size:clamp(35px,6vw,60px);margin:10px 0;letter-spacing:1px}
+h2{margin:0}
+.subtitle{color:var(--muted);line-height:1.6}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin:20px 0 8px;
 }
-
-.hidden{display:none!important}
-
-.eyebrow{
-  color:var(--gold);
-  font:11px Arial,sans-serif;
-  letter-spacing:3px;
-  text-transform:uppercase;
-}
-
-h1{
-  color:var(--gold);
-  font-size:clamp(34px,5vw,57px);
-  margin:12px 0;
-  letter-spacing:2px;
-}
-
-h2{
-  color:var(--gold);
-  font-size:clamp(23px,3vw,32px);
-  margin-top:0;
-}
-
-h3{color:var(--gold)}
-
-p{line-height:1.75}
-.muted{color:var(--muted)}
-
-.intro{
-  max-width:1050px;
-  margin:20px auto 35px;
-  padding:35px;
-  background:linear-gradient(135deg,#251b12,#14110e);
-  border:1px solid var(--border);
-  border-top:3px solid var(--gold);
-  box-shadow:0 15px 50px #0008;
-}
-
-.intro-content{max-width:850px}
-
-.intro-image{
-  margin:25px 0;
-  width:100%;
-  max-height:430px;
-  object-fit:cover;
-  border:1px solid #76562f;
-}
-
-.primary{
-  background:var(--red);
-  border:1px solid #df5369;
-  color:white;
-  font-weight:bold;
-  letter-spacing:1px;
-  padding:15px 25px;
-}
-
-.primary:hover{background:#e01d42}
-
-.room-heading{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:15px;
-}
-
-.room-heading h2{margin:0}
-
-.status{
-  font:11px Arial,sans-serif;
-  letter-spacing:2px;
-  color:var(--gold);
-  border:1px solid var(--border);
-  padding:9px 13px;
-  background:#19140f;
-}
-
-.room{
-  position:relative;
-  width:100%;
-  aspect-ratio:1648/928;
-  min-height:340px;
-  max-height:820px;
-  overflow:hidden;
-  border:2px solid #8a6539;
-
-  /* KORREKTER DATEINAME */
-  background:#1b130e url("Western-Saloon-Party mit Disco-Lichtern.png") center/100% 100% no-repeat;
-
-  box-shadow:0 15px 50px #000b;
-}
-
-.room::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(180deg,#0002,transparent 25%,transparent 80%,#0004);
-}
-
-.hotspot{
-  position:absolute;
-  z-index:3;
-  width:clamp(35px,5vw,63px);
-  height:clamp(35px,5vw,63px);
-  min-width:0;
-  padding:0;
-  border-radius:50%;
-  border:2px solid #f3cd78;
-  background:#1a110b99;
-  color:#ffdf9a;
-  font-size:clamp(15px,2.4vw,27px);
-  box-shadow:0 0 15px #000c;
-  backdrop-filter:blur(2px);
-}
-
-.hotspot:hover{
-  transform:scale(1.13);
-  background:#bf1532dd;
-}
-
-.hotspot.done{
-  border-color:#81d18b;
-  background:#174c2cdd;
-  color:#fff;
-}
-
-#barSpot{left:10%;top:55%}
-#sheriffSpot{left:27%;top:35%}
-#danceSpot{left:47%;top:76%}
-#djSpot{left:51%;top:39%}
-#safeSpot{right:10%;top:58%}
-
-.room-hint{
-  margin-top:12px;
-  text-align:center;
-  color:var(--muted);
-  font:12px Arial,sans-serif;
-  letter-spacing:1px;
-}
-
-.progress-area{
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:20px;
-  margin-top:20px;
-}
-
-.progress-head{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.progress-track{
-  height:8px;
-  background:#44372a;
-  margin-top:14px;
-  overflow:hidden;
-  border-radius:20px;
-}
-
-.progress-fill{
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,#a87835,#ffe0a0);
-  transition:width .5s;
-}
-
-.station-status{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:8px;
-  margin-top:16px;
-}
-
-.station-indicator{
-  background:#241e17;
-  border:1px solid var(--border);
-  padding:12px 5px;
-  text-align:center;
-  font:10px Arial,sans-serif;
-  color:var(--muted);
-  letter-spacing:1px;
-}
-
-.station-indicator.done{
-  border-color:#5e9d67;
-  color:#a5e0a9;
-}
-
-.panel{
-  margin-top:25px;
-  padding:clamp(18px,3vw,35px);
-  background:linear-gradient(140deg,#211b14,#17130f);
-  border:1px solid var(--border);
-  border-top:3px solid var(--gold);
-  box-shadow:0 10px 35px #0005;
-  animation:panelIn .35s ease;
-}
-
-@keyframes panelIn{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.panel-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  border-bottom:1px solid var(--border);
-  padding-bottom:15px;
-  margin-bottom:20px;
-}
-
-.panel-head h2{margin:0}
-
-.story{
-  color:#e4d4b8;
-  line-height:1.8;
-  max-width:950px;
-}
-
-.clue{
-  background:#2b2117;
-  border-left:3px solid var(--gold);
-  padding:18px;
-  margin:20px 0;
-  line-height:1.85;
-}
-
-.paper{
-  background:#dfc89f;
-  color:#342719;
-  padding:22px;
-  margin:20px 0;
-  max-width:680px;
-  box-shadow:4px 5px 15px #0007;
-  transform:rotate(-.3deg);
-  line-height:1.9;
-}
-
-.paper h3{
-  color:#553b21;
-  border-bottom:1px solid #8d7551;
-  padding-bottom:8px;
-}
-
-.action-row{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:20px;
-}
-
-.feedback{
-  display:none;
-  padding:15px;
-  margin-top:17px;
-  line-height:1.6;
-  border-radius:4px;
-}
-
-.feedback.good{
-  display:block;
-  background:#193522;
-  border:1px solid #5b9e65;
-}
-
-.feedback.bad{
-  display:block;
-  background:#421d19;
-  border:1px solid #a45b4b;
-}
-
-.hint{
-  display:none;
-  padding:15px;
-  margin-top:15px;
-  border:1px dashed #9d7a45;
-  background:#2b2117;
-  color:#f0d19a;
-  line-height:1.6;
-}
-
-.hint.visible{display:block}
-
-.hint-button{
-  background:transparent;
-  color:var(--gold);
-}
-
-.option-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
-  gap:12px;
-  max-width:800px;
-  margin:20px 0;
-}
-
-.option{
-  min-height:75px;
-  font-size:17px;
-  text-align:center;
-}
-
-.option.selected{
-  background:#78572d;
-  border-color:#ffe19b;
-}
-
-.option.used{
-  opacity:.35;
-  pointer-events:none;
-}
-
-.sequence-display{
-  padding:17px;
-  background:#100e0c;
-  border:1px solid #675033;
-  min-height:55px;
-  margin:17px 0;
-  line-height:1.7;
-  overflow-wrap:anywhere;
-}
-
-.final{
-  text-align:center;
-  padding:45px 20px;
-  background:radial-gradient(ellipse at center,#59401f,#21160e 65%,#110e0b);
-  border:1px solid var(--gold);
-}
-
-.final h2{
-  font-size:clamp(30px,5vw,55px);
-  text-shadow:0 0 20px #e8bb64;
-}
-
-.final-icon{font-size:60px}
-
-.music-box{
-  max-width:750px;
-  margin:30px auto;
-  padding:22px;
-  background:#18120d;
-  border:1px solid var(--gold);
-  text-align:center;
-}
-
-.music-box audio{
-  width:100%;
-  margin:15px 0;
-}
-
 .sound-control{
-  position:fixed;
-  bottom:15px;
-  right:15px;
-  z-index:20;
-  background:#1b1712ee;
-  border:1px solid var(--gold);
-  font:11px Arial,sans-serif;
-  letter-spacing:1px;
+  display:flex;align-items:center;gap:9px;
+  background:#242328;border:1px solid #444148;border-radius:30px;
+  padding:8px 13px;font-size:12px;color:#ddd;
 }
-
-footer{
-  text-align:center;
-  padding:30px;
-  color:#796b57;
-  font:10px Arial,sans-serif;
-  letter-spacing:2px;
+.sound-control button{padding:7px 11px;font-size:12px}
+.progress-wrap{height:7px;background:#333;border-radius:20px;overflow:hidden;margin:18px 0 12px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s}
+.stage-label{color:var(--muted);font-size:12px;letter-spacing:2px;font-weight:bold}
+.scene{
+  margin-top:22px;border:1px solid #3a393b;border-radius:15px;
+  overflow:hidden;background:#1b1b1e;box-shadow:0 15px 45px #0005;
 }
-
-.confetti-layer{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
+.scene-art{
+  min-height:205px;padding:25px;display:flex;align-items:end;position:relative;
   overflow:hidden;
-  z-index:100;
+  background:
+    linear-gradient(90deg,#09090be8,#09090b35),
+    radial-gradient(ellipse at 75% 30%,#82704c 0%,#393025 25%,#171719 70%);
 }
-
-.confetti{
-  position:absolute;
-  top:-20px;
-  width:9px;
-  height:14px;
-  animation:fall 3s linear forwards;
+.scene-art:before{
+  content:"";position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(90deg,transparent 0 95px,#ffffff0a 96px 98px);
 }
-
-@keyframes fall{
-  to{transform:translateY(110vh) rotate(720deg)}
+.scene-art:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:35px;
+  background:linear-gradient(transparent,#09090b99);
 }
-
-.party-active .room{
-  animation:party 1.8s infinite alternate;
+.scene-art h2{position:relative;z-index:1;font-size:clamp(25px,4vw,38px);text-shadow:0 3px 15px #000}
+.scene-content{padding:24px}
+.story{color:#d5d0ca;line-height:1.75;font-size:15px}
+.note{
+  background:#302b20;border-left:4px solid var(--gold);
+  padding:15px 17px;border-radius:7px;margin:18px 0;
+  color:#f1dfb6;line-height:1.65;
 }
-
-@keyframes party{
-  from{box-shadow:0 0 15px #e6b64e}
-  to{box-shadow:0 0 45px #bd64e8}
+button{
+  border:0;border-radius:8px;padding:13px 19px;
+  background:var(--red);color:white;font-weight:bold;
+  cursor:pointer;font-size:14px;transition:.18s;
 }
-
-@media(max-width:700px){
-  main{padding:10px}
-  header{padding:7px 12px}
-  .brand img{width:46px;height:46px}
-  .brand span{font-size:14px}
-  .door-number{font-size:32px}
-  .qr{width:40px;height:40px}
-  .room{min-height:320px}
-  .station-status{grid-template-columns:repeat(2,1fr)}
-  .intro{padding:20px}
-  .panel{padding:17px}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.secondary{background:#454449}
+.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.feedback{min-height:25px;margin-top:15px;font-weight:bold;line-height:1.5}
+.good{color:var(--green)}.bad{color:#ff8585}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid #414044;margin:22px 0}
+.panel{
+  background:var(--panel2);border:1px solid #49474d;
+  border-radius:11px;padding:17px;margin:14px 0;
+}
+.panel-title{font-size:13px;color:var(--gold);font-weight:bold;letter-spacing:1.5px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.switch-card{
+  background:#29282d;border:1px solid #514f55;border-radius:10px;
+  padding:17px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.switch-card strong{display:block;margin-bottom:5px}
+.switch-card small{color:#aaa;font-size:12px}
+.toggle{
+  width:54px;height:30px;border-radius:20px;background:#555;
+  padding:4px;cursor:pointer;flex-shrink:0;transition:.2s;
+}
+.toggle:after{
+  content:"";display:block;width:22px;height:22px;background:#eee;
+  border-radius:50%;transition:.2s;
+}
+.toggle.on{background:#277c51}
+.toggle.on:after{transform:translateX(24px)}
+.status-light{width:9px;height:9px;border-radius:50%;background:#666;display:inline-block;margin-right:7px}
+.status-light.on{background:#58c58a;box-shadow:0 0 10px #58c58a}
+.camera-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:18px 0}
+.camera{
+  text-align:left;padding:0;overflow:hidden;background:#111;
+  border:1px solid #555;border-radius:10px;color:white;
+}
+.camera:hover{border-color:var(--gold)}
+.camera.selected{border:2px solid var(--gold)}
+.camera-screen{
+  min-height:130px;padding:12px;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#29332c,#111815);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.camera-screen:before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent 0 4px,#ffffff0a 5px 6px);
+  pointer-events:none;
+}
+.camera-screen span{position:relative;font-size:35px;filter:grayscale(1);opacity:.8}
+.camera-meta{padding:12px;background:#252429;font-size:13px}
+.camera-meta small{display:block;color:#aaa;margin-top:5px}
+.camera-label{font-size:10px;color:var(--green);letter-spacing:1px}
+.thermal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px auto;max-width:560px}
+.thermal-cell{
+  aspect-ratio:1;background:#343238;border:1px solid #555;
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:23px;cursor:pointer;transition:.2s;user-select:none;
+}
+.thermal-cell:hover{border-color:var(--gold)}
+.thermal-cell.revealed{background:#453725;border-color:var(--gold);box-shadow:inset 0 0 18px #e8bd5425}
+.thermal-cell.marked{background:#244b37;border-color:var(--green)}
+.frequency-wrap{background:#111;border:1px solid #555;border-radius:12px;padding:20px;margin:18px 0}
+.frequency-display{
+  font-family:"Courier New",monospace;font-size:clamp(32px,7vw,52px);
+  color:#75e3a2;text-align:center;text-shadow:0 0 15px #58c58a66;
+  background:#07110b;padding:15px;border-radius:8px;letter-spacing:3px;
+}
+input[type=range]{width:100%;accent-color:var(--gold);margin:20px 0}
+.frequency-scale{display:flex;justify-content:space-between;color:#999;font-size:11px}
+.lift{
+  max-width:500px;margin:20px auto;background:#111;border:3px solid #65616a;
+  border-radius:12px;padding:18px;
+}
+.lift-display{
+  background:#090e0a;color:#65e69b;text-align:center;
+  font-family:"Courier New",monospace;font-size:38px;padding:15px;
+  border:1px solid #34523e;border-radius:6px;margin-bottom:14px;
+}
+.floor-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.floor-buttons button{background:#3a383e;border:1px solid #666;padding:15px}
+.floor-buttons button.active{background:#725a26;border-color:var(--gold)}
+.floor-buttons button.pressed{background:#275c40;border-color:var(--green)}
+.evidence{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0;
+}
+.evidence-card{padding:14px;border-radius:9px;background:#302f34;border:1px solid #514f54}
+.evidence-card strong{display:block;margin-bottom:7px;color:var(--gold)}
+.evidence-card p{color:#c6c1bc;font-size:13px;line-height:1.5;margin:0}
+.final-code{
+  display:flex;justify-content:center;gap:9px;margin:24px 0;
+}
+.final-code input{
+  width:55px;height:65px;text-align:center;font-size:30px;
+  font-family:"Courier New",monospace;border:1px solid #68666a;
+  background:#09090b;color:var(--gold);border-radius:8px;
+}
+.final-screen{text-align:center;padding:30px 10px}
+.final-icon{font-size:70px;margin:15px}
+.footer{text-align:center;color:#777;font-size:12px;margin-top:35px}
+.ambient{
+  position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.25;
+  background:radial-gradient(ellipse at 50% 0%,#6b57301c,transparent 65%);
+}
+@media(max-width:650px){
+  header{padding:10px 14px}.brand{font-size:16px}.brand img{width:45px;height:45px}
+  .qr{width:42px;height:42px}.door-number{font-size:34px}
+  .scene-content{padding:17px}.grid,.camera-grid,.evidence{grid-template-columns:1fr}
+  .thermal-grid{gap:5px}.thermal-cell{font-size:18px}
+  .switch-card{padding:13px}.scene-art{min-height:170px}
 }
 </style>
 </head>
 
 <body>
+<div class="ambient"></div>
 
 <header>
   <div class="brand">
-    <img src="images.png" alt="LOCKEDDOORS">
+    <img src="images.png" alt="LOCKEDDOORS Logo">
     <span>LOCKEDDOORS</span>
   </div>
-
   <div class="header-right">
-    <img class="qr"
-      src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html"
-      alt="Tipps">
-    <div class="door-number">21</div>
+    <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=Tipps.html" alt="Tipps QR-Code">
+    <div class="door-number">20</div>
   </div>
 </header>
-
 <div class="red-strip"></div>
 
 <main>
+  <div class="eyebrow">LOCKEDDOORS · NACHTBETRIEB</div>
+  <h1>DIE NACHTSCHICHT</h1>
+  <p class="subtitle">Markt 24 ist seit Jahren geschlossen. Heute Nacht läuft dort trotzdem noch jemand herum.</p>
 
-<!-- INTRO -->
-
-<section class="intro" id="intro">
-  <div class="intro-content">
-    <div class="eyebrow">LOCKEDDOORS PRESENTS · DOOR 21</div>
-
-    <h1>WILD WEST PARTY</h1>
-
-    <p>
-      Ein langer Tag liegt hinter dir. Auf deinem Weg durch die staubige
-      Westernstadt entdeckst du ein Gebäude, das du bisher übersehen hast.
-      Über der Tür hängt ein altes Schild:
-    </p>
-
-    <h2>THE LAST SALOON</h2>
-
-    <img class="intro-image"
-      src="Western-Saloon-Party mit Disco-Lichtern.png"
-      alt="Der Saloon">
-
-    <p>
-      Du drückst die schweren Schwingtüren auf. Warme Lichter,
-      alte Holzbalken und eine riesige Tanzfläche erwarten dich.
-      Doch irgendetwas stimmt nicht.
-    </p>
-
-    <p>
-      Die Musik ist aus. Der Barkeeper steht ratlos hinter seiner Theke.
-      Der DJ bekommt seine Anlage nicht mehr zum Laufen.
-      Und die große Ausgangstür ist verschlossen.
-    </p>
-
-    <div class="clue">
-      Auf einem vergilbten Zettel steht:
-
-      <br><br>
-
-      „Fünf Geheimnisse halten diesen Saloon geschlossen.
-      Nicht alles, was offensichtlich erscheint, ist richtig.
-      Vertraue keinem ersten Eindruck.
-      Und vergiss nicht: Der Sheriff sieht alles.“
+  <div class="topbar">
+    <div class="stage-label" id="stageLabel">EINSTIEG · MARKT 24</div>
+    <div class="sound-control">
+      <span id="soundStatus">TON AUS</span>
+      <button class="secondary" id="soundButton" onclick="toggleSound()">TON AKTIVIEREN</button>
     </div>
-
-    <p class="muted">
-      Untersuche den Saloon. Löse seine Geheimnisse und bringe die
-      Wild-West-Party zurück.
-    </p>
-
-    <button class="primary" onclick="enterRoom()">
-      SALOON BETRETEN →
-    </button>
   </div>
-</section>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
 
-
-<!-- SPIEL -->
-
-<section id="game" class="hidden">
-
-  <div class="room-heading">
-    <h2>THE LAST SALOON</h2>
-    <div class="status" id="roomStatus">SYSTEM OFFLINE</div>
-  </div>
-
-  <div class="room" id="room">
-
-    <button class="hotspot" id="barSpot"
-      onclick="openPuzzle('bar')" title="Bar untersuchen">♜</button>
-
-    <button class="hotspot" id="sheriffSpot"
-      onclick="openPuzzle('sheriff')" title="Sheriff untersuchen">✦</button>
-
-    <button class="hotspot" id="danceSpot"
-      onclick="openPuzzle('dance')" title="Tanzfläche untersuchen">☼</button>
-
-    <button class="hotspot" id="djSpot"
-      onclick="openPuzzle('dj')" title="DJ-Pult untersuchen">♫</button>
-
-    <button class="hotspot" id="safeSpot"
-      onclick="openPuzzle('safe')" title="Tresor untersuchen">⚿</button>
-
-  </div>
-
-  <div class="room-hint">
-    UNTERSUCHEN · KOMBINIEREN · RÄTSEL LÖSEN
-  </div>
-
-  <section class="progress-area">
-    <div class="progress-head">
-      <strong>DEIN FORTSCHRITT</strong>
-      <span id="progressText">0 / 5 Geheimnisse gelöst</span>
+  <!-- INTRO -->
+  <section class="scene" id="intro">
+    <div class="scene-art">
+      <h2>MARKT 24 · 02:41 UHR</h2>
     </div>
-
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-
-    <div class="station-status">
-      <div class="station-indicator" id="ind-bar">BAR</div>
-      <div class="station-indicator" id="ind-sheriff">SHERIFF</div>
-      <div class="station-indicator" id="ind-dance">TANZFLÄCHE</div>
-      <div class="station-indicator" id="ind-dj">DJ-PULT</div>
-      <div class="station-indicator" id="ind-safe">TRESOR</div>
-    </div>
-  </section>
-
-
-  <!-- BAR -->
-
-  <section class="panel hidden" id="puzzle-bar">
-
-    <div class="panel-head">
-      <h2>Die letzte Abrechnung</h2>
-      <span class="tag">BAR · FALLAKTE 01</span>
-    </div>
-
-    <p class="story">
-      Der Barkeeper zieht eine alte Rechnung aus einer Schublade.
-      Er behauptet, dass jemand die Kasse manipuliert hat.
-      Die einzelnen Preise sind noch vorhanden, aber die Gesamtsumme
-      wurde absichtlich entfernt.
-    </p>
-
-    <div class="paper">
-      <h3>THE LAST SALOON – KASSENBUCH</h3>
-
-      <p>
-        3 × Zitronenlimonade ........ 2,40 €<br>
-        2 × Apfelsaft ................ 3,10 €<br>
-        1 × Eistee ................... 4,60 €<br>
-        2 × Mineralwasser ............ 1,50 €
+    <div class="scene-content">
+      <p class="story">
+        Regen schlägt gegen die Schaufenster. Das alte Supermarktschild flackert,
+        obwohl der Stromanschluss des Gebäudes angeblich vor Jahren entfernt wurde.
+        Durch die Glastür erkennst du schwaches Licht im Inneren.
       </p>
-
-      <hr>
-
-      <p>
-        Bereits bezahlt: 8,50 €<br>
-        Trinkgeld: nicht eingetragen<br>
-        Offener Betrag: __________
+      <p class="story">
+        Du drückst die Tür auf. Ein Einkaufswagen rollt langsam ein Stück nach vorne.
+        Aus den Lautsprechern ertönt ein kurzes Knacken.
+      </p>
+      <div class="note">
+        <b>Durchsage:</b><br>
+        „Guten Abend. Der Markt ist geschlossen. Mitarbeiter melden sich bitte an der Kasse.“
+      </div>
+      <p class="story">
+        Die Tür fällt hinter dir ins Schloss. Auf dem Empfangstresen liegt ein Schlüsselbund.
+        Daneben blinkt ein kleines Bedienfeld.
+      </p>
+      <div class="button-row">
+        <button onclick="startGame()">NACHTSCHICHT BEGINNEN</button>
+      </div>
+      <p class="muted" style="font-size:12px;margin-top:14px">
+        Hinweis: Der Ton startet nach deiner ersten Aktivierung und läuft während des Spiels weiter.
       </p>
     </div>
-
-    <div class="clue">
-      „Addiere zuerst jede Bestellung vollständig.
-      Das Trinkgeld gehört nicht zur Rechnung.“
-    </div>
-
-    <p><strong>Wie viel Geld fehlt noch in der Kasse?</strong></p>
-
-    <input id="barAnswer" placeholder="Betrag eingeben, z. B. 12,50">
-
-    <div class="action-row">
-      <button class="primary" onclick="checkBar()">KASSE PRÜFEN</button>
-      <button class="hint-button" onclick="hint('bar',1)">Hinweis I</button>
-      <button class="hint-button" onclick="hint('bar',2)">Hinweis II</button>
-      <button onclick="closePuzzles()">ZURÜCK</button>
-    </div>
-
-    <div class="hint" id="hint-bar-1"></div>
-    <div class="hint" id="hint-bar-2"></div>
-    <div class="feedback" id="feedback-bar"></div>
-
   </section>
 
-
-  <!-- SHERIFF -->
-
-  <section class="panel hidden" id="puzzle-sheriff">
-
-    <div class="panel-head">
-      <h2>Der Sheriff und die fünf Fremden</h2>
-      <span class="tag">SHERIFF · FALLAKTE 02</span>
+  <!-- STAGE 1 -->
+  <section class="scene hidden" id="stage1">
+    <div class="scene-art">
+      <h2>Kapitel 1 – Stromausfall</h2>
     </div>
-
-    <p class="story">
-      Hinter der Eingangstür befindet sich ein alter Polizeibericht.
-      Fünf Personen wurden am Abend gesehen. Der Sheriff hat ihre
-      Ankunft dokumentiert, aber die Namen wurden durcheinandergebracht.
-    </p>
-
-    <div class="paper">
-      <h3>SHERIFF'S REPORT</h3>
-      <p>Die fünf Gäste:</p>
-      <strong>NORA · ELI · ROSA · WALT · TOM</strong>
-    </div>
-
-    <h3>Die Zeugenaussagen</h3>
-
-    <div class="clue">
-      **Aussage 1:** Nora kam unmittelbar vor Eli an.
-
-      <br><br>
-
-      **Aussage 2:** Eli kam vor Rosa, war aber nicht die erste Person.
-
-      <br><br>
-
-      **Aussage 3:** Rosa betrat den Saloon direkt vor Walt.
-
-      <br><br>
-
-      **Aussage 4:** Tom kam nach Walt.
-
-      <br><br>
-
-      **Aussage 5:** Zwischen Rosa und Walt durfte niemand eintreten.
-    </div>
-
-    <p>Bringe alle fünf Personen in die richtige Reihenfolge.</p>
-
-    <div class="option-grid" id="guestChoices"></div>
-
-    <div class="sequence-display" id="guestSequence">
-      DEINE REKONSTRUKTION: –
-    </div>
-
-    <div class="action-row">
-      <button class="primary" onclick="checkGuests()">BERICHT EINREICHEN</button>
-      <button onclick="resetGuests()">ZURÜCKSETZEN</button>
-      <button class="hint-button" onclick="hint('sheriff',1)">Hinweis I</button>
-      <button class="hint-button" onclick="hint('sheriff',2)">Hinweis II</button>
-      <button onclick="closePuzzles()">ZURÜCK</button>
-    </div>
-
-    <div class="hint" id="hint-sheriff-1"></div>
-    <div class="hint" id="hint-sheriff-2"></div>
-    <div class="feedback" id="feedback-sheriff"></div>
-
-  </section>
-
-
-  <!-- TANZFLÄCHE -->
-
-  <section class="panel hidden" id="puzzle-dance">
-
-    <div class="panel-head">
-      <h2>Das Geheimnis der Tanzfläche</h2>
-      <span class="tag">LICHTSTEUERUNG · FALLAKTE 03</span>
-    </div>
-
-    <p class="story">
-      Unter der Tanzfläche entdeckst du vier alte Lichtschalter.
-      Sie sind mit Symbolen versehen.
-    </p>
-
-    <div class="paper">
-      <h3>NOTIZ DES TECHNIKERS</h3>
-
-      <p>
-        „Ich habe die Schalter absichtlich verstellt.
-        Die richtige Reihenfolge steht in meinen Aufzeichnungen.“
+    <div class="scene-content">
+      <p class="story">
+        Das Bedienfeld gehört zur alten Stromverteilung. Im Markt funktionieren nur noch
+        einzelne Notleuchten. Du musst die wichtigsten Bereiche wieder mit Strom versorgen,
+        um Zugang zum Überwachungssystem zu bekommen.
       </p>
+      <div class="note">
+        <b>Notiz des letzten Hausmeisters:</b><br>
+        „Bei einem Neustart dürfen nur drei Kreise aktiv sein. Die Kühlung muss laufen.
+        Das Lager braucht Licht. Und die Notbeleuchtung darf niemals ausgeschaltet bleiben.
+        Das Kassenband bleibt bei Wartungsarbeiten vom Netz.“
+      </div>
+      <div class="panel">
+        <div class="panel-title">HAUPTVERTEILUNG · SCHALTKREISE</div>
+        <div class="grid" id="breakerGrid">
+          <div class="switch-card">
+            <div><strong>Kühlung</strong><small>Schaltkreis K-01</small></div>
+            <div class="toggle" data-id="cooling" onclick="toggleBreaker(this)"></div>
+          </div>
+          <div class="switch-card">
+            <div><strong>Lagerbeleuchtung</strong><small>Schaltkreis L-02</small></div>
+            <div class="toggle" data-id="storage" onclick="toggleBreaker(this)"></div>
+          </div>
+          <div class="switch-card">
+            <div><strong>Notbeleuchtung</strong><small>Schaltkreis N-03</small></div>
+            <div class="toggle" data-id="emergency" onclick="toggleBreaker(this)"></div>
+          </div>
+          <div class="switch-card">
+            <div><strong>Kassenband</strong><small>Schaltkreis C-04</small></div>
+            <div class="toggle" data-id="checkout" onclick="toggleBreaker(this)"></div>
+          </div>
+        </div>
+        <div class="muted" style="font-size:12px">
+          <span class="status-light" id="powerLamp"></span>
+          <span id="powerText">HAUPTSTROM NICHT FREIGEGEBEN</span>
+        </div>
+      </div>
+      <div class="button-row">
+        <button onclick="checkBreakers()">STROMVERSORGUNG STARTEN</button>
+        <button class="secondary" onclick="resetBreakers()">ZURÜCKSETZEN</button>
+      </div>
+      <div class="feedback" id="breakerFeedback"></div>
+    </div>
+  </section>
 
-      <hr>
-
-      <p>
-        1. Der Kaktus leuchtet vor dem Mond.<br>
-        2. Der Mond schaltet unmittelbar vor dem Stern.<br>
-        3. Die Flamme kommt nach dem Stern.
+  <!-- STAGE 2 -->
+  <section class="scene hidden" id="stage2">
+    <div class="scene-art">
+      <h2>Kapitel 2 – Die Überwachung</h2>
+    </div>
+    <div class="scene-content">
+      <p class="story">
+        Der Bildschirm an der Kasse fährt hoch. Vier Kameras liefern noch ein Bild.
+        Die Aufnahmen stammen aus der letzten Nacht, in der der Markt geöffnet war.
       </p>
-    </div>
-
-    <p>
-      Jeder Schalter darf nur einmal gedrückt werden.
-    </p>
-
-    <div class="option-grid" id="danceChoices">
-      <button class="option" onclick="pressDance('flame',this)">🔥<br>Flamme</button>
-      <button class="option" onclick="pressDance('star',this)">⭐<br>Stern</button>
-      <button class="option" onclick="pressDance('cactus',this)">🌵<br>Kaktus</button>
-      <button class="option" onclick="pressDance('moon',this)">🌙<br>Mond</button>
-    </div>
-
-    <div class="sequence-display" id="danceSequence">
-      LICHTSTEUERUNG: –
-    </div>
-
-    <div class="action-row">
-      <button onclick="resetDance()">ZURÜCKSETZEN</button>
-      <button class="hint-button" onclick="hint('dance',1)">Hinweis I</button>
-      <button class="hint-button" onclick="hint('dance',2)">Hinweis II</button>
-      <button onclick="closePuzzles()">ZURÜCK</button>
-    </div>
-
-    <div class="hint" id="hint-dance-1"></div>
-    <div class="hint" id="hint-dance-2"></div>
-    <div class="feedback" id="feedback-dance"></div>
-
-  </section>
-
-
-  <!-- DJ -->
-
-  <section class="panel hidden" id="puzzle-dj">
-
-    <div class="panel-head">
-      <h2>Die verschwundene Playlist</h2>
-      <span class="tag">DJ-PULT · FALLAKTE 04</span>
-    </div>
-
-    <p class="story">
-      Das DJ-Pult ist eingeschaltet, aber die Playlist ist durcheinander.
-      Der DJ hat fünf Schallplatten zurückgelassen.
-      Nur wenn die richtige Reihenfolge wiederhergestellt wird,
-      kann die Anlage starten.
-    </p>
-
-    <div class="paper">
-      <h3>DJ'S PRIVATE NOTIZEN</h3>
-
-      <p>Die fünf Titel sind:</p>
-
-      <strong>
-        GITARRENABEND<br>
-        ZUGFAHRT<br>
-        LAGERFEUER<br>
-        STAUBSTURM<br>
-        SONNENUNTERGANG
-      </strong>
-
-      <hr>
-
-      <p>
-        „Der Sonnenuntergang ist immer der letzte Titel.
-        Die Zugfahrt läuft unmittelbar vor dem Lagerfeuer.
-        Der Gitarrenabend muss vor der Zugfahrt liegen.
-        Der Staubsturm kommt nach dem Lagerfeuer.“
+      <p class="story">
+        Auf dem Bedienpult liegt ein halb verbrannter Bericht. Eine Zeile ist noch lesbar:
       </p>
+      <div class="note">
+        „Der Mitarbeiter mit dem Generalschlüssel wurde zuletzt dort gesehen,
+        wo die Warenannahme beginnt. Die Kamera zeigt den Bereich direkt vor dem
+        Zugang zum Lager.“
+      </div>
+      <div class="panel">
+        <div class="panel-title">KAMERAÜBERSICHT · LETZTE AUFZEICHNUNG</div>
+        <div class="camera-grid">
+          <button class="camera" onclick="selectCamera(1,this)">
+            <div class="camera-screen"><span>🛒</span></div>
+            <div class="camera-meta">
+              <span class="camera-label">CAM 01</span><br>
+              Haupteingang
+              <small>Aufnahme 01:12:08</small>
+            </div>
+          </button>
+          <button class="camera" onclick="selectCamera(2,this)">
+            <div class="camera-screen" style="background:linear-gradient(145deg,#4b4130,#17130f)"><span>🥫</span></div>
+            <div class="camera-meta">
+              <span class="camera-label">CAM 02</span><br>
+              Verkaufsfläche
+              <small>Aufnahme 01:14:32</small>
+            </div>
+          </button>
+          <button class="camera" onclick="selectCamera(3,this)">
+            <div class="camera-screen" style="background:linear-gradient(145deg,#253b35,#101b17)"><span>📦</span></div>
+            <div class="camera-meta">
+              <span class="camera-label">CAM 03</span><br>
+              Warenannahme
+              <small>Aufnahme 01:16:51</small>
+            </div>
+          </button>
+          <button class="camera" onclick="selectCamera(4,this)">
+            <div class="camera-screen" style="background:linear-gradient(145deg,#34313e,#111016)"><span>🧊</span></div>
+            <div class="camera-meta">
+              <span class="camera-label">CAM 04</span><br>
+              Kühlraum
+              <small>Aufnahme 01:18:03</small>
+            </div>
+          </button>
+        </div>
+        <div class="feedback" id="cameraFeedback">Wähle die Kamera, die zum Bericht passt.</div>
+      </div>
+      <div class="button-row">
+        <button onclick="checkCamera()">AUFNAHME UNTERSUCHEN</button>
+      </div>
     </div>
-
-    <p>Wähle die fünf Platten in der richtigen Reihenfolge aus.</p>
-
-    <div class="option-grid" id="songChoices">
-      <button class="option" onclick="chooseSong('sunset',this)">🌅<br>Sonnenuntergang</button>
-      <button class="option" onclick="chooseSong('fire',this)">🔥<br>Lagerfeuer</button>
-      <button class="option" onclick="chooseSong('guitar',this)">🎸<br>Gitarrenabend</button>
-      <button class="option" onclick="chooseSong('storm',this)">🌪️<br>Staubsturm</button>
-      <button class="option" onclick="chooseSong('train',this)">🚂<br>Zugfahrt</button>
-    </div>
-
-    <div class="sequence-display" id="songSequence">
-      PLAYLIST: –
-    </div>
-
-    <div class="action-row">
-      <button class="primary" onclick="checkSongs()">PLAYLIST TESTEN</button>
-      <button onclick="resetSongs()">NEU SORTIEREN</button>
-      <button class="hint-button" onclick="hint('dj',1)">Hinweis I</button>
-      <button class="hint-button" onclick="hint('dj',2)">Hinweis II</button>
-      <button onclick="closePuzzles()">ZURÜCK</button>
-    </div>
-
-    <div class="hint" id="hint-dj-1"></div>
-    <div class="hint" id="hint-dj-2"></div>
-    <div class="feedback" id="feedback-dj"></div>
-
   </section>
 
-
-  <!-- TRESOR -->
-
-  <section class="panel hidden" id="puzzle-safe">
-
-    <div class="panel-head">
-      <h2>Der Tresor des alten Sheriffs</h2>
-      <span class="tag">TRESOR · FALLAKTE 05</span>
+  <!-- STAGE 3 -->
+  <section class="scene hidden" id="stage3">
+    <div class="scene-art">
+      <h2>Kapitel 3 – Der Kühlraum</h2>
     </div>
-
-    <p class="story">
-      Hinter dem DJ-Pult befindet sich ein alter Tresor.
-      Fünf Symbole sind auf seiner Oberfläche eingraviert.
-      Ein Zahlenschloss gibt es nicht.
-    </p>
-
-    <div class="paper">
-      <h3>DER LETZTE HINWEIS</h3>
-
-      <p>
-        „Der Hut steht ganz am Anfang.
-        Der Stern folgt unmittelbar auf den Hut.
-        Direkt nach dem Stern kommt der Kaktus.
-        Der Stiefel kommt vor dem Totenkopf.“
+    <div class="scene-content">
+      <p class="story">
+        Hinter der Warenannahme findest du eine schwere Kühltür. Das Schloss ist vereist.
+        Auf der Scheibe sind nur undeutliche Linien zu erkennen.
       </p>
-
-      <hr>
-
-      <small>
-        Alle fünf Symbole müssen genau einmal verwendet werden.
-      </small>
+      <p class="story">
+        Du findest eine kleine Wartungslampe mit Wärmefunktion. Damit kannst du die
+        beschlagene Scheibe Stück für Stück freilegen.
+      </p>
+      <div class="note">
+        <b>Auf dem Wartungszettel:</b><br>
+        „Die Markierung wurde in vier Reihen hinterlassen. Nicht jede Stelle ist Teil
+        der Nachricht. Die alten Prüfzeichen sitzen nur auf den Feldern mit einem
+        kleinen Stern.“
+      </div>
+      <div class="panel">
+        <div class="panel-title">VEREISTE SCHEIBE · WÄRMEFELD</div>
+        <p class="muted" style="font-size:12px">Aktiviere die einzelnen Bereiche der Scheibe.</p>
+        <div class="thermal-grid" id="thermalGrid"></div>
+        <div class="muted" style="font-size:12px;text-align:center" id="thermalStatus">0 / 16 BEREICHE UNTERSUCHT</div>
+      </div>
+      <p class="story">
+        Auf den freigelegten Feldern erscheinen alte Prüfzeichen. Die Sternfelder
+        tragen jeweils einen Buchstaben. Lies die Zeichen in der Reihenfolge von
+        links nach rechts und von oben nach unten.
+      </p>
+      <div class="input-line">
+        <input id="thermalAnswer" type="text" maxlength="4" placeholder="Vier Buchstaben">
+        <button onclick="checkThermal()">TÜR ENTRIEGELN</button>
+      </div>
+      <div class="feedback" id="thermalFeedback"></div>
     </div>
-
-    <p>Setze die Symbole in die richtige Reihenfolge.</p>
-
-    <div class="option-grid" id="safeChoices">
-      <button class="option" onclick="chooseSafe('skull',this)">☠️<br>Totenkopf</button>
-      <button class="option" onclick="chooseSafe('boot',this)">👢<br>Stiefel</button>
-      <button class="option" onclick="chooseSafe('hat',this)">🤠<br>Hut</button>
-      <button class="option" onclick="chooseSafe('cactus',this)">🌵<br>Kaktus</button>
-      <button class="option" onclick="chooseSafe('star',this)">⭐<br>Stern</button>
-    </div>
-
-    <div class="sequence-display" id="safeSequence">
-      TRESORCODE: –
-    </div>
-
-    <div class="action-row">
-      <button class="primary" onclick="checkSafe()">TRESOR ÖFFNEN</button>
-      <button onclick="resetSafe()">ZURÜCKSETZEN</button>
-      <button class="hint-button" onclick="hint('safe',1)">Hinweis I</button>
-      <button class="hint-button" onclick="hint('safe',2)">Hinweis II</button>
-      <button onclick="closePuzzles()">ZURÜCK</button>
-    </div>
-
-    <div class="hint" id="hint-safe-1"></div>
-    <div class="hint" id="hint-safe-2"></div>
-    <div class="feedback" id="feedback-safe"></div>
-
   </section>
 
-
-  <!-- LETZTER SCHRITT -->
-
-  <section class="panel hidden" id="finalPanel">
-
-    <div class="panel-head">
-      <h2>Die große Saloon-Tür</h2>
-      <span class="tag">LETZTER SCHRITT</span>
+  <!-- STAGE 4 -->
+  <section class="scene hidden" id="stage4">
+    <div class="scene-art">
+      <h2>Kapitel 4 – Der Warenaufzug</h2>
     </div>
-
-    <p>
-      Fünf schwere Schlösser haben sich geöffnet.
-      Das alte Kontrollsystem läuft wieder.
-      Doch die große Ausgangstür ist noch nicht freigegeben.
-    </p>
-
-    <div class="clue">
-      „Ein Saloon ohne Musik ist kein Saloon.
-      Ein Saloon ohne Gäste ist kein Saloon.
-      Und ein Saloon ohne Sheriff ist sowieso eine schlechte Idee.“
+    <div class="scene-content">
+      <p class="story">
+        Im Kühlraum findest du einen schmalen Gang. Am Ende steht ein alter Warenaufzug.
+        Er hat drei Tasten und eine Anzeige, die immer wieder zwischen verschiedenen
+        Stockwerken springt.
+      </p>
+      <div class="note">
+        <b>Eintrag im Wartungsbuch:</b><br>
+        „Der Aufzug wurde zuletzt in einer festen Reihenfolge benutzt.
+        Zuerst ging es in den Keller. Danach wurde das Erdgeschoss angefahren.
+        Der letzte Halt war die obere Etage. Wer die Reihenfolge kennt,
+        kann den Aufzug wieder freischalten.“
+      </div>
+      <div class="lift">
+        <div class="panel-title">WARENAUFZUG · STEUERUNG</div>
+        <div class="lift-display" id="liftDisplay">--</div>
+        <div class="floor-buttons">
+          <button onclick="pressFloor('K')">KELLER</button>
+          <button onclick="pressFloor('E')">ERDGESCHOSS</button>
+          <button onclick="pressFloor('O')">OBERE ETAGE</button>
+        </div>
+        <div class="muted" style="font-size:12px;text-align:center;margin-top:12px" id="liftStatus">
+          WÄHLE DIE HALTE IN DER RICHTIGEN REIHENFOLGE
+        </div>
+      </div>
+      <div class="button-row">
+        <button onclick="checkLift()">AUFZUG STARTEN</button>
+        <button class="secondary" onclick="resetLift()">ZURÜCKSETZEN</button>
+      </div>
+      <div class="feedback" id="liftFeedback"></div>
     </div>
-
-    <div id="finalChecklist" class="station-status"></div>
-
-    <div class="action-row">
-      <button class="primary" onclick="startParty()" id="partyButton">
-        DIE PARTY STARTEN
-      </button>
-      <button onclick="closePuzzles()">ZURÜCK ZUM SALOON</button>
-    </div>
-
-    <div class="feedback" id="feedback-final"></div>
-
   </section>
-
 
   <!-- FINALE -->
-
-  <section class="panel hidden" id="finale">
-
-    <div class="final">
-      <div class="final-icon">🤠 🌵 🎸</div>
-
-      <div class="eyebrow">LOCKEDDOORS · DOOR 21</div>
-
-      <h2>THE SALOON IS OPEN!</h2>
-
-      <p>
-        Die Lichter springen an.
-        Der DJ startet die Anlage.
-        Die Schwingtüren öffnen sich.
-      </p>
-
-      <p>
-        Der Barkeeper stellt die Gläser auf den Tresen.
-        Die Tanzfläche erwacht zum Leben.
-        Der Sheriff nimmt seinen Hut ab.
-      </p>
-
-      <h3>WILD WEST PARTY!</h3>
-
-      <p><strong>Tür 21 erfolgreich abgeschlossen.</strong></p>
+  <section class="scene hidden" id="finale">
+    <div class="scene-art">
+      <h2>Kapitel 5 – Das Büro</h2>
     </div>
-
-    <div class="music-box">
-      <h3>THE ROAD HOME</h3>
-
-      <p>John Denver – Take Me Home, Country Roads</p>
-
-      <!-- KORREKTER MP3-DATEINAME -->
-
-      <audio id="countrySong" controls preload="metadata">
-        <source
-          src="John Denver - Take Me Home, Country Roads (Lyrics)-trim.mp3"
-          type="audio/mpeg">
-        Dein Browser unterstützt diese Audiodatei nicht.
-      </audio>
-
-      <p class="muted">
-        Der Saloon ist geöffnet. Zeit, den Abend ausklingen zu lassen.
+    <div class="scene-content">
+      <p class="story">
+        Der Aufzug hält. Du betrittst einen kleinen Büroraum über dem Markt.
+        Auf dem Schreibtisch stehen ein alter Monitor, ein Telefon und ein verschlossener
+        Metallkoffer.
       </p>
+      <p class="story">
+        Auf dem Monitor erscheint eine Meldung:
+      </p>
+      <div class="note">
+        <b>ZUGRIFF GESPERRT</b><br>
+        „Vier Sicherheitsprüfungen wurden erfolgreich durchgeführt.
+        Gib die vierstellige Freigabenummer ein, um das Archiv zu öffnen.“
+      </div>
+      <div class="evidence">
+        <div class="evidence-card">
+          <strong>PRÜFUNG 01</strong>
+          <p>Die Stromversorgung wurde wiederhergestellt.</p>
+          <p class="good" id="proof1">✓ BESTÄTIGT</p>
+        </div>
+        <div class="evidence-card">
+          <strong>PRÜFUNG 02</strong>
+          <p>Die relevante Kameraaufnahme wurde identifiziert.</p>
+          <p class="good" id="proof2">✓ BESTÄTIGT</p>
+        </div>
+        <div class="evidence-card">
+          <strong>PRÜFUNG 03</strong>
+          <p>Die Nachricht auf der vereisten Scheibe wurde entschlüsselt.</p>
+          <p class="good" id="proof3">✓ BESTÄTIGT</p>
+        </div>
+        <div class="evidence-card">
+          <strong>PRÜFUNG 04</strong>
+          <p>Der Warenaufzug wurde korrekt gestartet.</p>
+          <p class="good" id="proof4">✓ BESTÄTIGT</p>
+        </div>
+      </div>
+      <p class="story">Das Bedienfeld hat vier freie Stellen. Gib den Sicherheitscode ein.</p>
+      <div class="final-code">
+        <input id="code1" maxlength="1" inputmode="numeric">
+        <input id="code2" maxlength="1" inputmode="numeric">
+        <input id="code3" maxlength="1" inputmode="numeric">
+        <input id="code4" maxlength="1" inputmode="numeric">
+      </div>
+      <div class="button-row" style="justify-content:center">
+        <button onclick="checkFinalCode()">ARCHIV ÖFFNEN</button>
+      </div>
+      <div class="feedback" id="finalFeedback"></div>
     </div>
-
-    <div class="action-row" style="justify-content:center">
-      <button onclick="confetti()">NOCH MEHR KONFETTI</button>
-      <button onclick="nextDoor()">WEITER ZU TÜR 22 →</button>
-    </div>
-
   </section>
 
-</section>
+  <!-- ABSCHLUSS -->
+  <section class="scene hidden" id="complete">
+    <div class="scene-art">
+      <h2>Das Geheimnis von Markt 24</h2>
+    </div>
+    <div class="scene-content final-screen">
+      <div class="final-icon">🔐</div>
+      <div class="eyebrow">ZUGRIFF ERTEILT</div>
+      <h2>DER NACHTBETRIEB IST BEENDET.</h2>
+      <p class="story">
+        Der Metallkoffer springt auf. Darin liegt ein altes Dienstbuch.
+        Auf der letzten Seite steht eine Nachricht:
+      </p>
+      <div class="note" style="text-align:left">
+        <b>Letzter Eintrag · 03:17 Uhr</b><br><br>
+        „Falls jemand dieses Archiv öffnet, ist der Markt endlich wieder vollständig
+        in Betrieb. Ich habe die Systeme nicht abgeschaltet. Ich habe sie nur getrennt,
+        damit niemand zufällig hierherfindet.<br><br>
+        Die Kameras haben alles gesehen. Die Kühlung hat alles bewahrt.
+        Und der Aufzug hat den letzten Zugang geschützt.<br><br>
+        Es war nie ein gewöhnlicher Supermarkt.“
+      </div>
+      <p class="story">
+        Plötzlich gehen sämtliche Lampen aus. Für einen Moment ist alles still.
+        Dann ertönt die Durchsage ein letztes Mal:
+      </p>
+      <div class="note">
+        „Vielen Dank für Ihren Besuch. Markt 24 schließt jetzt.“
+      </div>
+      <div style="font-size:54px;color:var(--gold);font-weight:900;letter-spacing:8px;margin:20px">20</div>
+      <h2 class="good">TÜR 20 ERFOLGREICH ABGESCHLOSSEN</h2>
+      <p class="muted">Du hast die Nachtschicht überstanden.</p>
+      <div class="button-row" style="justify-content:center">
+        <button onclick="location.href='door21.html'">WEITER ZU TÜR 21</button>
+      </div>
+    </div>
+  </section>
 
+  <div class="footer">LOCKEDDOORS · TÜR 20 · DIE NACHTSCHICHT</div>
 </main>
 
-<button class="sound-control" id="soundButton" onclick="toggleSound()">
-  🔊 SOUND AN
-</button>
-
-<div class="confetti-layer" id="confettiLayer"></div>
-
-<footer>
-  LOCKEDDOORS · TÜR 21 · WILD WEST PARTY
-</footer>
-
-
 <script>
-
-/* GRUNDLAGEN */
-
-const KEY="LOCKEDDOORS_DOOR21_PROGRESS_V3";
-
-const tasks={
-  bar:false,
-  sheriff:false,
-  dance:false,
-  dj:false,
-  safe:false
-};
-
-let guestOrder=[];
-let danceOrder=[];
-let songOrder=[];
-let safeOrder=[];
-let finaleStarted=false;
-let soundEnabled=true;
+/* -------------------------------------------------------
+   SPIELSTEUERUNG
+------------------------------------------------------- */
+const stages=["intro","stage1","stage2","stage3","stage4","finale","complete"];
+const labels=[
+  "EINSTIEG · MARKT 24",
+  "KAPITEL 1 · STROMAUSFALL",
+  "KAPITEL 2 · ÜBERWACHUNG",
+  "KAPITEL 3 · KÜHLRAUM",
+  "KAPITEL 4 · WARENAUFZUG",
+  "KAPITEL 5 · DAS BÜRO",
+  "ABSCHLUSS · NACHTBETRIEB BEENDET"
+];
+let currentStage=0;
+let breakerState={cooling:false,storage:false,emergency:false,checkout:false};
+let chosenCamera=0;
+let inspectedCells=new Set();
+let liftSequence=[];
 let audioContext=null;
+let masterGain=null;
+let musicTimer=null;
+let musicActive=false;
+let musicStep=0;
 
-const correctGuests=["NORA","ELI","ROSA","WALT","TOM"];
-const correctDance=["cactus","moon","star","flame"];
-const correctSongs=["guitar","train","fire","storm","sunset"];
-const correctSafe=["hat","star","cactus","boot","skull"];
-
-const guestNames={
-  NORA:"Nora",
-  ELI:"Eli",
-  ROSA:"Rosa",
-  WALT:"Walt",
-  TOM:"Tom"
-};
-
-const songNames={
-  guitar:"🎸 Gitarrenabend",
-  train:"🚂 Zugfahrt",
-  fire:"🔥 Lagerfeuer",
-  storm:"🌪️ Staubsturm",
-  sunset:"🌅 Sonnenuntergang"
-};
-
-const danceNames={
-  cactus:"🌵 Kaktus",
-  moon:"🌙 Mond",
-  star:"⭐ Stern",
-  flame:"🔥 Flamme"
-};
-
-const safeNames={
-  hat:"🤠 Hut",
-  star:"⭐ Stern",
-  cactus:"🌵 Kaktus",
-  boot:"👢 Stiefel",
-  skull:"☠️ Totenkopf"
-};
-
-
-/* SOUND */
-
-function playTone(freq=500,duration=.12,type="sine",volume=.06){
-  if(!soundEnabled)return;
-
-  try{
-    audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
-
-    if(audioContext.state==="suspended"){
-      audioContext.resume();
-    }
-
-    const osc=audioContext.createOscillator();
-    const gain=audioContext.createGain();
-
-    osc.type=type;
-    osc.frequency.value=freq;
-
-    gain.gain.setValueAtTime(volume,audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(
-      .001,
-      audioContext.currentTime+duration
-    );
-
-    osc.connect(gain);
-    gain.connect(audioContext.destination);
-
-    osc.start();
-    osc.stop(audioContext.currentTime+duration);
-  }catch(e){}
+function showStage(id){
+  stages.forEach(s=>document.getElementById(s).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  currentStage=stages.indexOf(id);
+  document.getElementById("stageLabel").textContent=labels[currentStage];
+  document.getElementById("progress").style.width=(currentStage/(stages.length-1)*100)+"%";
+  window.scrollTo({top:0,behavior:"smooth"});
+  playTone(420,.08,"sine",.035);
 }
 
-function clickSound(){
-  playTone(420,.08,"square",.025);
+function startGame(){
+  showStage("stage1");
+  if(!musicActive)startAudio();
 }
 
-function successSound(){
-  playTone(520,.15,"sine");
-  setTimeout(()=>playTone(660,.2,"sine"),130);
-  setTimeout(()=>playTone(880,.3,"sine"),270);
+/* -------------------------------------------------------
+   AUDIO: ATMOSPHÄRISCHE HINTERGRUNDMUSIK + EFFEKTE
+------------------------------------------------------- */
+function startAudio(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!audioContext){
+    audioContext=new AudioCtx();
+    masterGain=audioContext.createGain();
+    masterGain.gain.value=.18;
+    masterGain.connect(audioContext.destination);
+  }
+  audioContext.resume();
+  musicActive=true;
+  document.getElementById("soundStatus").textContent="TON AKTIV";
+  document.getElementById("soundButton").textContent="TON AUS";
+  startAmbient();
+  playTone(520,.12,"sine",.05);
 }
 
-function errorSound(){
-  playTone(180,.25,"sawtooth",.04);
+function startAmbient(){
+  if(!audioContext||musicTimer)return;
+  const notes=[55,65.4,73.4,82.4,73.4,65.4,49,65.4];
+  musicTimer=setInterval(()=>{
+    if(!musicActive)return;
+    const base=notes[musicStep%notes.length];
+    musicStep++;
+    playTone(base,3.8,"sine",.018);
+    if(musicStep%4===0)playTone(base*2,2.4,"triangle",.008);
+  },2600);
+}
+
+function stopAmbient(){
+  if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
 }
 
 function toggleSound(){
-  soundEnabled=!soundEnabled;
-
-  document.getElementById("soundButton").textContent=
-    soundEnabled?"🔊 SOUND AN":"🔇 SOUND AUS";
-
-  if(soundEnabled)clickSound();
-}
-
-
-/* SPIELSTART */
-
-function enterRoom(){
-  document.getElementById("intro").classList.add("hidden");
-  document.getElementById("game").classList.remove("hidden");
-
-  document.getElementById("room").scrollIntoView({
-    behavior:"smooth"
-  });
-
-  updateProgress();
-  clickSound();
-}
-
-
-/* SPEICHERN */
-
-function save(){
-  try{
-    localStorage.setItem(KEY,JSON.stringify(tasks));
-  }catch(e){}
-}
-
-function load(){
-  try{
-    const old=JSON.parse(localStorage.getItem(KEY)||"{}");
-
-    Object.keys(tasks).forEach(key=>{
-      tasks[key]=old[key]===true;
-    });
-  }catch(e){}
-}
-
-
-/* FORTSCHRITT */
-
-function updateProgress(){
-  const count=Object.values(tasks).filter(Boolean).length;
-
-  document.getElementById("progressText").textContent=
-    count+" / 5 Geheimnisse gelöst";
-
-  document.getElementById("progressFill").style.width=
-    (count/5*100)+"%";
-
-  Object.keys(tasks).forEach(key=>{
-    const button=document.getElementById(
-      key==="sheriff"?"sheriffSpot":
-      key==="dance"?"danceSpot":
-      key==="dj"?"djSpot":
-      key==="safe"?"safeSpot":"barSpot"
-    );
-
-    const indicator=document.getElementById("ind-"+key);
-
-    button.classList.toggle("done",tasks[key]);
-
-    button.textContent=tasks[key]?"✓":({
-      bar:"♜",
-      sheriff:"✦",
-      dance:"☼",
-      dj:"♫",
-      safe:"⚿"
-    })[key];
-
-    indicator.classList.toggle("done",tasks[key]);
-    indicator.textContent=key.toUpperCase()+(tasks[key]?" ✓":"");
-  });
-
-  document.getElementById("roomStatus").textContent=
-    count===5?"ALLE SYSTEME BEREIT":count+"/5 SYSTEME AKTIV";
-
-  const list=[
-    ["BAR","bar"],
-    ["SHERIFF","sheriff"],
-    ["LICHT","dance"],
-    ["DJ","dj"],
-    ["TRESOR","safe"]
-  ];
-
-  document.getElementById("finalChecklist").innerHTML=
-    list.map(([name,key])=>
-      `<div class="station-indicator ${tasks[key]?"done":""}">
-      ${name}<br>${tasks[key]?"ERLEDIGT ✓":"OFFEN"}
-      </div>`
-    ).join("");
-
-  if(count===5){
-    document.getElementById("finalPanel").classList.remove("hidden");
-  }
-}
-
-
-/* NAVIGATION */
-
-function openPuzzle(name){
-  closePuzzles();
-
-  if(tasks[name]){
-    document.getElementById("roomStatus").textContent=
-      "DIESE STATION IST BEREITS ERLEDIGT";
-    return;
-  }
-
-  document.getElementById("puzzle-"+name).classList.remove("hidden");
-
-  document.getElementById("puzzle-"+name).scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-
-  clickSound();
-}
-
-function closePuzzles(){
-  ["bar","sheriff","dance","dj","safe"].forEach(name=>{
-    document.getElementById("puzzle-"+name).classList.add("hidden");
-  });
-
-  document.getElementById("finalPanel").classList.add("hidden");
-
-  document.getElementById("room").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
-}
-
-
-/* FEEDBACK */
-
-function feedback(id,message,good){
-  const el=document.getElementById(id);
-
-  el.textContent=message;
-  el.className="feedback "+(good?"good":"bad");
-
-  if(good)successSound();
-  else errorSound();
-}
-
-function finish(name,message){
-  if(tasks[name])return;
-
-  tasks[name]=true;
-  save();
-  updateProgress();
-
-  const labels={
-    bar:"DIE KASSE IST ABGESCHLOSSEN",
-    sheriff:"DER SHERIFF HAT DEN BERICHT BESTÄTIGT",
-    dance:"DIE LICHTSTEUERUNG IST AKTIV",
-    dj:"DIE PLAYLIST IST WIEDERHERGESTELLT",
-    safe:"DER TRESOR IST GEÖFFNET"
-  };
-
-  document.getElementById("roomStatus").textContent=labels[name];
-
-  feedback("feedback-"+name,message,true);
-}
-
-
-/* HINWEISE */
-
-const hints={
-  bar:[
-    "Berechne zunächst jede einzelne Getränkesorte und multipliziere Menge und Stückpreis.",
-    "Die vier Positionen ergeben zusammen 21,00 €. Davon musst du die bereits bezahlten 8,50 € abziehen."
-  ],
-
-  sheriff:[
-    "Beginne mit Nora und Eli. Sie bilden ein festes Zweierpaar.",
-    "Rosa steht direkt vor Walt. Tom kommt nach Walt. Eli darf nicht ganz vorne stehen."
-  ],
-
-  dance:[
-    "Der Mond und der Stern bilden ein festes Nachbarpaar.",
-    "Der Kaktus muss vor dem Mond stehen. Die Flamme kommt hinter den Stern."
-  ],
-
-  dj:[
-    "Zugfahrt und Lagerfeuer dürfen nicht voneinander getrennt werden.",
-    "Der Gitarrenabend kommt vor die Zugfahrt. Der Staubsturm folgt auf das Lagerfeuer. Der Sonnenuntergang steht am Ende."
-  ],
-
-  safe:[
-    "Hut, Stern und Kaktus bilden eine feste Dreierfolge.",
-    "Der Hut beginnt, der Stern folgt unmittelbar, danach kommt der Kaktus. Stiefel und Totenkopf bleiben für die letzten Plätze."
-  ]
-};
-
-function hint(name,level){
-  const el=document.getElementById("hint-"+name+"-"+level);
-
-  el.textContent=hints[name][level-1];
-  el.classList.add("visible");
-
-  clickSound();
-}
-
-
-/* BAR */
-
-function checkBar(){
-  const value=document.getElementById("barAnswer").value
-    .trim()
-    .replace(/\s/g,"")
-    .replace("€","")
-    .replace(",", ".");
-
-  const number=Number(value);
-
-  if(Number.isFinite(number)&&Math.abs(number-12.5)<.001){
-    finish(
-      "bar",
-      "Richtig! Die Bestellung beträgt 21,00 €. Nach Abzug der bereits bezahlten 8,50 € bleiben 12,50 € offen. Die Kasse schließt sich."
-    );
+  if(!audioContext){startAudio();return;}
+  if(!musicActive){
+    audioContext.resume();
+    musicActive=true;
+    masterGain.gain.setTargetAtTime(.18,audioContext.currentTime,.15);
+    document.getElementById("soundStatus").textContent="TON AKTIV";
+    document.getElementById("soundButton").textContent="TON AUS";
+    startAmbient();
   }else{
-    feedback(
-      "feedback-bar",
-      "Die Rechnung stimmt noch nicht. Kontrolliere jede einzelne Position.",
-      false
-    );
+    musicActive=false;
+    masterGain.gain.setTargetAtTime(0,audioContext.currentTime,.15);
+    document.getElementById("soundStatus").textContent="TON AUS";
+    document.getElementById("soundButton").textContent="TON AKTIVIEREN";
+    stopAmbient();
   }
 }
 
-
-/* SHERIFF */
-
-function shuffle(array){
-  const copy=[...array];
-
-  for(let i=copy.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [copy[i],copy[j]]=[copy[j],copy[i]];
-  }
-
-  return copy;
+function playTone(freq,duration=.12,type="sine",volume=.04){
+  if(!audioContext||!musicActive)return;
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=type;
+  osc.frequency.value=freq;
+  gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(volume,audioContext.currentTime+.02);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration);
+  osc.connect(gain);gain.connect(masterGain);
+  osc.start();osc.stop(audioContext.currentTime+duration+.03);
 }
 
-function renderGuests(){
-  const container=document.getElementById("guestChoices");
-
-  container.innerHTML="";
-
-  shuffle(Object.keys(guestNames)).forEach(name=>{
-    const button=document.createElement("button");
-
-    button.className="option";
-    button.textContent=guestNames[name];
-
-    button.onclick=()=>chooseGuest(name,button);
-
-    container.appendChild(button);
-  });
+function successSound(){
+  playTone(523,.12,"sine",.055);
+  setTimeout(()=>playTone(659,.14,"sine",.05),120);
+  setTimeout(()=>playTone(784,.22,"sine",.05),250);
 }
+function errorSound(){
+  playTone(150,.22,"sawtooth",.035);
+  setTimeout(()=>playTone(110,.25,"sawtooth",.025),130);
+}
+function clickSound(){playTone(260,.045,"square",.018);}
 
-function chooseGuest(name,button){
-  if(guestOrder.includes(name)||guestOrder.length>=5)return;
-
-  guestOrder.push(name);
-  button.classList.add("used");
-
-  document.getElementById("guestSequence").textContent=
-    "DEINE REKONSTRUKTION: "+
-    guestOrder.map(n=>guestNames[n]).join(" → ");
-
+/* -------------------------------------------------------
+   KAPITEL 1: STROMVERTEILUNG
+------------------------------------------------------- */
+function toggleBreaker(el){
+  const id=el.dataset.id;
+  breakerState[id]=!breakerState[id];
+  el.classList.toggle("on",breakerState[id]);
+  clickSound();
+  document.getElementById("breakerFeedback").textContent="";
+}
+function resetBreakers(){
+  breakerState={cooling:false,storage:false,emergency:false,checkout:false};
+  document.querySelectorAll(".toggle").forEach(el=>el.classList.remove("on"));
+  document.getElementById("powerLamp").classList.remove("on");
+  document.getElementById("powerText").textContent="HAUPTSTROM NICHT FREIGEGEBEN";
+  document.getElementById("breakerFeedback").textContent="";
   clickSound();
 }
-
-function checkGuests(){
-  if(guestOrder.length!==5){
-    feedback(
-      "feedback-sheriff",
-      "Der Bericht ist unvollständig. Es fehlen noch Personen.",
-      false
-    );
-    return;
+function checkBreakers(){
+  const f=document.getElementById("breakerFeedback");
+  const correct=breakerState.cooling&&breakerState.storage&&breakerState.emergency&&!breakerState.checkout;
+  const count=Object.values(breakerState).filter(Boolean).length;
+  if(count!==3){
+    f.textContent="Das System erwartet genau drei aktive Schaltkreise.";
+    f.className="feedback bad";errorSound();return;
   }
-
-  if(guestOrder.join(",")===correctGuests.join(",")){
-    finish(
-      "sheriff",
-      "Der Sheriff überprüft deine Rekonstruktion. Alle fünf Personen stehen in der richtigen Reihenfolge. Er stempelt den Bericht ab."
-    );
-  }else{
-    feedback(
-      "feedback-sheriff",
-      "Der Bericht ist widersprüchlich. Mindestens eine Person steht an der falschen Position.",
-      false
-    );
+  if(!correct){
+    f.textContent="Die Stromverteilung ist nicht korrekt. Prüfe die Wartungsnotiz und die Funktion der einzelnen Bereiche.";
+    f.className="feedback bad";errorSound();return;
   }
-}
-
-function resetGuests(){
-  guestOrder=[];
-  renderGuests();
-
-  document.getElementById("guestSequence").textContent=
-    "DEINE REKONSTRUKTION: –";
-
-  document.getElementById("feedback-sheriff").className="feedback";
-}
-
-
-/* TANZFLÄCHE */
-
-function pressDance(symbol,button){
-  if(danceOrder.includes(symbol)||danceOrder.length>=4)return;
-
-  danceOrder.push(symbol);
-  button.classList.add("used");
-
-  document.getElementById("danceSequence").textContent=
-    "LICHTSTEUERUNG: "+
-    danceOrder.map(s=>danceNames[s]).join(" → ");
-
-  clickSound();
-
-  if(danceOrder.length===4){
-    setTimeout(()=>{
-      if(danceOrder.join(",")===correctDance.join(",")){
-        finish(
-          "dance",
-          "Die vier Lichtfelder aktivieren sich nacheinander. Die Tanzfläche leuchtet wieder."
-        );
-      }else{
-        feedback(
-          "feedback-dance",
-          "Falsche Reihenfolge. Die Steuerung hat den Versuch abgelehnt. Lies die Notiz erneut.",
-          false
-        );
-      }
-    },250);
-  }
-}
-
-function resetDance(){
-  danceOrder=[];
-
-  document.querySelectorAll("#danceChoices button").forEach(button=>{
-    button.classList.remove("used");
-  });
-
-  document.getElementById("danceSequence").textContent=
-    "LICHTSTEUERUNG: –";
-
-  document.getElementById("feedback-dance").className="feedback";
-}
-
-
-/* DJ */
-
-function chooseSong(song,button){
-  if(songOrder.includes(song)||songOrder.length>=5)return;
-
-  songOrder.push(song);
-  button.classList.add("used");
-
-  document.getElementById("songSequence").textContent=
-    "PLAYLIST: "+songOrder.map(s=>songNames[s]).join(" → ");
-
-  clickSound();
-}
-
-function checkSongs(){
-  if(songOrder.length!==5){
-    feedback(
-      "feedback-dj",
-      "Die Playlist ist noch nicht vollständig.",
-      false
-    );
-    return;
-  }
-
-  if(songOrder.join(",")===correctSongs.join(",")){
-    finish(
-      "dj",
-      "Die Platten werden korrekt eingelesen. Die Anlage springt an. Der DJ hat seine Playlist zurück."
-    );
-  }else{
-    feedback(
-      "feedback-dj",
-      "Die Reihenfolge stimmt nicht. Besonders die direkt aufeinanderfolgenden Titel müssen beachtet werden.",
-      false
-    );
-  }
-}
-
-function resetSongs(){
-  songOrder=[];
-
-  document.querySelectorAll("#songChoices button").forEach(button=>{
-    button.classList.remove("used");
-  });
-
-  document.getElementById("songSequence").textContent="PLAYLIST: –";
-
-  document.getElementById("feedback-dj").className="feedback";
-}
-
-
-/* TRESOR */
-
-function chooseSafe(symbol,button){
-  if(safeOrder.includes(symbol)||safeOrder.length>=5)return;
-
-  safeOrder.push(symbol);
-  button.classList.add("used");
-
-  document.getElementById("safeSequence").textContent=
-    "TRESORCODE: "+safeOrder.map(s=>safeNames[s]).join(" → ");
-
-  clickSound();
-}
-
-function checkSafe(){
-  if(safeOrder.length!==5){
-    feedback(
-      "feedback-safe",
-      "Der Code ist noch unvollständig. Fünf Symbole werden benötigt.",
-      false
-    );
-    return;
-  }
-
-  if(safeOrder.join(",")===correctSafe.join(",")){
-    finish(
-      "safe",
-      "Ein tiefes mechanisches Klicken ertönt. Die Riegel ziehen sich zurück. Der Tresor öffnet sich und gibt den Schlüssel für die Saloon-Tür frei."
-    );
-
-    document.getElementById("safeSequence").textContent=
-      "🔓 TRESOR ERFOLGREICH GEÖFFNET";
-  }else{
-    feedback(
-      "feedback-safe",
-      "Der Tresor bleibt verschlossen. Die Kombination ist falsch. Überprüfe insbesondere die Positionen, die unmittelbar aufeinanderfolgen müssen.",
-      false
-    );
-  }
-}
-
-function resetSafe(){
-  safeOrder=[];
-
-  document.querySelectorAll("#safeChoices button").forEach(button=>{
-    button.classList.remove("used");
-  });
-
-  document.getElementById("safeSequence").textContent="TRESORCODE: –";
-
-  document.getElementById("feedback-safe").className="feedback";
-}
-
-
-/* FINALE */
-
-function startParty(){
-  if(!Object.values(tasks).every(Boolean)){
-    feedback(
-      "feedback-final",
-      "Noch nicht alle fünf Geheimnisse wurden gelöst.",
-      false
-    );
-    return;
-  }
-
-  if(finaleStarted)return;
-
-  finaleStarted=true;
-
-  document.getElementById("finalPanel").classList.add("hidden");
-  document.getElementById("finale").classList.remove("hidden");
-
-  document.getElementById("room").classList.add("party-active");
-
-  document.getElementById("roomStatus").textContent="THE SALOON IS OPEN";
-
-  confetti();
+  f.textContent="Stromversorgung stabil. Das Überwachungssystem fährt hoch.";
+  f.className="feedback good";
+  document.getElementById("powerLamp").classList.add("on");
+  document.getElementById("powerText").textContent="HAUPTSTROM FREIGEGEBEN";
   successSound();
-
-  document.getElementById("finale").scrollIntoView({
-    behavior:"smooth"
-  });
-
-  const song=document.getElementById("countrySong");
-  song.load();
+  setTimeout(()=>showStage("stage2"),1500);
 }
 
-
-/* KONFETTI */
-
-function confetti(){
-  const layer=document.getElementById("confettiLayer");
-
-  const colors=[
-    "#e7bd69",
-    "#bf1532",
-    "#f5e4bd",
-    "#6fb5c8",
-    "#77bd7a"
-  ];
-
-  for(let i=0;i<100;i++){
-    const piece=document.createElement("i");
-
-    piece.className="confetti";
-    piece.style.left=Math.random()*100+"%";
-
-    piece.style.background=
-      colors[Math.floor(Math.random()*colors.length)];
-
-    piece.style.animationDelay=Math.random()*1.5+"s";
-    piece.style.animationDuration=(2.5+Math.random()*2)+"s";
-
-    layer.appendChild(piece);
-
-    setTimeout(()=>piece.remove(),5000);
+/* -------------------------------------------------------
+   KAPITEL 2: KAMERA
+------------------------------------------------------- */
+function selectCamera(number,el){
+  chosenCamera=number;
+  document.querySelectorAll(".camera").forEach(c=>c.classList.remove("selected"));
+  el.classList.add("selected");
+  document.getElementById("cameraFeedback").textContent="CAM "+String(number).padStart(2,"0")+" ausgewählt. Aufnahme bereit.";
+  document.getElementById("cameraFeedback").className="feedback";
+  clickSound();
+}
+function checkCamera(){
+  const f=document.getElementById("cameraFeedback");
+  if(!chosenCamera){
+    f.textContent="Wähle zuerst eine Kameraaufnahme aus.";
+    f.className="feedback bad";errorSound();return;
+  }
+  if(chosenCamera===3){
+    f.textContent="Aufnahme geöffnet. Im Bild ist der Zugang zum Lager zu erkennen. Ein Schlüsselbund liegt neben der Tür.";
+    f.className="feedback good";successSound();
+    setTimeout(()=>showStage("stage3"),1700);
+  }else{
+    f.textContent="Diese Aufnahme passt nicht zum Bericht. Untersuche die Bereiche genauer.";
+    f.className="feedback bad";errorSound();
   }
 }
 
-
-/* WEITER ZU TÜR 22 */
-
-function nextDoor(){
-  window.location.href="door22.html";
+/* -------------------------------------------------------
+   KAPITEL 3: KÜHLRAUM / SCHEIBE
+------------------------------------------------------- */
+const thermalLetters={
+  1:"M",6:"A",11:"R",14:"K"
+};
+function buildThermal(){
+  const grid=document.getElementById("thermalGrid");
+  grid.innerHTML="";
+  for(let i=0;i<16;i++){
+    const cell=document.createElement("button");
+    cell.type="button";
+    cell.className="thermal-cell";
+    cell.textContent="❄";
+    cell.onclick=()=>revealCell(i,cell);
+    grid.appendChild(cell);
+  }
+}
+function revealCell(i,cell){
+  if(inspectedCells.has(i))return;
+  inspectedCells.add(i);
+  cell.classList.add("revealed");
+  if(thermalLetters[i]){
+    cell.textContent="★";
+    cell.classList.add("marked");
+  }else{
+    cell.textContent="·";
+  }
+  document.getElementById("thermalStatus").textContent=
+    inspectedCells.size+" / 16 BEREICHE UNTERSUCHT";
+  clickSound();
+}
+function checkThermal(){
+  const answer=document.getElementById("thermalAnswer").value.trim().toUpperCase();
+  const f=document.getElementById("thermalFeedback");
+  if(inspectedCells.size<16){
+    f.textContent="Die Scheibe ist noch nicht vollständig untersucht. Es könnten noch Markierungen verborgen sein.";
+    f.className="feedback bad";errorSound();return;
+  }
+  if(answer==="MARK"){
+    f.textContent="Die Nachricht stimmt. Das Kühlsystem entriegelt die Tür.";
+    f.className="feedback good";successSound();
+    setTimeout(()=>showStage("stage4"),1500);
+  }else{
+    f.textContent="Die Zeichenfolge stimmt nicht. Prüfe die markierten Felder und ihre Leserichtung.";
+    f.className="feedback bad";errorSound();
+  }
 }
 
+/* -------------------------------------------------------
+   KAPITEL 4: WARENAUFZUG
+------------------------------------------------------- */
+const floorNames={K:"KELLER",E:"ERDGESCHOSS",O:"OBERE ETAGE"};
+function pressFloor(floor){
+  if(liftSequence.length>=3)return;
+  liftSequence.push(floor);
+  document.getElementById("liftDisplay").textContent=liftSequence.map(x=>x==="K"?"B":x==="E"?"0":"1").join("  ");
+  document.getElementById("liftStatus").textContent=
+    liftSequence.map(x=>floorNames[x]).join("  →  ");
+  clickSound();
+}
+function resetLift(){
+  liftSequence=[];
+  document.getElementById("liftDisplay").textContent="--";
+  document.getElementById("liftStatus").textContent="WÄHLE DIE HALTE IN DER RICHTIGEN REIHENFOLGE";
+  document.getElementById("liftFeedback").textContent="";
+  clickSound();
+}
+function checkLift(){
+  const f=document.getElementById("liftFeedback");
+  if(liftSequence.length!==3){
+    f.textContent="Der Aufzug benötigt drei Halte. Die Steuerung wartet auf die vollständige Eingabe.";
+    f.className="feedback bad";errorSound();return;
+  }
+  if(liftSequence.join("")==="KEO"){
+    f.textContent="Steuerung akzeptiert. Der Aufzug setzt sich in Bewegung.";
+    f.className="feedback good";
+    document.getElementById("liftDisplay").textContent="OK";
+    successSound();
+    setTimeout(()=>showStage("finale"),1700);
+  }else{
+    f.textContent="Falsche Haltefolge. Der Aufzug bleibt gesperrt.";
+    f.className="feedback bad";errorSound();
+  }
+}
 
-/* INITIALISIERUNG */
+/* -------------------------------------------------------
+   FINALE
+------------------------------------------------------- */
+function checkFinalCode(){
+  const code=["code1","code2","code3","code4"]
+    .map(id=>document.getElementById(id).value.trim()).join("");
+  const f=document.getElementById("finalFeedback");
+  if(!/^\d{4}$/.test(code)){
+    f.textContent="Das Bedienfeld benötigt vier Ziffern.";
+    f.className="feedback bad";errorSound();return;
+  }
+  if(code==="3719"){
+    f.textContent="Zugriff erteilt. Das Archiv wird geöffnet.";
+    f.className="feedback good";successSound();
+    setTimeout(()=>showStage("complete"),1800);
+  }else{
+    f.textContent="Zugriff verweigert. Die Freigabenummer ist nicht korrekt.";
+    f.className="feedback bad";errorSound();
+  }
+}
 
-load();
-renderGuests();
-updateProgress();
+/* Eingabe-Komfort für den finalen Code */
+document.querySelectorAll(".final-code input").forEach((input,index,all)=>{
+  input.addEventListener("input",()=>{
+    input.value=input.value.replace(/\D/g,"").slice(0,1);
+    if(input.value&&all[index+1])all[index+1].focus();
+    clickSound();
+  });
+  input.addEventListener("keydown",event=>{
+    if(event.key==="Backspace"&&!input.value&&all[index-1])all[index-1].focus();
+  });
+});
 
+buildThermal();
 </script>
-
 </body>
 </html>
