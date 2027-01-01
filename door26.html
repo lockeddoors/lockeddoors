@@ -7,18 +7,20 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101316;color:#e8e4dc;font-family:Georgia,serif}
-header{height:92px;background:#fff;color:#222;display:flex;align-items:center;justify-content:space-between;padding:10px 22px}
-.logo{height:65px;max-width:180px;object-fit:contain}
+header{min-height:92px;background:#fff;color:#222;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{height:62px;width:62px;object-fit:contain}
+.brandname{font:bold 25px Arial,sans-serif;letter-spacing:1px;color:#242424}
 .headright{display:flex;align-items:center;gap:18px}
 .qr{width:55px;height:55px}
-.number{font-size:48px;color:#bf1532;font-weight:bold;animation:number 2s infinite}
-@keyframes number{50%{transform:translateY(-5px);text-shadow:0 0 15px #bf1532}}
+.number{font:bold 49px Arial,sans-serif;color:#d5a52b;text-shadow:0 2px 0 #89620e;animation:number 2s infinite}
+@keyframes number{50%{transform:translateY(-4px);text-shadow:0 0 17px #e7c55b}}
 .strip{height:8px;background:#bf1532}
 main{max-width:1050px;margin:35px auto;padding:20px}
 h1{font-size:36px;color:#e6c27a}
 .sub{color:#aaa}
-.station{background:linear-gradient(130deg,#252c30,#111719);border:1px solid #596168;border-radius:12px;padding:24px;position:relative;overflow:hidden}
-.clock{font-size:48px;text-align:center;color:#e6c27a;letter-spacing:7px;margin:20px}
+.station{background:linear-gradient(130deg,#252c30,#111719);border:1px solid #596168;border-radius:12px;padding:24px;overflow:hidden}
+.clock{font-size:48px;text-align:center;color:#e6c27a;letter-spacing:7px;margin:20px;cursor:pointer}
 .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
 .platform{background:#1b2226;border:1px solid #58636a;padding:20px;border-radius:8px;cursor:pointer;transition:.3s}
 .platform:hover{background:#303c42;transform:translateY(-5px)}
@@ -26,21 +28,23 @@ h1{font-size:36px;color:#e6c27a}
 .panel{background:#171d20;border-left:4px solid #bf1532;padding:18px;margin:18px 0;display:none;animation:appear .5s}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .paper{background:#e5ddc8;color:#29251f;padding:18px;transform:rotate(-1deg);box-shadow:0 5px 15px #0008}
-.paper small{display:block;margin-top:12px}
+.secret{color:#171d20;transition:color .7s;cursor:help}
+.secret:hover{color:#bf1532}
 button,input{font:inherit;padding:12px;border-radius:5px;border:1px solid #777}
 button{background:#bf1532;color:white;cursor:pointer}
 button:hover{background:#941027}
-input{background:#0e1214;color:white;width:170px}
-.secret{color:#101316;user-select:text;transition:color 1s}
-.secret:hover{color:#bf1532}
+input{background:#0e1214;color:white;width:190px}
 .result{margin-top:20px;font-size:19px;color:#e6c27a}
 #next{display:none;margin-top:20px}
-@media(max-width:650px){.platforms{grid-template-columns:1fr}.clock{font-size:32px}}
+@media(max-width:650px){.platforms{grid-template-columns:1fr}.clock{font-size:32px}.brandname{font-size:19px}}
 </style>
 </head>
 <body>
 <header>
-<img class="logo" src="images.png" alt="LOCKEDDOORS">
+<div class="brand">
+<img class="logo" src="images.png" alt="LOCKEDDOORS Logo">
+<div class="brandname">LOCKEDDOORS</div>
+</div>
 <div class="headright">
 <img class="qr" id="qr" alt="QR-Code Tipps">
 <div class="number">26</div>
@@ -53,8 +57,9 @@ input{background:#0e1214;color:white;width:170px}
 
 <div class="station">
 <p>Du stehst in einer verlassenen Bahnhofshalle. Die Anzeigetafel flackert. Irgendwo tickt eine Uhr.</p>
-<div class="clock" id="clock">23:59</div>
-<p style="text-align:center;color:#aaa">Wähle einen Bereich des Bahnhofs.</p>
+<div class="clock" id="clock" title="Uhr untersuchen">23:59</div>
+<p style="text-align:center;color:#aaa">Untersuche die drei Bereiche des Bahnhofs.</p>
+
 <div class="platforms">
 <div class="platform" onclick="show('a')"><b>Gleis 1</b>Ein alter Fahrkartenautomat.</div>
 <div class="platform" onclick="show('b')"><b>Gleis 2</b>Ein Fahrplan hinter Glas.</div>
@@ -65,57 +70,65 @@ input{background:#0e1214;color:white;width:170px}
 <h3>Der Fahrkartenautomat</h3>
 <p>Auf dem Display stehen vier Abfahrtszeiten:</p>
 <p>06:40 – 08:15 – 07:05 – 09:30</p>
-<p>Daneben klebt ein Zettel: „Nicht die früheste. Nicht die letzte. Suche die zweite Abfahrt.“</p>
-<p class="secret">Unter dem Zettel steht kaum lesbar: Die Minuten sind unwichtig.</p>
+<p>Daneben klebt ein Zettel: „Nicht die Reihenfolge auf dem Display zählt. Sortiere die Abfahrten nach der Uhrzeit.“</p>
+<p class="secret">Unter dem Zettel steht: „Die Buchstaben der Ziele sind wichtig.“</p>
 </div>
 
 <div class="panel" id="b">
 <h3>Der Fahrplan</h3>
 <div class="paper">
 <strong>SONDERFAHRTEN – NUR HEUTE</strong>
-<p>Nord – 08:15</p>
-<p>Süd – 06:40</p>
-<p>West – 09:30</p>
-<p>Ost – 07:05</p>
+<p>SÜD – 06:40</p>
+<p>NORD – 08:15</p>
+<p>WEST – 09:30</p>
+<p>OST – 07:05</p>
 <small>Die Anzeigetafel zeigt die Ziele nicht in Fahrtrichtung.</small>
 </div>
-<p>Ein kleines Symbol zeigt auf Gleis 2. Klicke auf die Uhr oben, um sie genauer zu untersuchen.</p>
+<p>Die Uhr über dir scheint stehen geblieben zu sein. Klicke sie an.</p>
 </div>
 
 <div class="panel" id="c">
 <h3>Die Gepäckbox</h3>
 <p>Auf dem Schloss steht: „Die richtige Reihenfolge ist die Reihenfolge der Abfahrten.“</p>
-<p>Die Box hat vier Felder. Ein kleiner Aufkleber zeigt vier Buchstaben: S – N – O – W.</p>
-<p class="secret">Auf der Rückseite: „Beginne mit der frühesten Fahrt.“</p>
+<p>Ein Aufkleber zeigt vier Buchstaben: S – N – O – W.</p>
+<p class="secret">Auf der Rückseite: „Beginne mit der frühesten Fahrt und ende mit der spätesten.“</p>
 </div>
 </div>
 
 <h2>Die Gepäckbox öffnen</h2>
-<p>Ordne die vier Ziele nach ihrer Abfahrtszeit – früheste zuerst. Nutze die Buchstaben vom Aufkleber.</p>
-<p>Gib die Buchstaben in der richtigen Reihenfolge ein:</p>
+<p>Ordne die vier Ziele nach ihrer Abfahrtszeit – früheste zuerst. Gib die Anfangsbuchstaben ein.</p>
 <input id="answer" maxlength="4" placeholder="4 Buchstaben">
 <button onclick="check()">Prüfen</button>
 <div class="result" id="result"></div>
 <button id="next" onclick="location.href='door27.html'">Weiter zu Tür 27 →</button>
 </main>
+
+<audio id="music" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop preload="auto"></audio>
 <script>
-let opened=new Set();
-function show(id){
-document.getElementById(id).style.display='block';
-opened.add(id);
+let musicStarted=false;
+function startMusic(){
+if(musicStarted)return;
+musicStarted=true;
+const music=document.getElementById('music');
+music.volume=.22;
+music.play().catch(()=>{musicStarted=false});
 }
+document.addEventListener('pointerdown',startMusic,{once:true});
+document.addEventListener('keydown',startMusic,{once:true});
+
+function show(id){document.getElementById(id).style.display='block'}
 document.getElementById('clock').onclick=()=>{
 document.getElementById('clock').textContent='00:00';
 document.getElementById('clock').style.color='#bf1532';
 show('b');
 };
 function check(){
-let v=document.getElementById('answer').value.trim().toUpperCase();
-if(v==='S N O W'.replaceAll(' ','') || v==='SNOW'){
-document.getElementById('result').textContent='Die Gepäckbox springt auf. Ein Licht geht im Tunnel an.';
+const v=document.getElementById('answer').value.trim().toUpperCase().replace(/\s/g,'');
+if(v==='SONW'){
+document.getElementById('result').textContent='Die Gepäckbox springt auf. Ein Licht geht tief im Tunnel an. Du hast den Weg gefunden.';
 document.getElementById('next').style.display='inline-block';
 }else{
-document.getElementById('result').textContent='Falsche Reihenfolge. Prüfe die Abfahrtszeiten noch einmal.';
+document.getElementById('result').textContent='Falsche Reihenfolge. Prüfe die vier Abfahrtszeiten noch einmal.';
 }
 }
 document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data='+encodeURIComponent(location.href.replace(/[^/]*$/,'')+'Tipps.html');
