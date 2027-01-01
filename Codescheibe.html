@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOCKEDDOORS – Codescheibe</title>
+
+<style>
+:root {
+  --red: #bf1532;
+  --gold: #d8ad4c;
+  --dark: #101113;
+  --panel: #191b1f;
+  --text: #f2f0eb;
+  --muted: #9a9ba0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 35%, #292521 0%, #111214 55%, #090a0b 100%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* KOPFZEILE */
+
+header {
+  height: 83px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  border-bottom: 5px solid var(--red);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #242424;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.header-label {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: right;
+}
+
+.header-number {
+  color: var(--gold);
+  font-size: 38px;
+  font-weight: 900;
+  text-shadow: 1px 2px 2px #777;
+}
+
+/* INHALT */
+
+main {
+  width: min(950px, 94%);
+  margin: 34px auto 60px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+h1 {
+  margin: 12px 0 8px;
+  font-size: clamp(30px, 6vw, 48px);
+  letter-spacing: 3px;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* HAUPTKARTE */
+
+.machine {
+  background: linear-gradient(145deg, #242426, #141517);
+  border: 1px solid #49433a;
+  border-radius: 17px;
+  padding: 28px 20px;
+  box-shadow:
+    0 20px 60px #0009,
+    inset 0 1px 0 #ffffff12;
+}
+
+.machine-heading {
+  text-align: center;
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 23px;
+}
+
+/* SCHEIBE */
+
+.wheel-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 25px;
+}
+
+.wheel {
+  width: min(330px, 78vw);
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #24211d 0 17%, transparent 17.5%),
+    radial-gradient(circle, #7d6134 0 18%, #27221b 19% 23%, transparent 24%),
+    repeating-conic-gradient(
+      from 0deg,
+      #b18a43 0deg 1deg,
+      #29251f 1deg 4deg,
+      #51412b 4deg 5deg,
+      #171717 5deg 8deg
+    );
+  border: 7px solid #8e6d36;
+  box-shadow:
+    0 0 0 5px #29231a,
+    0 0 0 8px #b18a43,
+    0 15px 35px #000b,
+    inset 0 0 25px #000;
+}
+
+.wheel::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 3px solid #c29a4d;
+  box-shadow: inset 0 0 12px #000;
+}
+
+.wheel::after {
+  content: "";
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  border: 3px solid #8e6d36;
+  box-shadow: 0 0 12px #000;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 1.2s cubic-bezier(.15,.75,.2,1);
+}
+
+.ring-one {
+  transform: rotate(0deg);
+}
+
+.ring-two {
+  transform: rotate(0deg);
+}
+
+.ring-three {
+  transform: rotate(0deg);
+}
+
+.wheel-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 46%;
+  transform-origin: 50% 0%;
+  background: linear-gradient(to bottom, #f3d48b, #5c4521);
+  opacity: .8;
+}
+
+.wheel-mark::after {
+  content: attr(data-number);
+  position: absolute;
+  top: -17px;
+  left: -12px;
+  width: 26px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: #f4d28a;
+  text-shadow: 0 2px 3px #000;
+}
+
+.wheel-center {
+  position: absolute;
+  z-index: 5;
+  width: 76px;
+  height: 76px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0bd72, #755323 55%, #251b0e);
+  border: 4px solid #d5aa57;
+  box-shadow: 0 0 20px #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #21180b;
+  font-weight: 900;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.pointer {
+  position: absolute;
+  z-index: 10;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-top: 24px solid #e8c36e;
+  filter: drop-shadow(0 3px 3px #000);
+}
+
+/* EINGABE */
+
+.input-section {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.input-label {
+  display: block;
+  color: #d4b36e;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.input-row {
+  display: flex;
+  gap: 9px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  background: #0e0f10;
+  border: 1px solid #655438;
+  border-radius: 8px;
+  padding: 15px;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  text-transform: uppercase;
+}
+
+input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px #d8ad4c20;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.generate {
+  background: linear-gradient(135deg, #e1bc6c, #99712e);
+  color: #21180b;
+  border-radius: 8px;
+  padding: 0 20px;
+  white-space: nowrap;
+}
+
+.generate:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.hint {
+  color: #888;
+  font-size: 11px;
+  margin-top: 9px;
+  line-height: 1.5;
+}
+
+/* ERGEBNIS */
+
+.result {
+  display: none;
+  max-width: 520px;
+  margin: 25px auto 0;
+  padding: 19px;
+  text-align: center;
+  border: 1px solid #806532;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #29251d, #171717);
+}
+
+.result.show {
+  display: block;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-label {
+  color: #c5a35d;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.result-place {
+  margin: 9px 0;
+  color: #eee;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.result-code {
+  font-size: clamp(38px, 10vw, 55px);
+  font-weight: 900;
+  color: #e7c474;
+  letter-spacing: 12px;
+  padding-left: 12px;
+  text-shadow: 0 3px 12px #d8ad4c44;
+  margin: 12px 0;
+}
+
+.copy {
+  background: #34302a;
+  border: 1px solid #806532;
+  color: #e7c474;
+  padding: 11px 20px;
+  border-radius: 6px;
+}
+
+.copy:hover {
+  background: #51432a;
+}
+
+/* INFO */
+
+.info {
+  max-width: 520px;
+  margin: 23px auto 0;
+  border-top: 1px solid #ffffff15;
+  padding-top: 18px;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.back {
+  background: var(--red);
+  color: white;
+  border-radius: 7px;
+  padding: 13px 25px;
+  font-size: 13px;
+}
+
+.back:hover {
+  background: #dc2442;
+  transform: translateY(-2px);
+}
+
+.footer-note {
+  margin-top: 18px;
+  color: #666;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 520px) {
+  header {
+    height: 70px;
+    padding: 8px 13px;
+  }
+
+  .logo {
+    font-size: 17px;
+    gap: 7px;
+  }
+
+  .logo img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .header-number {
+    font-size: 30px;
+  }
+
+  main {
+    margin-top: 25px;
+  }
+
+  .machine {
+    padding: 22px 13px;
+  }
+
+  .input-row {
+    flex-direction: column;
+  }
+
+  .generate {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="images.png" alt="LOCKEDDOORS Logo">
+    LOCKEDDOORS
+  </div>
+
+  <div class="header-right">
+    <div class="header-label">
+      ZENTRALES<br>CODESYSTEM
+    </div>
+    <div class="header-number">⌘</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <div class="eyebrow">GEHEIMES ENTSCHLÜSSELUNGSSYSTEM</div>
+    <h1>CODEScheibe</h1>
+    <p>
+      Ein Ort. Eine Kombination. Ein neuer Hinweis.<br>
+      Gib einen Ort oder ein Land ein und entschlüssele den dazugehörigen Code.
+    </p>
+  </section>
+
+  <section class="machine">
+
+    <div class="machine-heading">
+      MECHANISCHES ENTSCHLÜSSELUNGSMODUL
+    </div>
+
+    <div class="wheel-area">
+      <div class="wheel" id="wheel">
+
+        <div class="pointer"></div>
+
+        <div class="ring ring-one" id="ringOne"></div>
+        <div class="ring ring-two" id="ringTwo"></div>
+        <div class="ring ring-three" id="ringThree"></div>
+
+        <div class="wheel-center">LD</div>
+
+      </div>
+    </div>
+
+    <div class="input-section">
+
+      <label class="input-label" for="placeInput">
+        ORT ODER LAND EINGEBEN
+      </label>
+
+      <div class="input-row">
+        <input
+          id="placeInput"
+          type="text"
+          maxlength="60"
+          placeholder="z. B. BERLIN"
+          autocomplete="off"
+          spellcheck="false"
+        >
+
+        <button class="generate" id="generateButton" type="button">
+          ENTSCHLÜSSELN
+        </button>
+      </div>
+
+      <div class="hint">
+        Verwende den gesuchten Ortsnamen oder das gesuchte Land.
+        Groß- und Kleinschreibung spielt keine Rolle.
+      </div>
+
+    </div>
+
+    <div class="result" id="result">
+      <div class="result-label">ENTSCHLÜSSELTER CODE</div>
+      <div class="result-place" id="resultPlace"></div>
+      <div class="result-code" id="resultCode">0000</div>
+      <button class="copy" id="copyButton" type="button">
+        CODE KOPIEREN
+      </button>
+    </div>
+
+    <div class="info">
+      Das Codesystem verwendet eine feste Berechnungsregel.
+      Dadurch ergibt derselbe Ortsname immer dieselbe Kombination.
+      Die Codescheibe kann von verschiedenen LOCKEDDOORS-Türen
+      aus aufgerufen werden.
+    </div>
+
+  </section>
+
+  <div class="footer">
+    <button class="back" id="backButton" type="button">
+      ← ZURÜCK ZUR TÜR
+    </button>
+
+    <div class="footer-note">
+      LOCKEDDOORS · ZENTRALES CODESYSTEM
+    </div>
+  </div>
+
+</main>
+
+<script>
+/*
+  =========================================
+  LOCKEDDOORS – ZENTRALE CODESCHEIBE
+  =========================================
+
+  WICHTIG:
+  Diese Berechnungsfunktion muss später
+  in den Türen identisch verwendet werden,
+  wenn dort derselbe Ort geprüft wird.
+*/
+
+function normalizePlace(value) {
+  return value
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "");
+}
+
+function calculateCode(place) {
+  const normalized = normalizePlace(place);
+
+  if (!normalized) return null;
+
+  // Fester Hashwert aus dem Ortsnamen
+  let hash = 2166136261;
+
+  for (let i = 0; i < normalized.length; i++) {
+    hash ^= normalized.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+
+  // Auf einen vierstelligen Code abbilden
+  const unsignedHash = hash >>> 0;
+  const code = 1000 + (unsignedHash % 9000);
+
+  return String(code);
+}
+
+/* SCHEIBENMARKIERUNGEN */
+
+function createMarks(elementId, count, offset) {
+  const element = document.getElementById(elementId);
+
+  for (let i = 0; i < count; i++) {
+    const mark = document.createElement("div");
+    mark.className = "wheel-mark";
+    mark.style.transform = `rotate(${i * (360 / count)}deg)`;
+
+    if (i % 3 === 0) {
+      mark.dataset.number = String((i + offset) % 10);
+    }
+
+    element.appendChild(mark);
+  }
+}
+
+createMarks("ringOne", 12, 0);
+createMarks("ringTwo", 18, 3);
+createMarks("ringThree", 24, 6);
+
+/* ELEMENTE */
+
+const input = document.getElementById("placeInput");
+const result = document.getElementById("result");
+const resultCode = document.getElementById("resultCode");
+const resultPlace = document.getElementById("resultPlace");
+
+let currentCode = "";
+let rotation = 0;
+
+/* ENTSCHLÜSSELN */
+
+function generateCode() {
+  const place = input.value.trim();
+
+  if (!place) {
+    input.focus();
+    input.style.borderColor = "#bf1532";
+    return;
+  }
+
+  const code = calculateCode(place);
+
+  if (!code) return;
+
+  currentCode = code;
+
+  resultPlace.textContent = place.toUpperCase();
+  resultCode.textContent = code;
+
+  result.classList.remove("show");
+  void result.offsetWidth;
+  result.classList.add("show");
+
+  // Scheibe sichtbar drehen
+  const digits = code.split("").map(Number);
+
+  rotation += 360 + digits[0] * 36;
+  document.getElementById("ringOne").style.transform =
+    `rotate(${rotation}deg)`;
+
+  document.getElementById("ringTwo").style.transform =
+    `rotate(${-rotation * 0.7 - digits[1] * 25}deg)`;
+
+  document.getElementById("ringThree").style.transform =
+    `rotate(${rotation * 0.45 + digits[2] * 18}deg)`;
+
+  input.style.borderColor = "#655438";
+}
+
+document.getElementById("generateButton")
+  .addEventListener("click", generateCode);
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    generateCode();
+  }
+});
+
+/* CODE KOPIEREN */
+
+document.getElementById("copyButton")
+  .addEventListener("click", async function() {
+    if (!currentCode) return;
+
+    try {
+      await navigator.clipboard.writeText(currentCode);
+      this.textContent = "✓ KOPIERT";
+
+      setTimeout(() => {
+        this.textContent = "CODE KOPIEREN";
+      }, 1800);
+    } catch (error) {
+      const temporary = document.createElement("textarea");
+      temporary.value = currentCode;
+      document.body.appendChild(temporary);
+      temporary.select();
+      document.execCommand("copy");
+      temporary.remove();
+
+      this.textContent = "✓ KOPIERT";
+
+      setTimeout(() => {
+        this.textContent = "CODE KOPIEREN";
+      }, 1800);
+    }
+  });
+
+/* ZURÜCK ZUR URSPRÜNGLICHEN TÜR */
+
+function getReturnAddress() {
+  const params = new URLSearchParams(window.location.search);
+  const requested = params.get("zurueck");
+
+  if (!requested) return "index.html";
+
+  try {
+    const target = new URL(requested, window.location.href);
+
+    // Nur Rücksprünge innerhalb derselben Website erlauben
+    if (target.origin !== window.location.origin) {
+      return "index.html";
+    }
+
+    return target.href;
+  } catch (error) {
+    return "index.html";
+  }
+}
+
+document.getElementById("backButton")
+  .addEventListener("click", function() {
+    window.location.href = getReturnAddress();
+  });
+
+</script>
+
+</body>
+</html>
