@@ -1,94 +1,87 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LOCKEDDOORS – 22: Sanatorium</title>
+<title>LOCKEDDOORS – 22: Das Sanatorium</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#11100f;color:#d8d1c5;font-family:Georgia,serif}
-header{height:76px;background:#eee;color:#222;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-family:Arial}
-header img{width:45px;height:45px;object-fit:contain}.brand{display:flex;align-items:center;gap:12px;font-weight:bold;letter-spacing:2px}
-.num{font-size:48px;color:#a78c47;font-weight:900} .strip{height:8px;background:#bf1532}
-main{max-width:1000px;margin:auto;padding:24px 16px 60px}.eyebrow{font:11px Arial;letter-spacing:3px;color:#92877a}
-h1{font-size:clamp(34px,6vw,58px);margin:14px 0 4px;color:#e3d9c8;text-shadow:0 0 18px #9b292955}
-.sub{color:#9e968b;font:14px Arial}.room{margin-top:22px;border:1px solid #49423b;background:linear-gradient(135deg,#24211d,#111);padding:20px;position:relative;overflow:hidden}
-.room:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff08 4px);opacity:.5}
-.scene{height:220px;background:linear-gradient(#292724,#100f0e);display:flex;align-items:center;justify-content:space-around;position:relative;overflow:hidden}
-.bed{width:28%;height:90px;border:5px solid #777064;border-bottom-width:12px;position:relative;background:#b8b0a455}
-.bed:before{content:"";position:absolute;left:8px;top:-28px;width:55px;height:25px;background:#c4b9a2}
-.lamp{width:10px;height:90px;background:#555;position:relative}
-.lamp:before{content:"";position:absolute;top:-22px;left:-18px;width:46px;height:30px;background:#a89c70;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);box-shadow:0 0 40px #d4bd73}
-.door{width:65px;height:145px;border:5px solid #5b5145;background:#211c18;box-shadow:inset 0 0 25px #000;position:relative}
-.door:after{content:"";position:absolute;right:8px;top:70px;width:7px;height:7px;background:#bda56c;border-radius:50%}
-.flicker{animation:flicker 5s infinite}@keyframes flicker{0%,90%,94%,100%{opacity:1}91%,93%{opacity:.15}92%{opacity:.6}}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-button{background:#29251f;color:#e5ddce;border:1px solid #6c6252;padding:13px;border-radius:3px;cursor:pointer;font-weight:bold}
-button:hover{background:#494034}button:disabled{opacity:.35}
-.panel{margin-top:16px;background:#1a1815;border:1px solid #49423b;padding:18px}
-.panel h2{font-size:20px;margin:0 0 8px}.panel p{font:14px/1.6 Arial;color:#aaa196}
-input{accent-color:#b69c64;width:100%}.read{font:22px monospace;color:#d3bc7d}
-.msg{min-height:22px;font:13px Arial;color:#c58d7d;margin-top:12px}.ok{color:#9bd3a5}
-.progress{height:5px;background:#302b24;margin:18px 0}.bar{height:5px;width:0;background:#b69c64;transition:.4s}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:11px Arial;color:#8e867a}
-.finish{text-align:center;border:1px solid #9a814b;padding:28px;margin-top:20px;background:#211d17}
-.finish h2{font-size:32px;color:#d5bc7b}.hide{display:none!important}
-.overlay{position:fixed;inset:0;background:#050505f2;display:grid;place-items:center;z-index:5;padding:20px}
-.start{max-width:500px;background:#211e19;border:1px solid #76684d;padding:32px;text-align:center}
-.start h2{font-size:34px}.start p{font:14px/1.7 Arial;color:#aaa}
-audio{display:none}
-@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.scene{height:180px}.room{padding:12px}}
-</style></head>
+*{box-sizing:border-box}body{margin:0;background:#0d0d0d;color:#e8dfd3;font-family:Georgia,serif}
+header{height:76px;background:#fff;color:#222;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-family:Arial}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px}.brand img{width:44px;height:44px;object-fit:contain}
+.headright{display:flex;align-items:center;gap:20px}.qr{width:48px;height:48px;object-fit:contain}
+.num{font-size:48px;color:#a78c47;font-weight:900;animation:glow 2s infinite}.strip{height:8px;background:#bf1532}
+@keyframes glow{50%{text-shadow:0 0 15px #b18b40}}
+main{max-width:950px;margin:auto;padding:22px 15px 60px}.eyebrow{font:11px Arial;letter-spacing:3px;color:#b58d69}
+h1{font-size:clamp(35px,7vw,60px);margin:12px 0;color:#e7d4b8}p{font:14px/1.7 Arial;color:#c0b5a8}
+.room{height:300px;position:relative;margin:20px 0;border:1px solid #594d43;background:linear-gradient(#242322 0 68%,#100f0e 68%)}
+.window{position:absolute;top:30px;left:12%;width:100px;height:120px;border:8px solid #51463c;background:#111820;box-shadow:0 0 25px #9ca9b322}
+.window:before{content:"";position:absolute;left:40px;height:100%;width:5px;background:#51463c}
+.bed{position:absolute;bottom:30px;left:34%;width:250px;height:65px;background:#b9b1a2;border:8px solid #554c43;transform:skewX(-5deg)}
+.bed:before{content:"";position:absolute;top:-35px;left:10px;width:75px;height:28px;background:#d0c9bb}
+.cabinet{position:absolute;bottom:30px;right:12%;width:85px;height:115px;background:#51463b;border:5px solid #302820}
+.lamp{position:absolute;top:20px;right:25%;width:50px;height:9px;background:#c8b58c;box-shadow:0 0 25px #d8c49b;animation:flicker 3s infinite}
+@keyframes flicker{0%,90%,100%{opacity:1}92%{opacity:.15}95%{opacity:.8}}
+.panel{background:#1b1917;border:1px solid #59483a;padding:18px;margin:14px 0}.panel h2{margin:0 0 8px;color:#e5cda9;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+button{background:#30251f;color:#eadac7;border:1px solid #8a674d;padding:13px 10px;cursor:pointer;font-weight:bold}button:hover{background:#59402f}
+.readout{font:23px monospace;letter-spacing:7px;color:#d9b77d;margin-top:12px}.msg{font:13px Arial;color:#d98e7e;min-height:20px;margin-top:10px}.ok{color:#9ed6a0}
+.bar{height:5px;background:#302720;margin:18px 0}.fill{height:5px;background:#c69a62;width:0;transition:.5s}
+.next{display:none;text-align:center;padding:25px;background:#211812;border:1px solid #b18a57}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.room{height:230px}.bed{width:170px}.headright{gap:10px}.qr{width:40px;height:40px}}
+</style>
+</head>
 <body>
-<header><div class="brand"><img src="images.png" alt="">LOCKEDDOORS</div><div class="num">22</div></header><div class="strip"></div>
+<header><div class="brand"><img src="images.png" alt="">LOCKEDDOORS</div><div class="headright"><a href="Tipps.html"><img class="qr" id="qr" alt="QR-Code für Tipps"></a><div class="num">22</div></div></header>
+<div class="strip"></div>
 <main>
-<div class="top"><span>FLÜGEL C · STATIONÄRE EINRICHTUNG</span><span id="clock">02:13:00</span></div>
-<div class="eyebrow">PATIENTENAKTE 004 · ZUGANG GESPERRT</div>
-<h1>DAS SANATORIUM</h1><p class="sub">Seit Jahren geschlossen. Trotzdem läuft im Obergeschoss noch Licht.</p>
-<div class="top"><button onclick="sound()">♫ TON AN / AUS</button><span id="audioState">TON AUS</span><span>ÜBERWACHUNG: INSTABIL</span></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<section class="room"><div class="scene flicker"><div class="bed"></div><div class="lamp"></div><div class="door"></div></div>
-<div class="top"><span>RAUM C-04 · NACHTDIENST</span><span>LICHTFLACKERN ERKANNT</span></div></section>
+<div class="eyebrow">RAUM 22 · WESTFLÜGEL</div>
+<h1>Das verlassene Sanatorium</h1>
+<p>Ein kalter Flur führt in ein Patientenzimmer. Auf dem Bett liegt eine alte Akte. Die Tür fällt hinter dir ins Schloss. Irgendwo tropft Wasser.</p>
+<div class="bar"><div class="fill" id="bar"></div></div>
+<div class="room"><div class="window"></div><div class="lamp"></div><div class="bed"></div><div class="cabinet"></div></div>
 
 <section class="panel">
-<h2>01 · Die Patientenakte</h2>
-<p>Im Schrank liegen drei Akten. Nur eine gehört zu dem Zimmer, dessen Bett noch benutzt wurde. Finde die passende Akte anhand der Angaben.</p>
-<p>Auf dem Klemmbrett steht: „Zimmer 4. Aufnahme nach Mitternacht. Entlassung nie eingetragen.“</p>
+<h2>01 · Die Patientenakten</h2>
+<p>Vier Akten liegen auf dem Tisch. Auf dem Stationszettel steht: „Der jüngste Patient zuerst. Danach aufsteigend nach Alter.“</p>
+<p>A: 42 Jahre · B: 19 Jahre · C: 67 Jahre · D: 31 Jahre</p>
 <div class="grid">
-<button onclick="akte(0)">AKTE 017<br><small>Zimmer 2 · 23:40</small></button>
-<button onclick="akte(1)">AKTE 004<br><small>Zimmer 4 · 00:17</small></button>
-<button onclick="akte(2)">AKTE 021<br><small>Zimmer 4 · 22:10</small></button>
-</div><div class="msg" id="m1"></div>
+<button onclick="pick(0)">A · 42</button><button onclick="pick(1)">B · 19</button>
+<button onclick="pick(2)">C · 67</button><button onclick="pick(3)">D · 31</button>
+</div>
+<div class="readout" id="r1">_ _ _ _</div><div class="msg" id="m1"></div>
 </section>
 
 <section class="panel">
 <h2>02 · Das Lichtsignal</h2>
-<p>Die alte Stationslampe blinkt in einem Muster. Wiederhole die Folge, indem du die Schalter betätigst. Beobachte das Signal zuerst.</p>
-<div class="grid"><button onclick="flash()">SIGNAL ANZEIGEN</button><button onclick="lamp(0)">SCHALTER A</button><button onclick="lamp(1)">SCHALTER B</button><button onclick="lamp(2)">SCHALTER C</button></div>
-<div class="msg" id="signal"></div><div class="msg" id="m2"></div>
+<p>Auf der Rückseite der Akte steht: „Das Licht zeigt den Weg: erst das kurze Signal, dann das lange, zuletzt zwei kurze.“</p>
+<p>Die Lampen: A = kurz · B = lang · C = zwei kurze</p>
+<div class="grid">
+<button onclick="light(0)">A · KURZ</button><button onclick="light(1)">B · LANG</button>
+<button onclick="light(2)">C · ZWEI KURZE</button>
+</div>
+<div class="readout" id="r2">_ _ _</div><div class="msg" id="m2"></div>
 </section>
 
 <section class="panel">
 <h2>03 · Der Medikamentenschrank</h2>
-<p>Vier Fläschchen sind nummeriert. Die Notiz auf dem Schrank lautet: „Erst das kleinste Gewicht, dann das größte. Die beiden übrigen liegen dazwischen.“</p>
-<p>Gewichte: A = 12 g · B = 4 g · C = 19 g · D = 9 g</p>
-<div class="grid"><button onclick="bottle('A')">A</button><button onclick="bottle('B')">B</button><button onclick="bottle('C')">C</button><button onclick="bottle('D')">D</button></div>
-<div class="msg" id="m3">Wähle die Fläschchen in aufsteigender Gewichtsreihenfolge.</div>
+<p>Ein Etikett ist halb abgerissen: „Die Flaschen müssen vom leichtesten zum schwersten Gewicht sortiert werden.“</p>
+<p>A: 12 g · B: 4 g · C: 19 g · D: 9 g</p>
+<div class="grid">
+<button onclick="bottle(0)">A · 12 g</button><button onclick="bottle(1)">B · 4 g</button>
+<button onclick="bottle(2)">C · 19 g</button><button onclick="bottle(3)">D · 9 g</button>
+</div>
+<div class="readout" id="r3">_ _ _ _</div><div class="msg" id="m3"></div>
 </section>
 
-<div class="finish hide" id="finish"><h2>DU DARFST GEHEN.</h2><p>Die Tür zum nächsten Gebäudeteil ist offen. Hinter dir fällt etwas zu Boden.</p><button onclick="location.href='door23.html'">WEITER ZU TÜR 23</button></div>
+<div class="next" id="next"><h2>Die Tür öffnet sich.</h2><p>Aus dem Flur ertönt eine Lautsprecherdurchsage. Sie klingt, als würde jemand deinen Namen kennen.</p><button onclick="location.href='door23.html'">WEITER ZU TÜR 23</button></div>
 </main>
-<div class="overlay" id="intro"><div class="start"><div class="eyebrow">LETZTER EINTRAG: 1998</div><h2>BITTE NICHT WECKEN</h2><p>Du bist allein im Sanatorium. Ein Notstromaggregat läuft. Aus einem Zimmer hörst du ein leises Klopfen.</p><button onclick="enter()">DIE TÜR ÖFFNEN</button></div></div>
-<audio id="horror" src="jonasblakewood-horror-intro-654080.mp3" preload="auto"></audio>
 <script>
-let ctx,osc,gain,music=false,done=[false,false,false],lampSeq=[],bottles=[];
-function enter(){document.getElementById('intro').classList.add('hide');sound();document.getElementById('horror').volume=.65;document.getElementById('horror').play().catch(()=>{});}
-function sound(){music=!music;document.getElementById('audioState').textContent=music?'AMBIENT AN':'TON AUS';if(!ctx){ctx=new AudioContext();osc=ctx.createOscillator();gain=ctx.createGain();osc.type='sawtooth';osc.frequency.value= forty= forty||42;gain.gain.value=0;osc.connect(gain);gain.connect(ctx.destination);osc.start();}gain.gain.setTargetAtTime(music?.018:0,ctx.currentTime,.5);}
-function progress(){let n=done.filter(Boolean).length;document.getElementById('bar').style.width=(n/3*100)+'%';if(n===3)document.getElementById('finish').classList.remove('hide');}
-function akte(i){if(i===1){done[0]=true;document.getElementById('m1').textContent='Die Akte passt. Auf der Rückseite steht: „Sie war nie allein.“';document.getElementById('m1').className='msg ok';progress();reveal();}else document.getElementById('m1').textContent='Die Angaben passen nicht zusammen.';}
-let revealed=false;function reveal(){if(!revealed){revealed=true;document.getElementById('horror').currentTime=0;document.getElementById('horror').play().catch(()=>{});}}
-const target=[2,0,1];
-function flash(){document.getElementById('signal').textContent='BLINK · A · C · B';}
-function lamp(i){lampSeq.push(i);if(lampSeq.length===3){if(lampSeq.join('')==='201'){done[1]=true;document.getElementById('m2').textContent='Das Stationslicht geht an. Im Flur steht niemand.';document.getElementById('m2').className='msg ok';progress();}else{lampSeq=[];document.getElementById('m2').textContent='Falsches Signal. Die Lampe erlischt.';}}}
-function bottle(x){bottles.push(x);if(bottles.length===4){if(bottles.join('')==='BDAC'){done[2]=true;document.getElementById('m3').textContent='Der Schrank klickt. Etwas fällt hinter dir um.';document.getElementById('m3').className='msg ok';progress();reveal();}else{bottles=[];document.getElementById('m3').textContent='Falsche Reihenfolge. Noch einmal.';}}else document.getElementById('m3').textContent='Ausgewählt: '+bottles.join(' · ');}
-let sec=0;setInterval(()=>{sec++;document.getElementById('clock').textContent='02:13:'+String(sec%60).padStart(2,'0')},1000);
-</script></body></html>
+let done=[false,false,false],a=[],b=[],c=[];
+const $=id=>document.getElementById(id);
+function progress(){let n=done.filter(Boolean).length;$('bar').style.width=n/3*100+'%';if(n===3)$('next').style.display='block'}
+function pick(i){if(done[0])return;a.push(i);$('r1').textContent=a.map(x=>'ABCD'[x]).join(' ');if(a.length===4){if(a.join('')==='1302'){done[0]=true;$('m1').textContent='Die Akten sind richtig geordnet.';$('m1').className='msg ok';progress()}else{a=[];$('r1').textContent='_ _ _ _';$('m1').textContent='Die Reihenfolge stimmt nicht.'}}}
+function light(i){if(!done[0]){$('m2').textContent='Die Patientenakten sind noch nicht sortiert.';return}if(done[1])return;b.push(i);$('r2').textContent=b.map(x=>'ABC'[x]).join(' ');if(b.length===3){if(b.join('')==='012'){done[1]=true;$('m2').textContent='Das Lichtsignal wurde verstanden.';$('m2').className='msg ok';progress()}else{b=[];$('r2').textContent='_ _ _';$('m2').textContent='Das Signal war falsch.'}}}
+function bottle(i){if(!done[1]){$('m3').textContent='Der Medikamentenschrank ist noch verriegelt.';return}if(done[2])return;c.push(i);$('r3').textContent=c.map(x=>'ABCD'[x]).join(' ');if(c.length===4){if(c.join('')==='1302'){done[2]=true;$('m3').textContent='Die Flaschen stehen richtig. Ein Schlüssel fällt heraus.';$('m3').className='msg ok';progress()}else{c=[];$('r3').textContent='_ _ _ _';$('m3').textContent='Die Gewichte sind nicht richtig sortiert.'}}}
+$('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data='+encodeURIComponent(new URL('Tipps.html',location.href).href);
+</script>
+</body>
+</html>
