@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOCKEDDOORS – 23: Geisterbahnhof</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090e13;color:#d9e0df;font-family:Arial,sans-serif}
+header{height:76px;background:#eee;color:#222;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+header img{width:45px;height:45px;object-fit:contain}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.num{font-size:48px;color:#a78c47;font-weight:900}.strip{height:8px;background:#bf1532}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}.eyebrow{font-size:11px;letter-spacing:3px;color:#8ca3a9}
+h1{font-size:clamp(34px,6vw,58px);margin:14px 0 4px}.sub{color:#92a0a4}
+.station{height:230px;margin-top:20px;position:relative;overflow:hidden;background:linear-gradient(#16242b,#080d12);border:1px solid #394d53}
+.platform{position:absolute;bottom:25px;left:0;right:0;height:18px;background:#536169;transform:skewY(-2deg)}
+.track{position:absolute;bottom:0;left:0;right:0;height:24px;background:repeating-linear-gradient(90deg,#222 0 45px,#667078 46px 50px)}
+.train{position:absolute;bottom:42px;left:12%;width:70%;height:105px;background:#18272e;border:5px solid #64747a;border-radius:15px 25px 0 0;box-shadow:0 0 30px #a5e5ff22}
+.train:before{content:"";position:absolute;left:12%;right:12%;top:18px;height:30px;background:repeating-linear-gradient(90deg,#b2d8d933 0 52px,#25343a 53px 65px);border:2px solid #52636a}
+.train:after{content:"";position:absolute;right:8%;bottom:15px;width:12px;height:12px;border-radius:50%;background:#df5542;box-shadow:0 0 15px #f34c35}
+.light{position:absolute;top:0;left:50%;width:2px;height:80px;background:#e4e6b6;box-shadow:0 0 50px 20px #d9e7ad44;animation:blink 4s infinite}
+@keyframes blink{0%,90%,100%{opacity:1}91%,93%{opacity:.1}92%{opacity:.6}}
+.panel{margin-top:16px;background:#111b20;border:1px solid #354950;padding:18px}
+.panel h2{margin:0 0 8px;font-size:20px}.panel p{color:#a9b5b6;line-height:1.6;font-size:14px}
+button{background:#1e3038;color:#e0e8e7;border:1px solid #597079;padding:13px;border-radius:3px;cursor:pointer;font-weight:bold}
+button:hover{background:#34505a}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.msg{min-height:22px;color:#db9c86;font-size:13px;margin-top:12px}.ok{color:#8ed6ad}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:#8ca3a9}
+.bar{height:5px;background:#293b40;margin-top:18px}.fill{height:5px;width:0;background:#9fc4c8;transition:.4s}
+.finish{margin-top:20px;padding:25px;text-align:center;border:1px solid #a2c2c3;background:#132329}.finish h2{font-size:30px}
+.hide{display:none!important}.overlay{position:fixed;inset:0;background:#020609f2;display:grid;place-items:center;padding:20px;z-index:5}
+.start{max-width:480px;padding:32px;background:#14232a;border:1px solid #647a80;text-align:center}.start p{color:#aab8bb;line-height:1.7}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.station{height:190px}}
+</style></head>
+<body>
+<header><div class="brand"><img src="images.png" alt="">LOCKEDDOORS</div><div class="num">23</div></header><div class="strip"></div>
+<main>
+<div class="top"><span>LINIE 0 · ENDHALTESTELLE</span><span id="clock">00:47:00</span></div>
+<div class="eyebrow">BAHNHOF OHNE NAMEN</div><h1>DER GEISTERBAHNHOF</h1>
+<p class="sub">Der Zug ist angekommen. Auf dem Fahrplan steht dein Name.</p>
+<div class="top"><button onclick="toggleSound()">♫ TON AN / AUS</button><span id="soundState">TON AUS</span><span>LETZTE ABFAHRT: UNBEKANNT</span></div>
+<div class="bar"><div class="fill" id="bar"></div></div>
+<div class="station"><div class="light"></div><div class="train"></div><div class="platform"></div><div class="track"></div></div>
+<section class="panel"><h2>01 · Der Fahrplan</h2><p>Vier Züge sind eingetragen. Nur einer fährt laut Fahrplan nach Mitternacht ab und kommt vor 01:00 Uhr an.</p>
+<p>A: 23:40 → 00:15 &nbsp; B: 00:20 → 01:05 &nbsp; C: 00:10 → 00:52 &nbsp; D: 23:55 → 01:10</p>
+<div class="grid"><button onclick="choose('A')">ZUG A</button><button onclick="choose('B')">ZUG B</button><button onclick="choose('C')">ZUG C</button><button onclick="choose('D')">ZUG D</button></div><div class="msg" id="m1"></div></section>
+<section class="panel"><h2>02 · Die Durchsage</h2><p>Die Lautsprecheranlage knistert. Tippe die vier Tasten in der Reihenfolge der Töne, die du hörst. Du kannst die Durchsage beliebig oft wiederholen.</p>
+<div class="grid"><button onclick="playAnnouncement()">DURCHSAGE ABSPIELEN</button><button onclick="tone(0)">TASTE 1</button><button onclick="tone(1)">TASTE 2</button><button onclick="tone(2)">TASTE 3</button><button onclick="tone(3)">TASTE 4</button></div><div class="msg" id="m2"></div></section>
+<section class="panel"><h2>03 · Die Gleissperre</h2><p>Die Weichen müssen so gestellt werden, dass der Zug auf das einzige freie Gleis gelangt. Auf dem Stellpult steht: „Zwei Weichen nach links, eine nach rechts, die letzte bleibt gerade.“</p>
+<div class="grid"><button onclick="switchRail(0)">WEICHE 1</button><button onclick="switchRail(1)">WEICHE 2</button><button onclick="switchRail(2)">WEICHE 3</button><button onclick="switchRail(3)">WEICHE 4</button></div>
+<div class="top" id="railStatus">Weichenstellung: gerade / gerade / gerade / gerade</div><button style="margin-top:12px" onclick="checkRails()">ZUGFAHRT FREIGEBEN</button><div class="msg" id="m3"></div></section>
+<div class="finish hide" id="finish"><h2>DER ZUG FÄHRT AB.</h2><p>Ein Fahrgast bleibt sitzen. Er schaut direkt in die Kamera.</p><button onclick="location.href='door24.html'">WEITER ZU TÜR 24</button></div>
+</main>
+<div class="overlay" id="intro"><div class="start"><div class="eyebrow">GLEIS 0 · NACHTBETRIEB</div><h2>BITTE EINSTEIGEN</h2><p>Der Bahnsteig ist leer. Ein Zug wartet mit offenen Türen. Du kannst dich nicht erinnern, hierhergekommen zu sein.</p><button onclick="enter()">EINSTEIGEN</button></div></div>
+<audio id="trainSfx" src="kauasilbershlachparodes-train-493986.mp3" preload="auto"></audio>
+<audio id="horror" src="jonasblakewood-horror-intro-654080.mp3" preload="auto"></audio>
+<script>
+let ctx,master,music=false,done=[false,false,false],tones=[],rails=[0,0,0,0];
+function enter(){document.getElementById('intro').classList.add('hide');toggleSound();document.getElementById('trainSfx').volume=.6;document.getElementById('trainSfx').play().catch(()=>{});}
+function toggleSound(){music=!music;document.getElementById('soundState').textContent=music?'AMBIENT AN':'TON AUS';if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination);}master.gain.setTargetAtTime(music?.04:0,ctx.currentTime,.4);if(music)drone();}
+function drone(){if(!music)return;let o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=38;g.gain.value=.4;o.connect(g);g.connect(master);o.start();setTimeout(()=>{try{o.stop()}catch(e){}},3500);setTimeout(drone,3600);}
+function progress(){let n=done.filter(Boolean).length;document.getElementById('bar').style.width=n/3*100+'%';if(n===3)document.getElementById('finish').classList.remove('hide');}
+function choose(x){if(x==='C'){done[0]=true;document.getElementById('m1').textContent='Zug C. Die Anzeige springt plötzlich auf „EINGESTIEGEN: 1“. ';document.getElementById('m1').className='msg ok';document.getElementById('horror').play().catch(()=>{});progress();}else document.getElementById('m1').textContent='Dieser Zug passt nicht zum Fahrplan.';}
+const target=[2,0,3,1];
+function playAnnouncement(){document.getElementById('m2').textContent='DONG … DING … DANG … DONG';}
+function tone(i){if(!done[0]){document.getElementById('m2').textContent='Wähle zuerst den richtigen Zug.';return;}tones.push(i);if(tones.length===4){if(tones.join('')==='2031'){done[1]=true;document.getElementById('m2').textContent='Durchsage bestätigt: „Bitte bleiben Sie zurück.“';document.getElementById('m2').className='msg ok';progress();}else{tones=[];document.getElementById('m2').textContent='Falsche Tonfolge. Die Lautsprecher verstummen.';}}}
+function switchRail(i){rails[i]=(rails[i]+1)%3;document.getElementById('railStatus').textContent='Weichenstellung: '+rails.map(v=>['gerade','links','rechts'][v]).join(' / ');}
+function checkRails(){if(!done[1]){document.getElementById('m3').textContent='Die Durchsage muss zuerst bestätigt werden.';return;}if(rails.join('')==='1120'){done[2]=true;document.getElementById('m3').textContent='Die Gleissperre öffnet. Ein Zug fährt ohne Licht los.';document.getElementById('m3').className='msg ok';progress();}else document.getElementById('m3').textContent='Weichen falsch gestellt.';}
+let s=0;setInterval(()=>{s++;document.getElementById('clock').textContent='00:47:'+String(s%60).padStart(2,'0')},1000);
+</script></body></html>
