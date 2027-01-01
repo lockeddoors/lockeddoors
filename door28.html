@@ -7,12 +7,14 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#171512;color:#e9e1d3;font-family:Georgia,serif}
-header{height:92px;background:white;color:#222;display:flex;align-items:center;justify-content:space-between;padding:10px 22px}
-.logo{height:65px;max-width:180px;object-fit:contain}
+header{min-height:92px;background:white;color:#222;display:flex;align-items:center;justify-content:space-between;padding:10px 22px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{height:62px;width:62px;object-fit:contain}
+.brandname{font:bold 25px Arial,sans-serif;letter-spacing:1px;color:#242424}
 .headright{display:flex;align-items:center;gap:18px}
 .qr{width:55px;height:55px}
-.number{font-size:48px;color:#bf1532;animation:glow 2s infinite}
-@keyframes glow{50%{text-shadow:0 0 18px #bf1532}}
+.number{font:bold 49px Arial,sans-serif;color:#d5a52b;text-shadow:0 2px 0 #89620e;animation:glow 2s infinite}
+@keyframes glow{50%{text-shadow:0 0 18px #e7c55b;transform:translateY(-3px)}}
 .strip{height:8px;background:#bf1532}
 main{max-width:1000px;margin:35px auto;padding:20px}
 h1{font-size:36px;color:#d9ad64}
@@ -22,22 +24,27 @@ h1{font-size:36px;color:#d9ad64}
 .object:hover{transform:translateY(-5px);border-color:#e4bd76}
 .object .symbol{font-size:42px;display:block;margin-bottom:10px}
 .detail{display:none;background:#171410;padding:20px;border-left:4px solid #d9ad64;margin:15px 0;animation:fade .5s}
-@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .gears{display:flex;justify-content:center;align-items:center;gap:15px;margin:30px}
 .gear{width:85px;height:85px;border:9px dotted #d9ad64;border-radius:50%;display:grid;place-items:center;font-size:30px;animation:spin 8s linear infinite}
 .gear:nth-child(2){animation-direction:reverse;animation-duration:6s}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hidden{color:#171410;transition:color .8s}
+.hidden{color:#171410;transition:color .8s;cursor:help}
 .hidden:hover{color:#d9ad64}
-input{padding:12px;background:#100e0b;border:1px solid #766044;color:white;width:190px}
-button{padding:12px 17px;background:#bf1532;border:0;color:white;cursor:pointer}
+input{padding:12px;background:#100e0b;border:1px solid #766044;color:white;width:190px;font:inherit}
+button{padding:12px 17px;background:#bf1532;border:0;color:white;cursor:pointer;font:inherit}
+button:hover{background:#941027}
 #next{display:none;margin-top:20px}
-@media(max-width:650px){.objects{grid-template-columns:1fr}.gears{gap:5px}.gear{width:65px;height:65px}}
+.result{margin-top:15px;color:#e6c27a}
+@media(max-width:650px){.objects{grid-template-columns:1fr}.gears{gap:5px}.gear{width:65px;height:65px}.brandname{font-size:19px}}
 </style>
 </head>
 <body>
 <header>
-<img class="logo" src="images.png" alt="LOCKEDDOORS">
+<div class="brand">
+<img class="logo" src="images.png" alt="LOCKEDDOORS Logo">
+<div class="brandname">LOCKEDDOORS</div>
+</div>
 <div class="headright">
 <img class="qr" id="qr" alt="QR-Code Tipps">
 <div class="number">28</div>
@@ -46,50 +53,71 @@ button{padding:12px 17px;background:#bf1532;border:0;color:white;cursor:pointer}
 <div class="strip"></div>
 <main>
 <h1>Die Uhrmacherwerkstatt</h1>
-<p>Ein alter Uhrmacher hat seine Werkstatt verlassen. Seine letzte Uhr läuft rückwärts.</p>
+<p>Ein alter Uhrmacher hat seine Werkstatt verlassen. Seine letzte Uhr läuft rückwärts. Auf dem Tisch liegen drei Gegenstände.</p>
+
 <div class="workshop">
 <div class="gears">
-<div class="gear">⚙</div><div class="gear">⚙</div><div class="gear">⚙</div>
+<div class="gear">⚙</div>
+<div class="gear">⚙</div>
+<div class="gear">⚙</div>
 </div>
 <p>Untersuche die drei Werkzeuge auf dem Tisch.</p>
+
 <div class="objects">
 <div class="object" onclick="show('a')"><span class="symbol">⌛</span>Sanduhr</div>
 <div class="object" onclick="show('b')"><span class="symbol">🕰</span>Taschenuhr</div>
 <div class="object" onclick="show('c')"><span class="symbol">🔧</span>Werkzeugkasten</div>
 </div>
+
 <div class="detail" id="a">
 <h3>Die Sanduhr</h3>
 <p>Auf dem Glas steht: „Eine Stunde hat sechzig Minuten.“</p>
 <p>Im Sand sind drei dunkle Linien zu erkennen: 15, 30, 45.</p>
-<p class="hidden">Die kleinste Zahl ist der Anfang.</p>
+<p class="hidden">Die kleinste Zahl ist der Anfang. Die größte Zahl ist das Ende.</p>
 </div>
+
 <div class="detail" id="b">
 <h3>Die Taschenuhr</h3>
 <p>Der Zeiger steht auf 3. Der Minutenzeiger zeigt auf 12.</p>
 <p>Auf der Rückseite: „Der kurze Zeiger zeigt die Stunde. Der lange zeigt die Minute.“</p>
-<p>Ein eingeritzter Satz: „Zähle die Viertelstunden.“</p>
+<p>Ein eingeritzter Satz: „Zähle die Viertelstunden zwischen den Markierungen.“</p>
 </div>
+
 <div class="detail" id="c">
 <h3>Der Werkzeugkasten</h3>
 <p>Drei Fächer sind beschriftet: 15 – 30 – 45.</p>
 <p>Ein Zettel sagt: „Die Uhrmacherin begann mit dem kleinsten Teil und arbeitete sich nach oben.“</p>
 </div>
 </div>
+
 <h2>Das Zahlenschloss</h2>
 <p>Die drei Markierungen der Sanduhr sind die Kombination. Ordne sie aufsteigend und gib sie ohne Leerzeichen ein.</p>
 <input id="answer" maxlength="6" placeholder="Zahlencode">
 <button onclick="check()">Prüfen</button>
-<div id="result"></div>
+<div class="result" id="result"></div>
 <button id="next" onclick="location.href='door29.html'">Weiter zu Tür 29 →</button>
 </main>
+
+<audio id="music" src="hitslab-magic-fantasy-fairy-tale-644605.mp3" loop preload="auto"></audio>
 <script>
+let musicStarted=false;
+function startMusic(){
+if(musicStarted)return;
+musicStarted=true;
+const music=document.getElementById('music');
+music.volume=.22;
+music.play().catch(()=>{musicStarted=false});
+}
+document.addEventListener('pointerdown',startMusic,{once:true});
+document.addEventListener('keydown',startMusic,{once:true});
+
 function show(id){document.getElementById(id).style.display='block'}
 function check(){
 if(document.getElementById('answer').value.trim()==='153045'){
-document.getElementById('result').textContent='Die Zahnräder halten an. Ein Fach unter der Werkbank öffnet sich.';
+document.getElementById('result').textContent='Die Zahnräder halten an. Ein Fach unter der Werkbank öffnet sich. Darin liegt ein Schlüssel.';
 document.getElementById('next').style.display='inline-block';
 }else{
-document.getElementById('result').textContent='Die Uhr tickt weiter. Überprüfe die drei Markierungen.';
+document.getElementById('result').textContent='Die Uhr tickt weiter. Überprüfe die drei Markierungen und ihre Reihenfolge.';
 }
 }
 document.getElementById('qr').src='https://api.qrserver.com/v1/create-qr-code/?size=120x120&data='+encodeURIComponent(location.href.replace(/[^/]*$/,'')+'Tipps.html');
